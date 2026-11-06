@@ -37,6 +37,10 @@ namespace AlibabaCloud.SDK.Dingtalkedu_1_0.Models
             [Validation(Required=false)]
             public string ClassName { get; set; }
 
+            [NameInMap("extraFields")]
+            [Validation(Required=false)]
+            public Dictionary<string, string> ExtraFields { get; set; }
+
             [NameInMap("gradeLevel")]
             [Validation(Required=false)]
             public long? GradeLevel { get; set; }

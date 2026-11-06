@@ -73,6 +73,10 @@ namespace AlibabaCloud.SDK.Dingtalkedu_1_0.Models
                 [Validation(Required=false)]
                 public string StudentName { get; set; }
 
+                [NameInMap("studentNoOcr")]
+                [Validation(Required=false)]
+                public string StudentNoOcr { get; set; }
+
                 [NameInMap("wrongQuestionRecords")]
                 [Validation(Required=false)]
                 public List<QueryOrgCorrectTaskWithWrongQuestionResponseBodyResultStudentWrongQuestionsWrongQuestionRecords> WrongQuestionRecords { get; set; }

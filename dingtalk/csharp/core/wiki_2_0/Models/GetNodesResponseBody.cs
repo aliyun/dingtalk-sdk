@@ -9,6 +9,24 @@ using Tea;
 namespace AlibabaCloud.SDK.Dingtalkwiki_2_0.Models
 {
     public class GetNodesResponseBody : TeaModel {
+        [NameInMap("failedNodes")]
+        [Validation(Required=false)]
+        public List<GetNodesResponseBodyFailedNodes> FailedNodes { get; set; }
+        public class GetNodesResponseBodyFailedNodes : TeaModel {
+            [NameInMap("errorCode")]
+            [Validation(Required=false)]
+            public string ErrorCode { get; set; }
+
+            [NameInMap("errorMessage")]
+            [Validation(Required=false)]
+            public string ErrorMessage { get; set; }
+
+            [NameInMap("nodeId")]
+            [Validation(Required=false)]
+            public string NodeId { get; set; }
+
+        }
+
         [NameInMap("nodes")]
         [Validation(Required=false)]
         public List<GetNodesResponseBodyNodes> Nodes { get; set; }

@@ -1134,6 +1134,154 @@ namespace AlibabaCloud.SDK.Dingtalkcontact_1_0
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>批量添加虚线归属关系</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchAddActingManagerRelationsRequest
+        /// </param>
+        /// <param name="headers">
+        /// BatchAddActingManagerRelationsHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchAddActingManagerRelationsResponse
+        /// </returns>
+        public BatchAddActingManagerRelationsResponse BatchAddActingManagerRelationsWithOptions(BatchAddActingManagerRelationsRequest request, BatchAddActingManagerRelationsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Items))
+            {
+                body["items"] = request.Items;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "BatchAddActingManagerRelations",
+                Version = "contact_1.0",
+                Protocol = "HTTP",
+                Pathname = "/v1.0/contact/empRelation/batchAddActingManagerRelations",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<BatchAddActingManagerRelationsResponse>(Execute(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量添加虚线归属关系</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchAddActingManagerRelationsRequest
+        /// </param>
+        /// <param name="headers">
+        /// BatchAddActingManagerRelationsHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchAddActingManagerRelationsResponse
+        /// </returns>
+        public async Task<BatchAddActingManagerRelationsResponse> BatchAddActingManagerRelationsWithOptionsAsync(BatchAddActingManagerRelationsRequest request, BatchAddActingManagerRelationsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Items))
+            {
+                body["items"] = request.Items;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "BatchAddActingManagerRelations",
+                Version = "contact_1.0",
+                Protocol = "HTTP",
+                Pathname = "/v1.0/contact/empRelation/batchAddActingManagerRelations",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<BatchAddActingManagerRelationsResponse>(await ExecuteAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量添加虚线归属关系</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchAddActingManagerRelationsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchAddActingManagerRelationsResponse
+        /// </returns>
+        public BatchAddActingManagerRelationsResponse BatchAddActingManagerRelations(BatchAddActingManagerRelationsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            BatchAddActingManagerRelationsHeaders headers = new BatchAddActingManagerRelationsHeaders();
+            return BatchAddActingManagerRelationsWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量添加虚线归属关系</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchAddActingManagerRelationsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchAddActingManagerRelationsResponse
+        /// </returns>
+        public async Task<BatchAddActingManagerRelationsResponse> BatchAddActingManagerRelationsAsync(BatchAddActingManagerRelationsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            BatchAddActingManagerRelationsHeaders headers = new BatchAddActingManagerRelationsHeaders();
+            return await BatchAddActingManagerRelationsWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>批量同意(合作空间/集团)的关联申请</para>
         /// </summary>
         /// 
@@ -1268,6 +1416,450 @@ namespace AlibabaCloud.SDK.Dingtalkcontact_1_0
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             BatchApproveUnionApplyHeaders headers = new BatchApproveUnionApplyHeaders();
             return await BatchApproveUnionApplyWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量删除虚线归属关系</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchDelActingManagerRelationsRequest
+        /// </param>
+        /// <param name="headers">
+        /// BatchDelActingManagerRelationsHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchDelActingManagerRelationsResponse
+        /// </returns>
+        public BatchDelActingManagerRelationsResponse BatchDelActingManagerRelationsWithOptions(BatchDelActingManagerRelationsRequest request, BatchDelActingManagerRelationsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Items))
+            {
+                body["items"] = request.Items;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "BatchDelActingManagerRelations",
+                Version = "contact_1.0",
+                Protocol = "HTTP",
+                Pathname = "/v1.0/contact/empRelation/batchDelActingManagerRelations",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<BatchDelActingManagerRelationsResponse>(Execute(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量删除虚线归属关系</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchDelActingManagerRelationsRequest
+        /// </param>
+        /// <param name="headers">
+        /// BatchDelActingManagerRelationsHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchDelActingManagerRelationsResponse
+        /// </returns>
+        public async Task<BatchDelActingManagerRelationsResponse> BatchDelActingManagerRelationsWithOptionsAsync(BatchDelActingManagerRelationsRequest request, BatchDelActingManagerRelationsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Items))
+            {
+                body["items"] = request.Items;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "BatchDelActingManagerRelations",
+                Version = "contact_1.0",
+                Protocol = "HTTP",
+                Pathname = "/v1.0/contact/empRelation/batchDelActingManagerRelations",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<BatchDelActingManagerRelationsResponse>(await ExecuteAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量删除虚线归属关系</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchDelActingManagerRelationsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchDelActingManagerRelationsResponse
+        /// </returns>
+        public BatchDelActingManagerRelationsResponse BatchDelActingManagerRelations(BatchDelActingManagerRelationsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            BatchDelActingManagerRelationsHeaders headers = new BatchDelActingManagerRelationsHeaders();
+            return BatchDelActingManagerRelationsWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量删除虚线归属关系</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchDelActingManagerRelationsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchDelActingManagerRelationsResponse
+        /// </returns>
+        public async Task<BatchDelActingManagerRelationsResponse> BatchDelActingManagerRelationsAsync(BatchDelActingManagerRelationsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            BatchDelActingManagerRelationsHeaders headers = new BatchDelActingManagerRelationsHeaders();
+            return await BatchDelActingManagerRelationsWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量查询虚线归属关系（含vOrg数据）</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchGetActingManagerRelationsRequest
+        /// </param>
+        /// <param name="headers">
+        /// BatchGetActingManagerRelationsHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchGetActingManagerRelationsResponse
+        /// </returns>
+        public BatchGetActingManagerRelationsResponse BatchGetActingManagerRelationsWithOptions(BatchGetActingManagerRelationsRequest request, BatchGetActingManagerRelationsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StaffIds))
+            {
+                body["staffIds"] = request.StaffIds;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "BatchGetActingManagerRelations",
+                Version = "contact_1.0",
+                Protocol = "HTTP",
+                Pathname = "/v1.0/contact/empRelation/batchGetActingManagerRelations",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<BatchGetActingManagerRelationsResponse>(Execute(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量查询虚线归属关系（含vOrg数据）</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchGetActingManagerRelationsRequest
+        /// </param>
+        /// <param name="headers">
+        /// BatchGetActingManagerRelationsHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchGetActingManagerRelationsResponse
+        /// </returns>
+        public async Task<BatchGetActingManagerRelationsResponse> BatchGetActingManagerRelationsWithOptionsAsync(BatchGetActingManagerRelationsRequest request, BatchGetActingManagerRelationsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StaffIds))
+            {
+                body["staffIds"] = request.StaffIds;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "BatchGetActingManagerRelations",
+                Version = "contact_1.0",
+                Protocol = "HTTP",
+                Pathname = "/v1.0/contact/empRelation/batchGetActingManagerRelations",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<BatchGetActingManagerRelationsResponse>(await ExecuteAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量查询虚线归属关系（含vOrg数据）</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchGetActingManagerRelationsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchGetActingManagerRelationsResponse
+        /// </returns>
+        public BatchGetActingManagerRelationsResponse BatchGetActingManagerRelations(BatchGetActingManagerRelationsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            BatchGetActingManagerRelationsHeaders headers = new BatchGetActingManagerRelationsHeaders();
+            return BatchGetActingManagerRelationsWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量查询虚线归属关系（含vOrg数据）</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchGetActingManagerRelationsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchGetActingManagerRelationsResponse
+        /// </returns>
+        public async Task<BatchGetActingManagerRelationsResponse> BatchGetActingManagerRelationsAsync(BatchGetActingManagerRelationsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            BatchGetActingManagerRelationsHeaders headers = new BatchGetActingManagerRelationsHeaders();
+            return await BatchGetActingManagerRelationsWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量查询自定义汇报线</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchGetCustomReportLinesRequest
+        /// </param>
+        /// <param name="headers">
+        /// BatchGetCustomReportLinesHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchGetCustomReportLinesResponse
+        /// </returns>
+        public BatchGetCustomReportLinesResponse BatchGetCustomReportLinesWithOptions(BatchGetCustomReportLinesRequest request, BatchGetCustomReportLinesHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StaffIds))
+            {
+                body["staffIds"] = request.StaffIds;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "BatchGetCustomReportLines",
+                Version = "contact_1.0",
+                Protocol = "HTTP",
+                Pathname = "/v1.0/contact/empRelation/batchGetCustomReportLines",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<BatchGetCustomReportLinesResponse>(Execute(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量查询自定义汇报线</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchGetCustomReportLinesRequest
+        /// </param>
+        /// <param name="headers">
+        /// BatchGetCustomReportLinesHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchGetCustomReportLinesResponse
+        /// </returns>
+        public async Task<BatchGetCustomReportLinesResponse> BatchGetCustomReportLinesWithOptionsAsync(BatchGetCustomReportLinesRequest request, BatchGetCustomReportLinesHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StaffIds))
+            {
+                body["staffIds"] = request.StaffIds;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "BatchGetCustomReportLines",
+                Version = "contact_1.0",
+                Protocol = "HTTP",
+                Pathname = "/v1.0/contact/empRelation/batchGetCustomReportLines",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<BatchGetCustomReportLinesResponse>(await ExecuteAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量查询自定义汇报线</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchGetCustomReportLinesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchGetCustomReportLinesResponse
+        /// </returns>
+        public BatchGetCustomReportLinesResponse BatchGetCustomReportLines(BatchGetCustomReportLinesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            BatchGetCustomReportLinesHeaders headers = new BatchGetCustomReportLinesHeaders();
+            return BatchGetCustomReportLinesWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量查询自定义汇报线</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchGetCustomReportLinesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchGetCustomReportLinesResponse
+        /// </returns>
+        public async Task<BatchGetCustomReportLinesResponse> BatchGetCustomReportLinesAsync(BatchGetCustomReportLinesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            BatchGetCustomReportLinesHeaders headers = new BatchGetCustomReportLinesHeaders();
+            return await BatchGetCustomReportLinesWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1436,6 +2028,598 @@ namespace AlibabaCloud.SDK.Dingtalkcontact_1_0
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             BatchGetUserHeaders headers = new BatchGetUserHeaders();
             return await BatchGetUserWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量查询vOrg可见性白名单</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchGetVOrgVisibleConfigsRequest
+        /// </param>
+        /// <param name="headers">
+        /// BatchGetVOrgVisibleConfigsHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchGetVOrgVisibleConfigsResponse
+        /// </returns>
+        public BatchGetVOrgVisibleConfigsResponse BatchGetVOrgVisibleConfigsWithOptions(BatchGetVOrgVisibleConfigsRequest request, BatchGetVOrgVisibleConfigsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StaffIds))
+            {
+                body["staffIds"] = request.StaffIds;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "BatchGetVOrgVisibleConfigs",
+                Version = "contact_1.0",
+                Protocol = "HTTP",
+                Pathname = "/v1.0/contact/empRelation/batchGetVOrgVisibleConfigs",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<BatchGetVOrgVisibleConfigsResponse>(Execute(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量查询vOrg可见性白名单</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchGetVOrgVisibleConfigsRequest
+        /// </param>
+        /// <param name="headers">
+        /// BatchGetVOrgVisibleConfigsHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchGetVOrgVisibleConfigsResponse
+        /// </returns>
+        public async Task<BatchGetVOrgVisibleConfigsResponse> BatchGetVOrgVisibleConfigsWithOptionsAsync(BatchGetVOrgVisibleConfigsRequest request, BatchGetVOrgVisibleConfigsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StaffIds))
+            {
+                body["staffIds"] = request.StaffIds;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "BatchGetVOrgVisibleConfigs",
+                Version = "contact_1.0",
+                Protocol = "HTTP",
+                Pathname = "/v1.0/contact/empRelation/batchGetVOrgVisibleConfigs",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<BatchGetVOrgVisibleConfigsResponse>(await ExecuteAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量查询vOrg可见性白名单</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchGetVOrgVisibleConfigsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchGetVOrgVisibleConfigsResponse
+        /// </returns>
+        public BatchGetVOrgVisibleConfigsResponse BatchGetVOrgVisibleConfigs(BatchGetVOrgVisibleConfigsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            BatchGetVOrgVisibleConfigsHeaders headers = new BatchGetVOrgVisibleConfigsHeaders();
+            return BatchGetVOrgVisibleConfigsWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量查询vOrg可见性白名单</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchGetVOrgVisibleConfigsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchGetVOrgVisibleConfigsResponse
+        /// </returns>
+        public async Task<BatchGetVOrgVisibleConfigsResponse> BatchGetVOrgVisibleConfigsAsync(BatchGetVOrgVisibleConfigsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            BatchGetVOrgVisibleConfigsHeaders headers = new BatchGetVOrgVisibleConfigsHeaders();
+            return await BatchGetVOrgVisibleConfigsWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量设置虚线归属关系vOrg数据</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchSetActingManagerRelationVOrgsRequest
+        /// </param>
+        /// <param name="headers">
+        /// BatchSetActingManagerRelationVOrgsHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchSetActingManagerRelationVOrgsResponse
+        /// </returns>
+        public BatchSetActingManagerRelationVOrgsResponse BatchSetActingManagerRelationVOrgsWithOptions(BatchSetActingManagerRelationVOrgsRequest request, BatchSetActingManagerRelationVOrgsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Items))
+            {
+                body["items"] = request.Items;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "BatchSetActingManagerRelationVOrgs",
+                Version = "contact_1.0",
+                Protocol = "HTTP",
+                Pathname = "/v1.0/contact/empRelation/batchSetActingManagerRelationVOrgs",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<BatchSetActingManagerRelationVOrgsResponse>(Execute(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量设置虚线归属关系vOrg数据</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchSetActingManagerRelationVOrgsRequest
+        /// </param>
+        /// <param name="headers">
+        /// BatchSetActingManagerRelationVOrgsHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchSetActingManagerRelationVOrgsResponse
+        /// </returns>
+        public async Task<BatchSetActingManagerRelationVOrgsResponse> BatchSetActingManagerRelationVOrgsWithOptionsAsync(BatchSetActingManagerRelationVOrgsRequest request, BatchSetActingManagerRelationVOrgsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Items))
+            {
+                body["items"] = request.Items;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "BatchSetActingManagerRelationVOrgs",
+                Version = "contact_1.0",
+                Protocol = "HTTP",
+                Pathname = "/v1.0/contact/empRelation/batchSetActingManagerRelationVOrgs",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<BatchSetActingManagerRelationVOrgsResponse>(await ExecuteAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量设置虚线归属关系vOrg数据</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchSetActingManagerRelationVOrgsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchSetActingManagerRelationVOrgsResponse
+        /// </returns>
+        public BatchSetActingManagerRelationVOrgsResponse BatchSetActingManagerRelationVOrgs(BatchSetActingManagerRelationVOrgsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            BatchSetActingManagerRelationVOrgsHeaders headers = new BatchSetActingManagerRelationVOrgsHeaders();
+            return BatchSetActingManagerRelationVOrgsWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量设置虚线归属关系vOrg数据</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchSetActingManagerRelationVOrgsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchSetActingManagerRelationVOrgsResponse
+        /// </returns>
+        public async Task<BatchSetActingManagerRelationVOrgsResponse> BatchSetActingManagerRelationVOrgsAsync(BatchSetActingManagerRelationVOrgsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            BatchSetActingManagerRelationVOrgsHeaders headers = new BatchSetActingManagerRelationVOrgsHeaders();
+            return await BatchSetActingManagerRelationVOrgsWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量设置自定义汇报线</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchSetCustomReportLinesRequest
+        /// </param>
+        /// <param name="headers">
+        /// BatchSetCustomReportLinesHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchSetCustomReportLinesResponse
+        /// </returns>
+        public BatchSetCustomReportLinesResponse BatchSetCustomReportLinesWithOptions(BatchSetCustomReportLinesRequest request, BatchSetCustomReportLinesHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Items))
+            {
+                body["items"] = request.Items;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "BatchSetCustomReportLines",
+                Version = "contact_1.0",
+                Protocol = "HTTP",
+                Pathname = "/v1.0/contact/empRelation/batchSetCustomReportLines",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<BatchSetCustomReportLinesResponse>(Execute(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量设置自定义汇报线</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchSetCustomReportLinesRequest
+        /// </param>
+        /// <param name="headers">
+        /// BatchSetCustomReportLinesHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchSetCustomReportLinesResponse
+        /// </returns>
+        public async Task<BatchSetCustomReportLinesResponse> BatchSetCustomReportLinesWithOptionsAsync(BatchSetCustomReportLinesRequest request, BatchSetCustomReportLinesHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Items))
+            {
+                body["items"] = request.Items;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "BatchSetCustomReportLines",
+                Version = "contact_1.0",
+                Protocol = "HTTP",
+                Pathname = "/v1.0/contact/empRelation/batchSetCustomReportLines",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<BatchSetCustomReportLinesResponse>(await ExecuteAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量设置自定义汇报线</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchSetCustomReportLinesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchSetCustomReportLinesResponse
+        /// </returns>
+        public BatchSetCustomReportLinesResponse BatchSetCustomReportLines(BatchSetCustomReportLinesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            BatchSetCustomReportLinesHeaders headers = new BatchSetCustomReportLinesHeaders();
+            return BatchSetCustomReportLinesWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量设置自定义汇报线</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchSetCustomReportLinesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchSetCustomReportLinesResponse
+        /// </returns>
+        public async Task<BatchSetCustomReportLinesResponse> BatchSetCustomReportLinesAsync(BatchSetCustomReportLinesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            BatchSetCustomReportLinesHeaders headers = new BatchSetCustomReportLinesHeaders();
+            return await BatchSetCustomReportLinesWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量设置vOrg可见性白名单</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchSetVOrgVisibleConfigsRequest
+        /// </param>
+        /// <param name="headers">
+        /// BatchSetVOrgVisibleConfigsHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchSetVOrgVisibleConfigsResponse
+        /// </returns>
+        public BatchSetVOrgVisibleConfigsResponse BatchSetVOrgVisibleConfigsWithOptions(BatchSetVOrgVisibleConfigsRequest request, BatchSetVOrgVisibleConfigsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Items))
+            {
+                body["items"] = request.Items;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "BatchSetVOrgVisibleConfigs",
+                Version = "contact_1.0",
+                Protocol = "HTTP",
+                Pathname = "/v1.0/contact/empRelation/batchSetVOrgVisibleConfigs",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<BatchSetVOrgVisibleConfigsResponse>(Execute(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量设置vOrg可见性白名单</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchSetVOrgVisibleConfigsRequest
+        /// </param>
+        /// <param name="headers">
+        /// BatchSetVOrgVisibleConfigsHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchSetVOrgVisibleConfigsResponse
+        /// </returns>
+        public async Task<BatchSetVOrgVisibleConfigsResponse> BatchSetVOrgVisibleConfigsWithOptionsAsync(BatchSetVOrgVisibleConfigsRequest request, BatchSetVOrgVisibleConfigsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Items))
+            {
+                body["items"] = request.Items;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "BatchSetVOrgVisibleConfigs",
+                Version = "contact_1.0",
+                Protocol = "HTTP",
+                Pathname = "/v1.0/contact/empRelation/batchSetVOrgVisibleConfigs",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<BatchSetVOrgVisibleConfigsResponse>(await ExecuteAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量设置vOrg可见性白名单</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchSetVOrgVisibleConfigsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchSetVOrgVisibleConfigsResponse
+        /// </returns>
+        public BatchSetVOrgVisibleConfigsResponse BatchSetVOrgVisibleConfigs(BatchSetVOrgVisibleConfigsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            BatchSetVOrgVisibleConfigsHeaders headers = new BatchSetVOrgVisibleConfigsHeaders();
+            return BatchSetVOrgVisibleConfigsWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量设置vOrg可见性白名单</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchSetVOrgVisibleConfigsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchSetVOrgVisibleConfigsResponse
+        /// </returns>
+        public async Task<BatchSetVOrgVisibleConfigsResponse> BatchSetVOrgVisibleConfigsAsync(BatchSetVOrgVisibleConfigsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            BatchSetVOrgVisibleConfigsHeaders headers = new BatchSetVOrgVisibleConfigsHeaders();
+            return await BatchSetVOrgVisibleConfigsWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -8872,6 +10056,178 @@ namespace AlibabaCloud.SDK.Dingtalkcontact_1_0
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ListSeniorSettingsHeaders headers = new ListSeniorSettingsHeaders();
             return await ListSeniorSettingsWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>获取批量角色下的员工列表</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListSimpleByRoleBatchRequest
+        /// </param>
+        /// <param name="headers">
+        /// ListSimpleByRoleBatchHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListSimpleByRoleBatchResponse
+        /// </returns>
+        public ListSimpleByRoleBatchResponse ListSimpleByRoleBatchWithOptions(ListSimpleByRoleBatchRequest request, ListSimpleByRoleBatchHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Offset))
+            {
+                body["offset"] = request.Offset;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PermissionCode))
+            {
+                body["permissionCode"] = request.PermissionCode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoleIds))
+            {
+                body["roleIds"] = request.RoleIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Size))
+            {
+                body["size"] = request.Size;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListSimpleByRoleBatch",
+                Version = "contact_1.0",
+                Protocol = "HTTP",
+                Pathname = "/v1.0/contact/role/listEmpsByRoles",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListSimpleByRoleBatchResponse>(Execute(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>获取批量角色下的员工列表</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListSimpleByRoleBatchRequest
+        /// </param>
+        /// <param name="headers">
+        /// ListSimpleByRoleBatchHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListSimpleByRoleBatchResponse
+        /// </returns>
+        public async Task<ListSimpleByRoleBatchResponse> ListSimpleByRoleBatchWithOptionsAsync(ListSimpleByRoleBatchRequest request, ListSimpleByRoleBatchHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Offset))
+            {
+                body["offset"] = request.Offset;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PermissionCode))
+            {
+                body["permissionCode"] = request.PermissionCode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoleIds))
+            {
+                body["roleIds"] = request.RoleIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Size))
+            {
+                body["size"] = request.Size;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListSimpleByRoleBatch",
+                Version = "contact_1.0",
+                Protocol = "HTTP",
+                Pathname = "/v1.0/contact/role/listEmpsByRoles",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListSimpleByRoleBatchResponse>(await ExecuteAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>获取批量角色下的员工列表</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListSimpleByRoleBatchRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListSimpleByRoleBatchResponse
+        /// </returns>
+        public ListSimpleByRoleBatchResponse ListSimpleByRoleBatch(ListSimpleByRoleBatchRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            ListSimpleByRoleBatchHeaders headers = new ListSimpleByRoleBatchHeaders();
+            return ListSimpleByRoleBatchWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>获取批量角色下的员工列表</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListSimpleByRoleBatchRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListSimpleByRoleBatchResponse
+        /// </returns>
+        public async Task<ListSimpleByRoleBatchResponse> ListSimpleByRoleBatchAsync(ListSimpleByRoleBatchRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            ListSimpleByRoleBatchHeaders headers = new ListSimpleByRoleBatchHeaders();
+            return await ListSimpleByRoleBatchWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

@@ -67,6 +67,22 @@ namespace AlibabaCloud.SDK.Dingtalkminutes_1_0.Models
         public string MediaType { get; set; }
 
         /// <summary>
+        /// <b>Example:</b>
+        /// <para>visual-summary</para>
+        /// </summary>
+        [NameInMap("summaryTemplateId")]
+        [Validation(Required=false)]
+        public string SummaryTemplateId { get; set; }
+
+        /// <summary>
+        /// <b>Example:</b>
+        /// <para>0</para>
+        /// </summary>
+        [NameInMap("summaryTemplateType")]
+        [Validation(Required=false)]
+        public string SummaryTemplateType { get; set; }
+
+        /// <summary>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

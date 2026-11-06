@@ -93,6 +93,28 @@ namespace AlibabaCloud.SDK.Dingtalkminutes_1_0.Models
         [Validation(Required=false)]
         public bool? PartialSuccess { get; set; }
 
+        [NameInMap("resetResult")]
+        [Validation(Required=false)]
+        public UpdatePermissionResponseBodyResetResult ResetResult { get; set; }
+        public class UpdatePermissionResponseBodyResetResult : TeaModel {
+            [NameInMap("errorCode")]
+            [Validation(Required=false)]
+            public string ErrorCode { get; set; }
+
+            [NameInMap("errorMessage")]
+            [Validation(Required=false)]
+            public string ErrorMessage { get; set; }
+
+            [NameInMap("resetMode")]
+            [Validation(Required=false)]
+            public string ResetMode { get; set; }
+
+            [NameInMap("success")]
+            [Validation(Required=false)]
+            public bool? Success { get; set; }
+
+        }
+
         [NameInMap("shareScopeResult")]
         [Validation(Required=false)]
         public UpdatePermissionResponseBodyShareScopeResult ShareScopeResult { get; set; }

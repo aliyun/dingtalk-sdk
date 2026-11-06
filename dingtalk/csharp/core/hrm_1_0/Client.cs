@@ -6387,6 +6387,10 @@ namespace AlibabaCloud.SDK.Dingtalkhrm_1_0
             {
                 body["lastWorkDate"] = request.LastWorkDate;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MinutesHandoverUserId))
+            {
+                body["minutesHandoverUserId"] = request.MinutesHandoverUserId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OptUserId))
             {
                 body["optUserId"] = request.OptUserId;
@@ -6485,6 +6489,10 @@ namespace AlibabaCloud.SDK.Dingtalkhrm_1_0
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LastWorkDate))
             {
                 body["lastWorkDate"] = request.LastWorkDate;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MinutesHandoverUserId))
+            {
+                body["minutesHandoverUserId"] = request.MinutesHandoverUserId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OptUserId))
             {

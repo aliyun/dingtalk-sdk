@@ -33,6 +33,10 @@ namespace AlibabaCloud.SDK.Dingtalkcontract_1_0.Models
             [Validation(Required=false)]
             public string SpaceId { get; set; }
 
+            [NameInMap("url")]
+            [Validation(Required=false)]
+            public string Url { get; set; }
+
         }
 
         [NameInMap("originatorUserId")]

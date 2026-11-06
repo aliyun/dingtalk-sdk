@@ -1242,6 +1242,170 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>批量支付单据状态查询</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchQueryPaymentStatusForLinkRequest
+        /// </param>
+        /// <param name="headers">
+        /// BatchQueryPaymentStatusForLinkHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchQueryPaymentStatusForLinkResponse
+        /// </returns>
+        public BatchQueryPaymentStatusForLinkResponse BatchQueryPaymentStatusForLinkWithOptions(BatchQueryPaymentStatusForLinkRequest request, BatchQueryPaymentStatusForLinkHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CorpId))
+            {
+                query["corpId"] = request.CorpId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["instanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserId))
+            {
+                query["userId"] = request.UserId;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "BatchQueryPaymentStatusForLink",
+                Version = "bizfinance_2.0",
+                Protocol = "HTTP",
+                Pathname = "/v2.0/bizfinance/batchQueryPaymentStatus",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<BatchQueryPaymentStatusForLinkResponse>(Execute(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量支付单据状态查询</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchQueryPaymentStatusForLinkRequest
+        /// </param>
+        /// <param name="headers">
+        /// BatchQueryPaymentStatusForLinkHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchQueryPaymentStatusForLinkResponse
+        /// </returns>
+        public async Task<BatchQueryPaymentStatusForLinkResponse> BatchQueryPaymentStatusForLinkWithOptionsAsync(BatchQueryPaymentStatusForLinkRequest request, BatchQueryPaymentStatusForLinkHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CorpId))
+            {
+                query["corpId"] = request.CorpId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["instanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserId))
+            {
+                query["userId"] = request.UserId;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "BatchQueryPaymentStatusForLink",
+                Version = "bizfinance_2.0",
+                Protocol = "HTTP",
+                Pathname = "/v2.0/bizfinance/batchQueryPaymentStatus",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<BatchQueryPaymentStatusForLinkResponse>(await ExecuteAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量支付单据状态查询</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchQueryPaymentStatusForLinkRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchQueryPaymentStatusForLinkResponse
+        /// </returns>
+        public BatchQueryPaymentStatusForLinkResponse BatchQueryPaymentStatusForLink(BatchQueryPaymentStatusForLinkRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            BatchQueryPaymentStatusForLinkHeaders headers = new BatchQueryPaymentStatusForLinkHeaders();
+            return BatchQueryPaymentStatusForLinkWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量支付单据状态查询</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchQueryPaymentStatusForLinkRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchQueryPaymentStatusForLinkResponse
+        /// </returns>
+        public async Task<BatchQueryPaymentStatusForLinkResponse> BatchQueryPaymentStatusForLinkAsync(BatchQueryPaymentStatusForLinkRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            BatchQueryPaymentStatusForLinkHeaders headers = new BatchQueryPaymentStatusForLinkHeaders();
+            return await BatchQueryPaymentStatusForLinkWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>批量同步银行回单</para>
         /// </summary>
         /// 
@@ -1908,6 +2072,218 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ConfirmPaymentOrderHeaders headers = new ConfirmPaymentOrderHeaders();
             return await ConfirmPaymentOrderWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量创单对外开放接口</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateBatchPaymentWaitPayOrderRequest
+        /// </param>
+        /// <param name="headers">
+        /// CreateBatchPaymentWaitPayOrderHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateBatchPaymentWaitPayOrderResponse
+        /// </returns>
+        public CreateBatchPaymentWaitPayOrderResponse CreateBatchPaymentWaitPayOrderWithOptions(CreateBatchPaymentWaitPayOrderRequest request, CreateBatchPaymentWaitPayOrderHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OrgId))
+            {
+                body["orgId"] = request.OrgId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OutBizNo))
+            {
+                body["outBizNo"] = request.OutBizNo;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PayerAccountDTO))
+            {
+                body["payerAccountDTO"] = request.PayerAccountDTO;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PaymentDetailList))
+            {
+                body["paymentDetailList"] = request.PaymentDetailList;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PaymentOrderTitle))
+            {
+                body["paymentOrderTitle"] = request.PaymentOrderTitle;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PaymentUserId))
+            {
+                body["paymentUserId"] = request.PaymentUserId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Remark))
+            {
+                body["remark"] = request.Remark;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Usage))
+            {
+                body["usage"] = request.Usage;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserId))
+            {
+                body["userId"] = request.UserId;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateBatchPaymentWaitPayOrder",
+                Version = "bizfinance_2.0",
+                Protocol = "HTTP",
+                Pathname = "/v2.0/bizfinance/createBatchPaymentOrder",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateBatchPaymentWaitPayOrderResponse>(Execute(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量创单对外开放接口</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateBatchPaymentWaitPayOrderRequest
+        /// </param>
+        /// <param name="headers">
+        /// CreateBatchPaymentWaitPayOrderHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateBatchPaymentWaitPayOrderResponse
+        /// </returns>
+        public async Task<CreateBatchPaymentWaitPayOrderResponse> CreateBatchPaymentWaitPayOrderWithOptionsAsync(CreateBatchPaymentWaitPayOrderRequest request, CreateBatchPaymentWaitPayOrderHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OrgId))
+            {
+                body["orgId"] = request.OrgId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OutBizNo))
+            {
+                body["outBizNo"] = request.OutBizNo;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PayerAccountDTO))
+            {
+                body["payerAccountDTO"] = request.PayerAccountDTO;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PaymentDetailList))
+            {
+                body["paymentDetailList"] = request.PaymentDetailList;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PaymentOrderTitle))
+            {
+                body["paymentOrderTitle"] = request.PaymentOrderTitle;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PaymentUserId))
+            {
+                body["paymentUserId"] = request.PaymentUserId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Remark))
+            {
+                body["remark"] = request.Remark;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Usage))
+            {
+                body["usage"] = request.Usage;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserId))
+            {
+                body["userId"] = request.UserId;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateBatchPaymentWaitPayOrder",
+                Version = "bizfinance_2.0",
+                Protocol = "HTTP",
+                Pathname = "/v2.0/bizfinance/createBatchPaymentOrder",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateBatchPaymentWaitPayOrderResponse>(await ExecuteAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量创单对外开放接口</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateBatchPaymentWaitPayOrderRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateBatchPaymentWaitPayOrderResponse
+        /// </returns>
+        public CreateBatchPaymentWaitPayOrderResponse CreateBatchPaymentWaitPayOrder(CreateBatchPaymentWaitPayOrderRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            CreateBatchPaymentWaitPayOrderHeaders headers = new CreateBatchPaymentWaitPayOrderHeaders();
+            return CreateBatchPaymentWaitPayOrderWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量创单对外开放接口</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateBatchPaymentWaitPayOrderRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateBatchPaymentWaitPayOrderResponse
+        /// </returns>
+        public async Task<CreateBatchPaymentWaitPayOrderResponse> CreateBatchPaymentWaitPayOrderAsync(CreateBatchPaymentWaitPayOrderRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            CreateBatchPaymentWaitPayOrderHeaders headers = new CreateBatchPaymentWaitPayOrderHeaders();
+            return await CreateBatchPaymentWaitPayOrderWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -7848,6 +8224,166 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>支付笔数/主体权益查询</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// QueryPaymentBenefitClientIdRequest
+        /// </param>
+        /// <param name="headers">
+        /// QueryPaymentBenefitClientIdHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryPaymentBenefitClientIdResponse
+        /// </returns>
+        public QueryPaymentBenefitClientIdResponse QueryPaymentBenefitClientIdWithOptions(QueryPaymentBenefitClientIdRequest tmpReq, QueryPaymentBenefitClientIdHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            QueryPaymentBenefitClientIdShrinkRequest request = new QueryPaymentBenefitClientIdShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.QueryPaymentBenefitRequest))
+            {
+                request.QueryPaymentBenefitRequestShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.QueryPaymentBenefitRequest, "queryPaymentBenefitRequest", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.QueryPaymentBenefitRequestShrink))
+            {
+                query["queryPaymentBenefitRequest"] = request.QueryPaymentBenefitRequestShrink;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "QueryPaymentBenefitClientId",
+                Version = "bizfinance_2.0",
+                Protocol = "HTTP",
+                Pathname = "/v2.0/bizfinance/query/benefit",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<QueryPaymentBenefitClientIdResponse>(Execute(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>支付笔数/主体权益查询</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// QueryPaymentBenefitClientIdRequest
+        /// </param>
+        /// <param name="headers">
+        /// QueryPaymentBenefitClientIdHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryPaymentBenefitClientIdResponse
+        /// </returns>
+        public async Task<QueryPaymentBenefitClientIdResponse> QueryPaymentBenefitClientIdWithOptionsAsync(QueryPaymentBenefitClientIdRequest tmpReq, QueryPaymentBenefitClientIdHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            QueryPaymentBenefitClientIdShrinkRequest request = new QueryPaymentBenefitClientIdShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.QueryPaymentBenefitRequest))
+            {
+                request.QueryPaymentBenefitRequestShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.QueryPaymentBenefitRequest, "queryPaymentBenefitRequest", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.QueryPaymentBenefitRequestShrink))
+            {
+                query["queryPaymentBenefitRequest"] = request.QueryPaymentBenefitRequestShrink;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "QueryPaymentBenefitClientId",
+                Version = "bizfinance_2.0",
+                Protocol = "HTTP",
+                Pathname = "/v2.0/bizfinance/query/benefit",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<QueryPaymentBenefitClientIdResponse>(await ExecuteAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>支付笔数/主体权益查询</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// QueryPaymentBenefitClientIdRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryPaymentBenefitClientIdResponse
+        /// </returns>
+        public QueryPaymentBenefitClientIdResponse QueryPaymentBenefitClientId(QueryPaymentBenefitClientIdRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            QueryPaymentBenefitClientIdHeaders headers = new QueryPaymentBenefitClientIdHeaders();
+            return QueryPaymentBenefitClientIdWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>支付笔数/主体权益查询</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// QueryPaymentBenefitClientIdRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryPaymentBenefitClientIdResponse
+        /// </returns>
+        public async Task<QueryPaymentBenefitClientIdResponse> QueryPaymentBenefitClientIdAsync(QueryPaymentBenefitClientIdRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            QueryPaymentBenefitClientIdHeaders headers = new QueryPaymentBenefitClientIdHeaders();
+            return await QueryPaymentBenefitClientIdWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>查询智能财务支付订单信息</para>
         /// </summary>
         /// 
@@ -10424,6 +10960,170 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             UpdateAuxiliaryStatusHeaders headers = new UpdateAuxiliaryStatusHeaders();
             return await UpdateAuxiliaryStatusWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>更新币种税率</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateCurrencyRateRequest
+        /// </param>
+        /// <param name="headers">
+        /// UpdateCurrencyRateHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateCurrencyRateResponse
+        /// </returns>
+        public UpdateCurrencyRateResponse UpdateCurrencyRateWithOptions(UpdateCurrencyRateRequest request, UpdateCurrencyRateHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Code))
+            {
+                query["code"] = request.Code;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Rate))
+            {
+                query["rate"] = request.Rate;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Type))
+            {
+                query["type"] = request.Type;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateCurrencyRate",
+                Version = "bizfinance_2.0",
+                Protocol = "HTTP",
+                Pathname = "/v2.0/bizfinance/currency/updateRate",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateCurrencyRateResponse>(Execute(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>更新币种税率</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateCurrencyRateRequest
+        /// </param>
+        /// <param name="headers">
+        /// UpdateCurrencyRateHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateCurrencyRateResponse
+        /// </returns>
+        public async Task<UpdateCurrencyRateResponse> UpdateCurrencyRateWithOptionsAsync(UpdateCurrencyRateRequest request, UpdateCurrencyRateHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Code))
+            {
+                query["code"] = request.Code;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Rate))
+            {
+                query["rate"] = request.Rate;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Type))
+            {
+                query["type"] = request.Type;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateCurrencyRate",
+                Version = "bizfinance_2.0",
+                Protocol = "HTTP",
+                Pathname = "/v2.0/bizfinance/currency/updateRate",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateCurrencyRateResponse>(await ExecuteAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>更新币种税率</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateCurrencyRateRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateCurrencyRateResponse
+        /// </returns>
+        public UpdateCurrencyRateResponse UpdateCurrencyRate(UpdateCurrencyRateRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            UpdateCurrencyRateHeaders headers = new UpdateCurrencyRateHeaders();
+            return UpdateCurrencyRateWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>更新币种税率</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateCurrencyRateRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateCurrencyRateResponse
+        /// </returns>
+        public async Task<UpdateCurrencyRateResponse> UpdateCurrencyRateAsync(UpdateCurrencyRateRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            UpdateCurrencyRateHeaders headers = new UpdateCurrencyRateHeaders();
+            return await UpdateCurrencyRateWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

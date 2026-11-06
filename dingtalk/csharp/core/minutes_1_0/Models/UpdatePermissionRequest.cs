@@ -97,6 +97,10 @@ namespace AlibabaCloud.SDK.Dingtalkminutes_1_0.Models
         [Validation(Required=false)]
         public int? OpType { get; set; }
 
+        [NameInMap("resetMode")]
+        [Validation(Required=false)]
+        public string ResetMode { get; set; }
+
         /// <summary>
         /// <b>Example:</b>
         /// <para>1000</para>

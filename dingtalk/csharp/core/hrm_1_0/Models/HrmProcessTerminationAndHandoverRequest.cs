@@ -70,6 +70,14 @@ namespace AlibabaCloud.SDK.Dingtalkhrm_1_0.Models
         public long? LastWorkDate { get; set; }
 
         /// <summary>
+        /// <b>Example:</b>
+        /// <para>user123</para>
+        /// </summary>
+        [NameInMap("minutesHandoverUserId")]
+        [Validation(Required=false)]
+        public string MinutesHandoverUserId { get; set; }
+
+        /// <summary>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

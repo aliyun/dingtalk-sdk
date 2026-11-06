@@ -747,6 +747,14 @@ namespace AlibabaCloud.SDK.Dingtalkminutes_1_0
             {
                 body["mediaType"] = request.MediaType;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SummaryTemplateId))
+            {
+                body["summaryTemplateId"] = request.SummaryTemplateId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SummaryTemplateType))
+            {
+                body["summaryTemplateType"] = request.SummaryTemplateType;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Title))
             {
                 body["title"] = request.Title;
@@ -835,6 +843,14 @@ namespace AlibabaCloud.SDK.Dingtalkminutes_1_0
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MediaType))
             {
                 body["mediaType"] = request.MediaType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SummaryTemplateId))
+            {
+                body["summaryTemplateId"] = request.SummaryTemplateId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SummaryTemplateType))
+            {
+                body["summaryTemplateType"] = request.SummaryTemplateType;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Title))
             {
@@ -6231,6 +6247,10 @@ namespace AlibabaCloud.SDK.Dingtalkminutes_1_0
             {
                 body["opType"] = request.OpType;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResetMode))
+            {
+                body["resetMode"] = request.ResetMode;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoleCode))
             {
                 body["roleCode"] = request.RoleCode;
@@ -6315,6 +6335,10 @@ namespace AlibabaCloud.SDK.Dingtalkminutes_1_0
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpType))
             {
                 body["opType"] = request.OpType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResetMode))
+            {
+                body["resetMode"] = request.ResetMode;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoleCode))
             {

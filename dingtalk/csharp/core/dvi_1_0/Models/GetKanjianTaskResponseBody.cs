@@ -1,0 +1,134 @@
+// This file is auto-generated, don't edit it. Thanks.
+
+using System;
+using System.Collections.Generic;
+using System.IO;
+
+using Tea;
+
+namespace AlibabaCloud.SDK.Dingtalkdvi_1_0.Models
+{
+    public class GetKanjianTaskResponseBody : TeaModel {
+        [NameInMap("result")]
+        [Validation(Required=false)]
+        public GetKanjianTaskResponseBodyResult Result { get; set; }
+        public class GetKanjianTaskResponseBodyResult : TeaModel {
+            [NameInMap("adminUserIds")]
+            [Validation(Required=false)]
+            public List<string> AdminUserIds { get; set; }
+
+            /// <summary>
+            /// <b>Example:</b>
+            /// <para>manager1234</para>
+            /// </summary>
+            [NameInMap("creatorUserId")]
+            [Validation(Required=false)]
+            public string CreatorUserId { get; set; }
+
+            /// <summary>
+            /// <b>Example:</b>
+            /// <para>check shelf and price tags</para>
+            /// </summary>
+            [NameInMap("description")]
+            [Validation(Required=false)]
+            public string Description { get; set; }
+
+            [NameInMap("executorUserIds")]
+            [Validation(Required=false)]
+            public List<string> ExecutorUserIds { get; set; }
+
+            /// <summary>
+            /// <b>Example:</b>
+            /// <para>1760000000000</para>
+            /// </summary>
+            [NameInMap("gmtCreation")]
+            [Validation(Required=false)]
+            public long? GmtCreation { get; set; }
+
+            /// <summary>
+            /// <b>Example:</b>
+            /// <para>1760000060000</para>
+            /// </summary>
+            [NameInMap("gmtModification")]
+            [Validation(Required=false)]
+            public long? GmtModification { get; set; }
+
+            /// <summary>
+            /// <b>Example:</b>
+            /// <para>daily-check</para>
+            /// </summary>
+            [NameInMap("name")]
+            [Validation(Required=false)]
+            public string Name { get; set; }
+
+            /// <summary>
+            /// <b>Example:</b>
+            /// <para>summarize issues</para>
+            /// </summary>
+            [NameInMap("reportContent")]
+            [Validation(Required=false)]
+            public string ReportContent { get; set; }
+
+            /// <summary>
+            /// <b>Example:</b>
+            /// <para>RUNNING</para>
+            /// </summary>
+            [NameInMap("status")]
+            [Validation(Required=false)]
+            public string Status { get; set; }
+
+            [NameInMap("subTasks")]
+            [Validation(Required=false)]
+            public List<GetKanjianTaskResponseBodyResultSubTasks> SubTasks { get; set; }
+            public class GetKanjianTaskResponseBodyResultSubTasks : TeaModel {
+                /// <summary>
+                /// <b>Example:</b>
+                /// <para>is the shelf tidy</para>
+                /// </summary>
+                [NameInMap("instruction")]
+                [Validation(Required=false)]
+                public string Instruction { get; set; }
+
+                /// <summary>
+                /// <b>Example:</b>
+                /// <para>shelf-check</para>
+                /// </summary>
+                [NameInMap("name")]
+                [Validation(Required=false)]
+                public string Name { get; set; }
+
+                [NameInMap("options")]
+                [Validation(Required=false)]
+                public List<string> Options { get; set; }
+
+                /// <summary>
+                /// <b>Example:</b>
+                /// <para>item0001</para>
+                /// </summary>
+                [NameInMap("taskId")]
+                [Validation(Required=false)]
+                public string TaskId { get; set; }
+
+                /// <summary>
+                /// <b>Example:</b>
+                /// <para>judge</para>
+                /// </summary>
+                [NameInMap("type")]
+                [Validation(Required=false)]
+                public string Type { get; set; }
+
+            }
+
+            /// <summary>
+            /// <b>Example:</b>
+            /// <para>task0001</para>
+            /// </summary>
+            [NameInMap("taskId")]
+            [Validation(Required=false)]
+            public string TaskId { get; set; }
+
+        }
+
+    }
+
+}

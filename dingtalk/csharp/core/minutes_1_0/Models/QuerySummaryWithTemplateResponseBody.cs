@@ -17,9 +17,45 @@ namespace AlibabaCloud.SDK.Dingtalkminutes_1_0.Models
         [Validation(Required=false)]
         public string SummaryText { get; set; }
 
+        [NameInMap("textGenerationInfo")]
+        [Validation(Required=false)]
+        public QuerySummaryWithTemplateResponseBodyTextGenerationInfo TextGenerationInfo { get; set; }
+        public class QuerySummaryWithTemplateResponseBodyTextGenerationInfo : TeaModel {
+            [NameInMap("reason")]
+            [Validation(Required=false)]
+            public string Reason { get; set; }
+
+            [NameInMap("state")]
+            [Validation(Required=false)]
+            public string State { get; set; }
+
+            [NameInMap("terminal")]
+            [Validation(Required=false)]
+            public bool? Terminal { get; set; }
+
+        }
+
         [NameInMap("visualGeneratingStatus")]
         [Validation(Required=false)]
         public string VisualGeneratingStatus { get; set; }
+
+        [NameInMap("visualGenerationInfo")]
+        [Validation(Required=false)]
+        public QuerySummaryWithTemplateResponseBodyVisualGenerationInfo VisualGenerationInfo { get; set; }
+        public class QuerySummaryWithTemplateResponseBodyVisualGenerationInfo : TeaModel {
+            [NameInMap("reason")]
+            [Validation(Required=false)]
+            public string Reason { get; set; }
+
+            [NameInMap("state")]
+            [Validation(Required=false)]
+            public string State { get; set; }
+
+            [NameInMap("terminal")]
+            [Validation(Required=false)]
+            public bool? Terminal { get; set; }
+
+        }
 
     }
 

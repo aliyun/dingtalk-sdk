@@ -759,6 +759,162 @@ namespace AlibabaCloud.SDK.Dingtalkexclusive_1_0
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>批量配置企业专属存储开放应用</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchChangePrivateStorageOpenAppsRequest
+        /// </param>
+        /// <param name="headers">
+        /// BatchChangePrivateStorageOpenAppsHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchChangePrivateStorageOpenAppsResponse
+        /// </returns>
+        public BatchChangePrivateStorageOpenAppsResponse BatchChangePrivateStorageOpenAppsWithOptions(BatchChangePrivateStorageOpenAppsRequest request, BatchChangePrivateStorageOpenAppsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DeleteClientIds))
+            {
+                body["deleteClientIds"] = request.DeleteClientIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SaveClientIds))
+            {
+                body["saveClientIds"] = request.SaveClientIds;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "BatchChangePrivateStorageOpenApps",
+                Version = "exclusive_1.0",
+                Protocol = "HTTP",
+                Pathname = "/v1.0/exclusive/privateStores/openApps/batchChange",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<BatchChangePrivateStorageOpenAppsResponse>(Execute(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量配置企业专属存储开放应用</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchChangePrivateStorageOpenAppsRequest
+        /// </param>
+        /// <param name="headers">
+        /// BatchChangePrivateStorageOpenAppsHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchChangePrivateStorageOpenAppsResponse
+        /// </returns>
+        public async Task<BatchChangePrivateStorageOpenAppsResponse> BatchChangePrivateStorageOpenAppsWithOptionsAsync(BatchChangePrivateStorageOpenAppsRequest request, BatchChangePrivateStorageOpenAppsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DeleteClientIds))
+            {
+                body["deleteClientIds"] = request.DeleteClientIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SaveClientIds))
+            {
+                body["saveClientIds"] = request.SaveClientIds;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "BatchChangePrivateStorageOpenApps",
+                Version = "exclusive_1.0",
+                Protocol = "HTTP",
+                Pathname = "/v1.0/exclusive/privateStores/openApps/batchChange",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<BatchChangePrivateStorageOpenAppsResponse>(await ExecuteAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量配置企业专属存储开放应用</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchChangePrivateStorageOpenAppsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchChangePrivateStorageOpenAppsResponse
+        /// </returns>
+        public BatchChangePrivateStorageOpenAppsResponse BatchChangePrivateStorageOpenApps(BatchChangePrivateStorageOpenAppsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            BatchChangePrivateStorageOpenAppsHeaders headers = new BatchChangePrivateStorageOpenAppsHeaders();
+            return BatchChangePrivateStorageOpenAppsWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量配置企业专属存储开放应用</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchChangePrivateStorageOpenAppsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchChangePrivateStorageOpenAppsResponse
+        /// </returns>
+        public async Task<BatchChangePrivateStorageOpenAppsResponse> BatchChangePrivateStorageOpenAppsAsync(BatchChangePrivateStorageOpenAppsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            BatchChangePrivateStorageOpenAppsHeaders headers = new BatchChangePrivateStorageOpenAppsHeaders();
+            return await BatchChangePrivateStorageOpenAppsWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>业务融合群业务事件变更</para>
         /// </summary>
         /// 
@@ -15033,6 +15189,162 @@ namespace AlibabaCloud.SDK.Dingtalkexclusive_1_0
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ListPartnerRolesHeaders headers = new ListPartnerRolesHeaders();
             return await ListPartnerRolesWithOptionsAsync(parentId, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>分页查询企业专属存储开放应用配置</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListPrivateStorageOpenAppsRequest
+        /// </param>
+        /// <param name="headers">
+        /// ListPrivateStorageOpenAppsHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListPrivateStorageOpenAppsResponse
+        /// </returns>
+        public ListPrivateStorageOpenAppsResponse ListPrivateStorageOpenAppsWithOptions(ListPrivateStorageOpenAppsRequest request, ListPrivateStorageOpenAppsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                body["nextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                body["pageSize"] = request.PageSize;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListPrivateStorageOpenApps",
+                Version = "exclusive_1.0",
+                Protocol = "HTTP",
+                Pathname = "/v1.0/exclusive/privateStores/openApps/query",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListPrivateStorageOpenAppsResponse>(Execute(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>分页查询企业专属存储开放应用配置</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListPrivateStorageOpenAppsRequest
+        /// </param>
+        /// <param name="headers">
+        /// ListPrivateStorageOpenAppsHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListPrivateStorageOpenAppsResponse
+        /// </returns>
+        public async Task<ListPrivateStorageOpenAppsResponse> ListPrivateStorageOpenAppsWithOptionsAsync(ListPrivateStorageOpenAppsRequest request, ListPrivateStorageOpenAppsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                body["nextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                body["pageSize"] = request.PageSize;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListPrivateStorageOpenApps",
+                Version = "exclusive_1.0",
+                Protocol = "HTTP",
+                Pathname = "/v1.0/exclusive/privateStores/openApps/query",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListPrivateStorageOpenAppsResponse>(await ExecuteAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>分页查询企业专属存储开放应用配置</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListPrivateStorageOpenAppsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListPrivateStorageOpenAppsResponse
+        /// </returns>
+        public ListPrivateStorageOpenAppsResponse ListPrivateStorageOpenApps(ListPrivateStorageOpenAppsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            ListPrivateStorageOpenAppsHeaders headers = new ListPrivateStorageOpenAppsHeaders();
+            return ListPrivateStorageOpenAppsWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>分页查询企业专属存储开放应用配置</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListPrivateStorageOpenAppsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListPrivateStorageOpenAppsResponse
+        /// </returns>
+        public async Task<ListPrivateStorageOpenAppsResponse> ListPrivateStorageOpenAppsAsync(ListPrivateStorageOpenAppsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            ListPrivateStorageOpenAppsHeaders headers = new ListPrivateStorageOpenAppsHeaders();
+            return await ListPrivateStorageOpenAppsWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

@@ -69,6 +69,24 @@ namespace AlibabaCloud.SDK.Dingtalkminutes_1_0.Models
 
         }
 
+        [NameInMap("todoGenerationInfo")]
+        [Validation(Required=false)]
+        public QueryMinutesTodoResponseBodyTodoGenerationInfo TodoGenerationInfo { get; set; }
+        public class QueryMinutesTodoResponseBodyTodoGenerationInfo : TeaModel {
+            [NameInMap("reason")]
+            [Validation(Required=false)]
+            public string Reason { get; set; }
+
+            [NameInMap("state")]
+            [Validation(Required=false)]
+            public string State { get; set; }
+
+            [NameInMap("terminal")]
+            [Validation(Required=false)]
+            public bool? Terminal { get; set; }
+
+        }
+
     }
 
 }

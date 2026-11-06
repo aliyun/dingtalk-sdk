@@ -45,6 +45,38 @@ namespace AlibabaCloud.SDK.Dingtalkdvi_1_0.Models
 
             }
 
+            [NameInMap("enhanceChatContent")]
+            [Validation(Required=false)]
+            public GetServiceRecordTranscriptResponseBodyResultEnhanceChatContent EnhanceChatContent { get; set; }
+            public class GetServiceRecordTranscriptResponseBodyResultEnhanceChatContent : TeaModel {
+                [NameInMap("dataList")]
+                [Validation(Required=false)]
+                public List<GetServiceRecordTranscriptResponseBodyResultEnhanceChatContentDataList> DataList { get; set; }
+                public class GetServiceRecordTranscriptResponseBodyResultEnhanceChatContentDataList : TeaModel {
+                    [NameInMap("channel")]
+                    [Validation(Required=false)]
+                    public string Channel { get; set; }
+
+                    [NameInMap("endTime")]
+                    [Validation(Required=false)]
+                    public string EndTime { get; set; }
+
+                    [NameInMap("startTime")]
+                    [Validation(Required=false)]
+                    public string StartTime { get; set; }
+
+                    [NameInMap("text")]
+                    [Validation(Required=false)]
+                    public string Text { get; set; }
+
+                }
+
+                [NameInMap("status")]
+                [Validation(Required=false)]
+                public string Status { get; set; }
+
+            }
+
             [NameInMap("speaker")]
             [Validation(Required=false)]
             public GetServiceRecordTranscriptResponseBodyResultSpeaker Speaker { get; set; }
