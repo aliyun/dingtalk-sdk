@@ -4,6 +4,9 @@ package com.aliyun.dingtalkwiki_2_0.models;
 import com.aliyun.tea.*;
 
 public class GetNodesResponseBody extends TeaModel {
+    @NameInMap("failedNodes")
+    public java.util.List<GetNodesResponseBodyFailedNodes> failedNodes;
+
     @NameInMap("nodes")
     public java.util.List<GetNodesResponseBodyNodes> nodes;
 
@@ -12,12 +15,61 @@ public class GetNodesResponseBody extends TeaModel {
         return TeaModel.build(map, self);
     }
 
+    public GetNodesResponseBody setFailedNodes(java.util.List<GetNodesResponseBodyFailedNodes> failedNodes) {
+        this.failedNodes = failedNodes;
+        return this;
+    }
+    public java.util.List<GetNodesResponseBodyFailedNodes> getFailedNodes() {
+        return this.failedNodes;
+    }
+
     public GetNodesResponseBody setNodes(java.util.List<GetNodesResponseBodyNodes> nodes) {
         this.nodes = nodes;
         return this;
     }
     public java.util.List<GetNodesResponseBodyNodes> getNodes() {
         return this.nodes;
+    }
+
+    public static class GetNodesResponseBodyFailedNodes extends TeaModel {
+        @NameInMap("errorCode")
+        public String errorCode;
+
+        @NameInMap("errorMessage")
+        public String errorMessage;
+
+        @NameInMap("nodeId")
+        public String nodeId;
+
+        public static GetNodesResponseBodyFailedNodes build(java.util.Map<String, ?> map) throws Exception {
+            GetNodesResponseBodyFailedNodes self = new GetNodesResponseBodyFailedNodes();
+            return TeaModel.build(map, self);
+        }
+
+        public GetNodesResponseBodyFailedNodes setErrorCode(String errorCode) {
+            this.errorCode = errorCode;
+            return this;
+        }
+        public String getErrorCode() {
+            return this.errorCode;
+        }
+
+        public GetNodesResponseBodyFailedNodes setErrorMessage(String errorMessage) {
+            this.errorMessage = errorMessage;
+            return this;
+        }
+        public String getErrorMessage() {
+            return this.errorMessage;
+        }
+
+        public GetNodesResponseBodyFailedNodes setNodeId(String nodeId) {
+            this.nodeId = nodeId;
+            return this;
+        }
+        public String getNodeId() {
+            return this.nodeId;
+        }
+
     }
 
     public static class GetNodesResponseBodyNodesStatisticalInfo extends TeaModel {

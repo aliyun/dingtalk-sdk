@@ -8,6 +8,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
         this._endpointRule = "";
@@ -500,6 +501,70 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>批量支付单据状态查询</p>
+     * 
+     * @param request BatchQueryPaymentStatusForLinkRequest
+     * @param headers BatchQueryPaymentStatusForLinkHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return BatchQueryPaymentStatusForLinkResponse
+     */
+    public BatchQueryPaymentStatusForLinkResponse batchQueryPaymentStatusForLinkWithOptions(BatchQueryPaymentStatusForLinkRequest request, BatchQueryPaymentStatusForLinkHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.corpId)) {
+            query.put("corpId", request.corpId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
+            query.put("instanceId", request.instanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.userId)) {
+            query.put("userId", request.userId);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xAcsDingtalkAccessToken)) {
+            realHeaders.put("x-acs-dingtalk-access-token", com.aliyun.teautil.Common.toJSONString(headers.xAcsDingtalkAccessToken));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "BatchQueryPaymentStatusForLink"),
+            new TeaPair("version", "bizfinance_2.0"),
+            new TeaPair("protocol", "HTTP"),
+            new TeaPair("pathname", "/v2.0/bizfinance/batchQueryPaymentStatus"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "none"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new BatchQueryPaymentStatusForLinkResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>批量支付单据状态查询</p>
+     * 
+     * @param request BatchQueryPaymentStatusForLinkRequest
+     * @return BatchQueryPaymentStatusForLinkResponse
+     */
+    public BatchQueryPaymentStatusForLinkResponse batchQueryPaymentStatusForLink(BatchQueryPaymentStatusForLinkRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        BatchQueryPaymentStatusForLinkHeaders headers = new BatchQueryPaymentStatusForLinkHeaders();
+        return this.batchQueryPaymentStatusForLinkWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>批量同步银行回单</p>
      * 
      * @param request BatchSyncBankReceiptRequest
@@ -759,6 +824,94 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         ConfirmPaymentOrderHeaders headers = new ConfirmPaymentOrderHeaders();
         return this.confirmPaymentOrderWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>批量创单对外开放接口</p>
+     * 
+     * @param request CreateBatchPaymentWaitPayOrderRequest
+     * @param headers CreateBatchPaymentWaitPayOrderHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateBatchPaymentWaitPayOrderResponse
+     */
+    public CreateBatchPaymentWaitPayOrderResponse createBatchPaymentWaitPayOrderWithOptions(CreateBatchPaymentWaitPayOrderRequest request, CreateBatchPaymentWaitPayOrderHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.orgId)) {
+            body.put("orgId", request.orgId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.outBizNo)) {
+            body.put("outBizNo", request.outBizNo);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.payerAccountDTO)) {
+            body.put("payerAccountDTO", request.payerAccountDTO);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.paymentDetailList)) {
+            body.put("paymentDetailList", request.paymentDetailList);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.paymentOrderTitle)) {
+            body.put("paymentOrderTitle", request.paymentOrderTitle);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.paymentUserId)) {
+            body.put("paymentUserId", request.paymentUserId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.remark)) {
+            body.put("remark", request.remark);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.usage)) {
+            body.put("usage", request.usage);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.userId)) {
+            body.put("userId", request.userId);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xAcsDingtalkAccessToken)) {
+            realHeaders.put("x-acs-dingtalk-access-token", com.aliyun.teautil.Common.toJSONString(headers.xAcsDingtalkAccessToken));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateBatchPaymentWaitPayOrder"),
+            new TeaPair("version", "bizfinance_2.0"),
+            new TeaPair("protocol", "HTTP"),
+            new TeaPair("pathname", "/v2.0/bizfinance/createBatchPaymentOrder"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "none"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new CreateBatchPaymentWaitPayOrderResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>批量创单对外开放接口</p>
+     * 
+     * @param request CreateBatchPaymentWaitPayOrderRequest
+     * @return CreateBatchPaymentWaitPayOrderResponse
+     */
+    public CreateBatchPaymentWaitPayOrderResponse createBatchPaymentWaitPayOrder(CreateBatchPaymentWaitPayOrderRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        CreateBatchPaymentWaitPayOrderHeaders headers = new CreateBatchPaymentWaitPayOrderHeaders();
+        return this.createBatchPaymentWaitPayOrderWithOptions(request, headers, runtime);
     }
 
     /**
@@ -2025,11 +2178,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>查询企业支付绑定的付款账户列表</p>
      * 
+     * @param request PageQueryCorpPayAccountsRequest
      * @param headers PageQueryCorpPayAccountsHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return PageQueryCorpPayAccountsResponse
      */
-    public PageQueryCorpPayAccountsResponse pageQueryCorpPayAccountsWithOptions(PageQueryCorpPayAccountsHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public PageQueryCorpPayAccountsResponse pageQueryCorpPayAccountsWithOptions(PageQueryCorpPayAccountsRequest request, PageQueryCorpPayAccountsHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -2059,12 +2214,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>查询企业支付绑定的付款账户列表</p>
+     * 
+     * @param request PageQueryCorpPayAccountsRequest
      * @return PageQueryCorpPayAccountsResponse
      */
-    public PageQueryCorpPayAccountsResponse pageQueryCorpPayAccounts() throws Exception {
+    public PageQueryCorpPayAccountsResponse pageQueryCorpPayAccounts(PageQueryCorpPayAccountsRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         PageQueryCorpPayAccountsHeaders headers = new PageQueryCorpPayAccountsHeaders();
-        return this.pageQueryCorpPayAccountsWithOptions(headers, runtime);
+        return this.pageQueryCorpPayAccountsWithOptions(request, headers, runtime);
     }
 
     /**
@@ -2271,11 +2428,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>查询银行列表</p>
      * 
+     * @param request QueryBankRequest
      * @param headers QueryBankHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return QueryBankResponse
      */
-    public QueryBankResponse queryBankWithOptions(QueryBankHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public QueryBankResponse queryBankWithOptions(QueryBankRequest request, QueryBankHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -2305,12 +2464,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>查询银行列表</p>
+     * 
+     * @param request QueryBankRequest
      * @return QueryBankResponse
      */
-    public QueryBankResponse queryBank() throws Exception {
+    public QueryBankResponse queryBank(QueryBankRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         QueryBankHeaders headers = new QueryBankHeaders();
-        return this.queryBankWithOptions(headers, runtime);
+        return this.queryBankWithOptions(request, headers, runtime);
     }
 
     /**
@@ -2859,11 +3020,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>查询组织的企业码开通情况</p>
      * 
+     * @param request QueryEnterpriseCodeOpenDetailRequest
      * @param headers QueryEnterpriseCodeOpenDetailHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return QueryEnterpriseCodeOpenDetailResponse
      */
-    public QueryEnterpriseCodeOpenDetailResponse queryEnterpriseCodeOpenDetailWithOptions(QueryEnterpriseCodeOpenDetailHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public QueryEnterpriseCodeOpenDetailResponse queryEnterpriseCodeOpenDetailWithOptions(QueryEnterpriseCodeOpenDetailRequest request, QueryEnterpriseCodeOpenDetailHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -2893,12 +3056,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>查询组织的企业码开通情况</p>
+     * 
+     * @param request QueryEnterpriseCodeOpenDetailRequest
      * @return QueryEnterpriseCodeOpenDetailResponse
      */
-    public QueryEnterpriseCodeOpenDetailResponse queryEnterpriseCodeOpenDetail() throws Exception {
+    public QueryEnterpriseCodeOpenDetailResponse queryEnterpriseCodeOpenDetail(QueryEnterpriseCodeOpenDetailRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         QueryEnterpriseCodeOpenDetailHeaders headers = new QueryEnterpriseCodeOpenDetailHeaders();
-        return this.queryEnterpriseCodeOpenDetailWithOptions(headers, runtime);
+        return this.queryEnterpriseCodeOpenDetailWithOptions(request, headers, runtime);
     }
 
     /**
@@ -3073,6 +3238,70 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         QueryPaymentBenefitHeaders headers = new QueryPaymentBenefitHeaders();
         return this.queryPaymentBenefitWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>支付笔数/主体权益查询</p>
+     * 
+     * @param request QueryPaymentBenefitClientIdRequest
+     * @param headers QueryPaymentBenefitClientIdHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return QueryPaymentBenefitClientIdResponse
+     */
+    public QueryPaymentBenefitClientIdResponse queryPaymentBenefitClientIdWithOptions(QueryPaymentBenefitClientIdRequest request, QueryPaymentBenefitClientIdHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.clientId)) {
+            query.put("clientId", request.clientId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.corpId)) {
+            query.put("corpId", request.corpId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.userId)) {
+            query.put("userId", request.userId);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xAcsDingtalkAccessToken)) {
+            realHeaders.put("x-acs-dingtalk-access-token", com.aliyun.teautil.Common.toJSONString(headers.xAcsDingtalkAccessToken));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "QueryPaymentBenefitClientId"),
+            new TeaPair("version", "bizfinance_2.0"),
+            new TeaPair("protocol", "HTTP"),
+            new TeaPair("pathname", "/v2.0/bizfinance/query/benefit"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "none"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new QueryPaymentBenefitClientIdResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>支付笔数/主体权益查询</p>
+     * 
+     * @param request QueryPaymentBenefitClientIdRequest
+     * @return QueryPaymentBenefitClientIdResponse
+     */
+    public QueryPaymentBenefitClientIdResponse queryPaymentBenefitClientId(QueryPaymentBenefitClientIdRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        QueryPaymentBenefitClientIdHeaders headers = new QueryPaymentBenefitClientIdHeaders();
+        return this.queryPaymentBenefitClientIdWithOptions(request, headers, runtime);
     }
 
     /**
@@ -3321,11 +3550,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>查询对应权限点的人员staffId</p>
      * 
+     * @param request QueryPermissionUserIdsRequest
      * @param headers QueryPermissionUserIdsHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return QueryPermissionUserIdsResponse
      */
-    public QueryPermissionUserIdsResponse queryPermissionUserIdsWithOptions(QueryPermissionUserIdsHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public QueryPermissionUserIdsResponse queryPermissionUserIdsWithOptions(QueryPermissionUserIdsRequest request, QueryPermissionUserIdsHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -3355,12 +3586,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>查询对应权限点的人员staffId</p>
+     * 
+     * @param request QueryPermissionUserIdsRequest
      * @return QueryPermissionUserIdsResponse
      */
-    public QueryPermissionUserIdsResponse queryPermissionUserIds() throws Exception {
+    public QueryPermissionUserIdsResponse queryPermissionUserIds(QueryPermissionUserIdsRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         QueryPermissionUserIdsHeaders headers = new QueryPermissionUserIdsHeaders();
-        return this.queryPermissionUserIdsWithOptions(headers, runtime);
+        return this.queryPermissionUserIdsWithOptions(request, headers, runtime);
     }
 
     /**
@@ -3487,11 +3720,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>查询省份列表</p>
      * 
+     * @param request QueryProvinceRequest
      * @param headers QueryProvinceHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return QueryProvinceResponse
      */
-    public QueryProvinceResponse queryProvinceWithOptions(QueryProvinceHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public QueryProvinceResponse queryProvinceWithOptions(QueryProvinceRequest request, QueryProvinceHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -3521,12 +3756,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>查询省份列表</p>
+     * 
+     * @param request QueryProvinceRequest
      * @return QueryProvinceResponse
      */
-    public QueryProvinceResponse queryProvince() throws Exception {
+    public QueryProvinceResponse queryProvince(QueryProvinceRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         QueryProvinceHeaders headers = new QueryProvinceHeaders();
-        return this.queryProvinceWithOptions(headers, runtime);
+        return this.queryProvinceWithOptions(request, headers, runtime);
     }
 
     /**
@@ -3771,11 +4008,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>查询组织是否命中走新发票应用</p>
      * 
+     * @param request QueryUseNewInvoiceAppRequest
      * @param headers QueryUseNewInvoiceAppHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return QueryUseNewInvoiceAppResponse
      */
-    public QueryUseNewInvoiceAppResponse queryUseNewInvoiceAppWithOptions(QueryUseNewInvoiceAppHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public QueryUseNewInvoiceAppResponse queryUseNewInvoiceAppWithOptions(QueryUseNewInvoiceAppRequest request, QueryUseNewInvoiceAppHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -3805,12 +4044,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>查询组织是否命中走新发票应用</p>
+     * 
+     * @param request QueryUseNewInvoiceAppRequest
      * @return QueryUseNewInvoiceAppResponse
      */
-    public QueryUseNewInvoiceAppResponse queryUseNewInvoiceApp() throws Exception {
+    public QueryUseNewInvoiceAppResponse queryUseNewInvoiceApp(QueryUseNewInvoiceAppRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         QueryUseNewInvoiceAppHeaders headers = new QueryUseNewInvoiceAppHeaders();
-        return this.queryUseNewInvoiceAppWithOptions(headers, runtime);
+        return this.queryUseNewInvoiceAppWithOptions(request, headers, runtime);
     }
 
     /**
@@ -4091,6 +4332,70 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>更新币种税率</p>
+     * 
+     * @param request UpdateCurrencyRateRequest
+     * @param headers UpdateCurrencyRateHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateCurrencyRateResponse
+     */
+    public UpdateCurrencyRateResponse updateCurrencyRateWithOptions(UpdateCurrencyRateRequest request, UpdateCurrencyRateHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.code)) {
+            query.put("code", request.code);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.rate)) {
+            query.put("rate", request.rate);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.type)) {
+            query.put("type", request.type);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xAcsDingtalkAccessToken)) {
+            realHeaders.put("x-acs-dingtalk-access-token", com.aliyun.teautil.Common.toJSONString(headers.xAcsDingtalkAccessToken));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateCurrencyRate"),
+            new TeaPair("version", "bizfinance_2.0"),
+            new TeaPair("protocol", "HTTP"),
+            new TeaPair("pathname", "/v2.0/bizfinance/currency/updateRate"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "none"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new UpdateCurrencyRateResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>更新币种税率</p>
+     * 
+     * @param request UpdateCurrencyRateRequest
+     * @return UpdateCurrencyRateResponse
+     */
+    public UpdateCurrencyRateResponse updateCurrencyRate(UpdateCurrencyRateRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        UpdateCurrencyRateHeaders headers = new UpdateCurrencyRateHeaders();
+        return this.updateCurrencyRateWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>更新智能财务的企业账户</p>
      * 
      * @param request UpdateFinanceEnterpriseAccountRequest
@@ -4287,11 +4592,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>发票数据迁移，新发票应用上报已成功搬移数据</p>
      * 
+     * @param request UpdateInvoiceDataTransferDoneRequest
      * @param headers UpdateInvoiceDataTransferDoneHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return UpdateInvoiceDataTransferDoneResponse
      */
-    public UpdateInvoiceDataTransferDoneResponse updateInvoiceDataTransferDoneWithOptions(UpdateInvoiceDataTransferDoneHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public UpdateInvoiceDataTransferDoneResponse updateInvoiceDataTransferDoneWithOptions(UpdateInvoiceDataTransferDoneRequest request, UpdateInvoiceDataTransferDoneHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -4321,12 +4628,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>发票数据迁移，新发票应用上报已成功搬移数据</p>
+     * 
+     * @param request UpdateInvoiceDataTransferDoneRequest
      * @return UpdateInvoiceDataTransferDoneResponse
      */
-    public UpdateInvoiceDataTransferDoneResponse updateInvoiceDataTransferDone() throws Exception {
+    public UpdateInvoiceDataTransferDoneResponse updateInvoiceDataTransferDone(UpdateInvoiceDataTransferDoneRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         UpdateInvoiceDataTransferDoneHeaders headers = new UpdateInvoiceDataTransferDoneHeaders();
-        return this.updateInvoiceDataTransferDoneWithOptions(headers, runtime);
+        return this.updateInvoiceDataTransferDoneWithOptions(request, headers, runtime);
     }
 
     /**

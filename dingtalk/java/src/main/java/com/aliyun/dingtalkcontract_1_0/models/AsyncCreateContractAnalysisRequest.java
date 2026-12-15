@@ -44,6 +44,9 @@ public class AsyncCreateContractAnalysisRequest extends TeaModel {
         @NameInMap("spaceId")
         public String spaceId;
 
+        @NameInMap("url")
+        public String url;
+
         public static AsyncCreateContractAnalysisRequestFileInfo build(java.util.Map<String, ?> map) throws Exception {
             AsyncCreateContractAnalysisRequestFileInfo self = new AsyncCreateContractAnalysisRequestFileInfo();
             return TeaModel.build(map, self);
@@ -79,6 +82,14 @@ public class AsyncCreateContractAnalysisRequest extends TeaModel {
         }
         public String getSpaceId() {
             return this.spaceId;
+        }
+
+        public AsyncCreateContractAnalysisRequestFileInfo setUrl(String url) {
+            this.url = url;
+            return this;
+        }
+        public String getUrl() {
+            return this.url;
         }
 
     }

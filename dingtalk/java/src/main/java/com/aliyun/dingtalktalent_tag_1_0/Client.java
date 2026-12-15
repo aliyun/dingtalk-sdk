@@ -8,6 +8,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
         this._endpointRule = "";
@@ -590,11 +591,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>人才标签：查询企业个性标签</p>
      * 
+     * @param request TalentV2QueryPersonalityTagRequest
      * @param headers TalentV2QueryPersonalityTagHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return TalentV2QueryPersonalityTagResponse
      */
-    public TalentV2QueryPersonalityTagResponse talentV2QueryPersonalityTagWithOptions(TalentV2QueryPersonalityTagHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public TalentV2QueryPersonalityTagResponse talentV2QueryPersonalityTagWithOptions(TalentV2QueryPersonalityTagRequest request, TalentV2QueryPersonalityTagHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -624,12 +627,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>人才标签：查询企业个性标签</p>
+     * 
+     * @param request TalentV2QueryPersonalityTagRequest
      * @return TalentV2QueryPersonalityTagResponse
      */
-    public TalentV2QueryPersonalityTagResponse talentV2QueryPersonalityTag() throws Exception {
+    public TalentV2QueryPersonalityTagResponse talentV2QueryPersonalityTag(TalentV2QueryPersonalityTagRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         TalentV2QueryPersonalityTagHeaders headers = new TalentV2QueryPersonalityTagHeaders();
-        return this.talentV2QueryPersonalityTagWithOptions(headers, runtime);
+        return this.talentV2QueryPersonalityTagWithOptions(request, headers, runtime);
     }
 
     /**

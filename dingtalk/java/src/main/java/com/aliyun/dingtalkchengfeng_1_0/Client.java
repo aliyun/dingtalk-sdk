@@ -8,6 +8,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
         this._endpointRule = "";
@@ -22,11 +23,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>获取组织下的全部职级</p>
      * 
+     * @param request GetAllJobLevelRequest
      * @param headers GetAllJobLevelHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetAllJobLevelResponse
      */
-    public GetAllJobLevelResponse getAllJobLevelWithOptions(GetAllJobLevelHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetAllJobLevelResponse getAllJobLevelWithOptions(GetAllJobLevelRequest request, GetAllJobLevelHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -56,23 +59,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>获取组织下的全部职级</p>
+     * 
+     * @param request GetAllJobLevelRequest
      * @return GetAllJobLevelResponse
      */
-    public GetAllJobLevelResponse getAllJobLevel() throws Exception {
+    public GetAllJobLevelResponse getAllJobLevel(GetAllJobLevelRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetAllJobLevelHeaders headers = new GetAllJobLevelHeaders();
-        return this.getAllJobLevelWithOptions(headers, runtime);
+        return this.getAllJobLevelWithOptions(request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>获取公司全部职位</p>
      * 
+     * @param request GetAllJobPositionRequest
      * @param headers GetAllJobPositionHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetAllJobPositionResponse
      */
-    public GetAllJobPositionResponse getAllJobPositionWithOptions(GetAllJobPositionHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetAllJobPositionResponse getAllJobPositionWithOptions(GetAllJobPositionRequest request, GetAllJobPositionHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -102,23 +109,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>获取公司全部职位</p>
+     * 
+     * @param request GetAllJobPositionRequest
      * @return GetAllJobPositionResponse
      */
-    public GetAllJobPositionResponse getAllJobPosition() throws Exception {
+    public GetAllJobPositionResponse getAllJobPosition(GetAllJobPositionRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetAllJobPositionHeaders headers = new GetAllJobPositionHeaders();
-        return this.getAllJobPositionWithOptions(headers, runtime);
+        return this.getAllJobPositionWithOptions(request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>获取组织下的所有职务</p>
      * 
+     * @param request GetAllJobPostRequest
      * @param headers GetAllJobPostHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetAllJobPostResponse
      */
-    public GetAllJobPostResponse getAllJobPostWithOptions(GetAllJobPostHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetAllJobPostResponse getAllJobPostWithOptions(GetAllJobPostRequest request, GetAllJobPostHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -148,12 +159,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>获取组织下的所有职务</p>
+     * 
+     * @param request GetAllJobPostRequest
      * @return GetAllJobPostResponse
      */
-    public GetAllJobPostResponse getAllJobPost() throws Exception {
+    public GetAllJobPostResponse getAllJobPost(GetAllJobPostRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetAllJobPostHeaders headers = new GetAllJobPostHeaders();
-        return this.getAllJobPostWithOptions(headers, runtime);
+        return this.getAllJobPostWithOptions(request, headers, runtime);
     }
 
     /**
@@ -334,11 +347,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>根据人员工号查询人员任职记录</p>
      * 
+     * @param request GetEmploymentRecordByWorkNoRequest
      * @param headers GetEmploymentRecordByWorkNoHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetEmploymentRecordByWorkNoResponse
      */
-    public GetEmploymentRecordByWorkNoResponse getEmploymentRecordByWorkNoWithOptions(String workNumbers, GetEmploymentRecordByWorkNoHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetEmploymentRecordByWorkNoResponse getEmploymentRecordByWorkNoWithOptions(String workNumbers, GetEmploymentRecordByWorkNoRequest request, GetEmploymentRecordByWorkNoHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -368,12 +383,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>根据人员工号查询人员任职记录</p>
+     * 
+     * @param request GetEmploymentRecordByWorkNoRequest
      * @return GetEmploymentRecordByWorkNoResponse
      */
-    public GetEmploymentRecordByWorkNoResponse getEmploymentRecordByWorkNo(String workNumbers) throws Exception {
+    public GetEmploymentRecordByWorkNoResponse getEmploymentRecordByWorkNo(String workNumbers, GetEmploymentRecordByWorkNoRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetEmploymentRecordByWorkNoHeaders headers = new GetEmploymentRecordByWorkNoHeaders();
-        return this.getEmploymentRecordByWorkNoWithOptions(workNumbers, headers, runtime);
+        return this.getEmploymentRecordByWorkNoWithOptions(workNumbers, request, headers, runtime);
     }
 
     /**
@@ -736,11 +753,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>运营数据分析下的周期列表</p>
      * 
+     * @param request ListAnalyzePeriodsRequest
      * @param headers ListAnalyzePeriodsHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return ListAnalyzePeriodsResponse
      */
-    public ListAnalyzePeriodsResponse listAnalyzePeriodsWithOptions(ListAnalyzePeriodsHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public ListAnalyzePeriodsResponse listAnalyzePeriodsWithOptions(ListAnalyzePeriodsRequest request, ListAnalyzePeriodsHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -770,12 +789,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>运营数据分析下的周期列表</p>
+     * 
+     * @param request ListAnalyzePeriodsRequest
      * @return ListAnalyzePeriodsResponse
      */
-    public ListAnalyzePeriodsResponse listAnalyzePeriods() throws Exception {
+    public ListAnalyzePeriodsResponse listAnalyzePeriods(ListAnalyzePeriodsRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         ListAnalyzePeriodsHeaders headers = new ListAnalyzePeriodsHeaders();
-        return this.listAnalyzePeriodsWithOptions(headers, runtime);
+        return this.listAnalyzePeriodsWithOptions(request, headers, runtime);
     }
 
     /**

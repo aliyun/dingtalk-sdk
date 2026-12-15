@@ -17,6 +17,9 @@ public class UpdatePermissionRequest extends TeaModel {
     @NameInMap("opType")
     public Integer opType;
 
+    @NameInMap("resetMode")
+    public String resetMode;
+
     /**
      * <strong>example:</strong>
      * <p>1000</p>
@@ -73,6 +76,14 @@ public class UpdatePermissionRequest extends TeaModel {
     }
     public Integer getOpType() {
         return this.opType;
+    }
+
+    public UpdatePermissionRequest setResetMode(String resetMode) {
+        this.resetMode = resetMode;
+        return this;
+    }
+    public String getResetMode() {
+        return this.resetMode;
     }
 
     public UpdatePermissionRequest setRoleCode(String roleCode) {

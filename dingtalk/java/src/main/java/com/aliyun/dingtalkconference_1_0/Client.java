@@ -8,6 +8,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
         this._endpointRule = "";
@@ -1612,11 +1613,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>查询视频会议信息</p>
      * 
+     * @param request QueryConferenceInfoRequest
      * @param headers QueryConferenceInfoHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return QueryConferenceInfoResponse
      */
-    public QueryConferenceInfoResponse queryConferenceInfoWithOptions(String conferenceId, QueryConferenceInfoHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public QueryConferenceInfoResponse queryConferenceInfoWithOptions(String conferenceId, QueryConferenceInfoRequest request, QueryConferenceInfoHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -1646,12 +1649,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>查询视频会议信息</p>
+     * 
+     * @param request QueryConferenceInfoRequest
      * @return QueryConferenceInfoResponse
      */
-    public QueryConferenceInfoResponse queryConferenceInfo(String conferenceId) throws Exception {
+    public QueryConferenceInfoResponse queryConferenceInfo(String conferenceId, QueryConferenceInfoRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         QueryConferenceInfoHeaders headers = new QueryConferenceInfoHeaders();
-        return this.queryConferenceInfoWithOptions(conferenceId, headers, runtime);
+        return this.queryConferenceInfoWithOptions(conferenceId, request, headers, runtime);
     }
 
     /**
@@ -3114,11 +3119,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>更新会议额外信息</p>
      * 
+     * @param request UpdateVideoConferenceExtInfoRequest
      * @param headers UpdateVideoConferenceExtInfoHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return UpdateVideoConferenceExtInfoResponse
      */
-    public UpdateVideoConferenceExtInfoResponse updateVideoConferenceExtInfoWithOptions(String conferenceId, UpdateVideoConferenceExtInfoHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public UpdateVideoConferenceExtInfoResponse updateVideoConferenceExtInfoWithOptions(String conferenceId, UpdateVideoConferenceExtInfoRequest request, UpdateVideoConferenceExtInfoHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -3148,12 +3155,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>更新会议额外信息</p>
+     * 
+     * @param request UpdateVideoConferenceExtInfoRequest
      * @return UpdateVideoConferenceExtInfoResponse
      */
-    public UpdateVideoConferenceExtInfoResponse updateVideoConferenceExtInfo(String conferenceId) throws Exception {
+    public UpdateVideoConferenceExtInfoResponse updateVideoConferenceExtInfo(String conferenceId, UpdateVideoConferenceExtInfoRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         UpdateVideoConferenceExtInfoHeaders headers = new UpdateVideoConferenceExtInfoHeaders();
-        return this.updateVideoConferenceExtInfoWithOptions(conferenceId, headers, runtime);
+        return this.updateVideoConferenceExtInfoWithOptions(conferenceId, request, headers, runtime);
     }
 
     /**

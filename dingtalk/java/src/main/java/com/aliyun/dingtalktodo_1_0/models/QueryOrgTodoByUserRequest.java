@@ -13,6 +13,9 @@ public class QueryOrgTodoByUserRequest extends TeaModel {
     @NameInMap("maxResults")
     public Integer maxResults;
 
+    @NameInMap("modifiedTime")
+    public Long modifiedTime;
+
     @NameInMap("needPersonalTodo")
     public Boolean needPersonalTodo;
 
@@ -68,6 +71,14 @@ public class QueryOrgTodoByUserRequest extends TeaModel {
     }
     public Integer getMaxResults() {
         return this.maxResults;
+    }
+
+    public QueryOrgTodoByUserRequest setModifiedTime(Long modifiedTime) {
+        this.modifiedTime = modifiedTime;
+        return this;
+    }
+    public Long getModifiedTime() {
+        return this.modifiedTime;
     }
 
     public QueryOrgTodoByUserRequest setNeedPersonalTodo(Boolean needPersonalTodo) {

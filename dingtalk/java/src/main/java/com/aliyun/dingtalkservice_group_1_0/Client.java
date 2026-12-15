@@ -8,6 +8,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
         this._endpointRule = "";
@@ -3306,11 +3307,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>查询用户所在团队</p>
      * 
+     * @param request ListUserTeamsRequest
      * @param headers ListUserTeamsHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return ListUserTeamsResponse
      */
-    public ListUserTeamsResponse listUserTeamsWithOptions(String userId, ListUserTeamsHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public ListUserTeamsResponse listUserTeamsWithOptions(String userId, ListUserTeamsRequest request, ListUserTeamsHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -3340,12 +3343,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>查询用户所在团队</p>
+     * 
+     * @param request ListUserTeamsRequest
      * @return ListUserTeamsResponse
      */
-    public ListUserTeamsResponse listUserTeams(String userId) throws Exception {
+    public ListUserTeamsResponse listUserTeams(String userId, ListUserTeamsRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         ListUserTeamsHeaders headers = new ListUserTeamsHeaders();
-        return this.listUserTeamsWithOptions(userId, headers, runtime);
+        return this.listUserTeamsWithOptions(userId, request, headers, runtime);
     }
 
     /**

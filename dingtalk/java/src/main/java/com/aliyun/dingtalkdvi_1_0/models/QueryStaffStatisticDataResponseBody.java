@@ -157,6 +157,9 @@ public class QueryStaffStatisticDataResponseBody extends TeaModel {
         @NameInMap("serviceRecordCount")
         public Long serviceRecordCount;
 
+        @NameInMap("serviceRecordWithInvalidCount")
+        public Long serviceRecordWithInvalidCount;
+
         @NameInMap("staffName")
         public String staffName;
 
@@ -223,6 +226,14 @@ public class QueryStaffStatisticDataResponseBody extends TeaModel {
         }
         public Long getServiceRecordCount() {
             return this.serviceRecordCount;
+        }
+
+        public QueryStaffStatisticDataResponseBodyResult setServiceRecordWithInvalidCount(Long serviceRecordWithInvalidCount) {
+            this.serviceRecordWithInvalidCount = serviceRecordWithInvalidCount;
+            return this;
+        }
+        public Long getServiceRecordWithInvalidCount() {
+            return this.serviceRecordWithInvalidCount;
         }
 
         public QueryStaffStatisticDataResponseBodyResult setStaffName(String staffName) {

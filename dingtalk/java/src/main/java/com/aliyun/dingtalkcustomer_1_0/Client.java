@@ -8,9 +8,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
-        this._signatureAlgorithm = "v2";
         this._endpointRule = "";
         if (com.aliyun.teautil.Common.empty(_endpoint)) {
             this._endpoint = "api.dingtalk.com";
@@ -89,11 +89,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>直签立项审批</p>
      * 
+     * @param request ProjectSetupRequest
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
      * @return ProjectSetupResponse
      */
-    public ProjectSetupResponse projectSetupWithOptions(java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public ProjectSetupResponse projectSetupWithOptions(ProjectSetupRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("headers", headers)
         ));
@@ -114,11 +116,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>直签立项审批</p>
+     * 
+     * @param request ProjectSetupRequest
      * @return ProjectSetupResponse
      */
-    public ProjectSetupResponse projectSetup() throws Exception {
+    public ProjectSetupResponse projectSetup(ProjectSetupRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
-        return this.projectSetupWithOptions(headers, runtime);
+        return this.projectSetupWithOptions(request, headers, runtime);
     }
 }

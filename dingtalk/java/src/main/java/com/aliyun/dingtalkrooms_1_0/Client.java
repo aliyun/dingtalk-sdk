@@ -8,6 +8,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
         this._endpointRule = "";
@@ -746,11 +747,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>查询自定义屏幕模板</p>
      * 
+     * @param request QueryDeviceCustomTemplateRequest
      * @param headers QueryDeviceCustomTemplateHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return QueryDeviceCustomTemplateResponse
      */
-    public QueryDeviceCustomTemplateResponse queryDeviceCustomTemplateWithOptions(String templateId, QueryDeviceCustomTemplateHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public QueryDeviceCustomTemplateResponse queryDeviceCustomTemplateWithOptions(String templateId, QueryDeviceCustomTemplateRequest request, QueryDeviceCustomTemplateHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -780,23 +783,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>查询自定义屏幕模板</p>
+     * 
+     * @param request QueryDeviceCustomTemplateRequest
      * @return QueryDeviceCustomTemplateResponse
      */
-    public QueryDeviceCustomTemplateResponse queryDeviceCustomTemplate(String templateId) throws Exception {
+    public QueryDeviceCustomTemplateResponse queryDeviceCustomTemplate(String templateId, QueryDeviceCustomTemplateRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         QueryDeviceCustomTemplateHeaders headers = new QueryDeviceCustomTemplateHeaders();
-        return this.queryDeviceCustomTemplateWithOptions(templateId, headers, runtime);
+        return this.queryDeviceCustomTemplateWithOptions(templateId, request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>查询自定义屏幕模板列表</p>
      * 
+     * @param request QueryDeviceCustomTemplateListRequest
      * @param headers QueryDeviceCustomTemplateListHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return QueryDeviceCustomTemplateListResponse
      */
-    public QueryDeviceCustomTemplateListResponse queryDeviceCustomTemplateListWithOptions(QueryDeviceCustomTemplateListHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public QueryDeviceCustomTemplateListResponse queryDeviceCustomTemplateListWithOptions(QueryDeviceCustomTemplateListRequest request, QueryDeviceCustomTemplateListHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -826,12 +833,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>查询自定义屏幕模板列表</p>
+     * 
+     * @param request QueryDeviceCustomTemplateListRequest
      * @return QueryDeviceCustomTemplateListResponse
      */
-    public QueryDeviceCustomTemplateListResponse queryDeviceCustomTemplateList() throws Exception {
+    public QueryDeviceCustomTemplateListResponse queryDeviceCustomTemplateList(QueryDeviceCustomTemplateListRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         QueryDeviceCustomTemplateListHeaders headers = new QueryDeviceCustomTemplateListHeaders();
-        return this.queryDeviceCustomTemplateListWithOptions(headers, runtime);
+        return this.queryDeviceCustomTemplateListWithOptions(request, headers, runtime);
     }
 
     /**

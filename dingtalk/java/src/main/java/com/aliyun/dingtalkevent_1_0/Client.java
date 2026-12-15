@@ -8,9 +8,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
-        this._signatureAlgorithm = "v2";
         this._endpointRule = "";
         if (com.aliyun.teautil.Common.empty(_endpoint)) {
             this._endpoint = "api.dingtalk.com";
@@ -239,6 +239,82 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         InstallCoolAppHeaders headers = new InstallCoolAppHeaders();
         return this.installCoolAppWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>推送应用用户事件</p>
+     * 
+     * @param request PushAppUserEventRequest
+     * @param headers PushAppUserEventHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return PushAppUserEventResponse
+     */
+    public PushAppUserEventResponse pushAppUserEventWithOptions(PushAppUserEventRequest request, PushAppUserEventHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.eventId)) {
+            body.put("eventId", request.eventId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.eventKey)) {
+            body.put("eventKey", request.eventKey);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.occurredAt)) {
+            body.put("occurredAt", request.occurredAt);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.payload)) {
+            body.put("payload", request.payload);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.payloadSchemaVersion)) {
+            body.put("payloadSchemaVersion", request.payloadSchemaVersion);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.userIds)) {
+            body.put("userIds", request.userIds);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xAcsDingtalkAccessToken)) {
+            realHeaders.put("x-acs-dingtalk-access-token", com.aliyun.teautil.Common.toJSONString(headers.xAcsDingtalkAccessToken));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "PushAppUserEvent"),
+            new TeaPair("version", "event_1.0"),
+            new TeaPair("protocol", "HTTP"),
+            new TeaPair("pathname", "/v1.0/event/user/push"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "none"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new PushAppUserEventResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>推送应用用户事件</p>
+     * 
+     * @param request PushAppUserEventRequest
+     * @return PushAppUserEventResponse
+     */
+    public PushAppUserEventResponse pushAppUserEvent(PushAppUserEventRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        PushAppUserEventHeaders headers = new PushAppUserEventHeaders();
+        return this.pushAppUserEventWithOptions(request, headers, runtime);
     }
 
     /**

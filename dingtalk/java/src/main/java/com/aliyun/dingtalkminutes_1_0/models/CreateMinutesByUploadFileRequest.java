@@ -55,6 +55,20 @@ public class CreateMinutesByUploadFileRequest extends TeaModel {
     public String mediaType;
 
     /**
+     * <strong>example:</strong>
+     * <p>visual-summary</p>
+     */
+    @NameInMap("summaryTemplateId")
+    public String summaryTemplateId;
+
+    /**
+     * <strong>example:</strong>
+     * <p>0</p>
+     */
+    @NameInMap("summaryTemplateType")
+    public String summaryTemplateType;
+
+    /**
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -131,6 +145,22 @@ public class CreateMinutesByUploadFileRequest extends TeaModel {
     }
     public String getMediaType() {
         return this.mediaType;
+    }
+
+    public CreateMinutesByUploadFileRequest setSummaryTemplateId(String summaryTemplateId) {
+        this.summaryTemplateId = summaryTemplateId;
+        return this;
+    }
+    public String getSummaryTemplateId() {
+        return this.summaryTemplateId;
+    }
+
+    public CreateMinutesByUploadFileRequest setSummaryTemplateType(String summaryTemplateType) {
+        this.summaryTemplateType = summaryTemplateType;
+        return this;
+    }
+    public String getSummaryTemplateType() {
+        return this.summaryTemplateType;
     }
 
     public CreateMinutesByUploadFileRequest setTitle(String title) {

@@ -4,6 +4,12 @@ package com.aliyun.dingtalkminutes_1_0.models;
 import com.aliyun.tea.*;
 
 public class QueryMinutesShareListRequest extends TeaModel {
+    @NameInMap("gmtCreateEnd")
+    public Long gmtCreateEnd;
+
+    @NameInMap("gmtCreateStart")
+    public Long gmtCreateStart;
+
     /**
      * <p>This parameter is required.</p>
      */
@@ -25,6 +31,22 @@ public class QueryMinutesShareListRequest extends TeaModel {
     public static QueryMinutesShareListRequest build(java.util.Map<String, ?> map) throws Exception {
         QueryMinutesShareListRequest self = new QueryMinutesShareListRequest();
         return TeaModel.build(map, self);
+    }
+
+    public QueryMinutesShareListRequest setGmtCreateEnd(Long gmtCreateEnd) {
+        this.gmtCreateEnd = gmtCreateEnd;
+        return this;
+    }
+    public Long getGmtCreateEnd() {
+        return this.gmtCreateEnd;
+    }
+
+    public QueryMinutesShareListRequest setGmtCreateStart(Long gmtCreateStart) {
+        this.gmtCreateStart = gmtCreateStart;
+        return this;
+    }
+    public Long getGmtCreateStart() {
+        return this.gmtCreateStart;
     }
 
     public QueryMinutesShareListRequest setMaxResults(Integer maxResults) {

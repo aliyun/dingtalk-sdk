@@ -8,6 +8,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
         this._endpointRule = "";
@@ -198,6 +199,70 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>看鉴记录首次绑定主任务</p>
+     * 
+     * @param request BindKanjianRecordTaskRequest
+     * @param headers BindKanjianRecordTaskHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return BindKanjianRecordTaskResponse
+     */
+    public BindKanjianRecordTaskResponse bindKanjianRecordTaskWithOptions(BindKanjianRecordTaskRequest request, BindKanjianRecordTaskHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.mainTaskId)) {
+            body.put("mainTaskId", request.mainTaskId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.operatorUserId)) {
+            body.put("operatorUserId", request.operatorUserId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.recordId)) {
+            body.put("recordId", request.recordId);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xAcsDingtalkAccessToken)) {
+            realHeaders.put("x-acs-dingtalk-access-token", com.aliyun.teautil.Common.toJSONString(headers.xAcsDingtalkAccessToken));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "BindKanjianRecordTask"),
+            new TeaPair("version", "dvi_1.0"),
+            new TeaPair("protocol", "HTTP"),
+            new TeaPair("pathname", "/v1.0/dvi/bv/kanjian/records/task"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "none"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new BindKanjianRecordTaskResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>看鉴记录首次绑定主任务</p>
+     * 
+     * @param request BindKanjianRecordTaskRequest
+     * @return BindKanjianRecordTaskResponse
+     */
+    public BindKanjianRecordTaskResponse bindKanjianRecordTask(BindKanjianRecordTaskRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        BindKanjianRecordTaskHeaders headers = new BindKanjianRecordTaskHeaders();
+        return this.bindKanjianRecordTaskWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>设备录音启停控制</p>
      * 
      * @param request ControlRecordingRequest
@@ -334,6 +399,90 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>创建看鉴任务</p>
+     * 
+     * @param request CreateKanjianTaskRequest
+     * @param headers CreateKanjianTaskHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateKanjianTaskResponse
+     */
+    public CreateKanjianTaskResponse createKanjianTaskWithOptions(CreateKanjianTaskRequest request, CreateKanjianTaskHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.adminUserIds)) {
+            body.put("adminUserIds", request.adminUserIds);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.description)) {
+            body.put("description", request.description);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.executorUserIds)) {
+            body.put("executorUserIds", request.executorUserIds);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.name)) {
+            body.put("name", request.name);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.operatorUserId)) {
+            body.put("operatorUserId", request.operatorUserId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.reportContent)) {
+            body.put("reportContent", request.reportContent);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.reportFields)) {
+            body.put("reportFields", request.reportFields);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.subTasks)) {
+            body.put("subTasks", request.subTasks);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xAcsDingtalkAccessToken)) {
+            realHeaders.put("x-acs-dingtalk-access-token", com.aliyun.teautil.Common.toJSONString(headers.xAcsDingtalkAccessToken));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateKanjianTask"),
+            new TeaPair("version", "dvi_1.0"),
+            new TeaPair("protocol", "HTTP"),
+            new TeaPair("pathname", "/v1.0/dvi/bv/kanjian/tasks"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "none"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new CreateKanjianTaskResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>创建看鉴任务</p>
+     * 
+     * @param request CreateKanjianTaskRequest
+     * @return CreateKanjianTaskResponse
+     */
+    public CreateKanjianTaskResponse createKanjianTask(CreateKanjianTaskRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        CreateKanjianTaskHeaders headers = new CreateKanjianTaskHeaders();
+        return this.createKanjianTaskWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>创建录制计划</p>
      * 
      * @param request CreateRecordingScheduleRequest
@@ -416,6 +565,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             body.put("name", request.name);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.parentTeamCode)) {
+            body.put("parentTeamCode", request.parentTeamCode);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.sceneCodes)) {
             body.put("sceneCodes", request.sceneCodes);
         }
@@ -470,13 +623,75 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>删除看鉴任务</p>
+     * 
+     * @param request DeleteKanjianTaskRequest
+     * @param headers DeleteKanjianTaskHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteKanjianTaskResponse
+     */
+    public DeleteKanjianTaskResponse deleteKanjianTaskWithOptions(DeleteKanjianTaskRequest request, DeleteKanjianTaskHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.operatorUserId)) {
+            query.put("operatorUserId", request.operatorUserId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.taskId)) {
+            query.put("taskId", request.taskId);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xAcsDingtalkAccessToken)) {
+            realHeaders.put("x-acs-dingtalk-access-token", com.aliyun.teautil.Common.toJSONString(headers.xAcsDingtalkAccessToken));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteKanjianTask"),
+            new TeaPair("version", "dvi_1.0"),
+            new TeaPair("protocol", "HTTP"),
+            new TeaPair("pathname", "/v1.0/dvi/bv/kanjian/tasks"),
+            new TeaPair("method", "DELETE"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "none"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new DeleteKanjianTaskResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>删除看鉴任务</p>
+     * 
+     * @param request DeleteKanjianTaskRequest
+     * @return DeleteKanjianTaskResponse
+     */
+    public DeleteKanjianTaskResponse deleteKanjianTask(DeleteKanjianTaskRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        DeleteKanjianTaskHeaders headers = new DeleteKanjianTaskHeaders();
+        return this.deleteKanjianTaskWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>删除录制计划</p>
      * 
+     * @param request DeleteRecordingScheduleRequest
      * @param headers DeleteRecordingScheduleHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return DeleteRecordingScheduleResponse
      */
-    public DeleteRecordingScheduleResponse deleteRecordingScheduleWithOptions(String taskId, DeleteRecordingScheduleHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public DeleteRecordingScheduleResponse deleteRecordingScheduleWithOptions(String taskId, DeleteRecordingScheduleRequest request, DeleteRecordingScheduleHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -506,12 +721,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>删除录制计划</p>
+     * 
+     * @param request DeleteRecordingScheduleRequest
      * @return DeleteRecordingScheduleResponse
      */
-    public DeleteRecordingScheduleResponse deleteRecordingSchedule(String taskId) throws Exception {
+    public DeleteRecordingScheduleResponse deleteRecordingSchedule(String taskId, DeleteRecordingScheduleRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         DeleteRecordingScheduleHeaders headers = new DeleteRecordingScheduleHeaders();
-        return this.deleteRecordingScheduleWithOptions(taskId, headers, runtime);
+        return this.deleteRecordingScheduleWithOptions(taskId, request, headers, runtime);
     }
 
     /**
@@ -812,6 +1029,56 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>获取音频转写信息</p>
+     * 
+     * @param request GetAudioTranscriptRequest
+     * @param headers GetAudioTranscriptHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetAudioTranscriptResponse
+     */
+    public GetAudioTranscriptResponse getAudioTranscriptWithOptions(String fileId, GetAudioTranscriptRequest request, GetAudioTranscriptHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xAcsDingtalkAccessToken)) {
+            realHeaders.put("x-acs-dingtalk-access-token", com.aliyun.teautil.Common.toJSONString(headers.xAcsDingtalkAccessToken));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetAudioTranscript"),
+            new TeaPair("version", "dvi_1.0"),
+            new TeaPair("protocol", "HTTP"),
+            new TeaPair("pathname", "/v1.0/dvi/audio/raw/files/" + fileId + "/transcripts"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "none"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new GetAudioTranscriptResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>获取音频转写信息</p>
+     * 
+     * @param request GetAudioTranscriptRequest
+     * @return GetAudioTranscriptResponse
+     */
+    public GetAudioTranscriptResponse getAudioTranscript(String fileId, GetAudioTranscriptRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        GetAudioTranscriptHeaders headers = new GetAudioTranscriptHeaders();
+        return this.getAudioTranscriptWithOptions(fileId, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>查询客户数据</p>
      * 
      * @param request GetCustomerInfoRequest
@@ -924,13 +1191,183 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>查询企业看鉴 BV 设备详情</p>
+     * 
+     * @param request GetKanjianDeviceRequest
+     * @param headers GetKanjianDeviceHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetKanjianDeviceResponse
+     */
+    public GetKanjianDeviceResponse getKanjianDeviceWithOptions(GetKanjianDeviceRequest request, GetKanjianDeviceHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.deviceSn)) {
+            query.put("deviceSn", request.deviceSn);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xAcsDingtalkAccessToken)) {
+            realHeaders.put("x-acs-dingtalk-access-token", com.aliyun.teautil.Common.toJSONString(headers.xAcsDingtalkAccessToken));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetKanjianDevice"),
+            new TeaPair("version", "dvi_1.0"),
+            new TeaPair("protocol", "HTTP"),
+            new TeaPair("pathname", "/v1.0/dvi/bv/kanjian/devices/detail"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "none"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new GetKanjianDeviceResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>查询企业看鉴 BV 设备详情</p>
+     * 
+     * @param request GetKanjianDeviceRequest
+     * @return GetKanjianDeviceResponse
+     */
+    public GetKanjianDeviceResponse getKanjianDevice(GetKanjianDeviceRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        GetKanjianDeviceHeaders headers = new GetKanjianDeviceHeaders();
+        return this.getKanjianDeviceWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>查询看鉴记录详情</p>
+     * 
+     * @param request GetKanjianRecordRequest
+     * @param headers GetKanjianRecordHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetKanjianRecordResponse
+     */
+    public GetKanjianRecordResponse getKanjianRecordWithOptions(GetKanjianRecordRequest request, GetKanjianRecordHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.recordId)) {
+            query.put("recordId", request.recordId);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xAcsDingtalkAccessToken)) {
+            realHeaders.put("x-acs-dingtalk-access-token", com.aliyun.teautil.Common.toJSONString(headers.xAcsDingtalkAccessToken));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetKanjianRecord"),
+            new TeaPair("version", "dvi_1.0"),
+            new TeaPair("protocol", "HTTP"),
+            new TeaPair("pathname", "/v1.0/dvi/bv/kanjian/records/detail"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "none"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new GetKanjianRecordResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>查询看鉴记录详情</p>
+     * 
+     * @param request GetKanjianRecordRequest
+     * @return GetKanjianRecordResponse
+     */
+    public GetKanjianRecordResponse getKanjianRecord(GetKanjianRecordRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        GetKanjianRecordHeaders headers = new GetKanjianRecordHeaders();
+        return this.getKanjianRecordWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>查询看鉴主任务详情及子任务列表</p>
+     * 
+     * @param request GetKanjianTaskRequest
+     * @param headers GetKanjianTaskHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetKanjianTaskResponse
+     */
+    public GetKanjianTaskResponse getKanjianTaskWithOptions(GetKanjianTaskRequest request, GetKanjianTaskHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.taskId)) {
+            query.put("taskId", request.taskId);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xAcsDingtalkAccessToken)) {
+            realHeaders.put("x-acs-dingtalk-access-token", com.aliyun.teautil.Common.toJSONString(headers.xAcsDingtalkAccessToken));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetKanjianTask"),
+            new TeaPair("version", "dvi_1.0"),
+            new TeaPair("protocol", "HTTP"),
+            new TeaPair("pathname", "/v1.0/dvi/bv/kanjian/tasks/detail"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "none"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new GetKanjianTaskResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>查询看鉴主任务详情及子任务列表</p>
+     * 
+     * @param request GetKanjianTaskRequest
+     * @return GetKanjianTaskResponse
+     */
+    public GetKanjianTaskResponse getKanjianTask(GetKanjianTaskRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        GetKanjianTaskHeaders headers = new GetKanjianTaskHeaders();
+        return this.getKanjianTaskWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>获取录制计划</p>
      * 
+     * @param request GetRecordingScheduleRequest
      * @param headers GetRecordingScheduleHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetRecordingScheduleResponse
      */
-    public GetRecordingScheduleResponse getRecordingScheduleWithOptions(String taskId, GetRecordingScheduleHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetRecordingScheduleResponse getRecordingScheduleWithOptions(String taskId, GetRecordingScheduleRequest request, GetRecordingScheduleHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -960,12 +1397,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>获取录制计划</p>
+     * 
+     * @param request GetRecordingScheduleRequest
      * @return GetRecordingScheduleResponse
      */
-    public GetRecordingScheduleResponse getRecordingSchedule(String taskId) throws Exception {
+    public GetRecordingScheduleResponse getRecordingSchedule(String taskId, GetRecordingScheduleRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetRecordingScheduleHeaders headers = new GetRecordingScheduleHeaders();
-        return this.getRecordingScheduleWithOptions(taskId, headers, runtime);
+        return this.getRecordingScheduleWithOptions(taskId, request, headers, runtime);
     }
 
     /**
@@ -1252,11 +1691,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>获取分析方案配置</p>
      * 
+     * @param request GetSolutionConfigRequest
      * @param headers GetSolutionConfigHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetSolutionConfigResponse
      */
-    public GetSolutionConfigResponse getSolutionConfigWithOptions(GetSolutionConfigHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetSolutionConfigResponse getSolutionConfigWithOptions(GetSolutionConfigRequest request, GetSolutionConfigHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -1286,23 +1727,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>获取分析方案配置</p>
+     * 
+     * @param request GetSolutionConfigRequest
      * @return GetSolutionConfigResponse
      */
-    public GetSolutionConfigResponse getSolutionConfig() throws Exception {
+    public GetSolutionConfigResponse getSolutionConfig(GetSolutionConfigRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetSolutionConfigHeaders headers = new GetSolutionConfigHeaders();
-        return this.getSolutionConfigWithOptions(headers, runtime);
+        return this.getSolutionConfigWithOptions(request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>获取团队信息</p>
      * 
+     * @param request GetTeamRequest
      * @param headers GetTeamHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetTeamResponse
      */
-    public GetTeamResponse getTeamWithOptions(String teamCode, GetTeamHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetTeamResponse getTeamWithOptions(String teamCode, GetTeamRequest request, GetTeamHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -1332,23 +1777,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>获取团队信息</p>
+     * 
+     * @param request GetTeamRequest
      * @return GetTeamResponse
      */
-    public GetTeamResponse getTeam(String teamCode) throws Exception {
+    public GetTeamResponse getTeam(String teamCode, GetTeamRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetTeamHeaders headers = new GetTeamHeaders();
-        return this.getTeamWithOptions(teamCode, headers, runtime);
+        return this.getTeamWithOptions(teamCode, request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>查询团队成员</p>
      * 
+     * @param request GetTeamMemberRequest
      * @param headers GetTeamMemberHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetTeamMemberResponse
      */
-    public GetTeamMemberResponse getTeamMemberWithOptions(String teamCode, GetTeamMemberHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetTeamMemberResponse getTeamMemberWithOptions(String teamCode, GetTeamMemberRequest request, GetTeamMemberHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -1378,12 +1827,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>查询团队成员</p>
+     * 
+     * @param request GetTeamMemberRequest
      * @return GetTeamMemberResponse
      */
-    public GetTeamMemberResponse getTeamMember(String teamCode) throws Exception {
+    public GetTeamMemberResponse getTeamMember(String teamCode, GetTeamMemberRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetTeamMemberHeaders headers = new GetTeamMemberHeaders();
-        return this.getTeamMemberWithOptions(teamCode, headers, runtime);
+        return this.getTeamMemberWithOptions(teamCode, request, headers, runtime);
     }
 
     /**
@@ -1736,6 +2187,206 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>分页查询看鉴 BV 设备列表</p>
+     * 
+     * @param request ListKanjianDevicesRequest
+     * @param headers ListKanjianDevicesHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListKanjianDevicesResponse
+     */
+    public ListKanjianDevicesResponse listKanjianDevicesWithOptions(ListKanjianDevicesRequest request, ListKanjianDevicesHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.cursor)) {
+            query.put("cursor", request.cursor);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("pageSize", request.pageSize);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xAcsDingtalkAccessToken)) {
+            realHeaders.put("x-acs-dingtalk-access-token", com.aliyun.teautil.Common.toJSONString(headers.xAcsDingtalkAccessToken));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListKanjianDevices"),
+            new TeaPair("version", "dvi_1.0"),
+            new TeaPair("protocol", "HTTP"),
+            new TeaPair("pathname", "/v1.0/dvi/bv/kanjian/devices"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "none"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new ListKanjianDevicesResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>分页查询看鉴 BV 设备列表</p>
+     * 
+     * @param request ListKanjianDevicesRequest
+     * @return ListKanjianDevicesResponse
+     */
+    public ListKanjianDevicesResponse listKanjianDevices(ListKanjianDevicesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        ListKanjianDevicesHeaders headers = new ListKanjianDevicesHeaders();
+        return this.listKanjianDevicesWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>分页查询看鉴记录列表</p>
+     * 
+     * @param request ListKanjianRecordsRequest
+     * @param headers ListKanjianRecordsHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListKanjianRecordsResponse
+     */
+    public ListKanjianRecordsResponse listKanjianRecordsWithOptions(ListKanjianRecordsRequest request, ListKanjianRecordsHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.cursor)) {
+            query.put("cursor", request.cursor);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.deviceSn)) {
+            query.put("deviceSn", request.deviceSn);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.endTime)) {
+            query.put("endTime", request.endTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.mainTaskId)) {
+            query.put("mainTaskId", request.mainTaskId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.operatorUserId)) {
+            query.put("operatorUserId", request.operatorUserId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("pageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.startTime)) {
+            query.put("startTime", request.startTime);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xAcsDingtalkAccessToken)) {
+            realHeaders.put("x-acs-dingtalk-access-token", com.aliyun.teautil.Common.toJSONString(headers.xAcsDingtalkAccessToken));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListKanjianRecords"),
+            new TeaPair("version", "dvi_1.0"),
+            new TeaPair("protocol", "HTTP"),
+            new TeaPair("pathname", "/v1.0/dvi/bv/kanjian/records"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "none"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new ListKanjianRecordsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>分页查询看鉴记录列表</p>
+     * 
+     * @param request ListKanjianRecordsRequest
+     * @return ListKanjianRecordsResponse
+     */
+    public ListKanjianRecordsResponse listKanjianRecords(ListKanjianRecordsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        ListKanjianRecordsHeaders headers = new ListKanjianRecordsHeaders();
+        return this.listKanjianRecordsWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>分页查询看鉴任务列表</p>
+     * 
+     * @param request ListKanjianTasksRequest
+     * @param headers ListKanjianTasksHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListKanjianTasksResponse
+     */
+    public ListKanjianTasksResponse listKanjianTasksWithOptions(ListKanjianTasksRequest request, ListKanjianTasksHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.cursor)) {
+            query.put("cursor", request.cursor);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("pageSize", request.pageSize);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xAcsDingtalkAccessToken)) {
+            realHeaders.put("x-acs-dingtalk-access-token", com.aliyun.teautil.Common.toJSONString(headers.xAcsDingtalkAccessToken));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListKanjianTasks"),
+            new TeaPair("version", "dvi_1.0"),
+            new TeaPair("protocol", "HTTP"),
+            new TeaPair("pathname", "/v1.0/dvi/bv/kanjian/tasks"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "none"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new ListKanjianTasksResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>分页查询看鉴任务列表</p>
+     * 
+     * @param request ListKanjianTasksRequest
+     * @return ListKanjianTasksResponse
+     */
+    public ListKanjianTasksResponse listKanjianTasks(ListKanjianTasksRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        ListKanjianTasksHeaders headers = new ListKanjianTasksHeaders();
+        return this.listKanjianTasksWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>分页查询服务记录</p>
      * 
      * @param request ListServiceRecordRequest
@@ -1992,6 +2643,134 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         ManageTeamMemberHeaders headers = new ManageTeamMemberHeaders();
         return this.manageTeamMemberWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>分页拉取看鉴记录的关键识别结果</p>
+     * 
+     * @param request PageKanjianRecordAnalysisRequest
+     * @param headers PageKanjianRecordAnalysisHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return PageKanjianRecordAnalysisResponse
+     */
+    public PageKanjianRecordAnalysisResponse pageKanjianRecordAnalysisWithOptions(PageKanjianRecordAnalysisRequest request, PageKanjianRecordAnalysisHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.cursor)) {
+            query.put("cursor", request.cursor);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("pageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.recordId)) {
+            query.put("recordId", request.recordId);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xAcsDingtalkAccessToken)) {
+            realHeaders.put("x-acs-dingtalk-access-token", com.aliyun.teautil.Common.toJSONString(headers.xAcsDingtalkAccessToken));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "PageKanjianRecordAnalysis"),
+            new TeaPair("version", "dvi_1.0"),
+            new TeaPair("protocol", "HTTP"),
+            new TeaPair("pathname", "/v1.0/dvi/bv/kanjian/records/analysis"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "none"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new PageKanjianRecordAnalysisResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>分页拉取看鉴记录的关键识别结果</p>
+     * 
+     * @param request PageKanjianRecordAnalysisRequest
+     * @return PageKanjianRecordAnalysisResponse
+     */
+    public PageKanjianRecordAnalysisResponse pageKanjianRecordAnalysis(PageKanjianRecordAnalysisRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        PageKanjianRecordAnalysisHeaders headers = new PageKanjianRecordAnalysisHeaders();
+        return this.pageKanjianRecordAnalysisWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>分页拉取看鉴记录的过程记录结果</p>
+     * 
+     * @param request PageKanjianRecordProcessRequest
+     * @param headers PageKanjianRecordProcessHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return PageKanjianRecordProcessResponse
+     */
+    public PageKanjianRecordProcessResponse pageKanjianRecordProcessWithOptions(PageKanjianRecordProcessRequest request, PageKanjianRecordProcessHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.cursor)) {
+            query.put("cursor", request.cursor);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("pageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.recordId)) {
+            query.put("recordId", request.recordId);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xAcsDingtalkAccessToken)) {
+            realHeaders.put("x-acs-dingtalk-access-token", com.aliyun.teautil.Common.toJSONString(headers.xAcsDingtalkAccessToken));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "PageKanjianRecordProcess"),
+            new TeaPair("version", "dvi_1.0"),
+            new TeaPair("protocol", "HTTP"),
+            new TeaPair("pathname", "/v1.0/dvi/bv/kanjian/records/process"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "none"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new PageKanjianRecordProcessResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>分页拉取看鉴记录的过程记录结果</p>
+     * 
+     * @param request PageKanjianRecordProcessRequest
+     * @return PageKanjianRecordProcessResponse
+     */
+    public PageKanjianRecordProcessResponse pageKanjianRecordProcess(PageKanjianRecordProcessRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        PageKanjianRecordProcessHeaders headers = new PageKanjianRecordProcessHeaders();
+        return this.pageKanjianRecordProcessWithOptions(request, headers, runtime);
     }
 
     /**
@@ -2312,6 +3091,78 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         QueryFileInfoByMinutesIdHeaders headers = new QueryFileInfoByMinutesIdHeaders();
         return this.queryFileInfoByMinutesIdWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>分页查询指定设备的完整原始录音文件</p>
+     * 
+     * @param request QueryRawAudioFileRequest
+     * @param headers QueryRawAudioFileHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return QueryRawAudioFileResponse
+     */
+    public QueryRawAudioFileResponse queryRawAudioFileWithOptions(QueryRawAudioFileRequest request, QueryRawAudioFileHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.endTimestamp)) {
+            query.put("endTimestamp", request.endTimestamp);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("maxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("nextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sn)) {
+            query.put("sn", request.sn);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.startTimestamp)) {
+            query.put("startTimestamp", request.startTimestamp);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xAcsDingtalkAccessToken)) {
+            realHeaders.put("x-acs-dingtalk-access-token", com.aliyun.teautil.Common.toJSONString(headers.xAcsDingtalkAccessToken));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "QueryRawAudioFile"),
+            new TeaPair("version", "dvi_1.0"),
+            new TeaPair("protocol", "HTTP"),
+            new TeaPair("pathname", "/v1.0/dvi/audio/raw/files"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "none"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new QueryRawAudioFileResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>分页查询指定设备的完整原始录音文件</p>
+     * 
+     * @param request QueryRawAudioFileRequest
+     * @return QueryRawAudioFileResponse
+     */
+    public QueryRawAudioFileResponse queryRawAudioFile(QueryRawAudioFileRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        QueryRawAudioFileHeaders headers = new QueryRawAudioFileHeaders();
+        return this.queryRawAudioFileWithOptions(request, headers, runtime);
     }
 
     /**
@@ -2650,6 +3501,134 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>BV 设备开始录制</p>
+     * 
+     * @param request StartKanjianRecordingRequest
+     * @param headers StartKanjianRecordingHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return StartKanjianRecordingResponse
+     */
+    public StartKanjianRecordingResponse startKanjianRecordingWithOptions(StartKanjianRecordingRequest request, StartKanjianRecordingHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.deviceSn)) {
+            body.put("deviceSn", request.deviceSn);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.mainTaskId)) {
+            body.put("mainTaskId", request.mainTaskId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.operatorUserId)) {
+            body.put("operatorUserId", request.operatorUserId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.title)) {
+            body.put("title", request.title);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xAcsDingtalkAccessToken)) {
+            realHeaders.put("x-acs-dingtalk-access-token", com.aliyun.teautil.Common.toJSONString(headers.xAcsDingtalkAccessToken));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "StartKanjianRecording"),
+            new TeaPair("version", "dvi_1.0"),
+            new TeaPair("protocol", "HTTP"),
+            new TeaPair("pathname", "/v1.0/dvi/bv/kanjian/recordings/start"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "none"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new StartKanjianRecordingResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>BV 设备开始录制</p>
+     * 
+     * @param request StartKanjianRecordingRequest
+     * @return StartKanjianRecordingResponse
+     */
+    public StartKanjianRecordingResponse startKanjianRecording(StartKanjianRecordingRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        StartKanjianRecordingHeaders headers = new StartKanjianRecordingHeaders();
+        return this.startKanjianRecordingWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>BV 设备结束录制</p>
+     * 
+     * @param request StopKanjianRecordingRequest
+     * @param headers StopKanjianRecordingHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return StopKanjianRecordingResponse
+     */
+    public StopKanjianRecordingResponse stopKanjianRecordingWithOptions(StopKanjianRecordingRequest request, StopKanjianRecordingHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.operatorUserId)) {
+            body.put("operatorUserId", request.operatorUserId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sessionId)) {
+            body.put("sessionId", request.sessionId);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xAcsDingtalkAccessToken)) {
+            realHeaders.put("x-acs-dingtalk-access-token", com.aliyun.teautil.Common.toJSONString(headers.xAcsDingtalkAccessToken));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "StopKanjianRecording"),
+            new TeaPair("version", "dvi_1.0"),
+            new TeaPair("protocol", "HTTP"),
+            new TeaPair("pathname", "/v1.0/dvi/bv/kanjian/recordings/stop"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "none"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new StopKanjianRecordingResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>BV 设备结束录制</p>
+     * 
+     * @param request StopKanjianRecordingRequest
+     * @return StopKanjianRecordingResponse
+     */
+    public StopKanjianRecordingResponse stopKanjianRecording(StopKanjianRecordingRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        StopKanjianRecordingHeaders headers = new StopKanjianRecordingHeaders();
+        return this.stopKanjianRecordingWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>提交agent异步任务</p>
      * 
      * @param request SubmitAgentTaskRequest
@@ -2932,6 +3911,94 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>更新看鉴主任务</p>
+     * 
+     * @param request UpdateKanjianTaskRequest
+     * @param headers UpdateKanjianTaskHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateKanjianTaskResponse
+     */
+    public UpdateKanjianTaskResponse updateKanjianTaskWithOptions(UpdateKanjianTaskRequest request, UpdateKanjianTaskHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.adminUserIds)) {
+            body.put("adminUserIds", request.adminUserIds);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.description)) {
+            body.put("description", request.description);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.executorUserIds)) {
+            body.put("executorUserIds", request.executorUserIds);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.name)) {
+            body.put("name", request.name);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.operatorUserId)) {
+            body.put("operatorUserId", request.operatorUserId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.reportContent)) {
+            body.put("reportContent", request.reportContent);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.reportFields)) {
+            body.put("reportFields", request.reportFields);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.subTasks)) {
+            body.put("subTasks", request.subTasks);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.taskId)) {
+            body.put("taskId", request.taskId);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xAcsDingtalkAccessToken)) {
+            realHeaders.put("x-acs-dingtalk-access-token", com.aliyun.teautil.Common.toJSONString(headers.xAcsDingtalkAccessToken));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateKanjianTask"),
+            new TeaPair("version", "dvi_1.0"),
+            new TeaPair("protocol", "HTTP"),
+            new TeaPair("pathname", "/v1.0/dvi/bv/kanjian/tasks"),
+            new TeaPair("method", "PATCH"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "none"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new UpdateKanjianTaskResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>更新看鉴主任务</p>
+     * 
+     * @param request UpdateKanjianTaskRequest
+     * @return UpdateKanjianTaskResponse
+     */
+    public UpdateKanjianTaskResponse updateKanjianTask(UpdateKanjianTaskRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        UpdateKanjianTaskHeaders headers = new UpdateKanjianTaskHeaders();
+        return this.updateKanjianTaskWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>更新录制计划</p>
      * 
      * @param request UpdateRecordingScheduleRequest
@@ -3078,6 +4145,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.name)) {
             body.put("name", request.name);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.parentTeamCode)) {
+            body.put("parentTeamCode", request.parentTeamCode);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.sceneCodes)) {

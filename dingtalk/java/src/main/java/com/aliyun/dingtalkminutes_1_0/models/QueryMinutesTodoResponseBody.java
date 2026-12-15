@@ -10,6 +10,9 @@ public class QueryMinutesTodoResponseBody extends TeaModel {
     @NameInMap("dingtalkTodoList")
     public java.util.List<QueryMinutesTodoResponseBodyDingtalkTodoList> dingtalkTodoList;
 
+    @NameInMap("todoGenerationInfo")
+    public QueryMinutesTodoResponseBodyTodoGenerationInfo todoGenerationInfo;
+
     public static QueryMinutesTodoResponseBody build(java.util.Map<String, ?> map) throws Exception {
         QueryMinutesTodoResponseBody self = new QueryMinutesTodoResponseBody();
         return TeaModel.build(map, self);
@@ -29,6 +32,14 @@ public class QueryMinutesTodoResponseBody extends TeaModel {
     }
     public java.util.List<QueryMinutesTodoResponseBodyDingtalkTodoList> getDingtalkTodoList() {
         return this.dingtalkTodoList;
+    }
+
+    public QueryMinutesTodoResponseBody setTodoGenerationInfo(QueryMinutesTodoResponseBodyTodoGenerationInfo todoGenerationInfo) {
+        this.todoGenerationInfo = todoGenerationInfo;
+        return this;
+    }
+    public QueryMinutesTodoResponseBodyTodoGenerationInfo getTodoGenerationInfo() {
+        return this.todoGenerationInfo;
     }
 
     public static class QueryMinutesTodoResponseBodyDingtalkTodoListExecutorList extends TeaModel {
@@ -175,6 +186,47 @@ public class QueryMinutesTodoResponseBody extends TeaModel {
         }
         public String getTitle() {
             return this.title;
+        }
+
+    }
+
+    public static class QueryMinutesTodoResponseBodyTodoGenerationInfo extends TeaModel {
+        @NameInMap("reason")
+        public String reason;
+
+        @NameInMap("state")
+        public String state;
+
+        @NameInMap("terminal")
+        public Boolean terminal;
+
+        public static QueryMinutesTodoResponseBodyTodoGenerationInfo build(java.util.Map<String, ?> map) throws Exception {
+            QueryMinutesTodoResponseBodyTodoGenerationInfo self = new QueryMinutesTodoResponseBodyTodoGenerationInfo();
+            return TeaModel.build(map, self);
+        }
+
+        public QueryMinutesTodoResponseBodyTodoGenerationInfo setReason(String reason) {
+            this.reason = reason;
+            return this;
+        }
+        public String getReason() {
+            return this.reason;
+        }
+
+        public QueryMinutesTodoResponseBodyTodoGenerationInfo setState(String state) {
+            this.state = state;
+            return this;
+        }
+        public String getState() {
+            return this.state;
+        }
+
+        public QueryMinutesTodoResponseBodyTodoGenerationInfo setTerminal(Boolean terminal) {
+            this.terminal = terminal;
+            return this;
+        }
+        public Boolean getTerminal() {
+            return this.terminal;
         }
 
     }

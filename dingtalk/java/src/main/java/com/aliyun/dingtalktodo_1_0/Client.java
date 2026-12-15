@@ -8,6 +8,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
         this._endpointRule = "";
@@ -390,11 +391,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>以用户个人身份删除待办</p>
      * 
+     * @param request DeletePersonalTodoTaskRequest
      * @param headers DeletePersonalTodoTaskHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return DeletePersonalTodoTaskResponse
      */
-    public DeletePersonalTodoTaskResponse deletePersonalTodoTaskWithOptions(String taskId, DeletePersonalTodoTaskHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public DeletePersonalTodoTaskResponse deletePersonalTodoTaskWithOptions(String taskId, DeletePersonalTodoTaskRequest request, DeletePersonalTodoTaskHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -424,12 +427,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>以用户个人身份删除待办</p>
+     * 
+     * @param request DeletePersonalTodoTaskRequest
      * @return DeletePersonalTodoTaskResponse
      */
-    public DeletePersonalTodoTaskResponse deletePersonalTodoTask(String taskId) throws Exception {
+    public DeletePersonalTodoTaskResponse deletePersonalTodoTask(String taskId, DeletePersonalTodoTaskRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         DeletePersonalTodoTaskHeaders headers = new DeletePersonalTodoTaskHeaders();
-        return this.deletePersonalTodoTaskWithOptions(taskId, headers, runtime);
+        return this.deletePersonalTodoTaskWithOptions(taskId, request, headers, runtime);
     }
 
     /**
@@ -492,11 +497,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>查询待办</p>
      * 
+     * @param request GetTodoTaskRequest
      * @param headers GetTodoTaskHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetTodoTaskResponse
      */
-    public GetTodoTaskResponse getTodoTaskWithOptions(String unionId, String taskId, GetTodoTaskHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetTodoTaskResponse getTodoTaskWithOptions(String unionId, String taskId, GetTodoTaskRequest request, GetTodoTaskHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -526,23 +533,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>查询待办</p>
+     * 
+     * @param request GetTodoTaskRequest
      * @return GetTodoTaskResponse
      */
-    public GetTodoTaskResponse getTodoTask(String unionId, String taskId) throws Exception {
+    public GetTodoTaskResponse getTodoTask(String unionId, String taskId, GetTodoTaskRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetTodoTaskHeaders headers = new GetTodoTaskHeaders();
-        return this.getTodoTaskWithOptions(unionId, taskId, headers, runtime);
+        return this.getTodoTaskWithOptions(unionId, taskId, request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>根据sourceId查询待办详情</p>
      * 
+     * @param request GetTodoTaskBySourceIdRequest
      * @param headers GetTodoTaskBySourceIdHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetTodoTaskBySourceIdResponse
      */
-    public GetTodoTaskBySourceIdResponse getTodoTaskBySourceIdWithOptions(String unionId, String sourceId, GetTodoTaskBySourceIdHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetTodoTaskBySourceIdResponse getTodoTaskBySourceIdWithOptions(String unionId, String sourceId, GetTodoTaskBySourceIdRequest request, GetTodoTaskBySourceIdHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -572,23 +583,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>根据sourceId查询待办详情</p>
+     * 
+     * @param request GetTodoTaskBySourceIdRequest
      * @return GetTodoTaskBySourceIdResponse
      */
-    public GetTodoTaskBySourceIdResponse getTodoTaskBySourceId(String unionId, String sourceId) throws Exception {
+    public GetTodoTaskBySourceIdResponse getTodoTaskBySourceId(String unionId, String sourceId, GetTodoTaskBySourceIdRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetTodoTaskBySourceIdHeaders headers = new GetTodoTaskBySourceIdHeaders();
-        return this.getTodoTaskBySourceIdWithOptions(unionId, sourceId, headers, runtime);
+        return this.getTodoTaskBySourceIdWithOptions(unionId, sourceId, request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>专属钉根据待办ID查询待办详情</p>
      * 
+     * @param request GetTodoTaskDetailRequest
      * @param headers GetTodoTaskDetailHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetTodoTaskDetailResponse
      */
-    public GetTodoTaskDetailResponse getTodoTaskDetailWithOptions(String taskId, String unionId, GetTodoTaskDetailHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetTodoTaskDetailResponse getTodoTaskDetailWithOptions(String taskId, String unionId, GetTodoTaskDetailRequest request, GetTodoTaskDetailHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -618,23 +633,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>专属钉根据待办ID查询待办详情</p>
+     * 
+     * @param request GetTodoTaskDetailRequest
      * @return GetTodoTaskDetailResponse
      */
-    public GetTodoTaskDetailResponse getTodoTaskDetail(String taskId, String unionId) throws Exception {
+    public GetTodoTaskDetailResponse getTodoTaskDetail(String taskId, String unionId, GetTodoTaskDetailRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetTodoTaskDetailHeaders headers = new GetTodoTaskDetailHeaders();
-        return this.getTodoTaskDetailWithOptions(taskId, unionId, headers, runtime);
+        return this.getTodoTaskDetailWithOptions(taskId, unionId, request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>根据id获取待办卡片类型配置</p>
      * 
+     * @param request GetTodoTypeConfigRequest
      * @param headers GetTodoTypeConfigHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetTodoTypeConfigResponse
      */
-    public GetTodoTypeConfigResponse getTodoTypeConfigWithOptions(String unionId, String cardTypeId, GetTodoTypeConfigHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetTodoTypeConfigResponse getTodoTypeConfigWithOptions(String unionId, String cardTypeId, GetTodoTypeConfigRequest request, GetTodoTypeConfigHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -664,23 +683,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>根据id获取待办卡片类型配置</p>
+     * 
+     * @param request GetTodoTypeConfigRequest
      * @return GetTodoTypeConfigResponse
      */
-    public GetTodoTypeConfigResponse getTodoTypeConfig(String unionId, String cardTypeId) throws Exception {
+    public GetTodoTypeConfigResponse getTodoTypeConfig(String unionId, String cardTypeId, GetTodoTypeConfigRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetTodoTypeConfigHeaders headers = new GetTodoTypeConfigHeaders();
-        return this.getTodoTypeConfigWithOptions(unionId, cardTypeId, headers, runtime);
+        return this.getTodoTypeConfigWithOptions(unionId, cardTypeId, request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>根据待办ID删除用户的某条待办任务。该操作仅删除某个用户自己的待办视图，该待办本身依然还存在，其他执行者依然可以看见该待办。</p>
      * 
+     * @param request HideUserTodoTaskRequest
      * @param headers HideUserTodoTaskHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return HideUserTodoTaskResponse
      */
-    public HideUserTodoTaskResponse hideUserTodoTaskWithOptions(String unionId, String taskId, HideUserTodoTaskHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public HideUserTodoTaskResponse hideUserTodoTaskWithOptions(String unionId, String taskId, HideUserTodoTaskRequest request, HideUserTodoTaskHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -710,23 +733,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>根据待办ID删除用户的某条待办任务。该操作仅删除某个用户自己的待办视图，该待办本身依然还存在，其他执行者依然可以看见该待办。</p>
+     * 
+     * @param request HideUserTodoTaskRequest
      * @return HideUserTodoTaskResponse
      */
-    public HideUserTodoTaskResponse hideUserTodoTask(String unionId, String taskId) throws Exception {
+    public HideUserTodoTaskResponse hideUserTodoTask(String unionId, String taskId, HideUserTodoTaskRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         HideUserTodoTaskHeaders headers = new HideUserTodoTaskHeaders();
-        return this.hideUserTodoTaskWithOptions(unionId, taskId, headers, runtime);
+        return this.hideUserTodoTaskWithOptions(unionId, taskId, request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>查询待办应用下所有二级分类</p>
      * 
+     * @param request ListAllBizCategoryRequest
      * @param headers ListAllBizCategoryHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return ListAllBizCategoryResponse
      */
-    public ListAllBizCategoryResponse listAllBizCategoryWithOptions(ListAllBizCategoryHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public ListAllBizCategoryResponse listAllBizCategoryWithOptions(ListAllBizCategoryRequest request, ListAllBizCategoryHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -756,23 +783,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>查询待办应用下所有二级分类</p>
+     * 
+     * @param request ListAllBizCategoryRequest
      * @return ListAllBizCategoryResponse
      */
-    public ListAllBizCategoryResponse listAllBizCategory() throws Exception {
+    public ListAllBizCategoryResponse listAllBizCategory(ListAllBizCategoryRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         ListAllBizCategoryHeaders headers = new ListAllBizCategoryHeaders();
-        return this.listAllBizCategoryWithOptions(headers, runtime);
+        return this.listAllBizCategoryWithOptions(request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>查询企业配置</p>
      * 
+     * @param request QueryOrgConfigRequest
      * @param headers QueryOrgConfigHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return QueryOrgConfigResponse
      */
-    public QueryOrgConfigResponse queryOrgConfigWithOptions(QueryOrgConfigHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public QueryOrgConfigResponse queryOrgConfigWithOptions(QueryOrgConfigRequest request, QueryOrgConfigHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -802,12 +833,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>查询企业配置</p>
+     * 
+     * @param request QueryOrgConfigRequest
      * @return QueryOrgConfigResponse
      */
-    public QueryOrgConfigResponse queryOrgConfig() throws Exception {
+    public QueryOrgConfigResponse queryOrgConfig(QueryOrgConfigRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         QueryOrgConfigHeaders headers = new QueryOrgConfigHeaders();
-        return this.queryOrgConfigWithOptions(headers, runtime);
+        return this.queryOrgConfigWithOptions(request, headers, runtime);
     }
 
     /**
@@ -832,6 +865,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
             body.put("maxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.modifiedTime)) {
+            body.put("modifiedTime", request.modifiedTime);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.needPersonalTodo)) {

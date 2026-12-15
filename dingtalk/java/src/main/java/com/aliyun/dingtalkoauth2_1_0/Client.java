@@ -8,9 +8,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
-        this._signatureAlgorithm = "v2";
         this._endpointRule = "";
         if (com.aliyun.teautil.Common.empty(_endpoint)) {
             this._endpoint = "api.dingtalk.com";
@@ -23,11 +23,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>生成jsapi ticket</p>
      * 
+     * @param request CreateJsapiTicketRequest
      * @param headers CreateJsapiTicketHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return CreateJsapiTicketResponse
      */
-    public CreateJsapiTicketResponse createJsapiTicketWithOptions(CreateJsapiTicketHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public CreateJsapiTicketResponse createJsapiTicketWithOptions(CreateJsapiTicketRequest request, CreateJsapiTicketHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -57,12 +59,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>生成jsapi ticket</p>
+     * 
+     * @param request CreateJsapiTicketRequest
      * @return CreateJsapiTicketResponse
      */
-    public CreateJsapiTicketResponse createJsapiTicket() throws Exception {
+    public CreateJsapiTicketResponse createJsapiTicket(CreateJsapiTicketRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         CreateJsapiTicketHeaders headers = new CreateJsapiTicketHeaders();
-        return this.createJsapiTicketWithOptions(headers, runtime);
+        return this.createJsapiTicketWithOptions(request, headers, runtime);
     }
 
     /**
@@ -235,11 +239,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>查询个人授权记录</p>
      * 
+     * @param request GetPersonalAuthRuleRequest
      * @param headers GetPersonalAuthRuleHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetPersonalAuthRuleResponse
      */
-    public GetPersonalAuthRuleResponse getPersonalAuthRuleWithOptions(GetPersonalAuthRuleHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetPersonalAuthRuleResponse getPersonalAuthRuleWithOptions(GetPersonalAuthRuleRequest request, GetPersonalAuthRuleHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -269,12 +275,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>查询个人授权记录</p>
+     * 
+     * @param request GetPersonalAuthRuleRequest
      * @return GetPersonalAuthRuleResponse
      */
-    public GetPersonalAuthRuleResponse getPersonalAuthRule() throws Exception {
+    public GetPersonalAuthRuleResponse getPersonalAuthRule(GetPersonalAuthRuleRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetPersonalAuthRuleHeaders headers = new GetPersonalAuthRuleHeaders();
-        return this.getPersonalAuthRuleWithOptions(headers, runtime);
+        return this.getPersonalAuthRuleWithOptions(request, headers, runtime);
     }
 
     /**

@@ -8,6 +8,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
         this._endpointRule = "";
@@ -394,11 +395,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>应用市场订单查询</p>
      * 
+     * @param request QueryMarketOrderRequest
      * @param headers QueryMarketOrderHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return QueryMarketOrderResponse
      */
-    public QueryMarketOrderResponse queryMarketOrderWithOptions(String orderId, QueryMarketOrderHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public QueryMarketOrderResponse queryMarketOrderWithOptions(String orderId, QueryMarketOrderRequest request, QueryMarketOrderHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -428,12 +431,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>应用市场订单查询</p>
+     * 
+     * @param request QueryMarketOrderRequest
      * @return QueryMarketOrderResponse
      */
-    public QueryMarketOrderResponse queryMarketOrder(String orderId) throws Exception {
+    public QueryMarketOrderResponse queryMarketOrder(String orderId, QueryMarketOrderRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         QueryMarketOrderHeaders headers = new QueryMarketOrderHeaders();
-        return this.queryMarketOrderWithOptions(orderId, headers, runtime);
+        return this.queryMarketOrderWithOptions(orderId, request, headers, runtime);
     }
 
     /**

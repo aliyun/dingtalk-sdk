@@ -8,6 +8,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
         this._endpointRule = "";
@@ -830,11 +831,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>根据流程id获取流程详情</p>
      * 
+     * @param request GetFlowByIdRequest
      * @param headers GetFlowByIdHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetFlowByIdResponse
      */
-    public GetFlowByIdResponse getFlowByIdWithOptions(String flowId, GetFlowByIdHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetFlowByIdResponse getFlowByIdWithOptions(String flowId, GetFlowByIdRequest request, GetFlowByIdHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -864,12 +867,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>根据流程id获取流程详情</p>
+     * 
+     * @param request GetFlowByIdRequest
      * @return GetFlowByIdResponse
      */
-    public GetFlowByIdResponse getFlowById(String flowId) throws Exception {
+    public GetFlowByIdResponse getFlowById(String flowId, GetFlowByIdRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetFlowByIdHeaders headers = new GetFlowByIdHeaders();
-        return this.getFlowByIdWithOptions(flowId, headers, runtime);
+        return this.getFlowByIdWithOptions(flowId, request, headers, runtime);
     }
 
     /**
@@ -996,11 +1001,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>根据职位id获取职位信息</p>
      * 
+     * @param request GetJobInfoByJobIdRequest
      * @param headers GetJobInfoByJobIdHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetJobInfoByJobIdResponse
      */
-    public GetJobInfoByJobIdResponse getJobInfoByJobIdWithOptions(String jobId, GetJobInfoByJobIdHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetJobInfoByJobIdResponse getJobInfoByJobIdWithOptions(String jobId, GetJobInfoByJobIdRequest request, GetJobInfoByJobIdHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -1030,12 +1037,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>根据职位id获取职位信息</p>
+     * 
+     * @param request GetJobInfoByJobIdRequest
      * @return GetJobInfoByJobIdResponse
      */
-    public GetJobInfoByJobIdResponse getJobInfoByJobId(String jobId) throws Exception {
+    public GetJobInfoByJobIdResponse getJobInfoByJobId(String jobId, GetJobInfoByJobIdRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetJobInfoByJobIdHeaders headers = new GetJobInfoByJobIdHeaders();
-        return this.getJobInfoByJobIdWithOptions(jobId, headers, runtime);
+        return this.getJobInfoByJobIdWithOptions(jobId, request, headers, runtime);
     }
 
     /**

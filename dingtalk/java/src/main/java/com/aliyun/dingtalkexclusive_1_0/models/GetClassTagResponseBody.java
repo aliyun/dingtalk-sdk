@@ -63,6 +63,9 @@ public class GetClassTagResponseBody extends TeaModel {
     @NameInMap("rank")
     public Integer rank;
 
+    @NameInMap("securityLevel")
+    public Integer securityLevel;
+
     /**
      * <strong>example:</strong>
      * <p>1</p>
@@ -152,6 +155,14 @@ public class GetClassTagResponseBody extends TeaModel {
     }
     public Integer getRank() {
         return this.rank;
+    }
+
+    public GetClassTagResponseBody setSecurityLevel(Integer securityLevel) {
+        this.securityLevel = securityLevel;
+        return this;
+    }
+    public Integer getSecurityLevel() {
+        return this.securityLevel;
     }
 
     public GetClassTagResponseBody setStatus(Integer status) {

@@ -5,6 +5,13 @@ import com.aliyun.tea.*;
 
 public class GetOpenUrlRequest extends TeaModel {
     /**
+     * <strong>example:</strong>
+     * <p>vpc(国内版宜搭)/sgp_vpc(海外版宜搭)</p>
+     */
+    @NameInMap("env")
+    public String env;
+
+    /**
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -48,6 +55,14 @@ public class GetOpenUrlRequest extends TeaModel {
     public static GetOpenUrlRequest build(java.util.Map<String, ?> map) throws Exception {
         GetOpenUrlRequest self = new GetOpenUrlRequest();
         return TeaModel.build(map, self);
+    }
+
+    public GetOpenUrlRequest setEnv(String env) {
+        this.env = env;
+        return this;
+    }
+    public String getEnv() {
+        return this.env;
     }
 
     public GetOpenUrlRequest setFileUrl(String fileUrl) {

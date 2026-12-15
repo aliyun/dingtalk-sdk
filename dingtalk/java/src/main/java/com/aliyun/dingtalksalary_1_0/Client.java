@@ -8,6 +8,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
         this._endpointRule = "";
@@ -82,11 +83,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>小微薪酬获取薪资组</p>
      * 
+     * @param request GetSalaryGroupRequest
      * @param headers GetSalaryGroupHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetSalaryGroupResponse
      */
-    public GetSalaryGroupResponse getSalaryGroupWithOptions(GetSalaryGroupHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetSalaryGroupResponse getSalaryGroupWithOptions(GetSalaryGroupRequest request, GetSalaryGroupHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -116,12 +119,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>小微薪酬获取薪资组</p>
+     * 
+     * @param request GetSalaryGroupRequest
      * @return GetSalaryGroupResponse
      */
-    public GetSalaryGroupResponse getSalaryGroup() throws Exception {
+    public GetSalaryGroupResponse getSalaryGroup(GetSalaryGroupRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetSalaryGroupHeaders headers = new GetSalaryGroupHeaders();
-        return this.getSalaryGroupWithOptions(headers, runtime);
+        return this.getSalaryGroupWithOptions(request, headers, runtime);
     }
 
     /**
@@ -184,11 +189,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>小微薪酬获取薪资项目大类</p>
      * 
+     * @param request GetSalaryItemGroupRequest
      * @param headers GetSalaryItemGroupHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetSalaryItemGroupResponse
      */
-    public GetSalaryItemGroupResponse getSalaryItemGroupWithOptions(GetSalaryItemGroupHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetSalaryItemGroupResponse getSalaryItemGroupWithOptions(GetSalaryItemGroupRequest request, GetSalaryItemGroupHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -218,12 +225,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>小微薪酬获取薪资项目大类</p>
+     * 
+     * @param request GetSalaryItemGroupRequest
      * @return GetSalaryItemGroupResponse
      */
-    public GetSalaryItemGroupResponse getSalaryItemGroup() throws Exception {
+    public GetSalaryItemGroupResponse getSalaryItemGroup(GetSalaryItemGroupRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetSalaryItemGroupHeaders headers = new GetSalaryItemGroupHeaders();
-        return this.getSalaryItemGroupWithOptions(headers, runtime);
+        return this.getSalaryItemGroupWithOptions(request, headers, runtime);
     }
 
     /**

@@ -10,6 +10,9 @@ public class UpdateTeamRequest extends TeaModel {
     @NameInMap("name")
     public String name;
 
+    @NameInMap("parentTeamCode")
+    public String parentTeamCode;
+
     @NameInMap("sceneCodes")
     public java.util.List<String> sceneCodes;
 
@@ -38,6 +41,14 @@ public class UpdateTeamRequest extends TeaModel {
     }
     public String getName() {
         return this.name;
+    }
+
+    public UpdateTeamRequest setParentTeamCode(String parentTeamCode) {
+        this.parentTeamCode = parentTeamCode;
+        return this;
+    }
+    public String getParentTeamCode() {
+        return this.parentTeamCode;
     }
 
     public UpdateTeamRequest setSceneCodes(java.util.List<String> sceneCodes) {

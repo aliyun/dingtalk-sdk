@@ -8,6 +8,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
         this._endpointRule = "";
@@ -346,11 +347,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>根据闪会key来闪会的信息，包含关联的日程、会议时间、议题等</p>
      * 
+     * @param request GetShanhuiByShanhuiKeyRequest
      * @param headers GetShanhuiByShanhuiKeyHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetShanhuiByShanhuiKeyResponse
      */
-    public GetShanhuiByShanhuiKeyResponse getShanhuiByShanhuiKeyWithOptions(String flashmeetingKey, GetShanhuiByShanhuiKeyHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetShanhuiByShanhuiKeyResponse getShanhuiByShanhuiKeyWithOptions(String flashmeetingKey, GetShanhuiByShanhuiKeyRequest request, GetShanhuiByShanhuiKeyHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -380,12 +383,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>根据闪会key来闪会的信息，包含关联的日程、会议时间、议题等</p>
+     * 
+     * @param request GetShanhuiByShanhuiKeyRequest
      * @return GetShanhuiByShanhuiKeyResponse
      */
-    public GetShanhuiByShanhuiKeyResponse getShanhuiByShanhuiKey(String flashmeetingKey) throws Exception {
+    public GetShanhuiByShanhuiKeyResponse getShanhuiByShanhuiKey(String flashmeetingKey, GetShanhuiByShanhuiKeyRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetShanhuiByShanhuiKeyHeaders headers = new GetShanhuiByShanhuiKeyHeaders();
-        return this.getShanhuiByShanhuiKeyWithOptions(flashmeetingKey, headers, runtime);
+        return this.getShanhuiByShanhuiKeyWithOptions(flashmeetingKey, request, headers, runtime);
     }
 
     /**
@@ -454,5 +459,89 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetTaskFromShanhuiDocHeaders headers = new GetTaskFromShanhuiDocHeaders();
         return this.getTaskFromShanhuiDocWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>查询指定用户的闪会或会议纪要列表</p>
+     * 
+     * @param request ListUserMeetingsRequest
+     * @param headers ListUserMeetingsHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListUserMeetingsResponse
+     */
+    public ListUserMeetingsResponse listUserMeetingsWithOptions(ListUserMeetingsRequest request, ListUserMeetingsHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.createTimeFrom)) {
+            query.put("createTimeFrom", request.createTimeFrom);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.createTimeTo)) {
+            query.put("createTimeTo", request.createTimeTo);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.keyword)) {
+            query.put("keyword", request.keyword);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.listType)) {
+            query.put("listType", request.listType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("nextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.order)) {
+            query.put("order", request.order);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("pageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.userId)) {
+            query.put("userId", request.userId);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xAcsDingtalkAccessToken)) {
+            realHeaders.put("x-acs-dingtalk-access-token", com.aliyun.teautil.Common.toJSONString(headers.xAcsDingtalkAccessToken));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListUserMeetings"),
+            new TeaPair("version", "flashmeeting_1.0"),
+            new TeaPair("protocol", "HTTP"),
+            new TeaPair("pathname", "/v1.0/flashmeeting/meetings/listUserMeetings"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "none"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new ListUserMeetingsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>查询指定用户的闪会或会议纪要列表</p>
+     * 
+     * @param request ListUserMeetingsRequest
+     * @return ListUserMeetingsResponse
+     */
+    public ListUserMeetingsResponse listUserMeetings(ListUserMeetingsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        ListUserMeetingsHeaders headers = new ListUserMeetingsHeaders();
+        return this.listUserMeetingsWithOptions(request, headers, runtime);
     }
 }

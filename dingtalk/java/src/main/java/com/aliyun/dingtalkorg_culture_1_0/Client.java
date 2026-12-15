@@ -8,6 +8,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
         this._endpointRule = "";
@@ -710,11 +711,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>查询积分自动发放行为规则</p>
      * 
+     * @param request QueryPointActionAutoAssignRuleRequest
      * @param headers QueryPointActionAutoAssignRuleHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return QueryPointActionAutoAssignRuleResponse
      */
-    public QueryPointActionAutoAssignRuleResponse queryPointActionAutoAssignRuleWithOptions(QueryPointActionAutoAssignRuleHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public QueryPointActionAutoAssignRuleResponse queryPointActionAutoAssignRuleWithOptions(QueryPointActionAutoAssignRuleRequest request, QueryPointActionAutoAssignRuleHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -744,23 +747,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>查询积分自动发放行为规则</p>
+     * 
+     * @param request QueryPointActionAutoAssignRuleRequest
      * @return QueryPointActionAutoAssignRuleResponse
      */
-    public QueryPointActionAutoAssignRuleResponse queryPointActionAutoAssignRule() throws Exception {
+    public QueryPointActionAutoAssignRuleResponse queryPointActionAutoAssignRule(QueryPointActionAutoAssignRuleRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         QueryPointActionAutoAssignRuleHeaders headers = new QueryPointActionAutoAssignRuleHeaders();
-        return this.queryPointActionAutoAssignRuleWithOptions(headers, runtime);
+        return this.queryPointActionAutoAssignRuleWithOptions(request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>每月自动发放额度查询</p>
      * 
+     * @param request QueryPointAutoIssueSettingRequest
      * @param headers QueryPointAutoIssueSettingHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return QueryPointAutoIssueSettingResponse
      */
-    public QueryPointAutoIssueSettingResponse queryPointAutoIssueSettingWithOptions(QueryPointAutoIssueSettingHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public QueryPointAutoIssueSettingResponse queryPointAutoIssueSettingWithOptions(QueryPointAutoIssueSettingRequest request, QueryPointAutoIssueSettingHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -790,12 +797,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>每月自动发放额度查询</p>
+     * 
+     * @param request QueryPointAutoIssueSettingRequest
      * @return QueryPointAutoIssueSettingResponse
      */
-    public QueryPointAutoIssueSettingResponse queryPointAutoIssueSetting() throws Exception {
+    public QueryPointAutoIssueSettingResponse queryPointAutoIssueSetting(QueryPointAutoIssueSettingRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         QueryPointAutoIssueSettingHeaders headers = new QueryPointAutoIssueSettingHeaders();
-        return this.queryPointAutoIssueSettingWithOptions(headers, runtime);
+        return this.queryPointAutoIssueSettingWithOptions(request, headers, runtime);
     }
 
     /**
@@ -862,11 +871,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>查询员工已获得的积分</p>
      * 
+     * @param request QueryUserPointsRequest
      * @param headers QueryUserPointsHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return QueryUserPointsResponse
      */
-    public QueryUserPointsResponse queryUserPointsWithOptions(String userId, QueryUserPointsHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public QueryUserPointsResponse queryUserPointsWithOptions(String userId, QueryUserPointsRequest request, QueryUserPointsHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -896,12 +907,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>查询员工已获得的积分</p>
+     * 
+     * @param request QueryUserPointsRequest
      * @return QueryUserPointsResponse
      */
-    public QueryUserPointsResponse queryUserPoints(String userId) throws Exception {
+    public QueryUserPointsResponse queryUserPoints(String userId, QueryUserPointsRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         QueryUserPointsHeaders headers = new QueryUserPointsHeaders();
-        return this.queryUserPointsWithOptions(userId, headers, runtime);
+        return this.queryUserPointsWithOptions(userId, request, headers, runtime);
     }
 
     /**

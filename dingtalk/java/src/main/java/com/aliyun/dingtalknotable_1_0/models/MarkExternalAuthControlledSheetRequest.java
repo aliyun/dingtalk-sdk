@@ -4,6 +4,9 @@ package com.aliyun.dingtalknotable_1_0.models;
 import com.aliyun.tea.*;
 
 public class MarkExternalAuthControlledSheetRequest extends TeaModel {
+    @NameInMap("dataLevel")
+    public String dataLevel;
+
     /**
      * <p>This parameter is required.</p>
      */
@@ -28,6 +31,14 @@ public class MarkExternalAuthControlledSheetRequest extends TeaModel {
     public static MarkExternalAuthControlledSheetRequest build(java.util.Map<String, ?> map) throws Exception {
         MarkExternalAuthControlledSheetRequest self = new MarkExternalAuthControlledSheetRequest();
         return TeaModel.build(map, self);
+    }
+
+    public MarkExternalAuthControlledSheetRequest setDataLevel(String dataLevel) {
+        this.dataLevel = dataLevel;
+        return this;
+    }
+    public String getDataLevel() {
+        return this.dataLevel;
     }
 
     public MarkExternalAuthControlledSheetRequest setExternalAuthType(String externalAuthType) {

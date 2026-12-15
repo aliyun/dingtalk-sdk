@@ -108,6 +108,9 @@ public class CreateContractReviewRequest extends TeaModel {
         @NameInMap("spaceId")
         public String spaceId;
 
+        @NameInMap("url")
+        public String url;
+
         public static CreateContractReviewRequestFileInfo build(java.util.Map<String, ?> map) throws Exception {
             CreateContractReviewRequestFileInfo self = new CreateContractReviewRequestFileInfo();
             return TeaModel.build(map, self);
@@ -151,6 +154,14 @@ public class CreateContractReviewRequest extends TeaModel {
         }
         public String getSpaceId() {
             return this.spaceId;
+        }
+
+        public CreateContractReviewRequestFileInfo setUrl(String url) {
+            this.url = url;
+            return this;
+        }
+        public String getUrl() {
+            return this.url;
         }
 
     }

@@ -8,6 +8,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
         this._endpointRule = "";
@@ -636,11 +637,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>获取周期列表</p>
      * 
+     * @param request GetPeriodListRequest
      * @param headers GetPeriodListHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetPeriodListResponse
      */
-    public GetPeriodListResponse getPeriodListWithOptions(GetPeriodListHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetPeriodListResponse getPeriodListWithOptions(GetPeriodListRequest request, GetPeriodListHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -670,12 +673,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>获取周期列表</p>
+     * 
+     * @param request GetPeriodListRequest
      * @return GetPeriodListResponse
      */
-    public GetPeriodListResponse getPeriodList() throws Exception {
+    public GetPeriodListResponse getPeriodList(GetPeriodListRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetPeriodListHeaders headers = new GetPeriodListHeaders();
-        return this.getPeriodListWithOptions(headers, runtime);
+        return this.getPeriodListWithOptions(request, headers, runtime);
     }
 
     /**

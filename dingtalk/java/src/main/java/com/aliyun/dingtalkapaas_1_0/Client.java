@@ -8,6 +8,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
         this._endpointRule = "";
@@ -190,11 +191,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>查询行业标签</p>
      * 
+     * @param request QueryIndustryTagListRequest
      * @param headers QueryIndustryTagListHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return QueryIndustryTagListResponse
      */
-    public QueryIndustryTagListResponse queryIndustryTagListWithOptions(QueryIndustryTagListHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public QueryIndustryTagListResponse queryIndustryTagListWithOptions(QueryIndustryTagListRequest request, QueryIndustryTagListHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -224,23 +227,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>查询行业标签</p>
+     * 
+     * @param request QueryIndustryTagListRequest
      * @return QueryIndustryTagListResponse
      */
-    public QueryIndustryTagListResponse queryIndustryTagList() throws Exception {
+    public QueryIndustryTagListResponse queryIndustryTagList(QueryIndustryTagListRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         QueryIndustryTagListHeaders headers = new QueryIndustryTagListHeaders();
-        return this.queryIndustryTagListWithOptions(headers, runtime);
+        return this.queryIndustryTagListWithOptions(request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>查询角色</p>
      * 
+     * @param request QueryRoleTagListRequest
      * @param headers QueryRoleTagListHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return QueryRoleTagListResponse
      */
-    public QueryRoleTagListResponse queryRoleTagListWithOptions(QueryRoleTagListHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public QueryRoleTagListResponse queryRoleTagListWithOptions(QueryRoleTagListRequest request, QueryRoleTagListHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -270,23 +277,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>查询角色</p>
+     * 
+     * @param request QueryRoleTagListRequest
      * @return QueryRoleTagListResponse
      */
-    public QueryRoleTagListResponse queryRoleTagList() throws Exception {
+    public QueryRoleTagListResponse queryRoleTagList(QueryRoleTagListRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         QueryRoleTagListHeaders headers = new QueryRoleTagListHeaders();
-        return this.queryRoleTagListWithOptions(headers, runtime);
+        return this.queryRoleTagListWithOptions(request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>查询模板分类</p>
      * 
+     * @param request QueryTemplateCategorysRequest
      * @param headers QueryTemplateCategorysHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return QueryTemplateCategorysResponse
      */
-    public QueryTemplateCategorysResponse queryTemplateCategorysWithOptions(QueryTemplateCategorysHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public QueryTemplateCategorysResponse queryTemplateCategorysWithOptions(QueryTemplateCategorysRequest request, QueryTemplateCategorysHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -316,12 +327,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>查询模板分类</p>
+     * 
+     * @param request QueryTemplateCategorysRequest
      * @return QueryTemplateCategorysResponse
      */
-    public QueryTemplateCategorysResponse queryTemplateCategorys() throws Exception {
+    public QueryTemplateCategorysResponse queryTemplateCategorys(QueryTemplateCategorysRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         QueryTemplateCategorysHeaders headers = new QueryTemplateCategorysHeaders();
-        return this.queryTemplateCategorysWithOptions(headers, runtime);
+        return this.queryTemplateCategorysWithOptions(request, headers, runtime);
     }
 
     /**

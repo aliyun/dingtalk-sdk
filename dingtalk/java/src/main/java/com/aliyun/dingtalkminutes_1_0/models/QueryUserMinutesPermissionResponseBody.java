@@ -16,6 +16,9 @@ public class QueryUserMinutesPermissionResponseBody extends TeaModel {
     @NameInMap("roleType")
     public String roleType;
 
+    @NameInMap("shareScopeVersion")
+    public Integer shareScopeVersion;
+
     public static QueryUserMinutesPermissionResponseBody build(java.util.Map<String, ?> map) throws Exception {
         QueryUserMinutesPermissionResponseBody self = new QueryUserMinutesPermissionResponseBody();
         return TeaModel.build(map, self);
@@ -43,6 +46,14 @@ public class QueryUserMinutesPermissionResponseBody extends TeaModel {
     }
     public String getRoleType() {
         return this.roleType;
+    }
+
+    public QueryUserMinutesPermissionResponseBody setShareScopeVersion(Integer shareScopeVersion) {
+        this.shareScopeVersion = shareScopeVersion;
+        return this;
+    }
+    public Integer getShareScopeVersion() {
+        return this.shareScopeVersion;
     }
 
 }

@@ -8,6 +8,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
         this._endpointRule = "";
@@ -2174,11 +2175,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>获取单个客户群</p>
      * 
+     * @param request GetCrmGroupChatRequest
      * @param headers GetCrmGroupChatHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetCrmGroupChatResponse
      */
-    public GetCrmGroupChatResponse getCrmGroupChatWithOptions(String openConversationId, GetCrmGroupChatHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetCrmGroupChatResponse getCrmGroupChatWithOptions(String openConversationId, GetCrmGroupChatRequest request, GetCrmGroupChatHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -2208,12 +2211,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>获取单个客户群</p>
+     * 
+     * @param request GetCrmGroupChatRequest
      * @return GetCrmGroupChatResponse
      */
-    public GetCrmGroupChatResponse getCrmGroupChat(String openConversationId) throws Exception {
+    public GetCrmGroupChatResponse getCrmGroupChat(String openConversationId, GetCrmGroupChatRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetCrmGroupChatHeaders headers = new GetCrmGroupChatHeaders();
-        return this.getCrmGroupChatWithOptions(openConversationId, headers, runtime);
+        return this.getCrmGroupChatWithOptions(openConversationId, request, headers, runtime);
     }
 
     /**
@@ -2708,11 +2713,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>获取关注服务窗的联系人信息，包括手机号、主企业等字段，调用前先进行用户授权</p>
      * 
+     * @param request GetOfficialAccountContactInfoRequest
      * @param headers GetOfficialAccountContactInfoHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetOfficialAccountContactInfoResponse
      */
-    public GetOfficialAccountContactInfoResponse getOfficialAccountContactInfoWithOptions(String userId, GetOfficialAccountContactInfoHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetOfficialAccountContactInfoResponse getOfficialAccountContactInfoWithOptions(String userId, GetOfficialAccountContactInfoRequest request, GetOfficialAccountContactInfoHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -2742,12 +2749,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>获取关注服务窗的联系人信息，包括手机号、主企业等字段，调用前先进行用户授权</p>
+     * 
+     * @param request GetOfficialAccountContactInfoRequest
      * @return GetOfficialAccountContactInfoResponse
      */
-    public GetOfficialAccountContactInfoResponse getOfficialAccountContactInfo(String userId) throws Exception {
+    public GetOfficialAccountContactInfoResponse getOfficialAccountContactInfo(String userId, GetOfficialAccountContactInfoRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetOfficialAccountContactInfoHeaders headers = new GetOfficialAccountContactInfoHeaders();
-        return this.getOfficialAccountContactInfoWithOptions(userId, headers, runtime);
+        return this.getOfficialAccountContactInfoWithOptions(userId, request, headers, runtime);
     }
 
     /**
@@ -3246,11 +3255,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>获取线索标签列表</p>
      * 
+     * @param request ListClueTagRequest
      * @param headers ListClueTagHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return ListClueTagResponse
      */
-    public ListClueTagResponse listClueTagWithOptions(ListClueTagHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public ListClueTagResponse listClueTagWithOptions(ListClueTagRequest request, ListClueTagHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -3280,12 +3291,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>获取线索标签列表</p>
+     * 
+     * @param request ListClueTagRequest
      * @return ListClueTagResponse
      */
-    public ListClueTagResponse listClueTag() throws Exception {
+    public ListClueTagResponse listClueTag(ListClueTagRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         ListClueTagHeaders headers = new ListClueTagHeaders();
-        return this.listClueTagWithOptions(headers, runtime);
+        return this.listClueTagWithOptions(request, headers, runtime);
     }
 
     /**

@@ -8,6 +8,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
         this._endpointRule = "";
@@ -78,6 +79,68 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         AddRoleMemberHeaders headers = new AddRoleMemberHeaders();
         return this.addRoleMemberWithOptions(baseId, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>添加角色成员V2</p>
+     * 
+     * @param request AddRoleMemberVersionTwoRequest
+     * @param headers AddRoleMemberVersionTwoHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return AddRoleMemberVersionTwoResponse
+     */
+    public AddRoleMemberVersionTwoResponse addRoleMemberVersionTwoWithOptions(String baseId, AddRoleMemberVersionTwoRequest request, AddRoleMemberVersionTwoHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.operatorId)) {
+            query.put("operatorId", request.operatorId);
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.roleMemberList)) {
+            body.put("roleMemberList", request.roleMemberList);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xAcsDingtalkAccessToken)) {
+            realHeaders.put("x-acs-dingtalk-access-token", com.aliyun.teautil.Common.toJSONString(headers.xAcsDingtalkAccessToken));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "AddRoleMemberVersionTwo"),
+            new TeaPair("version", "notable_1.0"),
+            new TeaPair("protocol", "HTTP"),
+            new TeaPair("pathname", "/v1.0/notable/auth/role/member/v2/" + baseId + ""),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "none"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new AddRoleMemberVersionTwoResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>添加角色成员V2</p>
+     * 
+     * @param request AddRoleMemberVersionTwoRequest
+     * @return AddRoleMemberVersionTwoResponse
+     */
+    public AddRoleMemberVersionTwoResponse addRoleMemberVersionTwo(String baseId, AddRoleMemberVersionTwoRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        AddRoleMemberVersionTwoHeaders headers = new AddRoleMemberVersionTwoHeaders();
+        return this.addRoleMemberVersionTwoWithOptions(baseId, request, headers, runtime);
     }
 
     /**
@@ -214,6 +277,80 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         CopyWorkflowHeaders headers = new CopyWorkflowHeaders();
         return this.copyWorkflowWithOptions(baseId, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>创建导出任务</p>
+     * 
+     * @param request CreateExportTaskRequest
+     * @param headers CreateExportTaskHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateExportTaskResponse
+     */
+    public CreateExportTaskResponse createExportTaskWithOptions(String baseId, CreateExportTaskRequest request, CreateExportTaskHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.operatorId)) {
+            query.put("operatorId", request.operatorId);
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.format)) {
+            body.put("format", request.format);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.scope)) {
+            body.put("scope", request.scope);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tableId)) {
+            body.put("tableId", request.tableId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.viewId)) {
+            body.put("viewId", request.viewId);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xAcsDingtalkAccessToken)) {
+            realHeaders.put("x-acs-dingtalk-access-token", com.aliyun.teautil.Common.toJSONString(headers.xAcsDingtalkAccessToken));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateExportTask"),
+            new TeaPair("version", "notable_1.0"),
+            new TeaPair("protocol", "HTTP"),
+            new TeaPair("pathname", "/v1.0/notable/bases/" + baseId + "/export/tasks"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "none"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new CreateExportTaskResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>创建导出任务</p>
+     * 
+     * @param request CreateExportTaskRequest
+     * @return CreateExportTaskResponse
+     */
+    public CreateExportTaskResponse createExportTask(String baseId, CreateExportTaskRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        CreateExportTaskHeaders headers = new CreateExportTaskHeaders();
+        return this.createExportTaskWithOptions(baseId, request, headers, runtime);
     }
 
     /**
@@ -1599,6 +1736,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         }
 
         java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.dataLevel)) {
+            body.put("dataLevel", request.dataLevel);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.externalAuthType)) {
             body.put("externalAuthType", request.externalAuthType);
         }
@@ -1646,6 +1787,66 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         MarkExternalAuthControlledSheetHeaders headers = new MarkExternalAuthControlledSheetHeaders();
         return this.markExternalAuthControlledSheetWithOptions(baseId, sheetIdOrName, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>查询导出任务</p>
+     * 
+     * @param request NotableQueryExportTaskRequest
+     * @param headers NotableQueryExportTaskHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return NotableQueryExportTaskResponse
+     */
+    public NotableQueryExportTaskResponse notableQueryExportTaskWithOptions(String baseId, NotableQueryExportTaskRequest request, NotableQueryExportTaskHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.operatorId)) {
+            query.put("operatorId", request.operatorId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.taskId)) {
+            query.put("taskId", request.taskId);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xAcsDingtalkAccessToken)) {
+            realHeaders.put("x-acs-dingtalk-access-token", com.aliyun.teautil.Common.toJSONString(headers.xAcsDingtalkAccessToken));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "NotableQueryExportTask"),
+            new TeaPair("version", "notable_1.0"),
+            new TeaPair("protocol", "HTTP"),
+            new TeaPair("pathname", "/v1.0/notable/bases/" + baseId + "/export/task"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "none"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new NotableQueryExportTaskResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>查询导出任务</p>
+     * 
+     * @param request NotableQueryExportTaskRequest
+     * @return NotableQueryExportTaskResponse
+     */
+    public NotableQueryExportTaskResponse notableQueryExportTask(String baseId, NotableQueryExportTaskRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        NotableQueryExportTaskHeaders headers = new NotableQueryExportTaskHeaders();
+        return this.notableQueryExportTaskWithOptions(baseId, request, headers, runtime);
     }
 
     /**
@@ -1900,6 +2101,66 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         QueryDocAllRolesHeaders headers = new QueryDocAllRolesHeaders();
         return this.queryDocAllRolesWithOptions(baseId, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>查询导出任务</p>
+     * 
+     * @param request QueryExportTaskRequest
+     * @param headers QueryExportTaskHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return QueryExportTaskResponse
+     */
+    public QueryExportTaskResponse queryExportTaskWithOptions(String baseId, QueryExportTaskRequest request, QueryExportTaskHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.operatorId)) {
+            query.put("operatorId", request.operatorId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.taskId)) {
+            query.put("taskId", request.taskId);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xAcsDingtalkAccessToken)) {
+            realHeaders.put("x-acs-dingtalk-access-token", com.aliyun.teautil.Common.toJSONString(headers.xAcsDingtalkAccessToken));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "QueryExportTask"),
+            new TeaPair("version", "notable_1.0"),
+            new TeaPair("protocol", "HTTP"),
+            new TeaPair("pathname", "/v1.0/notable/bases/" + baseId + "/export/tasks"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "none"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new QueryExportTaskResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>查询导出任务</p>
+     * 
+     * @param request QueryExportTaskRequest
+     * @return QueryExportTaskResponse
+     */
+    public QueryExportTaskResponse queryExportTask(String baseId, QueryExportTaskRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        QueryExportTaskHeaders headers = new QueryExportTaskHeaders();
+        return this.queryExportTaskWithOptions(baseId, request, headers, runtime);
     }
 
     /**

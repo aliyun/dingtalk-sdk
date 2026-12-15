@@ -66,6 +66,9 @@ public class QueryOrgCorrectTaskDetailResponseBody extends TeaModel {
         @NameInMap("className")
         public String className;
 
+        @NameInMap("extraFields")
+        public java.util.Map<String, String> extraFields;
+
         @NameInMap("gradeLevel")
         public Long gradeLevel;
 
@@ -137,6 +140,14 @@ public class QueryOrgCorrectTaskDetailResponseBody extends TeaModel {
         }
         public String getClassName() {
             return this.className;
+        }
+
+        public QueryOrgCorrectTaskDetailResponseBodyResult setExtraFields(java.util.Map<String, String> extraFields) {
+            this.extraFields = extraFields;
+            return this;
+        }
+        public java.util.Map<String, String> getExtraFields() {
+            return this.extraFields;
         }
 
         public QueryOrgCorrectTaskDetailResponseBodyResult setGradeLevel(Long gradeLevel) {

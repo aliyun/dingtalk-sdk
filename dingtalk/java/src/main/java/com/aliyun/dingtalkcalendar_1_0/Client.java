@@ -8,6 +8,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
         this._endpointRule = "";
@@ -210,11 +211,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>签到</p>
      * 
+     * @param request CheckInRequest
      * @param headers CheckInHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return CheckInResponse
      */
-    public CheckInResponse checkInWithOptions(String userId, String calendarId, String eventId, CheckInHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public CheckInResponse checkInWithOptions(String userId, String calendarId, String eventId, CheckInRequest request, CheckInHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -244,12 +247,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>签到</p>
+     * 
+     * @param request CheckInRequest
      * @return CheckInResponse
      */
-    public CheckInResponse checkIn(String userId, String calendarId, String eventId) throws Exception {
+    public CheckInResponse checkIn(String userId, String calendarId, String eventId, CheckInRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         CheckInHeaders headers = new CheckInHeaders();
-        return this.checkInWithOptions(userId, calendarId, eventId, headers, runtime);
+        return this.checkInWithOptions(userId, calendarId, eventId, request, headers, runtime);
     }
 
     /**
@@ -676,11 +681,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>删除访问控制</p>
      * 
+     * @param request DeleteAclRequest
      * @param headers DeleteAclHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return DeleteAclResponse
      */
-    public DeleteAclResponse deleteAclWithOptions(String userId, String calendarId, String aclId, DeleteAclHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public DeleteAclResponse deleteAclWithOptions(String userId, String calendarId, String aclId, DeleteAclRequest request, DeleteAclHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -710,12 +717,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>删除访问控制</p>
+     * 
+     * @param request DeleteAclRequest
      * @return DeleteAclResponse
      */
-    public DeleteAclResponse deleteAcl(String userId, String calendarId, String aclId) throws Exception {
+    public DeleteAclResponse deleteAcl(String userId, String calendarId, String aclId, DeleteAclRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         DeleteAclHeaders headers = new DeleteAclHeaders();
-        return this.deleteAclWithOptions(userId, calendarId, aclId, headers, runtime);
+        return this.deleteAclWithOptions(userId, calendarId, aclId, request, headers, runtime);
     }
 
     /**
@@ -782,11 +791,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>删除指定订阅日历</p>
      * 
+     * @param request DeleteSubscribedCalendarRequest
      * @param headers DeleteSubscribedCalendarHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return DeleteSubscribedCalendarResponse
      */
-    public DeleteSubscribedCalendarResponse deleteSubscribedCalendarWithOptions(String userId, String calendarId, DeleteSubscribedCalendarHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public DeleteSubscribedCalendarResponse deleteSubscribedCalendarWithOptions(String userId, String calendarId, DeleteSubscribedCalendarRequest request, DeleteSubscribedCalendarHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -816,12 +827,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>删除指定订阅日历</p>
+     * 
+     * @param request DeleteSubscribedCalendarRequest
      * @return DeleteSubscribedCalendarResponse
      */
-    public DeleteSubscribedCalendarResponse deleteSubscribedCalendar(String userId, String calendarId) throws Exception {
+    public DeleteSubscribedCalendarResponse deleteSubscribedCalendar(String userId, String calendarId, DeleteSubscribedCalendarRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         DeleteSubscribedCalendarHeaders headers = new DeleteSubscribedCalendarHeaders();
-        return this.deleteSubscribedCalendarWithOptions(userId, calendarId, headers, runtime);
+        return this.deleteSubscribedCalendarWithOptions(userId, calendarId, request, headers, runtime);
     }
 
     /**
@@ -1140,11 +1153,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>获取签到链接</p>
      * 
+     * @param request GetSignInLinkRequest
      * @param headers GetSignInLinkHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetSignInLinkResponse
      */
-    public GetSignInLinkResponse getSignInLinkWithOptions(String calendarId, String userId, String eventId, GetSignInLinkHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetSignInLinkResponse getSignInLinkWithOptions(String calendarId, String userId, String eventId, GetSignInLinkRequest request, GetSignInLinkHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -1174,12 +1189,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>获取签到链接</p>
+     * 
+     * @param request GetSignInLinkRequest
      * @return GetSignInLinkResponse
      */
-    public GetSignInLinkResponse getSignInLink(String calendarId, String userId, String eventId) throws Exception {
+    public GetSignInLinkResponse getSignInLink(String calendarId, String userId, String eventId, GetSignInLinkRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetSignInLinkHeaders headers = new GetSignInLinkHeaders();
-        return this.getSignInLinkWithOptions(calendarId, userId, eventId, headers, runtime);
+        return this.getSignInLinkWithOptions(calendarId, userId, eventId, request, headers, runtime);
     }
 
     /**
@@ -1250,11 +1267,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>获取签退链接</p>
      * 
+     * @param request GetSignOutLinkRequest
      * @param headers GetSignOutLinkHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetSignOutLinkResponse
      */
-    public GetSignOutLinkResponse getSignOutLinkWithOptions(String calendarId, String userId, String eventId, GetSignOutLinkHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetSignOutLinkResponse getSignOutLinkWithOptions(String calendarId, String userId, String eventId, GetSignOutLinkRequest request, GetSignOutLinkHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -1284,12 +1303,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>获取签退链接</p>
+     * 
+     * @param request GetSignOutLinkRequest
      * @return GetSignOutLinkResponse
      */
-    public GetSignOutLinkResponse getSignOutLink(String calendarId, String userId, String eventId) throws Exception {
+    public GetSignOutLinkResponse getSignOutLink(String calendarId, String userId, String eventId, GetSignOutLinkRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetSignOutLinkHeaders headers = new GetSignOutLinkHeaders();
-        return this.getSignOutLinkWithOptions(calendarId, userId, eventId, headers, runtime);
+        return this.getSignOutLinkWithOptions(calendarId, userId, eventId, request, headers, runtime);
     }
 
     /**
@@ -1360,11 +1381,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>获取指定订阅日历详情</p>
      * 
+     * @param request GetSubscribedCalendarRequest
      * @param headers GetSubscribedCalendarHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetSubscribedCalendarResponse
      */
-    public GetSubscribedCalendarResponse getSubscribedCalendarWithOptions(String userId, String calendarId, GetSubscribedCalendarHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetSubscribedCalendarResponse getSubscribedCalendarWithOptions(String userId, String calendarId, GetSubscribedCalendarRequest request, GetSubscribedCalendarHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -1394,23 +1417,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>获取指定订阅日历详情</p>
+     * 
+     * @param request GetSubscribedCalendarRequest
      * @return GetSubscribedCalendarResponse
      */
-    public GetSubscribedCalendarResponse getSubscribedCalendar(String userId, String calendarId) throws Exception {
+    public GetSubscribedCalendarResponse getSubscribedCalendar(String userId, String calendarId, GetSubscribedCalendarRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetSubscribedCalendarHeaders headers = new GetSubscribedCalendarHeaders();
-        return this.getSubscribedCalendarWithOptions(userId, calendarId, headers, runtime);
+        return this.getSubscribedCalendarWithOptions(userId, calendarId, request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>获取访问控制列表</p>
      * 
+     * @param request ListAclsRequest
      * @param headers ListAclsHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return ListAclsResponse
      */
-    public ListAclsResponse listAclsWithOptions(String userId, String calendarId, ListAclsHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public ListAclsResponse listAclsWithOptions(String userId, String calendarId, ListAclsRequest request, ListAclsHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -1440,12 +1467,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>获取访问控制列表</p>
+     * 
+     * @param request ListAclsRequest
      * @return ListAclsResponse
      */
-    public ListAclsResponse listAcls(String userId, String calendarId) throws Exception {
+    public ListAclsResponse listAcls(String userId, String calendarId, ListAclsRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         ListAclsHeaders headers = new ListAclsHeaders();
-        return this.listAclsWithOptions(userId, calendarId, headers, runtime);
+        return this.listAclsWithOptions(userId, calendarId, request, headers, runtime);
     }
 
     /**
@@ -1588,11 +1617,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>日历本查询</p>
      * 
+     * @param request ListCalendarsRequest
      * @param headers ListCalendarsHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return ListCalendarsResponse
      */
-    public ListCalendarsResponse listCalendarsWithOptions(String userId, ListCalendarsHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public ListCalendarsResponse listCalendarsWithOptions(String userId, ListCalendarsRequest request, ListCalendarsHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -1622,23 +1653,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>日历本查询</p>
+     * 
+     * @param request ListCalendarsRequest
      * @return ListCalendarsResponse
      */
-    public ListCalendarsResponse listCalendars(String userId) throws Exception {
+    public ListCalendarsResponse listCalendars(String userId, ListCalendarsRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         ListCalendarsHeaders headers = new ListCalendarsHeaders();
-        return this.listCalendarsWithOptions(userId, headers, runtime);
+        return this.listCalendarsWithOptions(userId, request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>获取会议类型列表</p>
      * 
+     * @param request ListCategoriesRequest
      * @param headers ListCategoriesHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return ListCategoriesResponse
      */
-    public ListCategoriesResponse listCategoriesWithOptions(String userId, ListCategoriesHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public ListCategoriesResponse listCategoriesWithOptions(String userId, ListCategoriesRequest request, ListCategoriesHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -1672,12 +1707,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>获取会议类型列表</p>
+     * 
+     * @param request ListCategoriesRequest
      * @return ListCategoriesResponse
      */
-    public ListCategoriesResponse listCategories(String userId) throws Exception {
+    public ListCategoriesResponse listCategories(String userId, ListCategoriesRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         ListCategoriesHeaders headers = new ListCategoriesHeaders();
-        return this.listCategoriesWithOptions(userId, headers, runtime);
+        return this.listCategoriesWithOptions(userId, request, headers, runtime);
     }
 
     /**
@@ -2056,11 +2093,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>拉取企业内插件列表</p>
      * 
+     * @param request ListOrgPluginsRequest
      * @param headers ListOrgPluginsHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return ListOrgPluginsResponse
      */
-    public ListOrgPluginsResponse listOrgPluginsWithOptions(ListOrgPluginsHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public ListOrgPluginsResponse listOrgPluginsWithOptions(ListOrgPluginsRequest request, ListOrgPluginsHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -2114,12 +2153,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>拉取企业内插件列表</p>
+     * 
+     * @param request ListOrgPluginsRequest
      * @return ListOrgPluginsResponse
      */
-    public ListOrgPluginsResponse listOrgPlugins() throws Exception {
+    public ListOrgPluginsResponse listOrgPlugins(ListOrgPluginsRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         ListOrgPluginsHeaders headers = new ListOrgPluginsHeaders();
-        return this.listOrgPluginsWithOptions(headers, runtime);
+        return this.listOrgPluginsWithOptions(request, headers, runtime);
     }
 
     /**
@@ -2200,14 +2241,6 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> body = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.attendees)) {
             body.put("attendees", request.attendees);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.cardInstances)) {
-            body.put("cardInstances", request.cardInstances);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.categories)) {
-            body.put("categories", request.categories);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.description)) {
@@ -2494,11 +2527,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>签到</p>
      * 
+     * @param request SignInRequest
      * @param headers SignInHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return SignInResponse
      */
-    public SignInResponse signInWithOptions(String userId, String calendarId, String eventId, SignInHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public SignInResponse signInWithOptions(String userId, String calendarId, String eventId, SignInRequest request, SignInHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -2528,23 +2563,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>签到</p>
+     * 
+     * @param request SignInRequest
      * @return SignInResponse
      */
-    public SignInResponse signIn(String userId, String calendarId, String eventId) throws Exception {
+    public SignInResponse signIn(String userId, String calendarId, String eventId, SignInRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         SignInHeaders headers = new SignInHeaders();
-        return this.signInWithOptions(userId, calendarId, eventId, headers, runtime);
+        return this.signInWithOptions(userId, calendarId, eventId, request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>签退</p>
      * 
+     * @param request SignOutRequest
      * @param headers SignOutHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return SignOutResponse
      */
-    public SignOutResponse signOutWithOptions(String userId, String calendarId, String eventId, SignOutHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public SignOutResponse signOutWithOptions(String userId, String calendarId, String eventId, SignOutRequest request, SignOutHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -2574,23 +2613,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>签退</p>
+     * 
+     * @param request SignOutRequest
      * @return SignOutResponse
      */
-    public SignOutResponse signOut(String userId, String calendarId, String eventId) throws Exception {
+    public SignOutResponse signOut(String userId, String calendarId, String eventId, SignOutRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         SignOutHeaders headers = new SignOutHeaders();
-        return this.signOutWithOptions(userId, calendarId, eventId, headers, runtime);
+        return this.signOutWithOptions(userId, calendarId, eventId, request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>订阅公共日历</p>
      * 
+     * @param request SubscribeCalendarRequest
      * @param headers SubscribeCalendarHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return SubscribeCalendarResponse
      */
-    public SubscribeCalendarResponse subscribeCalendarWithOptions(String userId, String calendarId, SubscribeCalendarHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public SubscribeCalendarResponse subscribeCalendarWithOptions(String userId, String calendarId, SubscribeCalendarRequest request, SubscribeCalendarHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -2620,12 +2663,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>订阅公共日历</p>
+     * 
+     * @param request SubscribeCalendarRequest
      * @return SubscribeCalendarResponse
      */
-    public SubscribeCalendarResponse subscribeCalendar(String userId, String calendarId) throws Exception {
+    public SubscribeCalendarResponse subscribeCalendar(String userId, String calendarId, SubscribeCalendarRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         SubscribeCalendarHeaders headers = new SubscribeCalendarHeaders();
-        return this.subscribeCalendarWithOptions(userId, calendarId, headers, runtime);
+        return this.subscribeCalendarWithOptions(userId, calendarId, request, headers, runtime);
     }
 
     /**
@@ -2700,11 +2745,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>取消订阅公共日历</p>
      * 
+     * @param request UnsubscribeCalendarRequest
      * @param headers UnsubscribeCalendarHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return UnsubscribeCalendarResponse
      */
-    public UnsubscribeCalendarResponse unsubscribeCalendarWithOptions(String userId, String calendarId, UnsubscribeCalendarHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public UnsubscribeCalendarResponse unsubscribeCalendarWithOptions(String userId, String calendarId, UnsubscribeCalendarRequest request, UnsubscribeCalendarHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -2734,12 +2781,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>取消订阅公共日历</p>
+     * 
+     * @param request UnsubscribeCalendarRequest
      * @return UnsubscribeCalendarResponse
      */
-    public UnsubscribeCalendarResponse unsubscribeCalendar(String userId, String calendarId) throws Exception {
+    public UnsubscribeCalendarResponse unsubscribeCalendar(String userId, String calendarId, UnsubscribeCalendarRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         UnsubscribeCalendarHeaders headers = new UnsubscribeCalendarHeaders();
-        return this.unsubscribeCalendarWithOptions(userId, calendarId, headers, runtime);
+        return this.unsubscribeCalendarWithOptions(userId, calendarId, request, headers, runtime);
     }
 
     /**

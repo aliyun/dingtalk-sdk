@@ -8,6 +8,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
         this._endpointRule = "";
@@ -2329,11 +2330,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>标签分类树查询</p>
      * 
+     * @param request HrbrainLabelCategoryTreeRequest
      * @param headers HrbrainLabelCategoryTreeHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return HrbrainLabelCategoryTreeResponse
      */
-    public HrbrainLabelCategoryTreeResponse hrbrainLabelCategoryTreeWithOptions(HrbrainLabelCategoryTreeHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public HrbrainLabelCategoryTreeResponse hrbrainLabelCategoryTreeWithOptions(HrbrainLabelCategoryTreeRequest request, HrbrainLabelCategoryTreeHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -2363,12 +2366,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>标签分类树查询</p>
+     * 
+     * @param request HrbrainLabelCategoryTreeRequest
      * @return HrbrainLabelCategoryTreeResponse
      */
-    public HrbrainLabelCategoryTreeResponse hrbrainLabelCategoryTree() throws Exception {
+    public HrbrainLabelCategoryTreeResponse hrbrainLabelCategoryTree(HrbrainLabelCategoryTreeRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         HrbrainLabelCategoryTreeHeaders headers = new HrbrainLabelCategoryTreeHeaders();
-        return this.hrbrainLabelCategoryTreeWithOptions(headers, runtime);
+        return this.hrbrainLabelCategoryTreeWithOptions(request, headers, runtime);
     }
 
     /**

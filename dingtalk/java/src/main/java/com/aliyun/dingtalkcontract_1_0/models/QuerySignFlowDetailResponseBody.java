@@ -31,6 +31,232 @@ public class QuerySignFlowDetailResponseBody extends TeaModel {
         return this.success;
     }
 
+    public static class QuerySignFlowDetailResponseBodyResultDataFillTasksFillerInfo extends TeaModel {
+        /**
+         * <p>脱敏手机号，可为空。</p>
+         */
+        @NameInMap("psnMobile")
+        public String psnMobile;
+
+        /**
+         * <p>填写人姓名，可为空。</p>
+         */
+        @NameInMap("psnName")
+        public String psnName;
+
+        /**
+         * <p>OA 员工 userId，可为空。</p>
+         */
+        @NameInMap("userId")
+        public String userId;
+
+        public static QuerySignFlowDetailResponseBodyResultDataFillTasksFillerInfo build(java.util.Map<String, ?> map) throws Exception {
+            QuerySignFlowDetailResponseBodyResultDataFillTasksFillerInfo self = new QuerySignFlowDetailResponseBodyResultDataFillTasksFillerInfo();
+            return TeaModel.build(map, self);
+        }
+
+        public QuerySignFlowDetailResponseBodyResultDataFillTasksFillerInfo setPsnMobile(String psnMobile) {
+            this.psnMobile = psnMobile;
+            return this;
+        }
+        public String getPsnMobile() {
+            return this.psnMobile;
+        }
+
+        public QuerySignFlowDetailResponseBodyResultDataFillTasksFillerInfo setPsnName(String psnName) {
+            this.psnName = psnName;
+            return this;
+        }
+        public String getPsnName() {
+            return this.psnName;
+        }
+
+        public QuerySignFlowDetailResponseBodyResultDataFillTasksFillerInfo setUserId(String userId) {
+            this.userId = userId;
+            return this;
+        }
+        public String getUserId() {
+            return this.userId;
+        }
+
+    }
+
+    public static class QuerySignFlowDetailResponseBodyResultDataFillTasks extends TeaModel {
+        /**
+         * <p>激活时间，毫秒；跳过或未激活时为空。</p>
+         */
+        @NameInMap("activateTime")
+        public Long activateTime;
+
+        /**
+         * <p>调用方填写任务业务 ID。</p>
+         */
+        @NameInMap("bizFillTaskId")
+        public String bizFillTaskId;
+
+        /**
+         * <p>创建时间，毫秒。</p>
+         */
+        @NameInMap("createTime")
+        public Long createTime;
+
+        /**
+         * <p>填写顺序。</p>
+         */
+        @NameInMap("fillOrder")
+        public Integer fillOrder;
+
+        /**
+         * <p>填写任务 ID。</p>
+         */
+        @NameInMap("fillTaskId")
+        public String fillTaskId;
+
+        /**
+         * <p>模板填写方 ID。</p>
+         */
+        @NameInMap("fillerId")
+        public String fillerId;
+
+        /**
+         * <p>填写人信息，手机号脱敏。</p>
+         */
+        @NameInMap("fillerInfo")
+        public QuerySignFlowDetailResponseBodyResultDataFillTasksFillerInfo fillerInfo;
+
+        /**
+         * <p>填写方名称快照。</p>
+         */
+        @NameInMap("fillerName")
+        public String fillerName;
+
+        /**
+         * <p>完成或跳过时间，毫秒。</p>
+         */
+        @NameInMap("finishTime")
+        public Long finishTime;
+
+        /**
+         * <p>发起时预填控件数。</p>
+         */
+        @NameInMap("prefilledComponentCount")
+        public Integer prefilledComponentCount;
+
+        /**
+         * <p>WAITING / RUNNING / FINISHED / SKIPPED / CANCELED。</p>
+         */
+        @NameInMap("taskStatus")
+        public String taskStatus;
+
+        /**
+         * <p>负责控件总数。</p>
+         */
+        @NameInMap("totalComponentCount")
+        public Integer totalComponentCount;
+
+        public static QuerySignFlowDetailResponseBodyResultDataFillTasks build(java.util.Map<String, ?> map) throws Exception {
+            QuerySignFlowDetailResponseBodyResultDataFillTasks self = new QuerySignFlowDetailResponseBodyResultDataFillTasks();
+            return TeaModel.build(map, self);
+        }
+
+        public QuerySignFlowDetailResponseBodyResultDataFillTasks setActivateTime(Long activateTime) {
+            this.activateTime = activateTime;
+            return this;
+        }
+        public Long getActivateTime() {
+            return this.activateTime;
+        }
+
+        public QuerySignFlowDetailResponseBodyResultDataFillTasks setBizFillTaskId(String bizFillTaskId) {
+            this.bizFillTaskId = bizFillTaskId;
+            return this;
+        }
+        public String getBizFillTaskId() {
+            return this.bizFillTaskId;
+        }
+
+        public QuerySignFlowDetailResponseBodyResultDataFillTasks setCreateTime(Long createTime) {
+            this.createTime = createTime;
+            return this;
+        }
+        public Long getCreateTime() {
+            return this.createTime;
+        }
+
+        public QuerySignFlowDetailResponseBodyResultDataFillTasks setFillOrder(Integer fillOrder) {
+            this.fillOrder = fillOrder;
+            return this;
+        }
+        public Integer getFillOrder() {
+            return this.fillOrder;
+        }
+
+        public QuerySignFlowDetailResponseBodyResultDataFillTasks setFillTaskId(String fillTaskId) {
+            this.fillTaskId = fillTaskId;
+            return this;
+        }
+        public String getFillTaskId() {
+            return this.fillTaskId;
+        }
+
+        public QuerySignFlowDetailResponseBodyResultDataFillTasks setFillerId(String fillerId) {
+            this.fillerId = fillerId;
+            return this;
+        }
+        public String getFillerId() {
+            return this.fillerId;
+        }
+
+        public QuerySignFlowDetailResponseBodyResultDataFillTasks setFillerInfo(QuerySignFlowDetailResponseBodyResultDataFillTasksFillerInfo fillerInfo) {
+            this.fillerInfo = fillerInfo;
+            return this;
+        }
+        public QuerySignFlowDetailResponseBodyResultDataFillTasksFillerInfo getFillerInfo() {
+            return this.fillerInfo;
+        }
+
+        public QuerySignFlowDetailResponseBodyResultDataFillTasks setFillerName(String fillerName) {
+            this.fillerName = fillerName;
+            return this;
+        }
+        public String getFillerName() {
+            return this.fillerName;
+        }
+
+        public QuerySignFlowDetailResponseBodyResultDataFillTasks setFinishTime(Long finishTime) {
+            this.finishTime = finishTime;
+            return this;
+        }
+        public Long getFinishTime() {
+            return this.finishTime;
+        }
+
+        public QuerySignFlowDetailResponseBodyResultDataFillTasks setPrefilledComponentCount(Integer prefilledComponentCount) {
+            this.prefilledComponentCount = prefilledComponentCount;
+            return this;
+        }
+        public Integer getPrefilledComponentCount() {
+            return this.prefilledComponentCount;
+        }
+
+        public QuerySignFlowDetailResponseBodyResultDataFillTasks setTaskStatus(String taskStatus) {
+            this.taskStatus = taskStatus;
+            return this;
+        }
+        public String getTaskStatus() {
+            return this.taskStatus;
+        }
+
+        public QuerySignFlowDetailResponseBodyResultDataFillTasks setTotalComponentCount(Integer totalComponentCount) {
+            this.totalComponentCount = totalComponentCount;
+            return this;
+        }
+        public Integer getTotalComponentCount() {
+            return this.totalComponentCount;
+        }
+
+    }
+
     public static class QuerySignFlowDetailResponseBodyResultDataSignDocs extends TeaModel {
         @NameInMap("fileId")
         public String fileId;
@@ -726,6 +952,84 @@ public class QuerySignFlowDetailResponseBody extends TeaModel {
 
     }
 
+    public static class QuerySignFlowDetailResponseBodyResultDataTemplateInfo extends TeaModel {
+        /**
+         * <p>模板所属主体 ID。</p>
+         */
+        @NameInMap("companyId")
+        public String companyId;
+
+        /**
+         * <p>发起时主体名称快照。</p>
+         */
+        @NameInMap("companyName")
+        public String companyName;
+
+        /**
+         * <p>模板 ID。</p>
+         */
+        @NameInMap("templateId")
+        public String templateId;
+
+        /**
+         * <p>发起时模板名称快照。</p>
+         */
+        @NameInMap("templateName")
+        public String templateName;
+
+        /**
+         * <p>本次锁定版本 ID。</p>
+         */
+        @NameInMap("versionId")
+        public String versionId;
+
+        public static QuerySignFlowDetailResponseBodyResultDataTemplateInfo build(java.util.Map<String, ?> map) throws Exception {
+            QuerySignFlowDetailResponseBodyResultDataTemplateInfo self = new QuerySignFlowDetailResponseBodyResultDataTemplateInfo();
+            return TeaModel.build(map, self);
+        }
+
+        public QuerySignFlowDetailResponseBodyResultDataTemplateInfo setCompanyId(String companyId) {
+            this.companyId = companyId;
+            return this;
+        }
+        public String getCompanyId() {
+            return this.companyId;
+        }
+
+        public QuerySignFlowDetailResponseBodyResultDataTemplateInfo setCompanyName(String companyName) {
+            this.companyName = companyName;
+            return this;
+        }
+        public String getCompanyName() {
+            return this.companyName;
+        }
+
+        public QuerySignFlowDetailResponseBodyResultDataTemplateInfo setTemplateId(String templateId) {
+            this.templateId = templateId;
+            return this;
+        }
+        public String getTemplateId() {
+            return this.templateId;
+        }
+
+        public QuerySignFlowDetailResponseBodyResultDataTemplateInfo setTemplateName(String templateName) {
+            this.templateName = templateName;
+            return this;
+        }
+        public String getTemplateName() {
+            return this.templateName;
+        }
+
+        public QuerySignFlowDetailResponseBodyResultDataTemplateInfo setVersionId(String versionId) {
+            this.versionId = versionId;
+            return this;
+        }
+        public String getVersionId() {
+            return this.versionId;
+        }
+
+    }
+
     public static class QuerySignFlowDetailResponseBodyResultData extends TeaModel {
         @NameInMap("bizFlowId")
         public String bizFlowId;
@@ -733,8 +1037,17 @@ public class QuerySignFlowDetailResponseBody extends TeaModel {
         @NameInMap("createTime")
         public Long createTime;
 
+        @NameInMap("fillTasks")
+        public java.util.List<QuerySignFlowDetailResponseBodyResultDataFillTasks> fillTasks;
+
         @NameInMap("finishTime")
         public Long finishTime;
+
+        /**
+         * <p>流程类型：TEMPLATE / NORMAL。</p>
+         */
+        @NameInMap("flowType")
+        public String flowType;
 
         @NameInMap("initiateUrl")
         public String initiateUrl;
@@ -763,6 +1076,9 @@ public class QuerySignFlowDetailResponseBody extends TeaModel {
         @NameInMap("startTime")
         public Long startTime;
 
+        @NameInMap("templateInfo")
+        public QuerySignFlowDetailResponseBodyResultDataTemplateInfo templateInfo;
+
         public static QuerySignFlowDetailResponseBodyResultData build(java.util.Map<String, ?> map) throws Exception {
             QuerySignFlowDetailResponseBodyResultData self = new QuerySignFlowDetailResponseBodyResultData();
             return TeaModel.build(map, self);
@@ -784,12 +1100,28 @@ public class QuerySignFlowDetailResponseBody extends TeaModel {
             return this.createTime;
         }
 
+        public QuerySignFlowDetailResponseBodyResultData setFillTasks(java.util.List<QuerySignFlowDetailResponseBodyResultDataFillTasks> fillTasks) {
+            this.fillTasks = fillTasks;
+            return this;
+        }
+        public java.util.List<QuerySignFlowDetailResponseBodyResultDataFillTasks> getFillTasks() {
+            return this.fillTasks;
+        }
+
         public QuerySignFlowDetailResponseBodyResultData setFinishTime(Long finishTime) {
             this.finishTime = finishTime;
             return this;
         }
         public Long getFinishTime() {
             return this.finishTime;
+        }
+
+        public QuerySignFlowDetailResponseBodyResultData setFlowType(String flowType) {
+            this.flowType = flowType;
+            return this;
+        }
+        public String getFlowType() {
+            return this.flowType;
         }
 
         public QuerySignFlowDetailResponseBodyResultData setInitiateUrl(String initiateUrl) {
@@ -862,6 +1194,14 @@ public class QuerySignFlowDetailResponseBody extends TeaModel {
         }
         public Long getStartTime() {
             return this.startTime;
+        }
+
+        public QuerySignFlowDetailResponseBodyResultData setTemplateInfo(QuerySignFlowDetailResponseBodyResultDataTemplateInfo templateInfo) {
+            this.templateInfo = templateInfo;
+            return this;
+        }
+        public QuerySignFlowDetailResponseBodyResultDataTemplateInfo getTemplateInfo() {
+            return this.templateInfo;
         }
 
     }

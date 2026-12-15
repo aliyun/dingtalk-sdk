@@ -93,6 +93,9 @@ public class QueryOrgCorrectTaskWithWrongQuestionResponseBody extends TeaModel {
         @NameInMap("studentName")
         public String studentName;
 
+        @NameInMap("studentNoOcr")
+        public String studentNoOcr;
+
         @NameInMap("wrongQuestionRecords")
         public java.util.List<QueryOrgCorrectTaskWithWrongQuestionResponseBodyResultStudentWrongQuestionsWrongQuestionRecords> wrongQuestionRecords;
 
@@ -123,6 +126,14 @@ public class QueryOrgCorrectTaskWithWrongQuestionResponseBody extends TeaModel {
         }
         public String getStudentName() {
             return this.studentName;
+        }
+
+        public QueryOrgCorrectTaskWithWrongQuestionResponseBodyResultStudentWrongQuestions setStudentNoOcr(String studentNoOcr) {
+            this.studentNoOcr = studentNoOcr;
+            return this;
+        }
+        public String getStudentNoOcr() {
+            return this.studentNoOcr;
         }
 
         public QueryOrgCorrectTaskWithWrongQuestionResponseBodyResultStudentWrongQuestions setWrongQuestionRecords(java.util.List<QueryOrgCorrectTaskWithWrongQuestionResponseBodyResultStudentWrongQuestionsWrongQuestionRecords> wrongQuestionRecords) {

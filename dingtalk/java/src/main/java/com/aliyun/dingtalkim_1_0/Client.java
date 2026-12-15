@@ -8,6 +8,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
         this._endpointRule = "";
@@ -386,11 +387,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>自动开通钉钉客联微应用</p>
      * 
+     * @param request AutoOpenDingTalkConnectRequest
      * @param headers AutoOpenDingTalkConnectHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return AutoOpenDingTalkConnectResponse
      */
-    public AutoOpenDingTalkConnectResponse autoOpenDingTalkConnectWithOptions(AutoOpenDingTalkConnectHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public AutoOpenDingTalkConnectResponse autoOpenDingTalkConnectWithOptions(AutoOpenDingTalkConnectRequest request, AutoOpenDingTalkConnectHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -420,12 +423,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>自动开通钉钉客联微应用</p>
+     * 
+     * @param request AutoOpenDingTalkConnectRequest
      * @return AutoOpenDingTalkConnectResponse
      */
-    public AutoOpenDingTalkConnectResponse autoOpenDingTalkConnect() throws Exception {
+    public AutoOpenDingTalkConnectResponse autoOpenDingTalkConnect(AutoOpenDingTalkConnectRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         AutoOpenDingTalkConnectHeaders headers = new AutoOpenDingTalkConnectHeaders();
-        return this.autoOpenDingTalkConnectWithOptions(headers, runtime);
+        return this.autoOpenDingTalkConnectWithOptions(request, headers, runtime);
     }
 
     /**
@@ -688,11 +693,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>会话开放的ChatId转OpenConversationId</p>
      * 
+     * @param request ChatIdToOpenConversationIdRequest
      * @param headers ChatIdToOpenConversationIdHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return ChatIdToOpenConversationIdResponse
      */
-    public ChatIdToOpenConversationIdResponse chatIdToOpenConversationIdWithOptions(String chatId, ChatIdToOpenConversationIdHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public ChatIdToOpenConversationIdResponse chatIdToOpenConversationIdWithOptions(String chatId, ChatIdToOpenConversationIdRequest request, ChatIdToOpenConversationIdHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -722,12 +729,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>会话开放的ChatId转OpenConversationId</p>
+     * 
+     * @param request ChatIdToOpenConversationIdRequest
      * @return ChatIdToOpenConversationIdResponse
      */
-    public ChatIdToOpenConversationIdResponse chatIdToOpenConversationId(String chatId) throws Exception {
+    public ChatIdToOpenConversationIdResponse chatIdToOpenConversationId(String chatId, ChatIdToOpenConversationIdRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         ChatIdToOpenConversationIdHeaders headers = new ChatIdToOpenConversationIdHeaders();
-        return this.chatIdToOpenConversationIdWithOptions(chatId, headers, runtime);
+        return this.chatIdToOpenConversationIdWithOptions(chatId, request, headers, runtime);
     }
 
     /**
@@ -978,11 +987,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>获取企业下消息开放场景群数量</p>
      * 
+     * @param request CountOrgMessageOpenSceneGroupsRequest
      * @param headers CountOrgMessageOpenSceneGroupsHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return CountOrgMessageOpenSceneGroupsResponse
      */
-    public CountOrgMessageOpenSceneGroupsResponse countOrgMessageOpenSceneGroupsWithOptions(CountOrgMessageOpenSceneGroupsHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public CountOrgMessageOpenSceneGroupsResponse countOrgMessageOpenSceneGroupsWithOptions(CountOrgMessageOpenSceneGroupsRequest request, CountOrgMessageOpenSceneGroupsHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -1012,23 +1023,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>获取企业下消息开放场景群数量</p>
+     * 
+     * @param request CountOrgMessageOpenSceneGroupsRequest
      * @return CountOrgMessageOpenSceneGroupsResponse
      */
-    public CountOrgMessageOpenSceneGroupsResponse countOrgMessageOpenSceneGroups() throws Exception {
+    public CountOrgMessageOpenSceneGroupsResponse countOrgMessageOpenSceneGroups(CountOrgMessageOpenSceneGroupsRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         CountOrgMessageOpenSceneGroupsHeaders headers = new CountOrgMessageOpenSceneGroupsHeaders();
-        return this.countOrgMessageOpenSceneGroupsWithOptions(headers, runtime);
+        return this.countOrgMessageOpenSceneGroupsWithOptions(request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>查询群模板关联的群数量</p>
      * 
+     * @param request CountSceneGroupsByTemplateIdRequest
      * @param headers CountSceneGroupsByTemplateIdHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return CountSceneGroupsByTemplateIdResponse
      */
-    public CountSceneGroupsByTemplateIdResponse countSceneGroupsByTemplateIdWithOptions(String templateId, CountSceneGroupsByTemplateIdHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public CountSceneGroupsByTemplateIdResponse countSceneGroupsByTemplateIdWithOptions(String templateId, CountSceneGroupsByTemplateIdRequest request, CountSceneGroupsByTemplateIdHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -1058,12 +1073,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>查询群模板关联的群数量</p>
+     * 
+     * @param request CountSceneGroupsByTemplateIdRequest
      * @return CountSceneGroupsByTemplateIdResponse
      */
-    public CountSceneGroupsByTemplateIdResponse countSceneGroupsByTemplateId(String templateId) throws Exception {
+    public CountSceneGroupsByTemplateIdResponse countSceneGroupsByTemplateId(String templateId, CountSceneGroupsByTemplateIdRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         CountSceneGroupsByTemplateIdHeaders headers = new CountSceneGroupsByTemplateIdHeaders();
-        return this.countSceneGroupsByTemplateIdWithOptions(templateId, headers, runtime);
+        return this.countSceneGroupsByTemplateIdWithOptions(templateId, request, headers, runtime);
     }
 
     /**
@@ -2866,11 +2883,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>查询场景群模板消息存档能力开启状态</p>
      * 
+     * @param request GetSceneGroupTemplateMessageOpenStatusRequest
      * @param headers GetSceneGroupTemplateMessageOpenStatusHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetSceneGroupTemplateMessageOpenStatusResponse
      */
-    public GetSceneGroupTemplateMessageOpenStatusResponse getSceneGroupTemplateMessageOpenStatusWithOptions(String templateId, GetSceneGroupTemplateMessageOpenStatusHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetSceneGroupTemplateMessageOpenStatusResponse getSceneGroupTemplateMessageOpenStatusWithOptions(String templateId, GetSceneGroupTemplateMessageOpenStatusRequest request, GetSceneGroupTemplateMessageOpenStatusHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -2900,12 +2919,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>查询场景群模板消息存档能力开启状态</p>
+     * 
+     * @param request GetSceneGroupTemplateMessageOpenStatusRequest
      * @return GetSceneGroupTemplateMessageOpenStatusResponse
      */
-    public GetSceneGroupTemplateMessageOpenStatusResponse getSceneGroupTemplateMessageOpenStatus(String templateId) throws Exception {
+    public GetSceneGroupTemplateMessageOpenStatusResponse getSceneGroupTemplateMessageOpenStatus(String templateId, GetSceneGroupTemplateMessageOpenStatusRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetSceneGroupTemplateMessageOpenStatusHeaders headers = new GetSceneGroupTemplateMessageOpenStatusHeaders();
-        return this.getSceneGroupTemplateMessageOpenStatusWithOptions(templateId, headers, runtime);
+        return this.getSceneGroupTemplateMessageOpenStatusWithOptions(templateId, request, headers, runtime);
     }
 
     /**
@@ -4032,11 +4053,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>拉取企业的所有文字表情，包含正常使用的、已经删除了的、安全审核不通过的文字表情</p>
      * 
+     * @param request ListOrgTextEmotionRequest
      * @param headers ListOrgTextEmotionHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return ListOrgTextEmotionResponse
      */
-    public ListOrgTextEmotionResponse listOrgTextEmotionWithOptions(ListOrgTextEmotionHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public ListOrgTextEmotionResponse listOrgTextEmotionWithOptions(ListOrgTextEmotionRequest request, ListOrgTextEmotionHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -4066,12 +4089,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>拉取企业的所有文字表情，包含正常使用的、已经删除了的、安全审核不通过的文字表情</p>
+     * 
+     * @param request ListOrgTextEmotionRequest
      * @return ListOrgTextEmotionResponse
      */
-    public ListOrgTextEmotionResponse listOrgTextEmotion() throws Exception {
+    public ListOrgTextEmotionResponse listOrgTextEmotion(ListOrgTextEmotionRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         ListOrgTextEmotionHeaders headers = new ListOrgTextEmotionHeaders();
-        return this.listOrgTextEmotionWithOptions(headers, runtime);
+        return this.listOrgTextEmotionWithOptions(request, headers, runtime);
     }
 
     /**

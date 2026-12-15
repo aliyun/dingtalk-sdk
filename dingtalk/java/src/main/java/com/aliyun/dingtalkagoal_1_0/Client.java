@@ -8,6 +8,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
         this._endpointRule = "";
@@ -326,11 +327,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>agoal财年方案列表</p>
      * 
+     * @param request AgoalFiscalYearschemeListRequest
      * @param headers AgoalFiscalYearschemeListHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return AgoalFiscalYearschemeListResponse
      */
-    public AgoalFiscalYearschemeListResponse agoalFiscalYearschemeListWithOptions(AgoalFiscalYearschemeListHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public AgoalFiscalYearschemeListResponse agoalFiscalYearschemeListWithOptions(AgoalFiscalYearschemeListRequest request, AgoalFiscalYearschemeListHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -360,12 +363,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>agoal财年方案列表</p>
+     * 
+     * @param request AgoalFiscalYearschemeListRequest
      * @return AgoalFiscalYearschemeListResponse
      */
-    public AgoalFiscalYearschemeListResponse agoalFiscalYearschemeList() throws Exception {
+    public AgoalFiscalYearschemeListResponse agoalFiscalYearschemeList(AgoalFiscalYearschemeListRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         AgoalFiscalYearschemeListHeaders headers = new AgoalFiscalYearschemeListHeaders();
-        return this.agoalFiscalYearschemeListWithOptions(headers, runtime);
+        return this.agoalFiscalYearschemeListWithOptions(request, headers, runtime);
     }
 
     /**
@@ -862,11 +867,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>获取Agoal目标规则列表</p>
      * 
+     * @param request AgoalOrgObjectiveRuleListRequest
      * @param headers AgoalOrgObjectiveRuleListHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return AgoalOrgObjectiveRuleListResponse
      */
-    public AgoalOrgObjectiveRuleListResponse agoalOrgObjectiveRuleListWithOptions(AgoalOrgObjectiveRuleListHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public AgoalOrgObjectiveRuleListResponse agoalOrgObjectiveRuleListWithOptions(AgoalOrgObjectiveRuleListRequest request, AgoalOrgObjectiveRuleListHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -896,12 +903,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>获取Agoal目标规则列表</p>
+     * 
+     * @param request AgoalOrgObjectiveRuleListRequest
      * @return AgoalOrgObjectiveRuleListResponse
      */
-    public AgoalOrgObjectiveRuleListResponse agoalOrgObjectiveRuleList() throws Exception {
+    public AgoalOrgObjectiveRuleListResponse agoalOrgObjectiveRuleList(AgoalOrgObjectiveRuleListRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         AgoalOrgObjectiveRuleListHeaders headers = new AgoalOrgObjectiveRuleListHeaders();
-        return this.agoalOrgObjectiveRuleListWithOptions(headers, runtime);
+        return this.agoalOrgObjectiveRuleListWithOptions(request, headers, runtime);
     }
 
     /**
@@ -1272,11 +1281,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>获取Agoal管理员列表</p>
      * 
+     * @param request AgoalUserAdminListRequest
      * @param headers AgoalUserAdminListHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return AgoalUserAdminListResponse
      */
-    public AgoalUserAdminListResponse agoalUserAdminListWithOptions(AgoalUserAdminListHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public AgoalUserAdminListResponse agoalUserAdminListWithOptions(AgoalUserAdminListRequest request, AgoalUserAdminListHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -1306,12 +1317,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>获取Agoal管理员列表</p>
+     * 
+     * @param request AgoalUserAdminListRequest
      * @return AgoalUserAdminListResponse
      */
-    public AgoalUserAdminListResponse agoalUserAdminList() throws Exception {
+    public AgoalUserAdminListResponse agoalUserAdminList(AgoalUserAdminListRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         AgoalUserAdminListHeaders headers = new AgoalUserAdminListHeaders();
-        return this.agoalUserAdminListWithOptions(headers, runtime);
+        return this.agoalUserAdminListWithOptions(request, headers, runtime);
     }
 
     /**

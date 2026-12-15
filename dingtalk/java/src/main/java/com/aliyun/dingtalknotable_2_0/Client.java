@@ -8,6 +8,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
         this._endpointRule = "";
@@ -146,11 +147,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>删除数据表字段</p>
      * 
+     * @param request DeleteFieldRequest
      * @param headers DeleteFieldHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return DeleteFieldResponse
      */
-    public DeleteFieldResponse deleteFieldWithOptions(String baseId, String sheetIdOrName, String fieldIdOrName, DeleteFieldHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public DeleteFieldResponse deleteFieldWithOptions(String baseId, String sheetIdOrName, String fieldIdOrName, DeleteFieldRequest request, DeleteFieldHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -180,12 +183,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>删除数据表字段</p>
+     * 
+     * @param request DeleteFieldRequest
      * @return DeleteFieldResponse
      */
-    public DeleteFieldResponse deleteField(String baseId, String sheetIdOrName, String fieldIdOrName) throws Exception {
+    public DeleteFieldResponse deleteField(String baseId, String sheetIdOrName, String fieldIdOrName, DeleteFieldRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         DeleteFieldHeaders headers = new DeleteFieldHeaders();
-        return this.deleteFieldWithOptions(baseId, sheetIdOrName, fieldIdOrName, headers, runtime);
+        return this.deleteFieldWithOptions(baseId, sheetIdOrName, fieldIdOrName, request, headers, runtime);
     }
 
     /**
@@ -248,11 +253,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>删除数据表</p>
      * 
+     * @param request DeleteSheetRequest
      * @param headers DeleteSheetHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return DeleteSheetResponse
      */
-    public DeleteSheetResponse deleteSheetWithOptions(String baseId, String sheetIdOrName, DeleteSheetHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public DeleteSheetResponse deleteSheetWithOptions(String baseId, String sheetIdOrName, DeleteSheetRequest request, DeleteSheetHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -282,23 +289,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>删除数据表</p>
+     * 
+     * @param request DeleteSheetRequest
      * @return DeleteSheetResponse
      */
-    public DeleteSheetResponse deleteSheet(String baseId, String sheetIdOrName) throws Exception {
+    public DeleteSheetResponse deleteSheet(String baseId, String sheetIdOrName, DeleteSheetRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         DeleteSheetHeaders headers = new DeleteSheetHeaders();
-        return this.deleteSheetWithOptions(baseId, sheetIdOrName, headers, runtime);
+        return this.deleteSheetWithOptions(baseId, sheetIdOrName, request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>获取所有字段</p>
      * 
+     * @param request GetAllFieldsRequest
      * @param headers GetAllFieldsHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetAllFieldsResponse
      */
-    public GetAllFieldsResponse getAllFieldsWithOptions(String baseId, String sheetIdOrName, GetAllFieldsHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetAllFieldsResponse getAllFieldsWithOptions(String baseId, String sheetIdOrName, GetAllFieldsRequest request, GetAllFieldsHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -328,23 +339,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>获取所有字段</p>
+     * 
+     * @param request GetAllFieldsRequest
      * @return GetAllFieldsResponse
      */
-    public GetAllFieldsResponse getAllFields(String baseId, String sheetIdOrName) throws Exception {
+    public GetAllFieldsResponse getAllFields(String baseId, String sheetIdOrName, GetAllFieldsRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetAllFieldsHeaders headers = new GetAllFieldsHeaders();
-        return this.getAllFieldsWithOptions(baseId, sheetIdOrName, headers, runtime);
+        return this.getAllFieldsWithOptions(baseId, sheetIdOrName, request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>获取所有数据表</p>
      * 
+     * @param request GetAllSheetsRequest
      * @param headers GetAllSheetsHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetAllSheetsResponse
      */
-    public GetAllSheetsResponse getAllSheetsWithOptions(String baseId, GetAllSheetsHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetAllSheetsResponse getAllSheetsWithOptions(String baseId, GetAllSheetsRequest request, GetAllSheetsHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -374,23 +389,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>获取所有数据表</p>
+     * 
+     * @param request GetAllSheetsRequest
      * @return GetAllSheetsResponse
      */
-    public GetAllSheetsResponse getAllSheets(String baseId) throws Exception {
+    public GetAllSheetsResponse getAllSheets(String baseId, GetAllSheetsRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetAllSheetsHeaders headers = new GetAllSheetsHeaders();
-        return this.getAllSheetsWithOptions(baseId, headers, runtime);
+        return this.getAllSheetsWithOptions(baseId, request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>获取记录</p>
      * 
+     * @param request GetRecordRequest
      * @param headers GetRecordHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetRecordResponse
      */
-    public GetRecordResponse getRecordWithOptions(String baseId, String sheetIdOrName, String recordId, GetRecordHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetRecordResponse getRecordWithOptions(String baseId, String sheetIdOrName, String recordId, GetRecordRequest request, GetRecordHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -420,12 +439,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>获取记录</p>
+     * 
+     * @param request GetRecordRequest
      * @return GetRecordResponse
      */
-    public GetRecordResponse getRecord(String baseId, String sheetIdOrName, String recordId) throws Exception {
+    public GetRecordResponse getRecord(String baseId, String sheetIdOrName, String recordId, GetRecordRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetRecordHeaders headers = new GetRecordHeaders();
-        return this.getRecordWithOptions(baseId, sheetIdOrName, recordId, headers, runtime);
+        return this.getRecordWithOptions(baseId, sheetIdOrName, recordId, request, headers, runtime);
     }
 
     /**
@@ -492,11 +513,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>获取数据表</p>
      * 
+     * @param request GetSheetRequest
      * @param headers GetSheetHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetSheetResponse
      */
-    public GetSheetResponse getSheetWithOptions(String baseId, String sheetIdOrName, GetSheetHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetSheetResponse getSheetWithOptions(String baseId, String sheetIdOrName, GetSheetRequest request, GetSheetHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -526,12 +549,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>获取数据表</p>
+     * 
+     * @param request GetSheetRequest
      * @return GetSheetResponse
      */
-    public GetSheetResponse getSheet(String baseId, String sheetIdOrName) throws Exception {
+    public GetSheetResponse getSheet(String baseId, String sheetIdOrName, GetSheetRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetSheetHeaders headers = new GetSheetHeaders();
-        return this.getSheetWithOptions(baseId, sheetIdOrName, headers, runtime);
+        return this.getSheetWithOptions(baseId, sheetIdOrName, request, headers, runtime);
     }
 
     /**

@@ -8,6 +8,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
         this._endpointRule = "";
@@ -2008,11 +2009,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>企业授权信息</p>
      * 
+     * @param request PostCorpAuthInfoRequest
      * @param headers PostCorpAuthInfoHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return PostCorpAuthInfoResponse
      */
-    public PostCorpAuthInfoResponse postCorpAuthInfoWithOptions(PostCorpAuthInfoHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public PostCorpAuthInfoResponse postCorpAuthInfoWithOptions(PostCorpAuthInfoRequest request, PostCorpAuthInfoHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -2042,12 +2045,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>企业授权信息</p>
+     * 
+     * @param request PostCorpAuthInfoRequest
      * @return PostCorpAuthInfoResponse
      */
-    public PostCorpAuthInfoResponse postCorpAuthInfo() throws Exception {
+    public PostCorpAuthInfoResponse postCorpAuthInfo(PostCorpAuthInfoRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         PostCorpAuthInfoHeaders headers = new PostCorpAuthInfoHeaders();
-        return this.postCorpAuthInfoWithOptions(headers, runtime);
+        return this.postCorpAuthInfoWithOptions(request, headers, runtime);
     }
 
     /**
@@ -2862,11 +2867,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>查询数据资产平台增购包购买信息</p>
      * 
+     * @param request QueryDpaasDataPackageRequest
      * @param headers QueryDpaasDataPackageHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return QueryDpaasDataPackageResponse
      */
-    public QueryDpaasDataPackageResponse queryDpaasDataPackageWithOptions(QueryDpaasDataPackageHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public QueryDpaasDataPackageResponse queryDpaasDataPackageWithOptions(QueryDpaasDataPackageRequest request, QueryDpaasDataPackageHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -2896,12 +2903,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>查询数据资产平台增购包购买信息</p>
+     * 
+     * @param request QueryDpaasDataPackageRequest
      * @return QueryDpaasDataPackageResponse
      */
-    public QueryDpaasDataPackageResponse queryDpaasDataPackage() throws Exception {
+    public QueryDpaasDataPackageResponse queryDpaasDataPackage(QueryDpaasDataPackageRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         QueryDpaasDataPackageHeaders headers = new QueryDpaasDataPackageHeaders();
-        return this.queryDpaasDataPackageWithOptions(headers, runtime);
+        return this.queryDpaasDataPackageWithOptions(request, headers, runtime);
     }
 
     /**

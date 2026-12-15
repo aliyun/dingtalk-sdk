@@ -8,6 +8,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
         this._endpointRule = "";
@@ -622,11 +623,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>获取设备全员群标识</p>
      * 
+     * @param request GetWholeDeviceGroupRequest
      * @param headers GetWholeDeviceGroupHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetWholeDeviceGroupResponse
      */
-    public GetWholeDeviceGroupResponse getWholeDeviceGroupWithOptions(GetWholeDeviceGroupHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetWholeDeviceGroupResponse getWholeDeviceGroupWithOptions(GetWholeDeviceGroupRequest request, GetWholeDeviceGroupHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -656,12 +659,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>获取设备全员群标识</p>
+     * 
+     * @param request GetWholeDeviceGroupRequest
      * @return GetWholeDeviceGroupResponse
      */
-    public GetWholeDeviceGroupResponse getWholeDeviceGroup() throws Exception {
+    public GetWholeDeviceGroupResponse getWholeDeviceGroup(GetWholeDeviceGroupRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetWholeDeviceGroupHeaders headers = new GetWholeDeviceGroupHeaders();
-        return this.getWholeDeviceGroupWithOptions(headers, runtime);
+        return this.getWholeDeviceGroupWithOptions(request, headers, runtime);
     }
 
     /**

@@ -8,6 +8,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
         this._endpointRule = "";
@@ -462,11 +463,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>获取企业下服务窗帐号列表</p>
      * 
+     * @param request ListAccountRequest
      * @param headers ListAccountHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return ListAccountResponse
      */
-    public ListAccountResponse listAccountWithOptions(ListAccountHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public ListAccountResponse listAccountWithOptions(ListAccountRequest request, ListAccountHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -496,23 +499,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>获取企业下服务窗帐号列表</p>
+     * 
+     * @param request ListAccountRequest
      * @return ListAccountResponse
      */
-    public ListAccountResponse listAccount() throws Exception {
+    public ListAccountResponse listAccount(ListAccountRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         ListAccountHeaders headers = new ListAccountHeaders();
-        return this.listAccountWithOptions(headers, runtime);
+        return this.listAccountWithOptions(request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>第三方企业应用查询服务窗帐号列表</p>
      * 
+     * @param request ListAccountInfoRequest
      * @param headers ListAccountInfoHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return ListAccountInfoResponse
      */
-    public ListAccountInfoResponse listAccountInfoWithOptions(ListAccountInfoHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public ListAccountInfoResponse listAccountInfoWithOptions(ListAccountInfoRequest request, ListAccountInfoHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -542,12 +549,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>第三方企业应用查询服务窗帐号列表</p>
+     * 
+     * @param request ListAccountInfoRequest
      * @return ListAccountInfoResponse
      */
-    public ListAccountInfoResponse listAccountInfo() throws Exception {
+    public ListAccountInfoResponse listAccountInfo(ListAccountInfoRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         ListAccountInfoHeaders headers = new ListAccountInfoHeaders();
-        return this.listAccountInfoWithOptions(headers, runtime);
+        return this.listAccountInfoWithOptions(request, headers, runtime);
     }
 
     /**

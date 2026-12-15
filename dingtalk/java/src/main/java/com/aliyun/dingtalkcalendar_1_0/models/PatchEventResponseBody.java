@@ -7,12 +7,6 @@ public class PatchEventResponseBody extends TeaModel {
     @NameInMap("attendees")
     public java.util.List<PatchEventResponseBodyAttendees> attendees;
 
-    @NameInMap("cardInstances")
-    public java.util.List<PatchEventResponseBodyCardInstances> cardInstances;
-
-    @NameInMap("categories")
-    public java.util.List<PatchEventResponseBodyCategories> categories;
-
     /**
      * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
      */
@@ -27,6 +21,9 @@ public class PatchEventResponseBody extends TeaModel {
 
     @NameInMap("extendedProperties")
     public PatchEventResponseBodyExtendedProperties extendedProperties;
+
+    @NameInMap("freeBusyStatus")
+    public String freeBusyStatus;
 
     @NameInMap("id")
     public String id;
@@ -83,22 +80,6 @@ public class PatchEventResponseBody extends TeaModel {
         return this.attendees;
     }
 
-    public PatchEventResponseBody setCardInstances(java.util.List<PatchEventResponseBodyCardInstances> cardInstances) {
-        this.cardInstances = cardInstances;
-        return this;
-    }
-    public java.util.List<PatchEventResponseBodyCardInstances> getCardInstances() {
-        return this.cardInstances;
-    }
-
-    public PatchEventResponseBody setCategories(java.util.List<PatchEventResponseBodyCategories> categories) {
-        this.categories = categories;
-        return this;
-    }
-    public java.util.List<PatchEventResponseBodyCategories> getCategories() {
-        return this.categories;
-    }
-
     public PatchEventResponseBody setCreateTime(String createTime) {
         this.createTime = createTime;
         return this;
@@ -129,6 +110,14 @@ public class PatchEventResponseBody extends TeaModel {
     }
     public PatchEventResponseBodyExtendedProperties getExtendedProperties() {
         return this.extendedProperties;
+    }
+
+    public PatchEventResponseBody setFreeBusyStatus(String freeBusyStatus) {
+        this.freeBusyStatus = freeBusyStatus;
+        return this;
+    }
+    public String getFreeBusyStatus() {
+        return this.freeBusyStatus;
     }
 
     public PatchEventResponseBody setId(String id) {
@@ -290,66 +279,6 @@ public class PatchEventResponseBody extends TeaModel {
 
     }
 
-    public static class PatchEventResponseBodyCardInstances extends TeaModel {
-        @NameInMap("outTrackId")
-        public String outTrackId;
-
-        @NameInMap("scenario")
-        public String scenario;
-
-        public static PatchEventResponseBodyCardInstances build(java.util.Map<String, ?> map) throws Exception {
-            PatchEventResponseBodyCardInstances self = new PatchEventResponseBodyCardInstances();
-            return TeaModel.build(map, self);
-        }
-
-        public PatchEventResponseBodyCardInstances setOutTrackId(String outTrackId) {
-            this.outTrackId = outTrackId;
-            return this;
-        }
-        public String getOutTrackId() {
-            return this.outTrackId;
-        }
-
-        public PatchEventResponseBodyCardInstances setScenario(String scenario) {
-            this.scenario = scenario;
-            return this;
-        }
-        public String getScenario() {
-            return this.scenario;
-        }
-
-    }
-
-    public static class PatchEventResponseBodyCategories extends TeaModel {
-        @NameInMap("categoryId")
-        public String categoryId;
-
-        @NameInMap("displayName")
-        public String displayName;
-
-        public static PatchEventResponseBodyCategories build(java.util.Map<String, ?> map) throws Exception {
-            PatchEventResponseBodyCategories self = new PatchEventResponseBodyCategories();
-            return TeaModel.build(map, self);
-        }
-
-        public PatchEventResponseBodyCategories setCategoryId(String categoryId) {
-            this.categoryId = categoryId;
-            return this;
-        }
-        public String getCategoryId() {
-            return this.categoryId;
-        }
-
-        public PatchEventResponseBodyCategories setDisplayName(String displayName) {
-            this.displayName = displayName;
-            return this;
-        }
-        public String getDisplayName() {
-            return this.displayName;
-        }
-
-    }
-
     public static class PatchEventResponseBodyEnd extends TeaModel {
         @NameInMap("date")
         public String date;
@@ -474,6 +403,9 @@ public class PatchEventResponseBody extends TeaModel {
         @NameInMap("conferenceId")
         public String conferenceId;
 
+        @NameInMap("extraInfo")
+        public java.util.Map<String, ?> extraInfo;
+
         @NameInMap("type")
         public String type;
 
@@ -491,6 +423,14 @@ public class PatchEventResponseBody extends TeaModel {
         }
         public String getConferenceId() {
             return this.conferenceId;
+        }
+
+        public PatchEventResponseBodyOnlineMeetingInfo setExtraInfo(java.util.Map<String, ?> extraInfo) {
+            this.extraInfo = extraInfo;
+            return this;
+        }
+        public java.util.Map<String, ?> getExtraInfo() {
+            return this.extraInfo;
         }
 
         public PatchEventResponseBodyOnlineMeetingInfo setType(String type) {

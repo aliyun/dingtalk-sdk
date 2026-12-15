@@ -8,6 +8,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
         this._endpointRule = "";
@@ -22,11 +23,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>在项目事件会话中加人</p>
      * 
+     * @param request AddAttendeeToEventGroupRequest
      * @param headers AddAttendeeToEventGroupHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return AddAttendeeToEventGroupResponse
      */
-    public AddAttendeeToEventGroupResponse addAttendeeToEventGroupWithOptions(String userId, String groupId, AddAttendeeToEventGroupHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public AddAttendeeToEventGroupResponse addAttendeeToEventGroupWithOptions(String userId, String groupId, AddAttendeeToEventGroupRequest request, AddAttendeeToEventGroupHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -56,23 +59,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>在项目事件会话中加人</p>
+     * 
+     * @param request AddAttendeeToEventGroupRequest
      * @return AddAttendeeToEventGroupResponse
      */
-    public AddAttendeeToEventGroupResponse addAttendeeToEventGroup(String userId, String groupId) throws Exception {
+    public AddAttendeeToEventGroupResponse addAttendeeToEventGroup(String userId, String groupId, AddAttendeeToEventGroupRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         AddAttendeeToEventGroupHeaders headers = new AddAttendeeToEventGroupHeaders();
-        return this.addAttendeeToEventGroupWithOptions(userId, groupId, headers, runtime);
+        return this.addAttendeeToEventGroupWithOptions(userId, groupId, request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>创建项目事件会话</p>
      * 
+     * @param request CreateEventGroupRequest
      * @param headers CreateEventGroupHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return CreateEventGroupResponse
      */
-    public CreateEventGroupResponse createEventGroupWithOptions(String userId, CreateEventGroupHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public CreateEventGroupResponse createEventGroupWithOptions(String userId, CreateEventGroupRequest request, CreateEventGroupHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -102,23 +109,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>创建项目事件会话</p>
+     * 
+     * @param request CreateEventGroupRequest
      * @return CreateEventGroupResponse
      */
-    public CreateEventGroupResponse createEventGroup(String userId) throws Exception {
+    public CreateEventGroupResponse createEventGroup(String userId, CreateEventGroupRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         CreateEventGroupHeaders headers = new CreateEventGroupHeaders();
-        return this.createEventGroupWithOptions(userId, headers, runtime);
+        return this.createEventGroupWithOptions(userId, request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>在群会话发送项目卡片消息</p>
      * 
+     * @param request SendInteractiveCardRequest
      * @param headers SendInteractiveCardHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return SendInteractiveCardResponse
      */
-    public SendInteractiveCardResponse sendInteractiveCardWithOptions(String userId, SendInteractiveCardHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public SendInteractiveCardResponse sendInteractiveCardWithOptions(String userId, SendInteractiveCardRequest request, SendInteractiveCardHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -148,23 +159,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>在群会话发送项目卡片消息</p>
+     * 
+     * @param request SendInteractiveCardRequest
      * @return SendInteractiveCardResponse
      */
-    public SendInteractiveCardResponse sendInteractiveCard(String userId) throws Exception {
+    public SendInteractiveCardResponse sendInteractiveCard(String userId, SendInteractiveCardRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         SendInteractiveCardHeaders headers = new SendInteractiveCardHeaders();
-        return this.sendInteractiveCardWithOptions(userId, headers, runtime);
+        return this.sendInteractiveCardWithOptions(userId, request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>单聊会话发送项目卡片消息</p>
      * 
+     * @param request SendSingleInteractiveCardRequest
      * @param headers SendSingleInteractiveCardHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return SendSingleInteractiveCardResponse
      */
-    public SendSingleInteractiveCardResponse sendSingleInteractiveCardWithOptions(String userId, SendSingleInteractiveCardHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public SendSingleInteractiveCardResponse sendSingleInteractiveCardWithOptions(String userId, SendSingleInteractiveCardRequest request, SendSingleInteractiveCardHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -194,23 +209,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>单聊会话发送项目卡片消息</p>
+     * 
+     * @param request SendSingleInteractiveCardRequest
      * @return SendSingleInteractiveCardResponse
      */
-    public SendSingleInteractiveCardResponse sendSingleInteractiveCard(String userId) throws Exception {
+    public SendSingleInteractiveCardResponse sendSingleInteractiveCard(String userId, SendSingleInteractiveCardRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         SendSingleInteractiveCardHeaders headers = new SendSingleInteractiveCardHeaders();
-        return this.sendSingleInteractiveCardWithOptions(userId, headers, runtime);
+        return this.sendSingleInteractiveCardWithOptions(userId, request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>更新项目卡片消息</p>
      * 
+     * @param request UpdateInteractiveCardRequest
      * @param headers UpdateInteractiveCardHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return UpdateInteractiveCardResponse
      */
-    public UpdateInteractiveCardResponse updateInteractiveCardWithOptions(String userId, UpdateInteractiveCardHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public UpdateInteractiveCardResponse updateInteractiveCardWithOptions(String userId, UpdateInteractiveCardRequest request, UpdateInteractiveCardHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -240,11 +259,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>更新项目卡片消息</p>
+     * 
+     * @param request UpdateInteractiveCardRequest
      * @return UpdateInteractiveCardResponse
      */
-    public UpdateInteractiveCardResponse updateInteractiveCard(String userId) throws Exception {
+    public UpdateInteractiveCardResponse updateInteractiveCard(String userId, UpdateInteractiveCardRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         UpdateInteractiveCardHeaders headers = new UpdateInteractiveCardHeaders();
-        return this.updateInteractiveCardWithOptions(userId, headers, runtime);
+        return this.updateInteractiveCardWithOptions(userId, request, headers, runtime);
     }
 }

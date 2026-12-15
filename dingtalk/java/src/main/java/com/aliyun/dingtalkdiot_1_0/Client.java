@@ -8,9 +8,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
-        this._signatureAlgorithm = "v2";
         this._endpointRule = "";
         if (com.aliyun.teautil.Common.empty(_endpoint)) {
             this._endpoint = "api.dingtalk.com";
@@ -450,11 +450,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>钉钉物联Mama接口</p>
      * 
+     * @param request DiotMamaRequest
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
      * @return DiotMamaResponse
      */
-    public DiotMamaResponse diotMamaWithOptions(java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public DiotMamaResponse diotMamaWithOptions(DiotMamaRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("headers", headers)
         ));
@@ -475,23 +477,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>钉钉物联Mama接口</p>
+     * 
+     * @param request DiotMamaRequest
      * @return DiotMamaResponse
      */
-    public DiotMamaResponse diotMama() throws Exception {
+    public DiotMamaResponse diotMama(DiotMamaRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
-        return this.diotMamaWithOptions(headers, runtime);
+        return this.diotMamaWithOptions(request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>diot官方市场处理</p>
      * 
+     * @param request DiotMarketManagerTestRequest
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
      * @return DiotMarketManagerTestResponse
      */
-    public DiotMarketManagerTestResponse diotMarketManagerTestWithOptions(java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public DiotMarketManagerTestResponse diotMarketManagerTestWithOptions(DiotMarketManagerTestRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("headers", headers)
         ));
@@ -512,23 +518,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>diot官方市场处理</p>
+     * 
+     * @param request DiotMarketManagerTestRequest
      * @return DiotMarketManagerTestResponse
      */
-    public DiotMarketManagerTestResponse diotMarketManagerTest() throws Exception {
+    public DiotMarketManagerTestResponse diotMarketManagerTest(DiotMarketManagerTestRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
-        return this.diotMarketManagerTestWithOptions(headers, runtime);
+        return this.diotMarketManagerTestWithOptions(request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>钉钉物联系统测试</p>
      * 
+     * @param request DiotSystemMarkTestRequest
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
      * @return DiotSystemMarkTestResponse
      */
-    public DiotSystemMarkTestResponse diotSystemMarkTestWithOptions(java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public DiotSystemMarkTestResponse diotSystemMarkTestWithOptions(DiotSystemMarkTestRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("headers", headers)
         ));
@@ -549,23 +559,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>钉钉物联系统测试</p>
+     * 
+     * @param request DiotSystemMarkTestRequest
      * @return DiotSystemMarkTestResponse
      */
-    public DiotSystemMarkTestResponse diotSystemMarkTest() throws Exception {
+    public DiotSystemMarkTestResponse diotSystemMarkTest(DiotSystemMarkTestRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
-        return this.diotSystemMarkTestWithOptions(headers, runtime);
+        return this.diotSystemMarkTestWithOptions(request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>钉钉物联市场管理</p>
      * 
+     * @param request DiotMarketManagerRequest
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
      * @return DiotMarketManagerResponse
      */
-    public DiotMarketManagerResponse diot_Market_ManagerWithOptions(java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public DiotMarketManagerResponse diot_Market_ManagerWithOptions(DiotMarketManagerRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("headers", headers)
         ));
@@ -586,12 +600,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>钉钉物联市场管理</p>
+     * 
+     * @param request DiotMarketManagerRequest
      * @return DiotMarketManagerResponse
      */
-    public DiotMarketManagerResponse diot_Market_Manager() throws Exception {
+    public DiotMarketManagerResponse diot_Market_Manager(DiotMarketManagerRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
-        return this.diot_Market_ManagerWithOptions(headers, runtime);
+        return this.diot_Market_ManagerWithOptions(request, headers, runtime);
     }
 
     /**
@@ -994,11 +1010,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>升级设备</p>
      * 
+     * @param request UpgradeDeviceRequest
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
      * @return UpgradeDeviceResponse
      */
-    public UpgradeDeviceResponse upgradeDeviceWithOptions(java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public UpgradeDeviceResponse upgradeDeviceWithOptions(UpgradeDeviceRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("headers", headers)
         ));
@@ -1019,23 +1037,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>升级设备</p>
+     * 
+     * @param request UpgradeDeviceRequest
      * @return UpgradeDeviceResponse
      */
-    public UpgradeDeviceResponse upgradeDevice() throws Exception {
+    public UpgradeDeviceResponse upgradeDevice(UpgradeDeviceRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
-        return this.upgradeDeviceWithOptions(headers, runtime);
+        return this.upgradeDeviceWithOptions(request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>获取工作台流转物联信息</p>
      * 
+     * @param request WorkbenchTransformInfoRequest
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
      * @return WorkbenchTransformInfoResponse
      */
-    public WorkbenchTransformInfoResponse workbenchTransformInfoWithOptions(java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public WorkbenchTransformInfoResponse workbenchTransformInfoWithOptions(WorkbenchTransformInfoRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("headers", headers)
         ));
@@ -1056,11 +1078,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>获取工作台流转物联信息</p>
+     * 
+     * @param request WorkbenchTransformInfoRequest
      * @return WorkbenchTransformInfoResponse
      */
-    public WorkbenchTransformInfoResponse workbenchTransformInfo() throws Exception {
+    public WorkbenchTransformInfoResponse workbenchTransformInfo(WorkbenchTransformInfoRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
-        return this.workbenchTransformInfoWithOptions(headers, runtime);
+        return this.workbenchTransformInfoWithOptions(request, headers, runtime);
     }
 }

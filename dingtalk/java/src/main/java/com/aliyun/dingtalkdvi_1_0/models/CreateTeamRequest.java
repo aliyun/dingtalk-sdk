@@ -16,6 +16,9 @@ public class CreateTeamRequest extends TeaModel {
     @NameInMap("name")
     public String name;
 
+    @NameInMap("parentTeamCode")
+    public String parentTeamCode;
+
     /**
      * <p>This parameter is required.</p>
      */
@@ -58,6 +61,14 @@ public class CreateTeamRequest extends TeaModel {
     }
     public String getName() {
         return this.name;
+    }
+
+    public CreateTeamRequest setParentTeamCode(String parentTeamCode) {
+        this.parentTeamCode = parentTeamCode;
+        return this;
+    }
+    public String getParentTeamCode() {
+        return this.parentTeamCode;
     }
 
     public CreateTeamRequest setSceneCodes(java.util.List<String> sceneCodes) {

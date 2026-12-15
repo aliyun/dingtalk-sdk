@@ -23,8 +23,14 @@ public class UpdatePermissionResponseBody extends TeaModel {
     @NameInMap("partialSuccess")
     public Boolean partialSuccess;
 
+    @NameInMap("resetResult")
+    public UpdatePermissionResponseBodyResetResult resetResult;
+
     @NameInMap("shareScopeResult")
     public UpdatePermissionResponseBodyShareScopeResult shareScopeResult;
+
+    @NameInMap("shareScopeVersion")
+    public Integer shareScopeVersion;
 
     public static UpdatePermissionResponseBody build(java.util.Map<String, ?> map) throws Exception {
         UpdatePermissionResponseBody self = new UpdatePermissionResponseBody();
@@ -71,12 +77,28 @@ public class UpdatePermissionResponseBody extends TeaModel {
         return this.partialSuccess;
     }
 
+    public UpdatePermissionResponseBody setResetResult(UpdatePermissionResponseBodyResetResult resetResult) {
+        this.resetResult = resetResult;
+        return this;
+    }
+    public UpdatePermissionResponseBodyResetResult getResetResult() {
+        return this.resetResult;
+    }
+
     public UpdatePermissionResponseBody setShareScopeResult(UpdatePermissionResponseBodyShareScopeResult shareScopeResult) {
         this.shareScopeResult = shareScopeResult;
         return this;
     }
     public UpdatePermissionResponseBodyShareScopeResult getShareScopeResult() {
         return this.shareScopeResult;
+    }
+
+    public UpdatePermissionResponseBody setShareScopeVersion(Integer shareScopeVersion) {
+        this.shareScopeVersion = shareScopeVersion;
+        return this;
+    }
+    public Integer getShareScopeVersion() {
+        return this.shareScopeVersion;
     }
 
     public static class UpdatePermissionResponseBodyFailMemberInfoList extends TeaModel {
@@ -219,6 +241,58 @@ public class UpdatePermissionResponseBody extends TeaModel {
         }
 
         public UpdatePermissionResponseBodyMemberPermissionOperationResults setSuccess(Boolean success) {
+            this.success = success;
+            return this;
+        }
+        public Boolean getSuccess() {
+            return this.success;
+        }
+
+    }
+
+    public static class UpdatePermissionResponseBodyResetResult extends TeaModel {
+        @NameInMap("errorCode")
+        public String errorCode;
+
+        @NameInMap("errorMessage")
+        public String errorMessage;
+
+        @NameInMap("resetMode")
+        public String resetMode;
+
+        @NameInMap("success")
+        public Boolean success;
+
+        public static UpdatePermissionResponseBodyResetResult build(java.util.Map<String, ?> map) throws Exception {
+            UpdatePermissionResponseBodyResetResult self = new UpdatePermissionResponseBodyResetResult();
+            return TeaModel.build(map, self);
+        }
+
+        public UpdatePermissionResponseBodyResetResult setErrorCode(String errorCode) {
+            this.errorCode = errorCode;
+            return this;
+        }
+        public String getErrorCode() {
+            return this.errorCode;
+        }
+
+        public UpdatePermissionResponseBodyResetResult setErrorMessage(String errorMessage) {
+            this.errorMessage = errorMessage;
+            return this;
+        }
+        public String getErrorMessage() {
+            return this.errorMessage;
+        }
+
+        public UpdatePermissionResponseBodyResetResult setResetMode(String resetMode) {
+            this.resetMode = resetMode;
+            return this;
+        }
+        public String getResetMode() {
+            return this.resetMode;
+        }
+
+        public UpdatePermissionResponseBodyResetResult setSuccess(Boolean success) {
             this.success = success;
             return this;
         }

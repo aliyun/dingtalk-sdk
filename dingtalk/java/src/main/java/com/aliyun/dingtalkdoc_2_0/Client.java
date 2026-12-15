@@ -8,6 +8,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
         this._endpointRule = "";
@@ -712,6 +713,82 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         CreateShortcutHeaders headers = new CreateShortcutHeaders();
         return this.createShortcutWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>创建快捷方式（企业应用授权）</p>
+     * 
+     * @param request CreateShortcutAPIRequest
+     * @param headers CreateShortcutAPIHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateShortcutAPIResponse
+     */
+    public CreateShortcutAPIResponse createShortcutAPIWithOptions(CreateShortcutAPIRequest request, CreateShortcutAPIHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.operatorId)) {
+            body.put("operatorId", request.operatorId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sourceResourceId)) {
+            body.put("sourceResourceId", request.sourceResourceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sourceResourceType)) {
+            body.put("sourceResourceType", request.sourceResourceType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.targetResourceId)) {
+            body.put("targetResourceId", request.targetResourceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.targetResourceName)) {
+            body.put("targetResourceName", request.targetResourceName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.targetResourceType)) {
+            body.put("targetResourceType", request.targetResourceType);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xAcsDingtalkAccessToken)) {
+            realHeaders.put("x-acs-dingtalk-access-token", com.aliyun.teautil.Common.toJSONString(headers.xAcsDingtalkAccessToken));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateShortcutAPI"),
+            new TeaPair("version", "doc_2.0"),
+            new TeaPair("protocol", "HTTP"),
+            new TeaPair("pathname", "/v2.0/doc/app/resource/shortcut/createV3"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "none"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new CreateShortcutAPIResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>创建快捷方式（企业应用授权）</p>
+     * 
+     * @param request CreateShortcutAPIRequest
+     * @return CreateShortcutAPIResponse
+     */
+    public CreateShortcutAPIResponse createShortcutAPI(CreateShortcutAPIRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        CreateShortcutAPIHeaders headers = new CreateShortcutAPIHeaders();
+        return this.createShortcutAPIWithOptions(request, headers, runtime);
     }
 
     /**
@@ -1786,11 +1863,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>获取任务信息</p>
      * 
+     * @param request GetTaskInfoRequest
      * @param headers GetTaskInfoHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetTaskInfoResponse
      */
-    public GetTaskInfoResponse getTaskInfoWithOptions(String taskId, GetTaskInfoHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetTaskInfoResponse getTaskInfoWithOptions(String taskId, GetTaskInfoRequest request, GetTaskInfoHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -1820,12 +1899,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>获取任务信息</p>
+     * 
+     * @param request GetTaskInfoRequest
      * @return GetTaskInfoResponse
      */
-    public GetTaskInfoResponse getTaskInfo(String taskId) throws Exception {
+    public GetTaskInfoResponse getTaskInfo(String taskId, GetTaskInfoRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetTaskInfoHeaders headers = new GetTaskInfoHeaders();
-        return this.getTaskInfoWithOptions(taskId, headers, runtime);
+        return this.getTaskInfoWithOptions(taskId, request, headers, runtime);
     }
 
     /**
@@ -2474,6 +2555,88 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         ListHotDocsHeaders headers = new ListHotDocsHeaders();
         return this.listHotDocsWithOptions(teamId, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>查询企业外部成员列表</p>
+     * 
+     * @param tmpReq ListOrgOuterMembersRequest
+     * @param headers ListOrgOuterMembersHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListOrgOuterMembersResponse
+     */
+    public ListOrgOuterMembersResponse listOrgOuterMembersWithOptions(ListOrgOuterMembersRequest tmpReq, ListOrgOuterMembersHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        ListOrgOuterMembersShrinkRequest request = new ListOrgOuterMembersShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.dentryUuids)) {
+            request.dentryUuidsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.dentryUuids, "dentryUuids", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.memberTypes)) {
+            request.memberTypesShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.memberTypes, "memberTypes", "json");
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.dentryUuidsShrink)) {
+            body.put("dentryUuids", request.dentryUuidsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            body.put("maxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.memberTypesShrink)) {
+            body.put("memberTypes", request.memberTypesShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            body.put("nextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.operatorId)) {
+            body.put("operatorId", request.operatorId);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xAcsDingtalkAccessToken)) {
+            realHeaders.put("x-acs-dingtalk-access-token", com.aliyun.teautil.Common.toJSONString(headers.xAcsDingtalkAccessToken));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListOrgOuterMembers"),
+            new TeaPair("version", "doc_2.0"),
+            new TeaPair("protocol", "HTTP"),
+            new TeaPair("pathname", "/v2.0/doc/org/outerMembers"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "none"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new ListOrgOuterMembersResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>查询企业外部成员列表</p>
+     * 
+     * @param request ListOrgOuterMembersRequest
+     * @return ListOrgOuterMembersResponse
+     */
+    public ListOrgOuterMembersResponse listOrgOuterMembers(ListOrgOuterMembersRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        ListOrgOuterMembersHeaders headers = new ListOrgOuterMembersHeaders();
+        return this.listOrgOuterMembersWithOptions(request, headers, runtime);
     }
 
     /**
@@ -3500,11 +3663,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>查询用户的「我的文档」</p>
      * 
+     * @param request QueryMineSpaceRequest
      * @param headers QueryMineSpaceHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return QueryMineSpaceResponse
      */
-    public QueryMineSpaceResponse queryMineSpaceWithOptions(String unionId, QueryMineSpaceHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public QueryMineSpaceResponse queryMineSpaceWithOptions(String unionId, QueryMineSpaceRequest request, QueryMineSpaceHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -3534,12 +3699,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>查询用户的「我的文档」</p>
+     * 
+     * @param request QueryMineSpaceRequest
      * @return QueryMineSpaceResponse
      */
-    public QueryMineSpaceResponse queryMineSpace(String unionId) throws Exception {
+    public QueryMineSpaceResponse queryMineSpace(String unionId, QueryMineSpaceRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         QueryMineSpaceHeaders headers = new QueryMineSpaceHeaders();
-        return this.queryMineSpaceWithOptions(unionId, headers, runtime);
+        return this.queryMineSpaceWithOptions(unionId, request, headers, runtime);
     }
 
     /**

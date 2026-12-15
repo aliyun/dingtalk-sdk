@@ -58,6 +58,13 @@ public class HrmProcessTerminationAndHandoverRequest extends TeaModel {
     public Long lastWorkDate;
 
     /**
+     * <strong>example:</strong>
+     * <p>user123</p>
+     */
+    @NameInMap("minutesHandoverUserId")
+    public String minutesHandoverUserId;
+
+    /**
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -147,6 +154,14 @@ public class HrmProcessTerminationAndHandoverRequest extends TeaModel {
     }
     public Long getLastWorkDate() {
         return this.lastWorkDate;
+    }
+
+    public HrmProcessTerminationAndHandoverRequest setMinutesHandoverUserId(String minutesHandoverUserId) {
+        this.minutesHandoverUserId = minutesHandoverUserId;
+        return this;
+    }
+    public String getMinutesHandoverUserId() {
+        return this.minutesHandoverUserId;
     }
 
     public HrmProcessTerminationAndHandoverRequest setOptUserId(String optUserId) {

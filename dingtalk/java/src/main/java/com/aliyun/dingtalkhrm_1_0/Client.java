@@ -8,9 +8,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
-        this._signatureAlgorithm = "v2";
         this._endpointRule = "";
         if (com.aliyun.teautil.Common.empty(_endpoint)) {
             this._endpoint = "api.dingtalk.com";
@@ -1317,11 +1317,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>智能人事设备市场管理</p>
      * 
+     * @param request DeviceMarketManagerRequest
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
      * @return DeviceMarketManagerResponse
      */
-    public DeviceMarketManagerResponse deviceMarketManagerWithOptions(java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public DeviceMarketManagerResponse deviceMarketManagerWithOptions(DeviceMarketManagerRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("headers", headers)
         ));
@@ -1342,23 +1344,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>智能人事设备市场管理</p>
+     * 
+     * @param request DeviceMarketManagerRequest
      * @return DeviceMarketManagerResponse
      */
-    public DeviceMarketManagerResponse deviceMarketManager() throws Exception {
+    public DeviceMarketManagerResponse deviceMarketManager(DeviceMarketManagerRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
-        return this.deviceMarketManagerWithOptions(headers, runtime);
+        return this.deviceMarketManagerWithOptions(request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>智能人事设备定向管理接口</p>
      * 
+     * @param request DeviceMarketOrderManagerRequest
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
      * @return DeviceMarketOrderManagerResponse
      */
-    public DeviceMarketOrderManagerResponse deviceMarketOrderManagerWithOptions(java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public DeviceMarketOrderManagerResponse deviceMarketOrderManagerWithOptions(DeviceMarketOrderManagerRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("headers", headers)
         ));
@@ -1379,12 +1385,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>智能人事设备定向管理接口</p>
+     * 
+     * @param request DeviceMarketOrderManagerRequest
      * @return DeviceMarketOrderManagerResponse
      */
-    public DeviceMarketOrderManagerResponse deviceMarketOrderManager() throws Exception {
+    public DeviceMarketOrderManagerResponse deviceMarketOrderManager(DeviceMarketOrderManagerRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
-        return this.deviceMarketOrderManagerWithOptions(headers, runtime);
+        return this.deviceMarketOrderManagerWithOptions(request, headers, runtime);
     }
 
     /**
@@ -1665,11 +1673,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>获取所有离职原因</p>
      * 
+     * @param request GetAllDismissionReasonsRequest
      * @param headers GetAllDismissionReasonsHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetAllDismissionReasonsResponse
      */
-    public GetAllDismissionReasonsResponse getAllDismissionReasonsWithOptions(GetAllDismissionReasonsHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetAllDismissionReasonsResponse getAllDismissionReasonsWithOptions(GetAllDismissionReasonsRequest request, GetAllDismissionReasonsHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -1699,12 +1709,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>获取所有离职原因</p>
+     * 
+     * @param request GetAllDismissionReasonsRequest
      * @return GetAllDismissionReasonsResponse
      */
-    public GetAllDismissionReasonsResponse getAllDismissionReasons() throws Exception {
+    public GetAllDismissionReasonsResponse getAllDismissionReasons(GetAllDismissionReasonsRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetAllDismissionReasonsHeaders headers = new GetAllDismissionReasonsHeaders();
-        return this.getAllDismissionReasonsWithOptions(headers, runtime);
+        return this.getAllDismissionReasonsWithOptions(request, headers, runtime);
     }
 
     /**
@@ -2539,6 +2551,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.lastWorkDate)) {
             body.put("lastWorkDate", request.lastWorkDate);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.minutesHandoverUserId)) {
+            body.put("minutesHandoverUserId", request.minutesHandoverUserId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.optUserId)) {
@@ -3801,11 +3817,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>查询企业职位版本</p>
      * 
+     * @param request QueryPositionVersionRequest
      * @param headers QueryPositionVersionHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return QueryPositionVersionResponse
      */
-    public QueryPositionVersionResponse queryPositionVersionWithOptions(QueryPositionVersionHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public QueryPositionVersionResponse queryPositionVersionWithOptions(QueryPositionVersionRequest request, QueryPositionVersionHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -3835,12 +3853,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>查询企业职位版本</p>
+     * 
+     * @param request QueryPositionVersionRequest
      * @return QueryPositionVersionResponse
      */
-    public QueryPositionVersionResponse queryPositionVersion() throws Exception {
+    public QueryPositionVersionResponse queryPositionVersion(QueryPositionVersionRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         QueryPositionVersionHeaders headers = new QueryPositionVersionHeaders();
-        return this.queryPositionVersionWithOptions(headers, runtime);
+        return this.queryPositionVersionWithOptions(request, headers, runtime);
     }
 
     /**

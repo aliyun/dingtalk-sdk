@@ -8,6 +8,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
         this._endpointRule = "";
@@ -1526,11 +1527,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>查询园区项目组列表</p>
      * 
+     * @param request CampusListCampusGroupRequest
      * @param headers CampusListCampusGroupHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return CampusListCampusGroupResponse
      */
-    public CampusListCampusGroupResponse campusListCampusGroupWithOptions(CampusListCampusGroupHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public CampusListCampusGroupResponse campusListCampusGroupWithOptions(CampusListCampusGroupRequest request, CampusListCampusGroupHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -1560,23 +1563,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>查询园区项目组列表</p>
+     * 
+     * @param request CampusListCampusGroupRequest
      * @return CampusListCampusGroupResponse
      */
-    public CampusListCampusGroupResponse campusListCampusGroup() throws Exception {
+    public CampusListCampusGroupResponse campusListCampusGroup(CampusListCampusGroupRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         CampusListCampusGroupHeaders headers = new CampusListCampusGroupHeaders();
-        return this.campusListCampusGroupWithOptions(headers, runtime);
+        return this.campusListCampusGroupWithOptions(request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>获取租客列表</p>
      * 
+     * @param request CampusListRenterRequest
      * @param headers CampusListRenterHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return CampusListRenterResponse
      */
-    public CampusListRenterResponse campusListRenterWithOptions(CampusListRenterHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public CampusListRenterResponse campusListRenterWithOptions(CampusListRenterRequest request, CampusListRenterHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -1606,12 +1613,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>获取租客列表</p>
+     * 
+     * @param request CampusListRenterRequest
      * @return CampusListRenterResponse
      */
-    public CampusListRenterResponse campusListRenter() throws Exception {
+    public CampusListRenterResponse campusListRenter(CampusListRenterRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         CampusListRenterHeaders headers = new CampusListRenterHeaders();
-        return this.campusListRenterWithOptions(headers, runtime);
+        return this.campusListRenterWithOptions(request, headers, runtime);
     }
 
     /**
@@ -5626,11 +5635,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>获取自定义通讯录列表</p>
      * 
+     * @param request CustomizeContactListRequest
      * @param headers CustomizeContactListHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return CustomizeContactListResponse
      */
-    public CustomizeContactListResponse customizeContactListWithOptions(CustomizeContactListHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public CustomizeContactListResponse customizeContactListWithOptions(CustomizeContactListRequest request, CustomizeContactListHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -5660,12 +5671,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>获取自定义通讯录列表</p>
+     * 
+     * @param request CustomizeContactListRequest
      * @return CustomizeContactListResponse
      */
-    public CustomizeContactListResponse customizeContactList() throws Exception {
+    public CustomizeContactListResponse customizeContactList(CustomizeContactListRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         CustomizeContactListHeaders headers = new CustomizeContactListHeaders();
-        return this.customizeContactListWithOptions(headers, runtime);
+        return this.customizeContactListWithOptions(request, headers, runtime);
     }
 
     /**
@@ -5878,11 +5891,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>查询组织中门店通通讯录基础信息</p>
      * 
+     * @param request DigitalStoreContactInfoRequest
      * @param headers DigitalStoreContactInfoHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return DigitalStoreContactInfoResponse
      */
-    public DigitalStoreContactInfoResponse digitalStoreContactInfoWithOptions(DigitalStoreContactInfoHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public DigitalStoreContactInfoResponse digitalStoreContactInfoWithOptions(DigitalStoreContactInfoRequest request, DigitalStoreContactInfoHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -5912,12 +5927,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>查询组织中门店通通讯录基础信息</p>
+     * 
+     * @param request DigitalStoreContactInfoRequest
      * @return DigitalStoreContactInfoResponse
      */
-    public DigitalStoreContactInfoResponse digitalStoreContactInfo() throws Exception {
+    public DigitalStoreContactInfoResponse digitalStoreContactInfo(DigitalStoreContactInfoRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         DigitalStoreContactInfoHeaders headers = new DigitalStoreContactInfoHeaders();
-        return this.digitalStoreContactInfoWithOptions(headers, runtime);
+        return this.digitalStoreContactInfoWithOptions(request, headers, runtime);
     }
 
     /**
@@ -6176,11 +6193,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>查询门店通中的分组列表</p>
      * 
+     * @param request DigitalStoreGroupsRequest
      * @param headers DigitalStoreGroupsHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return DigitalStoreGroupsResponse
      */
-    public DigitalStoreGroupsResponse digitalStoreGroupsWithOptions(DigitalStoreGroupsHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public DigitalStoreGroupsResponse digitalStoreGroupsWithOptions(DigitalStoreGroupsRequest request, DigitalStoreGroupsHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -6210,12 +6229,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>查询门店通中的分组列表</p>
+     * 
+     * @param request DigitalStoreGroupsRequest
      * @return DigitalStoreGroupsResponse
      */
-    public DigitalStoreGroupsResponse digitalStoreGroups() throws Exception {
+    public DigitalStoreGroupsResponse digitalStoreGroups(DigitalStoreGroupsRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         DigitalStoreGroupsHeaders headers = new DigitalStoreGroupsHeaders();
-        return this.digitalStoreGroupsWithOptions(headers, runtime);
+        return this.digitalStoreGroupsWithOptions(request, headers, runtime);
     }
 
     /**
@@ -6338,11 +6359,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>门店通权益信息查询</p>
      * 
+     * @param request DigitalStoreRightsInfoRequest
      * @param headers DigitalStoreRightsInfoHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return DigitalStoreRightsInfoResponse
      */
-    public DigitalStoreRightsInfoResponse digitalStoreRightsInfoWithOptions(DigitalStoreRightsInfoHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public DigitalStoreRightsInfoResponse digitalStoreRightsInfoWithOptions(DigitalStoreRightsInfoRequest request, DigitalStoreRightsInfoHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -6372,23 +6395,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>门店通权益信息查询</p>
+     * 
+     * @param request DigitalStoreRightsInfoRequest
      * @return DigitalStoreRightsInfoResponse
      */
-    public DigitalStoreRightsInfoResponse digitalStoreRightsInfo() throws Exception {
+    public DigitalStoreRightsInfoResponse digitalStoreRightsInfo(DigitalStoreRightsInfoRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         DigitalStoreRightsInfoHeaders headers = new DigitalStoreRightsInfoHeaders();
-        return this.digitalStoreRightsInfoWithOptions(headers, runtime);
+        return this.digitalStoreRightsInfoWithOptions(request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>查询门店通中的角色列表</p>
      * 
+     * @param request DigitalStoreRolesRequest
      * @param headers DigitalStoreRolesHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return DigitalStoreRolesResponse
      */
-    public DigitalStoreRolesResponse digitalStoreRolesWithOptions(DigitalStoreRolesHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public DigitalStoreRolesResponse digitalStoreRolesWithOptions(DigitalStoreRolesRequest request, DigitalStoreRolesHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -6418,12 +6445,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>查询门店通中的角色列表</p>
+     * 
+     * @param request DigitalStoreRolesRequest
      * @return DigitalStoreRolesResponse
      */
-    public DigitalStoreRolesResponse digitalStoreRoles() throws Exception {
+    public DigitalStoreRolesResponse digitalStoreRoles(DigitalStoreRolesRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         DigitalStoreRolesHeaders headers = new DigitalStoreRolesHeaders();
-        return this.digitalStoreRolesWithOptions(headers, runtime);
+        return this.digitalStoreRolesWithOptions(request, headers, runtime);
     }
 
     /**
@@ -9774,11 +9803,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>查询部门详情</p>
      * 
+     * @param request QueryDepartmentInfoRequest
      * @param headers QueryDepartmentInfoHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return QueryDepartmentInfoResponse
      */
-    public QueryDepartmentInfoResponse queryDepartmentInfoWithOptions(String deptId, QueryDepartmentInfoHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public QueryDepartmentInfoResponse queryDepartmentInfoWithOptions(String deptId, QueryDepartmentInfoRequest request, QueryDepartmentInfoHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -9808,12 +9839,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>查询部门详情</p>
+     * 
+     * @param request QueryDepartmentInfoRequest
      * @return QueryDepartmentInfoResponse
      */
-    public QueryDepartmentInfoResponse queryDepartmentInfo(String deptId) throws Exception {
+    public QueryDepartmentInfoResponse queryDepartmentInfo(String deptId, QueryDepartmentInfoRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         QueryDepartmentInfoHeaders headers = new QueryDepartmentInfoHeaders();
-        return this.queryDepartmentInfoWithOptions(deptId, headers, runtime);
+        return this.queryDepartmentInfoWithOptions(deptId, request, headers, runtime);
     }
 
     /**
@@ -9876,11 +9909,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>获取医疗组详情</p>
      * 
+     * @param request QueryGroupInfoRequest
      * @param headers QueryGroupInfoHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return QueryGroupInfoResponse
      */
-    public QueryGroupInfoResponse queryGroupInfoWithOptions(String groupId, QueryGroupInfoHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public QueryGroupInfoResponse queryGroupInfoWithOptions(String groupId, QueryGroupInfoRequest request, QueryGroupInfoHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -9910,12 +9945,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>获取医疗组详情</p>
+     * 
+     * @param request QueryGroupInfoRequest
      * @return QueryGroupInfoResponse
      */
-    public QueryGroupInfoResponse queryGroupInfo(String groupId) throws Exception {
+    public QueryGroupInfoResponse queryGroupInfo(String groupId, QueryGroupInfoRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         QueryGroupInfoHeaders headers = new QueryGroupInfoHeaders();
-        return this.queryGroupInfoWithOptions(groupId, headers, runtime);
+        return this.queryGroupInfoWithOptions(groupId, request, headers, runtime);
     }
 
     /**
@@ -10042,11 +10079,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>查询医院的角色</p>
      * 
+     * @param request QueryHospitalRolesRequest
      * @param headers QueryHospitalRolesHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return QueryHospitalRolesResponse
      */
-    public QueryHospitalRolesResponse queryHospitalRolesWithOptions(QueryHospitalRolesHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public QueryHospitalRolesResponse queryHospitalRolesWithOptions(QueryHospitalRolesRequest request, QueryHospitalRolesHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -10076,23 +10115,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>查询医院的角色</p>
+     * 
+     * @param request QueryHospitalRolesRequest
      * @return QueryHospitalRolesResponse
      */
-    public QueryHospitalRolesResponse queryHospitalRoles() throws Exception {
+    public QueryHospitalRolesResponse queryHospitalRoles(QueryHospitalRolesRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         QueryHospitalRolesHeaders headers = new QueryHospitalRolesHeaders();
-        return this.queryHospitalRolesWithOptions(headers, runtime);
+        return this.queryHospitalRolesWithOptions(request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>查询职称字典表</p>
      * 
+     * @param request QueryJobCodeDictionaryRequest
      * @param headers QueryJobCodeDictionaryHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return QueryJobCodeDictionaryResponse
      */
-    public QueryJobCodeDictionaryResponse queryJobCodeDictionaryWithOptions(QueryJobCodeDictionaryHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public QueryJobCodeDictionaryResponse queryJobCodeDictionaryWithOptions(QueryJobCodeDictionaryRequest request, QueryJobCodeDictionaryHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -10122,23 +10165,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>查询职称字典表</p>
+     * 
+     * @param request QueryJobCodeDictionaryRequest
      * @return QueryJobCodeDictionaryResponse
      */
-    public QueryJobCodeDictionaryResponse queryJobCodeDictionary() throws Exception {
+    public QueryJobCodeDictionaryResponse queryJobCodeDictionary(QueryJobCodeDictionaryRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         QueryJobCodeDictionaryHeaders headers = new QueryJobCodeDictionaryHeaders();
-        return this.queryJobCodeDictionaryWithOptions(headers, runtime);
+        return this.queryJobCodeDictionaryWithOptions(request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>查询工作状态字典表</p>
      * 
+     * @param request QueryJobStatusCodeDictionaryRequest
      * @param headers QueryJobStatusCodeDictionaryHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return QueryJobStatusCodeDictionaryResponse
      */
-    public QueryJobStatusCodeDictionaryResponse queryJobStatusCodeDictionaryWithOptions(QueryJobStatusCodeDictionaryHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public QueryJobStatusCodeDictionaryResponse queryJobStatusCodeDictionaryWithOptions(QueryJobStatusCodeDictionaryRequest request, QueryJobStatusCodeDictionaryHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -10168,23 +10215,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>查询工作状态字典表</p>
+     * 
+     * @param request QueryJobStatusCodeDictionaryRequest
      * @return QueryJobStatusCodeDictionaryResponse
      */
-    public QueryJobStatusCodeDictionaryResponse queryJobStatusCodeDictionary() throws Exception {
+    public QueryJobStatusCodeDictionaryResponse queryJobStatusCodeDictionary(QueryJobStatusCodeDictionaryRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         QueryJobStatusCodeDictionaryHeaders headers = new QueryJobStatusCodeDictionaryHeaders();
-        return this.queryJobStatusCodeDictionaryWithOptions(headers, runtime);
+        return this.queryJobStatusCodeDictionaryWithOptions(request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>查询医疗行业事件</p>
      * 
+     * @param request QueryMedicalEventsRequest
      * @param headers QueryMedicalEventsHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return QueryMedicalEventsResponse
      */
-    public QueryMedicalEventsResponse queryMedicalEventsWithOptions(QueryMedicalEventsHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public QueryMedicalEventsResponse queryMedicalEventsWithOptions(QueryMedicalEventsRequest request, QueryMedicalEventsHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -10214,12 +10265,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>查询医疗行业事件</p>
+     * 
+     * @param request QueryMedicalEventsRequest
      * @return QueryMedicalEventsResponse
      */
-    public QueryMedicalEventsResponse queryMedicalEvents() throws Exception {
+    public QueryMedicalEventsResponse queryMedicalEvents(QueryMedicalEventsRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         QueryMedicalEventsHeaders headers = new QueryMedicalEventsHeaders();
-        return this.queryMedicalEventsWithOptions(headers, runtime);
+        return this.queryMedicalEventsWithOptions(request, headers, runtime);
     }
 
     /**
@@ -10366,11 +10419,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>查询人员的扩展信息</p>
      * 
+     * @param request QueryUserExtInfoRequest
      * @param headers QueryUserExtInfoHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return QueryUserExtInfoResponse
      */
-    public QueryUserExtInfoResponse queryUserExtInfoWithOptions(String userId, QueryUserExtInfoHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public QueryUserExtInfoResponse queryUserExtInfoWithOptions(String userId, QueryUserExtInfoRequest request, QueryUserExtInfoHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -10400,12 +10455,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>查询人员的扩展信息</p>
+     * 
+     * @param request QueryUserExtInfoRequest
      * @return QueryUserExtInfoResponse
      */
-    public QueryUserExtInfoResponse queryUserExtInfo(String userId) throws Exception {
+    public QueryUserExtInfoResponse queryUserExtInfo(String userId, QueryUserExtInfoRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         QueryUserExtInfoHeaders headers = new QueryUserExtInfoHeaders();
-        return this.queryUserExtInfoWithOptions(userId, headers, runtime);
+        return this.queryUserExtInfoWithOptions(userId, request, headers, runtime);
     }
 
     /**
@@ -10528,11 +10585,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>查询人员属性字典表</p>
      * 
+     * @param request QueryUserProbCodeDictionaryRequest
      * @param headers QueryUserProbCodeDictionaryHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return QueryUserProbCodeDictionaryResponse
      */
-    public QueryUserProbCodeDictionaryResponse queryUserProbCodeDictionaryWithOptions(QueryUserProbCodeDictionaryHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public QueryUserProbCodeDictionaryResponse queryUserProbCodeDictionaryWithOptions(QueryUserProbCodeDictionaryRequest request, QueryUserProbCodeDictionaryHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -10562,23 +10621,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>查询人员属性字典表</p>
+     * 
+     * @param request QueryUserProbCodeDictionaryRequest
      * @return QueryUserProbCodeDictionaryResponse
      */
-    public QueryUserProbCodeDictionaryResponse queryUserProbCodeDictionary() throws Exception {
+    public QueryUserProbCodeDictionaryResponse queryUserProbCodeDictionary(QueryUserProbCodeDictionaryRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         QueryUserProbCodeDictionaryHeaders headers = new QueryUserProbCodeDictionaryHeaders();
-        return this.queryUserProbCodeDictionaryWithOptions(headers, runtime);
+        return this.queryUserProbCodeDictionaryWithOptions(request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>查询人员权限</p>
      * 
+     * @param request QueryUserRolesRequest
      * @param headers QueryUserRolesHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return QueryUserRolesResponse
      */
-    public QueryUserRolesResponse queryUserRolesWithOptions(String userId, QueryUserRolesHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public QueryUserRolesResponse queryUserRolesWithOptions(String userId, QueryUserRolesRequest request, QueryUserRolesHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -10608,12 +10671,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>查询人员权限</p>
+     * 
+     * @param request QueryUserRolesRequest
      * @return QueryUserRolesResponse
      */
-    public QueryUserRolesResponse queryUserRoles(String userId) throws Exception {
+    public QueryUserRolesResponse queryUserRoles(String userId, QueryUserRolesRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         QueryUserRolesHeaders headers = new QueryUserRolesHeaders();
-        return this.queryUserRolesWithOptions(userId, headers, runtime);
+        return this.queryUserRolesWithOptions(userId, request, headers, runtime);
     }
 
     /**

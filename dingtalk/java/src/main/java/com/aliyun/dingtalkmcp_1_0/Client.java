@@ -8,6 +8,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
         this._endpointRule = "";
@@ -138,11 +139,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>根据mcpId获取MCP详情</p>
      * 
+     * @param request GetMcpDetailRequest
      * @param headers GetMcpDetailHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetMcpDetailResponse
      */
-    public GetMcpDetailResponse getMcpDetailWithOptions(String mcpId, GetMcpDetailHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetMcpDetailResponse getMcpDetailWithOptions(String mcpId, GetMcpDetailRequest request, GetMcpDetailHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -172,23 +175,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>根据mcpId获取MCP详情</p>
+     * 
+     * @param request GetMcpDetailRequest
      * @return GetMcpDetailResponse
      */
-    public GetMcpDetailResponse getMcpDetail(String mcpId) throws Exception {
+    public GetMcpDetailResponse getMcpDetail(String mcpId, GetMcpDetailRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetMcpDetailHeaders headers = new GetMcpDetailHeaders();
-        return this.getMcpDetailWithOptions(mcpId, headers, runtime);
+        return this.getMcpDetailWithOptions(mcpId, request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>根据skillId查询Skill详情及安装包下载链接</p>
      * 
+     * @param request GetSkillDetailRequest
      * @param headers GetSkillDetailHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetSkillDetailResponse
      */
-    public GetSkillDetailResponse getSkillDetailWithOptions(String skillId, GetSkillDetailHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetSkillDetailResponse getSkillDetailWithOptions(String skillId, GetSkillDetailRequest request, GetSkillDetailHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -218,12 +225,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>根据skillId查询Skill详情及安装包下载链接</p>
+     * 
+     * @param request GetSkillDetailRequest
      * @return GetSkillDetailResponse
      */
-    public GetSkillDetailResponse getSkillDetail(String skillId) throws Exception {
+    public GetSkillDetailResponse getSkillDetail(String skillId, GetSkillDetailRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetSkillDetailHeaders headers = new GetSkillDetailHeaders();
-        return this.getSkillDetailWithOptions(skillId, headers, runtime);
+        return this.getSkillDetailWithOptions(skillId, request, headers, runtime);
     }
 
     /**

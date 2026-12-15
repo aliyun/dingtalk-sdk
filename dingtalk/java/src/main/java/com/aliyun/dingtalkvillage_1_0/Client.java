@@ -8,6 +8,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
         this._endpointRule = "";
@@ -318,11 +319,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>获取对外开放的企业信息</p>
      * 
+     * @param request GetVillageOrgInfoRequest
      * @param headers GetVillageOrgInfoHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetVillageOrgInfoResponse
      */
-    public GetVillageOrgInfoResponse getVillageOrgInfoWithOptions(String subCorpId, GetVillageOrgInfoHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetVillageOrgInfoResponse getVillageOrgInfoWithOptions(String subCorpId, GetVillageOrgInfoRequest request, GetVillageOrgInfoHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -352,12 +355,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>获取对外开放的企业信息</p>
+     * 
+     * @param request GetVillageOrgInfoRequest
      * @return GetVillageOrgInfoResponse
      */
-    public GetVillageOrgInfoResponse getVillageOrgInfo(String subCorpId) throws Exception {
+    public GetVillageOrgInfoResponse getVillageOrgInfo(String subCorpId, GetVillageOrgInfoRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetVillageOrgInfoHeaders headers = new GetVillageOrgInfoHeaders();
-        return this.getVillageOrgInfoWithOptions(subCorpId, headers, runtime);
+        return this.getVillageOrgInfoWithOptions(subCorpId, request, headers, runtime);
     }
 
     /**

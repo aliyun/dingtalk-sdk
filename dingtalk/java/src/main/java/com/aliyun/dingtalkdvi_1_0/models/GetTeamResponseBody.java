@@ -134,6 +134,9 @@ public class GetTeamResponseBody extends TeaModel {
         @NameInMap("name")
         public String name;
 
+        @NameInMap("parentTeamCode")
+        public String parentTeamCode;
+
         @NameInMap("sceneList")
         public java.util.List<GetTeamResponseBodyResultSceneList> sceneList;
 
@@ -181,6 +184,14 @@ public class GetTeamResponseBody extends TeaModel {
         }
         public String getName() {
             return this.name;
+        }
+
+        public GetTeamResponseBodyResult setParentTeamCode(String parentTeamCode) {
+            this.parentTeamCode = parentTeamCode;
+            return this;
+        }
+        public String getParentTeamCode() {
+            return this.parentTeamCode;
         }
 
         public GetTeamResponseBodyResult setSceneList(java.util.List<GetTeamResponseBodyResultSceneList> sceneList) {

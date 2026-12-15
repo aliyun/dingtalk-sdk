@@ -8,6 +8,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
         this._endpointRule = "";
@@ -210,11 +211,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>删除文件夹</p>
      * 
+     * @param request DeleteMailFolderRequest
      * @param headers DeleteMailFolderHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return DeleteMailFolderResponse
      */
-    public DeleteMailFolderResponse deleteMailFolderWithOptions(String email, String id, DeleteMailFolderHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public DeleteMailFolderResponse deleteMailFolderWithOptions(String email, String id, DeleteMailFolderRequest request, DeleteMailFolderHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -244,12 +247,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>删除文件夹</p>
+     * 
+     * @param request DeleteMailFolderRequest
      * @return DeleteMailFolderResponse
      */
-    public DeleteMailFolderResponse deleteMailFolder(String email, String id) throws Exception {
+    public DeleteMailFolderResponse deleteMailFolder(String email, String id, DeleteMailFolderRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         DeleteMailFolderHeaders headers = new DeleteMailFolderHeaders();
-        return this.deleteMailFolderWithOptions(email, id, headers, runtime);
+        return this.deleteMailFolderWithOptions(email, id, request, headers, runtime);
     }
 
     /**

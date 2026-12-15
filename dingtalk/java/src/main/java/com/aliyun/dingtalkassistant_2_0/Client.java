@@ -8,6 +8,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
         this._endpointRule = "";
@@ -82,11 +83,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>创建AI助理的运行任务</p>
      * 
+     * @param request CreateAssistantRunRequest
      * @param headers CreateAssistantRunHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return CreateAssistantRunResponse
      */
-    public CreateAssistantRunResponse createAssistantRunWithOptions(String threadId, CreateAssistantRunHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public CreateAssistantRunResponse createAssistantRunWithOptions(String threadId, CreateAssistantRunRequest request, CreateAssistantRunHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -116,23 +119,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>创建AI助理的运行任务</p>
+     * 
+     * @param request CreateAssistantRunRequest
      * @return CreateAssistantRunResponse
      */
-    public CreateAssistantRunResponse createAssistantRun(String threadId) throws Exception {
+    public CreateAssistantRunResponse createAssistantRun(String threadId, CreateAssistantRunRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         CreateAssistantRunHeaders headers = new CreateAssistantRunHeaders();
-        return this.createAssistantRunWithOptions(threadId, headers, runtime);
+        return this.createAssistantRunWithOptions(threadId, request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>创建AI助理线程实例</p>
      * 
+     * @param request CreateAssistantThreadRequest
      * @param headers CreateAssistantThreadHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return CreateAssistantThreadResponse
      */
-    public CreateAssistantThreadResponse createAssistantThreadWithOptions(CreateAssistantThreadHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public CreateAssistantThreadResponse createAssistantThreadWithOptions(CreateAssistantThreadRequest request, CreateAssistantThreadHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -162,23 +169,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>创建AI助理线程实例</p>
+     * 
+     * @param request CreateAssistantThreadRequest
      * @return CreateAssistantThreadResponse
      */
-    public CreateAssistantThreadResponse createAssistantThread() throws Exception {
+    public CreateAssistantThreadResponse createAssistantThread(CreateAssistantThreadRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         CreateAssistantThreadHeaders headers = new CreateAssistantThreadHeaders();
-        return this.createAssistantThreadWithOptions(headers, runtime);
+        return this.createAssistantThreadWithOptions(request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>删除AI助理的消息体</p>
      * 
+     * @param request DeleteAssistantMessageRequest
      * @param headers DeleteAssistantMessageHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return DeleteAssistantMessageResponse
      */
-    public DeleteAssistantMessageResponse deleteAssistantMessageWithOptions(String threadId, String messageId, DeleteAssistantMessageHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public DeleteAssistantMessageResponse deleteAssistantMessageWithOptions(String threadId, String messageId, DeleteAssistantMessageRequest request, DeleteAssistantMessageHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -208,23 +219,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>删除AI助理的消息体</p>
+     * 
+     * @param request DeleteAssistantMessageRequest
      * @return DeleteAssistantMessageResponse
      */
-    public DeleteAssistantMessageResponse deleteAssistantMessage(String threadId, String messageId) throws Exception {
+    public DeleteAssistantMessageResponse deleteAssistantMessage(String threadId, String messageId, DeleteAssistantMessageRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         DeleteAssistantMessageHeaders headers = new DeleteAssistantMessageHeaders();
-        return this.deleteAssistantMessageWithOptions(threadId, messageId, headers, runtime);
+        return this.deleteAssistantMessageWithOptions(threadId, messageId, request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>删除AI助理线程实例</p>
      * 
+     * @param request DeleteAssistantThreadRequest
      * @param headers DeleteAssistantThreadHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return DeleteAssistantThreadResponse
      */
-    public DeleteAssistantThreadResponse deleteAssistantThreadWithOptions(String threadId, DeleteAssistantThreadHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public DeleteAssistantThreadResponse deleteAssistantThreadWithOptions(String threadId, DeleteAssistantThreadRequest request, DeleteAssistantThreadHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -254,12 +269,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>删除AI助理线程实例</p>
+     * 
+     * @param request DeleteAssistantThreadRequest
      * @return DeleteAssistantThreadResponse
      */
-    public DeleteAssistantThreadResponse deleteAssistantThread(String threadId) throws Exception {
+    public DeleteAssistantThreadResponse deleteAssistantThread(String threadId, DeleteAssistantThreadRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         DeleteAssistantThreadHeaders headers = new DeleteAssistantThreadHeaders();
-        return this.deleteAssistantThreadWithOptions(threadId, headers, runtime);
+        return this.deleteAssistantThreadWithOptions(threadId, request, headers, runtime);
     }
 
     /**
@@ -406,11 +423,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>获取AI助理的消息体</p>
      * 
+     * @param request RetrieveAssistantMessageRequest
      * @param headers RetrieveAssistantMessageHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return RetrieveAssistantMessageResponse
      */
-    public RetrieveAssistantMessageResponse retrieveAssistantMessageWithOptions(String threadId, String messageId, RetrieveAssistantMessageHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public RetrieveAssistantMessageResponse retrieveAssistantMessageWithOptions(String threadId, String messageId, RetrieveAssistantMessageRequest request, RetrieveAssistantMessageHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -440,23 +459,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>获取AI助理的消息体</p>
+     * 
+     * @param request RetrieveAssistantMessageRequest
      * @return RetrieveAssistantMessageResponse
      */
-    public RetrieveAssistantMessageResponse retrieveAssistantMessage(String threadId, String messageId) throws Exception {
+    public RetrieveAssistantMessageResponse retrieveAssistantMessage(String threadId, String messageId, RetrieveAssistantMessageRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         RetrieveAssistantMessageHeaders headers = new RetrieveAssistantMessageHeaders();
-        return this.retrieveAssistantMessageWithOptions(threadId, messageId, headers, runtime);
+        return this.retrieveAssistantMessageWithOptions(threadId, messageId, request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>检索AI助理线程实例</p>
      * 
+     * @param request RetrieveAssistantThreadRequest
      * @param headers RetrieveAssistantThreadHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return RetrieveAssistantThreadResponse
      */
-    public RetrieveAssistantThreadResponse retrieveAssistantThreadWithOptions(String threadId, RetrieveAssistantThreadHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public RetrieveAssistantThreadResponse retrieveAssistantThreadWithOptions(String threadId, RetrieveAssistantThreadRequest request, RetrieveAssistantThreadHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -486,11 +509,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>检索AI助理线程实例</p>
+     * 
+     * @param request RetrieveAssistantThreadRequest
      * @return RetrieveAssistantThreadResponse
      */
-    public RetrieveAssistantThreadResponse retrieveAssistantThread(String threadId) throws Exception {
+    public RetrieveAssistantThreadResponse retrieveAssistantThread(String threadId, RetrieveAssistantThreadRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         RetrieveAssistantThreadHeaders headers = new RetrieveAssistantThreadHeaders();
-        return this.retrieveAssistantThreadWithOptions(threadId, headers, runtime);
+        return this.retrieveAssistantThreadWithOptions(threadId, request, headers, runtime);
     }
 }

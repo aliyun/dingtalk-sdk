@@ -102,6 +102,88 @@ public class GetServiceRecordTranscriptResponseBody extends TeaModel {
 
     }
 
+    public static class GetServiceRecordTranscriptResponseBodyResultEnhanceChatContentDataList extends TeaModel {
+        @NameInMap("channel")
+        public String channel;
+
+        @NameInMap("endTime")
+        public String endTime;
+
+        @NameInMap("startTime")
+        public String startTime;
+
+        @NameInMap("text")
+        public String text;
+
+        public static GetServiceRecordTranscriptResponseBodyResultEnhanceChatContentDataList build(java.util.Map<String, ?> map) throws Exception {
+            GetServiceRecordTranscriptResponseBodyResultEnhanceChatContentDataList self = new GetServiceRecordTranscriptResponseBodyResultEnhanceChatContentDataList();
+            return TeaModel.build(map, self);
+        }
+
+        public GetServiceRecordTranscriptResponseBodyResultEnhanceChatContentDataList setChannel(String channel) {
+            this.channel = channel;
+            return this;
+        }
+        public String getChannel() {
+            return this.channel;
+        }
+
+        public GetServiceRecordTranscriptResponseBodyResultEnhanceChatContentDataList setEndTime(String endTime) {
+            this.endTime = endTime;
+            return this;
+        }
+        public String getEndTime() {
+            return this.endTime;
+        }
+
+        public GetServiceRecordTranscriptResponseBodyResultEnhanceChatContentDataList setStartTime(String startTime) {
+            this.startTime = startTime;
+            return this;
+        }
+        public String getStartTime() {
+            return this.startTime;
+        }
+
+        public GetServiceRecordTranscriptResponseBodyResultEnhanceChatContentDataList setText(String text) {
+            this.text = text;
+            return this;
+        }
+        public String getText() {
+            return this.text;
+        }
+
+    }
+
+    public static class GetServiceRecordTranscriptResponseBodyResultEnhanceChatContent extends TeaModel {
+        @NameInMap("dataList")
+        public java.util.List<GetServiceRecordTranscriptResponseBodyResultEnhanceChatContentDataList> dataList;
+
+        @NameInMap("status")
+        public String status;
+
+        public static GetServiceRecordTranscriptResponseBodyResultEnhanceChatContent build(java.util.Map<String, ?> map) throws Exception {
+            GetServiceRecordTranscriptResponseBodyResultEnhanceChatContent self = new GetServiceRecordTranscriptResponseBodyResultEnhanceChatContent();
+            return TeaModel.build(map, self);
+        }
+
+        public GetServiceRecordTranscriptResponseBodyResultEnhanceChatContent setDataList(java.util.List<GetServiceRecordTranscriptResponseBodyResultEnhanceChatContentDataList> dataList) {
+            this.dataList = dataList;
+            return this;
+        }
+        public java.util.List<GetServiceRecordTranscriptResponseBodyResultEnhanceChatContentDataList> getDataList() {
+            return this.dataList;
+        }
+
+        public GetServiceRecordTranscriptResponseBodyResultEnhanceChatContent setStatus(String status) {
+            this.status = status;
+            return this;
+        }
+        public String getStatus() {
+            return this.status;
+        }
+
+    }
+
     public static class GetServiceRecordTranscriptResponseBodyResultSpeakerDataList extends TeaModel {
         @NameInMap("channel")
         public String channel;
@@ -166,6 +248,9 @@ public class GetServiceRecordTranscriptResponseBody extends TeaModel {
         @NameInMap("audionText")
         public GetServiceRecordTranscriptResponseBodyResultAudionText audionText;
 
+        @NameInMap("enhanceChatContent")
+        public GetServiceRecordTranscriptResponseBodyResultEnhanceChatContent enhanceChatContent;
+
         @NameInMap("speaker")
         public GetServiceRecordTranscriptResponseBodyResultSpeaker speaker;
 
@@ -180,6 +265,14 @@ public class GetServiceRecordTranscriptResponseBody extends TeaModel {
         }
         public GetServiceRecordTranscriptResponseBodyResultAudionText getAudionText() {
             return this.audionText;
+        }
+
+        public GetServiceRecordTranscriptResponseBodyResult setEnhanceChatContent(GetServiceRecordTranscriptResponseBodyResultEnhanceChatContent enhanceChatContent) {
+            this.enhanceChatContent = enhanceChatContent;
+            return this;
+        }
+        public GetServiceRecordTranscriptResponseBodyResultEnhanceChatContent getEnhanceChatContent() {
+            return this.enhanceChatContent;
         }
 
         public GetServiceRecordTranscriptResponseBodyResult setSpeaker(GetServiceRecordTranscriptResponseBodyResultSpeaker speaker) {

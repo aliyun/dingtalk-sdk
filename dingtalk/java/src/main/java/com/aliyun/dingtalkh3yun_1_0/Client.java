@@ -8,6 +8,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
         this._endpointRule = "";
@@ -626,11 +627,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>获取角色数据</p>
      * 
+     * @param request GetRolesRequest
      * @param headers GetRolesHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetRolesResponse
      */
-    public GetRolesResponse getRolesWithOptions(GetRolesHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetRolesResponse getRolesWithOptions(GetRolesRequest request, GetRolesHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -660,12 +663,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>获取角色数据</p>
+     * 
+     * @param request GetRolesRequest
      * @return GetRolesResponse
      */
-    public GetRolesResponse getRoles() throws Exception {
+    public GetRolesResponse getRoles(GetRolesRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetRolesHeaders headers = new GetRolesHeaders();
-        return this.getRolesWithOptions(headers, runtime);
+        return this.getRolesWithOptions(request, headers, runtime);
     }
 
     /**

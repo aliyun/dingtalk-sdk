@@ -8,6 +8,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
         this._endpointRule = "";
@@ -1160,11 +1161,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>班次查询（包含已删除班次）</p>
      * 
+     * @param request GetClassWithDeletedRequest
      * @param headers GetClassWithDeletedHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetClassWithDeletedResponse
      */
-    public GetClassWithDeletedResponse getClassWithDeletedWithOptions(String classId, GetClassWithDeletedHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetClassWithDeletedResponse getClassWithDeletedWithOptions(String classId, GetClassWithDeletedRequest request, GetClassWithDeletedHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -1194,12 +1197,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>班次查询（包含已删除班次）</p>
+     * 
+     * @param request GetClassWithDeletedRequest
      * @return GetClassWithDeletedResponse
      */
-    public GetClassWithDeletedResponse getClassWithDeleted(String classId) throws Exception {
+    public GetClassWithDeletedResponse getClassWithDeleted(String classId, GetClassWithDeletedRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetClassWithDeletedHeaders headers = new GetClassWithDeletedHeaders();
-        return this.getClassWithDeletedWithOptions(classId, headers, runtime);
+        return this.getClassWithDeletedWithOptions(classId, request, headers, runtime);
     }
 
     /**
@@ -1462,11 +1467,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>根据设备id获取考勤机信息</p>
      * 
+     * @param request GetMachineRequest
      * @param headers GetMachineHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetMachineResponse
      */
-    public GetMachineResponse getMachineWithOptions(String devId, GetMachineHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetMachineResponse getMachineWithOptions(String devId, GetMachineRequest request, GetMachineHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -1496,12 +1503,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>根据设备id获取考勤机信息</p>
+     * 
+     * @param request GetMachineRequest
      * @return GetMachineResponse
      */
-    public GetMachineResponse getMachine(String devId) throws Exception {
+    public GetMachineResponse getMachine(String devId, GetMachineRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetMachineHeaders headers = new GetMachineHeaders();
-        return this.getMachineWithOptions(devId, headers, runtime);
+        return this.getMachineWithOptions(devId, request, headers, runtime);
     }
 
     /**

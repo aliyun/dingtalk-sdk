@@ -25,6 +25,9 @@ public class UpdateRobotRequest extends TeaModel {
     @NameInMap("outgoingUrl")
     public String outgoingUrl;
 
+    @NameInMap("previewMediaId")
+    public String previewMediaId;
+
     @NameInMap("unifiedAppId")
     public String unifiedAppId;
 
@@ -90,6 +93,14 @@ public class UpdateRobotRequest extends TeaModel {
     }
     public String getOutgoingUrl() {
         return this.outgoingUrl;
+    }
+
+    public UpdateRobotRequest setPreviewMediaId(String previewMediaId) {
+        this.previewMediaId = previewMediaId;
+        return this;
+    }
+    public String getPreviewMediaId() {
+        return this.previewMediaId;
     }
 
     public UpdateRobotRequest setUnifiedAppId(String unifiedAppId) {

@@ -8,6 +8,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
         this._endpointRule = "";
@@ -154,11 +155,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>从指定的数据源中删除一条数据项</p>
      * 
+     * @param request DeleteSearchItemRequest
      * @param headers DeleteSearchItemHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return DeleteSearchItemResponse
      */
-    public DeleteSearchItemResponse deleteSearchItemWithOptions(String tabId, String itemId, DeleteSearchItemHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public DeleteSearchItemResponse deleteSearchItemWithOptions(String tabId, String itemId, DeleteSearchItemRequest request, DeleteSearchItemHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -188,23 +191,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>从指定的数据源中删除一条数据项</p>
+     * 
+     * @param request DeleteSearchItemRequest
      * @return DeleteSearchItemResponse
      */
-    public DeleteSearchItemResponse deleteSearchItem(String tabId, String itemId) throws Exception {
+    public DeleteSearchItemResponse deleteSearchItem(String tabId, String itemId, DeleteSearchItemRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         DeleteSearchItemHeaders headers = new DeleteSearchItemHeaders();
-        return this.deleteSearchItemWithOptions(tabId, itemId, headers, runtime);
+        return this.deleteSearchItemWithOptions(tabId, itemId, request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>删除搜索数据源</p>
      * 
+     * @param request DeleteSearchTabRequest
      * @param headers DeleteSearchTabHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return DeleteSearchTabResponse
      */
-    public DeleteSearchTabResponse deleteSearchTabWithOptions(String tabId, DeleteSearchTabHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public DeleteSearchTabResponse deleteSearchTabWithOptions(String tabId, DeleteSearchTabRequest request, DeleteSearchTabHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -234,23 +241,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>删除搜索数据源</p>
+     * 
+     * @param request DeleteSearchTabRequest
      * @return DeleteSearchTabResponse
      */
-    public DeleteSearchTabResponse deleteSearchTab(String tabId) throws Exception {
+    public DeleteSearchTabResponse deleteSearchTab(String tabId, DeleteSearchTabRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         DeleteSearchTabHeaders headers = new DeleteSearchTabHeaders();
-        return this.deleteSearchTabWithOptions(tabId, headers, runtime);
+        return this.deleteSearchTabWithOptions(tabId, request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
      * <p>获取指定数据源中的一条数据项</p>
      * 
+     * @param request GetSearchItemRequest
      * @param headers GetSearchItemHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetSearchItemResponse
      */
-    public GetSearchItemResponse getSearchItemWithOptions(String tabId, String itemId, GetSearchItemHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetSearchItemResponse getSearchItemWithOptions(String tabId, String itemId, GetSearchItemRequest request, GetSearchItemHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -280,12 +291,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>获取指定数据源中的一条数据项</p>
+     * 
+     * @param request GetSearchItemRequest
      * @return GetSearchItemResponse
      */
-    public GetSearchItemResponse getSearchItem(String tabId, String itemId) throws Exception {
+    public GetSearchItemResponse getSearchItem(String tabId, String itemId, GetSearchItemRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetSearchItemHeaders headers = new GetSearchItemHeaders();
-        return this.getSearchItemWithOptions(tabId, itemId, headers, runtime);
+        return this.getSearchItemWithOptions(tabId, itemId, request, headers, runtime);
     }
 
     /**
@@ -356,11 +369,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>获取搜索数据源</p>
      * 
+     * @param request GetSearchTabRequest
      * @param headers GetSearchTabHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetSearchTabResponse
      */
-    public GetSearchTabResponse getSearchTabWithOptions(String tabId, GetSearchTabHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetSearchTabResponse getSearchTabWithOptions(String tabId, GetSearchTabRequest request, GetSearchTabHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -390,12 +405,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>获取搜索数据源</p>
+     * 
+     * @param request GetSearchTabRequest
      * @return GetSearchTabResponse
      */
-    public GetSearchTabResponse getSearchTab(String tabId) throws Exception {
+    public GetSearchTabResponse getSearchTab(String tabId, GetSearchTabRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetSearchTabHeaders headers = new GetSearchTabHeaders();
-        return this.getSearchTabWithOptions(tabId, headers, runtime);
+        return this.getSearchTabWithOptions(tabId, request, headers, runtime);
     }
 
     /**
@@ -486,11 +503,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>列出企业所有的搜索数据源</p>
      * 
+     * @param request ListSearchTabsByOrgIdRequest
      * @param headers ListSearchTabsByOrgIdHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return ListSearchTabsByOrgIdResponse
      */
-    public ListSearchTabsByOrgIdResponse listSearchTabsByOrgIdWithOptions(ListSearchTabsByOrgIdHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public ListSearchTabsByOrgIdResponse listSearchTabsByOrgIdWithOptions(ListSearchTabsByOrgIdRequest request, ListSearchTabsByOrgIdHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -520,12 +539,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>列出企业所有的搜索数据源</p>
+     * 
+     * @param request ListSearchTabsByOrgIdRequest
      * @return ListSearchTabsByOrgIdResponse
      */
-    public ListSearchTabsByOrgIdResponse listSearchTabsByOrgId() throws Exception {
+    public ListSearchTabsByOrgIdResponse listSearchTabsByOrgId(ListSearchTabsByOrgIdRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         ListSearchTabsByOrgIdHeaders headers = new ListSearchTabsByOrgIdHeaders();
-        return this.listSearchTabsByOrgIdWithOptions(headers, runtime);
+        return this.listSearchTabsByOrgIdWithOptions(request, headers, runtime);
     }
 
     /**

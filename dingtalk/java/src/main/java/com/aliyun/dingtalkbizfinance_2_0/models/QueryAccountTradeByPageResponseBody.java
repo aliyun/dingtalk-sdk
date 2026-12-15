@@ -131,6 +131,9 @@ public class QueryAccountTradeByPageResponseBody extends TeaModel {
         @NameInMap("balance")
         public String balance;
 
+        @NameInMap("comments")
+        public String comments;
+
         @NameInMap("detailId")
         public String detailId;
 
@@ -154,6 +157,9 @@ public class QueryAccountTradeByPageResponseBody extends TeaModel {
 
         @NameInMap("remark")
         public String remark;
+
+        @NameInMap("summary")
+        public String summary;
 
         @NameInMap("tradeAmount")
         public String tradeAmount;
@@ -181,6 +187,14 @@ public class QueryAccountTradeByPageResponseBody extends TeaModel {
         }
         public String getBalance() {
             return this.balance;
+        }
+
+        public QueryAccountTradeByPageResponseBodyResult setComments(String comments) {
+            this.comments = comments;
+            return this;
+        }
+        public String getComments() {
+            return this.comments;
         }
 
         public QueryAccountTradeByPageResponseBodyResult setDetailId(String detailId) {
@@ -245,6 +259,14 @@ public class QueryAccountTradeByPageResponseBody extends TeaModel {
         }
         public String getRemark() {
             return this.remark;
+        }
+
+        public QueryAccountTradeByPageResponseBodyResult setSummary(String summary) {
+            this.summary = summary;
+            return this;
+        }
+        public String getSummary() {
+            return this.summary;
         }
 
         public QueryAccountTradeByPageResponseBodyResult setTradeAmount(String tradeAmount) {

@@ -8,6 +8,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
         this._endpointRule = "";
@@ -323,6 +324,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
             body.put("mediaType", request.mediaType);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.summaryTemplateId)) {
+            body.put("summaryTemplateId", request.summaryTemplateId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.summaryTemplateType)) {
+            body.put("summaryTemplateType", request.summaryTemplateType);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.title)) {
             body.put("title", request.title);
         }
@@ -554,6 +563,62 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>结束听记</p>
+     * 
+     * @param request EndMinutesRequest
+     * @param headers EndMinutesHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return EndMinutesResponse
+     */
+    public EndMinutesResponse endMinutesWithOptions(String taskUuid, EndMinutesRequest request, EndMinutesHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.unionId)) {
+            query.put("unionId", request.unionId);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xAcsDingtalkAccessToken)) {
+            realHeaders.put("x-acs-dingtalk-access-token", com.aliyun.teautil.Common.toJSONString(headers.xAcsDingtalkAccessToken));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "EndMinutes"),
+            new TeaPair("version", "minutes_1.0"),
+            new TeaPair("protocol", "HTTP"),
+            new TeaPair("pathname", "/v1.0/minutes/flashMinutes/tasks/" + taskUuid + "/end"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "none"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new EndMinutesResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>结束听记</p>
+     * 
+     * @param request EndMinutesRequest
+     * @return EndMinutesResponse
+     */
+    public EndMinutesResponse endMinutes(String taskUuid, EndMinutesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        EndMinutesHeaders headers = new EndMinutesHeaders();
+        return this.endMinutesWithOptions(taskUuid, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>导出闪记任务结果</p>
      * 
      * @param request ExportMinutesTaskResultRequest
@@ -778,6 +843,62 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         ListMinutesAttachmentsHeaders headers = new ListMinutesAttachmentsHeaders();
         return this.listMinutesAttachmentsWithOptions(taskUuid, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>查询听记协作者列表</p>
+     * 
+     * @param request ListMinutesCollaboratorsRequest
+     * @param headers ListMinutesCollaboratorsHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListMinutesCollaboratorsResponse
+     */
+    public ListMinutesCollaboratorsResponse listMinutesCollaboratorsWithOptions(String taskUuid, ListMinutesCollaboratorsRequest request, ListMinutesCollaboratorsHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.unionId)) {
+            query.put("unionId", request.unionId);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xAcsDingtalkAccessToken)) {
+            realHeaders.put("x-acs-dingtalk-access-token", com.aliyun.teautil.Common.toJSONString(headers.xAcsDingtalkAccessToken));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListMinutesCollaborators"),
+            new TeaPair("version", "minutes_1.0"),
+            new TeaPair("protocol", "HTTP"),
+            new TeaPair("pathname", "/v1.0/minutes/" + taskUuid + "/collaborators"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "none"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new ListMinutesCollaboratorsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>查询听记协作者列表</p>
+     * 
+     * @param request ListMinutesCollaboratorsRequest
+     * @return ListMinutesCollaboratorsResponse
+     */
+    public ListMinutesCollaboratorsResponse listMinutesCollaborators(String taskUuid, ListMinutesCollaboratorsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        ListMinutesCollaboratorsHeaders headers = new ListMinutesCollaboratorsHeaders();
+        return this.listMinutesCollaboratorsWithOptions(taskUuid, request, headers, runtime);
     }
 
     /**
@@ -1038,6 +1159,62 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>查询A1设备状态</p>
+     * 
+     * @param request QueryDingTalkAoneDeviceStatusRequest
+     * @param headers QueryDingTalkAoneDeviceStatusHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return QueryDingTalkAoneDeviceStatusResponse
+     */
+    public QueryDingTalkAoneDeviceStatusResponse queryDingTalkAoneDeviceStatusWithOptions(QueryDingTalkAoneDeviceStatusRequest request, QueryDingTalkAoneDeviceStatusHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.sn)) {
+            body.put("sn", request.sn);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xAcsDingtalkAccessToken)) {
+            realHeaders.put("x-acs-dingtalk-access-token", com.aliyun.teautil.Common.toJSONString(headers.xAcsDingtalkAccessToken));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "QueryDingTalkAoneDeviceStatus"),
+            new TeaPair("version", "minutes_1.0"),
+            new TeaPair("protocol", "HTTP"),
+            new TeaPair("pathname", "/v1.0/minutes/smartdevice/device/status"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "none"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new QueryDingTalkAoneDeviceStatusResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>查询A1设备状态</p>
+     * 
+     * @param request QueryDingTalkAoneDeviceStatusRequest
+     * @return QueryDingTalkAoneDeviceStatusResponse
+     */
+    public QueryDingTalkAoneDeviceStatusResponse queryDingTalkAoneDeviceStatus(QueryDingTalkAoneDeviceStatusRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        QueryDingTalkAoneDeviceStatusHeaders headers = new QueryDingTalkAoneDeviceStatusHeaders();
+        return this.queryDingTalkAoneDeviceStatusWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>查询闪记基本信息</p>
      * 
      * @param request QueryMinutesBasicInfoRequest
@@ -1276,6 +1453,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public QueryMinutesShareListResponse queryMinutesShareListWithOptions(QueryMinutesShareListRequest request, QueryMinutesShareListHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.gmtCreateEnd)) {
+            query.put("gmtCreateEnd", request.gmtCreateEnd);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.gmtCreateStart)) {
+            query.put("gmtCreateStart", request.gmtCreateStart);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
             query.put("maxResults", request.maxResults);
         }
@@ -2004,11 +2189,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>查询指定用户对某篇听记的权限</p>
      * 
+     * @param request QueryUserMinutesPermissionRequest
      * @param headers QueryUserMinutesPermissionHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return QueryUserMinutesPermissionResponse
      */
-    public QueryUserMinutesPermissionResponse queryUserMinutesPermissionWithOptions(String taskUuid, String unionId, QueryUserMinutesPermissionHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public QueryUserMinutesPermissionResponse queryUserMinutesPermissionWithOptions(String taskUuid, String unionId, QueryUserMinutesPermissionRequest request, QueryUserMinutesPermissionHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -2038,12 +2225,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>查询指定用户对某篇听记的权限</p>
+     * 
+     * @param request QueryUserMinutesPermissionRequest
      * @return QueryUserMinutesPermissionResponse
      */
-    public QueryUserMinutesPermissionResponse queryUserMinutesPermission(String taskUuid, String unionId) throws Exception {
+    public QueryUserMinutesPermissionResponse queryUserMinutesPermission(String taskUuid, String unionId, QueryUserMinutesPermissionRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         QueryUserMinutesPermissionHeaders headers = new QueryUserMinutesPermissionHeaders();
-        return this.queryUserMinutesPermissionWithOptions(taskUuid, unionId, headers, runtime);
+        return this.queryUserMinutesPermissionWithOptions(taskUuid, unionId, request, headers, runtime);
     }
 
     /**
@@ -2110,6 +2299,78 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         RegenerateChaptersHeaders headers = new RegenerateChaptersHeaders();
         return this.regenerateChaptersWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>发送智能硬件录音指令</p>
+     * 
+     * @param request SendSmartDeviceRecordCommandRequest
+     * @param headers SendSmartDeviceRecordCommandHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return SendSmartDeviceRecordCommandResponse
+     */
+    public SendSmartDeviceRecordCommandResponse sendSmartDeviceRecordCommandWithOptions(SendSmartDeviceRecordCommandRequest request, SendSmartDeviceRecordCommandHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.action)) {
+            body.put("action", request.action);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.attributes)) {
+            body.put("attributes", request.attributes);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.expireTime)) {
+            body.put("expireTime", request.expireTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sn)) {
+            body.put("sn", request.sn);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.taskType)) {
+            body.put("taskType", request.taskType);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xAcsDingtalkAccessToken)) {
+            realHeaders.put("x-acs-dingtalk-access-token", com.aliyun.teautil.Common.toJSONString(headers.xAcsDingtalkAccessToken));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "SendSmartDeviceRecordCommand"),
+            new TeaPair("version", "minutes_1.0"),
+            new TeaPair("protocol", "HTTP"),
+            new TeaPair("pathname", "/v1.0/minutes/smartdevice/record/command"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "none"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new SendSmartDeviceRecordCommandResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>发送智能硬件录音指令</p>
+     * 
+     * @param request SendSmartDeviceRecordCommandRequest
+     * @return SendSmartDeviceRecordCommandResponse
+     */
+    public SendSmartDeviceRecordCommandResponse sendSmartDeviceRecordCommand(SendSmartDeviceRecordCommandRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        SendSmartDeviceRecordCommandHeaders headers = new SendSmartDeviceRecordCommandHeaders();
+        return this.sendSmartDeviceRecordCommandWithOptions(request, headers, runtime);
     }
 
     /**
@@ -2422,6 +2683,66 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>更新下次设备录音属性</p>
+     * 
+     * @param request UpdateNextDeviceRecordTaskAttributesRequest
+     * @param headers UpdateNextDeviceRecordTaskAttributesHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateNextDeviceRecordTaskAttributesResponse
+     */
+    public UpdateNextDeviceRecordTaskAttributesResponse updateNextDeviceRecordTaskAttributesWithOptions(UpdateNextDeviceRecordTaskAttributesRequest request, UpdateNextDeviceRecordTaskAttributesHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.attributes)) {
+            body.put("attributes", request.attributes);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sn)) {
+            body.put("sn", request.sn);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xAcsDingtalkAccessToken)) {
+            realHeaders.put("x-acs-dingtalk-access-token", com.aliyun.teautil.Common.toJSONString(headers.xAcsDingtalkAccessToken));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateNextDeviceRecordTaskAttributes"),
+            new TeaPair("version", "minutes_1.0"),
+            new TeaPair("protocol", "HTTP"),
+            new TeaPair("pathname", "/v1.0/minutes/smartdevice/task/record/attributes"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "none"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new UpdateNextDeviceRecordTaskAttributesResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>更新下次设备录音属性</p>
+     * 
+     * @param request UpdateNextDeviceRecordTaskAttributesRequest
+     * @return UpdateNextDeviceRecordTaskAttributesResponse
+     */
+    public UpdateNextDeviceRecordTaskAttributesResponse updateNextDeviceRecordTaskAttributes(UpdateNextDeviceRecordTaskAttributesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        UpdateNextDeviceRecordTaskAttributesHeaders headers = new UpdateNextDeviceRecordTaskAttributesHeaders();
+        return this.updateNextDeviceRecordTaskAttributesWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>更新听记权限</p>
      * 
      * @param request UpdatePermissionRequest
@@ -2447,6 +2768,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.opType)) {
             body.put("opType", request.opType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resetMode)) {
+            body.put("resetMode", request.resetMode);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.roleCode)) {

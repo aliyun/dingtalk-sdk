@@ -8,9 +8,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
-        this._signatureAlgorithm = "v2";
         this._endpointRule = "";
         if (com.aliyun.teautil.Common.empty(_endpoint)) {
             this._endpoint = "api.dingtalk.com";
@@ -367,11 +367,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>群设备市场管理</p>
      * 
+     * @param request GroupManagerDeviceMarketRequest
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
      * @return GroupManagerDeviceMarketResponse
      */
-    public GroupManagerDeviceMarketResponse groupManagerDeviceMarketWithOptions(java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GroupManagerDeviceMarketResponse groupManagerDeviceMarketWithOptions(GroupManagerDeviceMarketRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("headers", headers)
         ));
@@ -392,11 +394,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>群设备市场管理</p>
+     * 
+     * @param request GroupManagerDeviceMarketRequest
      * @return GroupManagerDeviceMarketResponse
      */
-    public GroupManagerDeviceMarketResponse groupManagerDeviceMarket() throws Exception {
+    public GroupManagerDeviceMarketResponse groupManagerDeviceMarket(GroupManagerDeviceMarketRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
-        return this.groupManagerDeviceMarketWithOptions(headers, runtime);
+        return this.groupManagerDeviceMarketWithOptions(request, headers, runtime);
     }
 }

@@ -163,6 +163,13 @@ public class ProcessApproveFinishRequest extends TeaModel {
 
         /**
          * <strong>example:</strong>
+         * <p>Asia/Shanghai</p>
+         */
+        @NameInMap("timeZoneId")
+        public String timeZoneId;
+
+        /**
+         * <strong>example:</strong>
          * <p>2019-08-15</p>
          */
         @NameInMap("toTime")
@@ -211,6 +218,14 @@ public class ProcessApproveFinishRequest extends TeaModel {
         }
         public String getLeaveCode() {
             return this.leaveCode;
+        }
+
+        public ProcessApproveFinishRequestTopCalculateApproveDurationParam setTimeZoneId(String timeZoneId) {
+            this.timeZoneId = timeZoneId;
+            return this;
+        }
+        public String getTimeZoneId() {
+            return this.timeZoneId;
         }
 
         public ProcessApproveFinishRequestTopCalculateApproveDurationParam setToTime(String toTime) {

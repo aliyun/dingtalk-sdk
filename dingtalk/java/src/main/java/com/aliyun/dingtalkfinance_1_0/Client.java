@@ -8,6 +8,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
         this._endpointRule = "";
@@ -1626,11 +1627,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>查询付款账号列表</p>
      * 
+     * @param request QueryPayAccountListRequest
      * @param headers QueryPayAccountListHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return QueryPayAccountListResponse
      */
-    public QueryPayAccountListResponse queryPayAccountListWithOptions(QueryPayAccountListHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public QueryPayAccountListResponse queryPayAccountListWithOptions(QueryPayAccountListRequest request, QueryPayAccountListHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -1660,12 +1663,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>查询付款账号列表</p>
+     * 
+     * @param request QueryPayAccountListRequest
      * @return QueryPayAccountListResponse
      */
-    public QueryPayAccountListResponse queryPayAccountList() throws Exception {
+    public QueryPayAccountListResponse queryPayAccountList(QueryPayAccountListRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         QueryPayAccountListHeaders headers = new QueryPayAccountListHeaders();
-        return this.queryPayAccountListWithOptions(headers, runtime);
+        return this.queryPayAccountListWithOptions(request, headers, runtime);
     }
 
     /**
@@ -1812,11 +1817,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>获取用户绑定支付宝信息</p>
      * 
+     * @param request QueryUserAlipayAccountRequest
      * @param headers QueryUserAlipayAccountHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return QueryUserAlipayAccountResponse
      */
-    public QueryUserAlipayAccountResponse queryUserAlipayAccountWithOptions(QueryUserAlipayAccountHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public QueryUserAlipayAccountResponse queryUserAlipayAccountWithOptions(QueryUserAlipayAccountRequest request, QueryUserAlipayAccountHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -1846,12 +1853,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>获取用户绑定支付宝信息</p>
+     * 
+     * @param request QueryUserAlipayAccountRequest
      * @return QueryUserAlipayAccountResponse
      */
-    public QueryUserAlipayAccountResponse queryUserAlipayAccount() throws Exception {
+    public QueryUserAlipayAccountResponse queryUserAlipayAccount(QueryUserAlipayAccountRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         QueryUserAlipayAccountHeaders headers = new QueryUserAlipayAccountHeaders();
-        return this.queryUserAlipayAccountWithOptions(headers, runtime);
+        return this.queryUserAlipayAccountWithOptions(request, headers, runtime);
     }
 
     /**

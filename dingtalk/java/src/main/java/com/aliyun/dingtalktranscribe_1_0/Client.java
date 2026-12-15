@@ -8,6 +8,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
         this._endpointRule = "";
@@ -22,11 +23,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>获取闪记任务的概要信息</p>
      * 
+     * @param request GetTranscribeBriefRequest
      * @param headers GetTranscribeBriefHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetTranscribeBriefResponse
      */
-    public GetTranscribeBriefResponse getTranscribeBriefWithOptions(String taskUuid, GetTranscribeBriefHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetTranscribeBriefResponse getTranscribeBriefWithOptions(String taskUuid, GetTranscribeBriefRequest request, GetTranscribeBriefHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -56,12 +59,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>summary</b> : 
      * <p>获取闪记任务的概要信息</p>
+     * 
+     * @param request GetTranscribeBriefRequest
      * @return GetTranscribeBriefResponse
      */
-    public GetTranscribeBriefResponse getTranscribeBrief(String taskUuid) throws Exception {
+    public GetTranscribeBriefResponse getTranscribeBrief(String taskUuid, GetTranscribeBriefRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetTranscribeBriefHeaders headers = new GetTranscribeBriefHeaders();
-        return this.getTranscribeBriefWithOptions(taskUuid, headers, runtime);
+        return this.getTranscribeBriefWithOptions(taskUuid, request, headers, runtime);
     }
 
     /**
