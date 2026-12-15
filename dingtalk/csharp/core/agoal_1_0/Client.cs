@@ -18,6 +18,7 @@ namespace AlibabaCloud.SDK.Dingtalkagoal_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
             this._endpointRule = "";
@@ -821,6 +822,9 @@ namespace AlibabaCloud.SDK.Dingtalkagoal_1_0
         /// <para>agoal财年方案列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// AgoalFiscalYearschemeListRequest
+        /// </param>
         /// <param name="headers">
         /// AgoalFiscalYearschemeListHeaders
         /// </param>
@@ -831,8 +835,9 @@ namespace AlibabaCloud.SDK.Dingtalkagoal_1_0
         /// <returns>
         /// AgoalFiscalYearschemeListResponse
         /// </returns>
-        public AgoalFiscalYearschemeListResponse AgoalFiscalYearschemeListWithOptions(AgoalFiscalYearschemeListHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public AgoalFiscalYearschemeListResponse AgoalFiscalYearschemeListWithOptions(AgoalFiscalYearschemeListRequest request, AgoalFiscalYearschemeListHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -866,6 +871,9 @@ namespace AlibabaCloud.SDK.Dingtalkagoal_1_0
         /// <para>agoal财年方案列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// AgoalFiscalYearschemeListRequest
+        /// </param>
         /// <param name="headers">
         /// AgoalFiscalYearschemeListHeaders
         /// </param>
@@ -876,8 +884,9 @@ namespace AlibabaCloud.SDK.Dingtalkagoal_1_0
         /// <returns>
         /// AgoalFiscalYearschemeListResponse
         /// </returns>
-        public async Task<AgoalFiscalYearschemeListResponse> AgoalFiscalYearschemeListWithOptionsAsync(AgoalFiscalYearschemeListHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<AgoalFiscalYearschemeListResponse> AgoalFiscalYearschemeListWithOptionsAsync(AgoalFiscalYearschemeListRequest request, AgoalFiscalYearschemeListHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -911,14 +920,18 @@ namespace AlibabaCloud.SDK.Dingtalkagoal_1_0
         /// <para>agoal财年方案列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// AgoalFiscalYearschemeListRequest
+        /// </param>
+        /// 
         /// <returns>
         /// AgoalFiscalYearschemeListResponse
         /// </returns>
-        public AgoalFiscalYearschemeListResponse AgoalFiscalYearschemeList()
+        public AgoalFiscalYearschemeListResponse AgoalFiscalYearschemeList(AgoalFiscalYearschemeListRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             AgoalFiscalYearschemeListHeaders headers = new AgoalFiscalYearschemeListHeaders();
-            return AgoalFiscalYearschemeListWithOptions(headers, runtime);
+            return AgoalFiscalYearschemeListWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -926,14 +939,18 @@ namespace AlibabaCloud.SDK.Dingtalkagoal_1_0
         /// <para>agoal财年方案列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// AgoalFiscalYearschemeListRequest
+        /// </param>
+        /// 
         /// <returns>
         /// AgoalFiscalYearschemeListResponse
         /// </returns>
-        public async Task<AgoalFiscalYearschemeListResponse> AgoalFiscalYearschemeListAsync()
+        public async Task<AgoalFiscalYearschemeListResponse> AgoalFiscalYearschemeListAsync(AgoalFiscalYearschemeListRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             AgoalFiscalYearschemeListHeaders headers = new AgoalFiscalYearschemeListHeaders();
-            return await AgoalFiscalYearschemeListWithOptionsAsync(headers, runtime);
+            return await AgoalFiscalYearschemeListWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -2209,6 +2226,9 @@ namespace AlibabaCloud.SDK.Dingtalkagoal_1_0
         /// <para>获取Agoal目标规则列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// AgoalOrgObjectiveRuleListRequest
+        /// </param>
         /// <param name="headers">
         /// AgoalOrgObjectiveRuleListHeaders
         /// </param>
@@ -2219,8 +2239,9 @@ namespace AlibabaCloud.SDK.Dingtalkagoal_1_0
         /// <returns>
         /// AgoalOrgObjectiveRuleListResponse
         /// </returns>
-        public AgoalOrgObjectiveRuleListResponse AgoalOrgObjectiveRuleListWithOptions(AgoalOrgObjectiveRuleListHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public AgoalOrgObjectiveRuleListResponse AgoalOrgObjectiveRuleListWithOptions(AgoalOrgObjectiveRuleListRequest request, AgoalOrgObjectiveRuleListHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -2254,6 +2275,9 @@ namespace AlibabaCloud.SDK.Dingtalkagoal_1_0
         /// <para>获取Agoal目标规则列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// AgoalOrgObjectiveRuleListRequest
+        /// </param>
         /// <param name="headers">
         /// AgoalOrgObjectiveRuleListHeaders
         /// </param>
@@ -2264,8 +2288,9 @@ namespace AlibabaCloud.SDK.Dingtalkagoal_1_0
         /// <returns>
         /// AgoalOrgObjectiveRuleListResponse
         /// </returns>
-        public async Task<AgoalOrgObjectiveRuleListResponse> AgoalOrgObjectiveRuleListWithOptionsAsync(AgoalOrgObjectiveRuleListHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<AgoalOrgObjectiveRuleListResponse> AgoalOrgObjectiveRuleListWithOptionsAsync(AgoalOrgObjectiveRuleListRequest request, AgoalOrgObjectiveRuleListHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -2299,14 +2324,18 @@ namespace AlibabaCloud.SDK.Dingtalkagoal_1_0
         /// <para>获取Agoal目标规则列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// AgoalOrgObjectiveRuleListRequest
+        /// </param>
+        /// 
         /// <returns>
         /// AgoalOrgObjectiveRuleListResponse
         /// </returns>
-        public AgoalOrgObjectiveRuleListResponse AgoalOrgObjectiveRuleList()
+        public AgoalOrgObjectiveRuleListResponse AgoalOrgObjectiveRuleList(AgoalOrgObjectiveRuleListRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             AgoalOrgObjectiveRuleListHeaders headers = new AgoalOrgObjectiveRuleListHeaders();
-            return AgoalOrgObjectiveRuleListWithOptions(headers, runtime);
+            return AgoalOrgObjectiveRuleListWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -2314,14 +2343,18 @@ namespace AlibabaCloud.SDK.Dingtalkagoal_1_0
         /// <para>获取Agoal目标规则列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// AgoalOrgObjectiveRuleListRequest
+        /// </param>
+        /// 
         /// <returns>
         /// AgoalOrgObjectiveRuleListResponse
         /// </returns>
-        public async Task<AgoalOrgObjectiveRuleListResponse> AgoalOrgObjectiveRuleListAsync()
+        public async Task<AgoalOrgObjectiveRuleListResponse> AgoalOrgObjectiveRuleListAsync(AgoalOrgObjectiveRuleListRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             AgoalOrgObjectiveRuleListHeaders headers = new AgoalOrgObjectiveRuleListHeaders();
-            return await AgoalOrgObjectiveRuleListWithOptionsAsync(headers, runtime);
+            return await AgoalOrgObjectiveRuleListWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -3273,6 +3306,9 @@ namespace AlibabaCloud.SDK.Dingtalkagoal_1_0
         /// <para>获取Agoal管理员列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// AgoalUserAdminListRequest
+        /// </param>
         /// <param name="headers">
         /// AgoalUserAdminListHeaders
         /// </param>
@@ -3283,8 +3319,9 @@ namespace AlibabaCloud.SDK.Dingtalkagoal_1_0
         /// <returns>
         /// AgoalUserAdminListResponse
         /// </returns>
-        public AgoalUserAdminListResponse AgoalUserAdminListWithOptions(AgoalUserAdminListHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public AgoalUserAdminListResponse AgoalUserAdminListWithOptions(AgoalUserAdminListRequest request, AgoalUserAdminListHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -3318,6 +3355,9 @@ namespace AlibabaCloud.SDK.Dingtalkagoal_1_0
         /// <para>获取Agoal管理员列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// AgoalUserAdminListRequest
+        /// </param>
         /// <param name="headers">
         /// AgoalUserAdminListHeaders
         /// </param>
@@ -3328,8 +3368,9 @@ namespace AlibabaCloud.SDK.Dingtalkagoal_1_0
         /// <returns>
         /// AgoalUserAdminListResponse
         /// </returns>
-        public async Task<AgoalUserAdminListResponse> AgoalUserAdminListWithOptionsAsync(AgoalUserAdminListHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<AgoalUserAdminListResponse> AgoalUserAdminListWithOptionsAsync(AgoalUserAdminListRequest request, AgoalUserAdminListHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -3363,14 +3404,18 @@ namespace AlibabaCloud.SDK.Dingtalkagoal_1_0
         /// <para>获取Agoal管理员列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// AgoalUserAdminListRequest
+        /// </param>
+        /// 
         /// <returns>
         /// AgoalUserAdminListResponse
         /// </returns>
-        public AgoalUserAdminListResponse AgoalUserAdminList()
+        public AgoalUserAdminListResponse AgoalUserAdminList(AgoalUserAdminListRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             AgoalUserAdminListHeaders headers = new AgoalUserAdminListHeaders();
-            return AgoalUserAdminListWithOptions(headers, runtime);
+            return AgoalUserAdminListWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -3378,14 +3423,18 @@ namespace AlibabaCloud.SDK.Dingtalkagoal_1_0
         /// <para>获取Agoal管理员列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// AgoalUserAdminListRequest
+        /// </param>
+        /// 
         /// <returns>
         /// AgoalUserAdminListResponse
         /// </returns>
-        public async Task<AgoalUserAdminListResponse> AgoalUserAdminListAsync()
+        public async Task<AgoalUserAdminListResponse> AgoalUserAdminListAsync(AgoalUserAdminListRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             AgoalUserAdminListHeaders headers = new AgoalUserAdminListHeaders();
-            return await AgoalUserAdminListWithOptionsAsync(headers, runtime);
+            return await AgoalUserAdminListWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

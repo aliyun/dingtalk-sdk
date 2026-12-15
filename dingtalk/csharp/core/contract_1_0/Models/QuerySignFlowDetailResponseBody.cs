@@ -25,9 +25,129 @@ namespace AlibabaCloud.SDK.Dingtalkcontract_1_0.Models
                 [Validation(Required=false)]
                 public long? CreateTime { get; set; }
 
+                [NameInMap("fillTasks")]
+                [Validation(Required=false)]
+                public List<QuerySignFlowDetailResponseBodyResultDataFillTasks> FillTasks { get; set; }
+                public class QuerySignFlowDetailResponseBodyResultDataFillTasks : TeaModel {
+                    /// <summary>
+                    /// <para>激活时间，毫秒；跳过或未激活时为空。</para>
+                    /// </summary>
+                    [NameInMap("activateTime")]
+                    [Validation(Required=false)]
+                    public long? ActivateTime { get; set; }
+
+                    /// <summary>
+                    /// <para>调用方填写任务业务 ID。</para>
+                    /// </summary>
+                    [NameInMap("bizFillTaskId")]
+                    [Validation(Required=false)]
+                    public string BizFillTaskId { get; set; }
+
+                    /// <summary>
+                    /// <para>创建时间，毫秒。</para>
+                    /// </summary>
+                    [NameInMap("createTime")]
+                    [Validation(Required=false)]
+                    public long? CreateTime { get; set; }
+
+                    /// <summary>
+                    /// <para>填写顺序。</para>
+                    /// </summary>
+                    [NameInMap("fillOrder")]
+                    [Validation(Required=false)]
+                    public int? FillOrder { get; set; }
+
+                    /// <summary>
+                    /// <para>填写任务 ID。</para>
+                    /// </summary>
+                    [NameInMap("fillTaskId")]
+                    [Validation(Required=false)]
+                    public string FillTaskId { get; set; }
+
+                    /// <summary>
+                    /// <para>模板填写方 ID。</para>
+                    /// </summary>
+                    [NameInMap("fillerId")]
+                    [Validation(Required=false)]
+                    public string FillerId { get; set; }
+
+                    /// <summary>
+                    /// <para>填写人信息，手机号脱敏。</para>
+                    /// </summary>
+                    [NameInMap("fillerInfo")]
+                    [Validation(Required=false)]
+                    public QuerySignFlowDetailResponseBodyResultDataFillTasksFillerInfo FillerInfo { get; set; }
+                    public class QuerySignFlowDetailResponseBodyResultDataFillTasksFillerInfo : TeaModel {
+                        /// <summary>
+                        /// <para>脱敏手机号，可为空。</para>
+                        /// </summary>
+                        [NameInMap("psnMobile")]
+                        [Validation(Required=false)]
+                        public string PsnMobile { get; set; }
+
+                        /// <summary>
+                        /// <para>填写人姓名，可为空。</para>
+                        /// </summary>
+                        [NameInMap("psnName")]
+                        [Validation(Required=false)]
+                        public string PsnName { get; set; }
+
+                        /// <summary>
+                        /// <para>OA 员工 userId，可为空。</para>
+                        /// </summary>
+                        [NameInMap("userId")]
+                        [Validation(Required=false)]
+                        public string UserId { get; set; }
+
+                    }
+
+                    /// <summary>
+                    /// <para>填写方名称快照。</para>
+                    /// </summary>
+                    [NameInMap("fillerName")]
+                    [Validation(Required=false)]
+                    public string FillerName { get; set; }
+
+                    /// <summary>
+                    /// <para>完成或跳过时间，毫秒。</para>
+                    /// </summary>
+                    [NameInMap("finishTime")]
+                    [Validation(Required=false)]
+                    public long? FinishTime { get; set; }
+
+                    /// <summary>
+                    /// <para>发起时预填控件数。</para>
+                    /// </summary>
+                    [NameInMap("prefilledComponentCount")]
+                    [Validation(Required=false)]
+                    public int? PrefilledComponentCount { get; set; }
+
+                    /// <summary>
+                    /// <para>WAITING / RUNNING / FINISHED / SKIPPED / CANCELED。</para>
+                    /// </summary>
+                    [NameInMap("taskStatus")]
+                    [Validation(Required=false)]
+                    public string TaskStatus { get; set; }
+
+                    /// <summary>
+                    /// <para>负责控件总数。</para>
+                    /// </summary>
+                    [NameInMap("totalComponentCount")]
+                    [Validation(Required=false)]
+                    public int? TotalComponentCount { get; set; }
+
+                }
+
                 [NameInMap("finishTime")]
                 [Validation(Required=false)]
                 public long? FinishTime { get; set; }
+
+                /// <summary>
+                /// <para>流程类型：TEMPLATE / NORMAL。</para>
+                /// </summary>
+                [NameInMap("flowType")]
+                [Validation(Required=false)]
+                public string FlowType { get; set; }
 
                 [NameInMap("initiateUrl")]
                 [Validation(Required=false)]
@@ -304,6 +424,47 @@ namespace AlibabaCloud.SDK.Dingtalkcontract_1_0.Models
                 [NameInMap("startTime")]
                 [Validation(Required=false)]
                 public long? StartTime { get; set; }
+
+                [NameInMap("templateInfo")]
+                [Validation(Required=false)]
+                public QuerySignFlowDetailResponseBodyResultDataTemplateInfo TemplateInfo { get; set; }
+                public class QuerySignFlowDetailResponseBodyResultDataTemplateInfo : TeaModel {
+                    /// <summary>
+                    /// <para>模板所属主体 ID。</para>
+                    /// </summary>
+                    [NameInMap("companyId")]
+                    [Validation(Required=false)]
+                    public string CompanyId { get; set; }
+
+                    /// <summary>
+                    /// <para>发起时主体名称快照。</para>
+                    /// </summary>
+                    [NameInMap("companyName")]
+                    [Validation(Required=false)]
+                    public string CompanyName { get; set; }
+
+                    /// <summary>
+                    /// <para>模板 ID。</para>
+                    /// </summary>
+                    [NameInMap("templateId")]
+                    [Validation(Required=false)]
+                    public string TemplateId { get; set; }
+
+                    /// <summary>
+                    /// <para>发起时模板名称快照。</para>
+                    /// </summary>
+                    [NameInMap("templateName")]
+                    [Validation(Required=false)]
+                    public string TemplateName { get; set; }
+
+                    /// <summary>
+                    /// <para>本次锁定版本 ID。</para>
+                    /// </summary>
+                    [NameInMap("versionId")]
+                    [Validation(Required=false)]
+                    public string VersionId { get; set; }
+
+                }
 
             }
 

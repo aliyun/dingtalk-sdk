@@ -18,6 +18,7 @@ namespace AlibabaCloud.SDK.Dingtalkokr_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
             this._endpointRule = "";
@@ -1585,6 +1586,9 @@ namespace AlibabaCloud.SDK.Dingtalkokr_1_0
         /// <para>获取周期列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetPeriodListRequest
+        /// </param>
         /// <param name="headers">
         /// GetPeriodListHeaders
         /// </param>
@@ -1595,8 +1599,9 @@ namespace AlibabaCloud.SDK.Dingtalkokr_1_0
         /// <returns>
         /// GetPeriodListResponse
         /// </returns>
-        public GetPeriodListResponse GetPeriodListWithOptions(GetPeriodListHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetPeriodListResponse GetPeriodListWithOptions(GetPeriodListRequest request, GetPeriodListHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1630,6 +1635,9 @@ namespace AlibabaCloud.SDK.Dingtalkokr_1_0
         /// <para>获取周期列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetPeriodListRequest
+        /// </param>
         /// <param name="headers">
         /// GetPeriodListHeaders
         /// </param>
@@ -1640,8 +1648,9 @@ namespace AlibabaCloud.SDK.Dingtalkokr_1_0
         /// <returns>
         /// GetPeriodListResponse
         /// </returns>
-        public async Task<GetPeriodListResponse> GetPeriodListWithOptionsAsync(GetPeriodListHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetPeriodListResponse> GetPeriodListWithOptionsAsync(GetPeriodListRequest request, GetPeriodListHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1675,14 +1684,18 @@ namespace AlibabaCloud.SDK.Dingtalkokr_1_0
         /// <para>获取周期列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetPeriodListRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetPeriodListResponse
         /// </returns>
-        public GetPeriodListResponse GetPeriodList()
+        public GetPeriodListResponse GetPeriodList(GetPeriodListRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetPeriodListHeaders headers = new GetPeriodListHeaders();
-            return GetPeriodListWithOptions(headers, runtime);
+            return GetPeriodListWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1690,14 +1703,18 @@ namespace AlibabaCloud.SDK.Dingtalkokr_1_0
         /// <para>获取周期列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetPeriodListRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetPeriodListResponse
         /// </returns>
-        public async Task<GetPeriodListResponse> GetPeriodListAsync()
+        public async Task<GetPeriodListResponse> GetPeriodListAsync(GetPeriodListRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetPeriodListHeaders headers = new GetPeriodListHeaders();
-            return await GetPeriodListWithOptionsAsync(headers, runtime);
+            return await GetPeriodListWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

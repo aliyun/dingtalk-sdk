@@ -18,6 +18,7 @@ namespace AlibabaCloud.SDK.Dingtalkapaas_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
             this._endpointRule = "";
@@ -477,6 +478,9 @@ namespace AlibabaCloud.SDK.Dingtalkapaas_1_0
         /// <para>查询行业标签</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryIndustryTagListRequest
+        /// </param>
         /// <param name="headers">
         /// QueryIndustryTagListHeaders
         /// </param>
@@ -487,8 +491,9 @@ namespace AlibabaCloud.SDK.Dingtalkapaas_1_0
         /// <returns>
         /// QueryIndustryTagListResponse
         /// </returns>
-        public QueryIndustryTagListResponse QueryIndustryTagListWithOptions(QueryIndustryTagListHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public QueryIndustryTagListResponse QueryIndustryTagListWithOptions(QueryIndustryTagListRequest request, QueryIndustryTagListHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -522,6 +527,9 @@ namespace AlibabaCloud.SDK.Dingtalkapaas_1_0
         /// <para>查询行业标签</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryIndustryTagListRequest
+        /// </param>
         /// <param name="headers">
         /// QueryIndustryTagListHeaders
         /// </param>
@@ -532,8 +540,9 @@ namespace AlibabaCloud.SDK.Dingtalkapaas_1_0
         /// <returns>
         /// QueryIndustryTagListResponse
         /// </returns>
-        public async Task<QueryIndustryTagListResponse> QueryIndustryTagListWithOptionsAsync(QueryIndustryTagListHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<QueryIndustryTagListResponse> QueryIndustryTagListWithOptionsAsync(QueryIndustryTagListRequest request, QueryIndustryTagListHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -567,14 +576,18 @@ namespace AlibabaCloud.SDK.Dingtalkapaas_1_0
         /// <para>查询行业标签</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryIndustryTagListRequest
+        /// </param>
+        /// 
         /// <returns>
         /// QueryIndustryTagListResponse
         /// </returns>
-        public QueryIndustryTagListResponse QueryIndustryTagList()
+        public QueryIndustryTagListResponse QueryIndustryTagList(QueryIndustryTagListRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             QueryIndustryTagListHeaders headers = new QueryIndustryTagListHeaders();
-            return QueryIndustryTagListWithOptions(headers, runtime);
+            return QueryIndustryTagListWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -582,14 +595,18 @@ namespace AlibabaCloud.SDK.Dingtalkapaas_1_0
         /// <para>查询行业标签</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryIndustryTagListRequest
+        /// </param>
+        /// 
         /// <returns>
         /// QueryIndustryTagListResponse
         /// </returns>
-        public async Task<QueryIndustryTagListResponse> QueryIndustryTagListAsync()
+        public async Task<QueryIndustryTagListResponse> QueryIndustryTagListAsync(QueryIndustryTagListRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             QueryIndustryTagListHeaders headers = new QueryIndustryTagListHeaders();
-            return await QueryIndustryTagListWithOptionsAsync(headers, runtime);
+            return await QueryIndustryTagListWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -597,6 +614,9 @@ namespace AlibabaCloud.SDK.Dingtalkapaas_1_0
         /// <para>查询角色</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryRoleTagListRequest
+        /// </param>
         /// <param name="headers">
         /// QueryRoleTagListHeaders
         /// </param>
@@ -607,8 +627,9 @@ namespace AlibabaCloud.SDK.Dingtalkapaas_1_0
         /// <returns>
         /// QueryRoleTagListResponse
         /// </returns>
-        public QueryRoleTagListResponse QueryRoleTagListWithOptions(QueryRoleTagListHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public QueryRoleTagListResponse QueryRoleTagListWithOptions(QueryRoleTagListRequest request, QueryRoleTagListHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -642,6 +663,9 @@ namespace AlibabaCloud.SDK.Dingtalkapaas_1_0
         /// <para>查询角色</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryRoleTagListRequest
+        /// </param>
         /// <param name="headers">
         /// QueryRoleTagListHeaders
         /// </param>
@@ -652,8 +676,9 @@ namespace AlibabaCloud.SDK.Dingtalkapaas_1_0
         /// <returns>
         /// QueryRoleTagListResponse
         /// </returns>
-        public async Task<QueryRoleTagListResponse> QueryRoleTagListWithOptionsAsync(QueryRoleTagListHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<QueryRoleTagListResponse> QueryRoleTagListWithOptionsAsync(QueryRoleTagListRequest request, QueryRoleTagListHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -687,14 +712,18 @@ namespace AlibabaCloud.SDK.Dingtalkapaas_1_0
         /// <para>查询角色</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryRoleTagListRequest
+        /// </param>
+        /// 
         /// <returns>
         /// QueryRoleTagListResponse
         /// </returns>
-        public QueryRoleTagListResponse QueryRoleTagList()
+        public QueryRoleTagListResponse QueryRoleTagList(QueryRoleTagListRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             QueryRoleTagListHeaders headers = new QueryRoleTagListHeaders();
-            return QueryRoleTagListWithOptions(headers, runtime);
+            return QueryRoleTagListWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -702,14 +731,18 @@ namespace AlibabaCloud.SDK.Dingtalkapaas_1_0
         /// <para>查询角色</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryRoleTagListRequest
+        /// </param>
+        /// 
         /// <returns>
         /// QueryRoleTagListResponse
         /// </returns>
-        public async Task<QueryRoleTagListResponse> QueryRoleTagListAsync()
+        public async Task<QueryRoleTagListResponse> QueryRoleTagListAsync(QueryRoleTagListRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             QueryRoleTagListHeaders headers = new QueryRoleTagListHeaders();
-            return await QueryRoleTagListWithOptionsAsync(headers, runtime);
+            return await QueryRoleTagListWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -717,6 +750,9 @@ namespace AlibabaCloud.SDK.Dingtalkapaas_1_0
         /// <para>查询模板分类</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryTemplateCategorysRequest
+        /// </param>
         /// <param name="headers">
         /// QueryTemplateCategorysHeaders
         /// </param>
@@ -727,8 +763,9 @@ namespace AlibabaCloud.SDK.Dingtalkapaas_1_0
         /// <returns>
         /// QueryTemplateCategorysResponse
         /// </returns>
-        public QueryTemplateCategorysResponse QueryTemplateCategorysWithOptions(QueryTemplateCategorysHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public QueryTemplateCategorysResponse QueryTemplateCategorysWithOptions(QueryTemplateCategorysRequest request, QueryTemplateCategorysHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -762,6 +799,9 @@ namespace AlibabaCloud.SDK.Dingtalkapaas_1_0
         /// <para>查询模板分类</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryTemplateCategorysRequest
+        /// </param>
         /// <param name="headers">
         /// QueryTemplateCategorysHeaders
         /// </param>
@@ -772,8 +812,9 @@ namespace AlibabaCloud.SDK.Dingtalkapaas_1_0
         /// <returns>
         /// QueryTemplateCategorysResponse
         /// </returns>
-        public async Task<QueryTemplateCategorysResponse> QueryTemplateCategorysWithOptionsAsync(QueryTemplateCategorysHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<QueryTemplateCategorysResponse> QueryTemplateCategorysWithOptionsAsync(QueryTemplateCategorysRequest request, QueryTemplateCategorysHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -807,14 +848,18 @@ namespace AlibabaCloud.SDK.Dingtalkapaas_1_0
         /// <para>查询模板分类</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryTemplateCategorysRequest
+        /// </param>
+        /// 
         /// <returns>
         /// QueryTemplateCategorysResponse
         /// </returns>
-        public QueryTemplateCategorysResponse QueryTemplateCategorys()
+        public QueryTemplateCategorysResponse QueryTemplateCategorys(QueryTemplateCategorysRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             QueryTemplateCategorysHeaders headers = new QueryTemplateCategorysHeaders();
-            return QueryTemplateCategorysWithOptions(headers, runtime);
+            return QueryTemplateCategorysWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -822,14 +867,18 @@ namespace AlibabaCloud.SDK.Dingtalkapaas_1_0
         /// <para>查询模板分类</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryTemplateCategorysRequest
+        /// </param>
+        /// 
         /// <returns>
         /// QueryTemplateCategorysResponse
         /// </returns>
-        public async Task<QueryTemplateCategorysResponse> QueryTemplateCategorysAsync()
+        public async Task<QueryTemplateCategorysResponse> QueryTemplateCategorysAsync(QueryTemplateCategorysRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             QueryTemplateCategorysHeaders headers = new QueryTemplateCategorysHeaders();
-            return await QueryTemplateCategorysWithOptionsAsync(headers, runtime);
+            return await QueryTemplateCategorysWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

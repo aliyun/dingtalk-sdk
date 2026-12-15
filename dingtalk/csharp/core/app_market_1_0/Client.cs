@@ -18,6 +18,7 @@ namespace AlibabaCloud.SDK.Dingtalkapp_market_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
             this._endpointRule = "";
@@ -993,6 +994,9 @@ namespace AlibabaCloud.SDK.Dingtalkapp_market_1_0
         /// <para>应用市场订单查询</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryMarketOrderRequest
+        /// </param>
         /// <param name="headers">
         /// QueryMarketOrderHeaders
         /// </param>
@@ -1003,8 +1007,9 @@ namespace AlibabaCloud.SDK.Dingtalkapp_market_1_0
         /// <returns>
         /// QueryMarketOrderResponse
         /// </returns>
-        public QueryMarketOrderResponse QueryMarketOrderWithOptions(string orderId, QueryMarketOrderHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public QueryMarketOrderResponse QueryMarketOrderWithOptions(string orderId, QueryMarketOrderRequest request, QueryMarketOrderHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1038,6 +1043,9 @@ namespace AlibabaCloud.SDK.Dingtalkapp_market_1_0
         /// <para>应用市场订单查询</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryMarketOrderRequest
+        /// </param>
         /// <param name="headers">
         /// QueryMarketOrderHeaders
         /// </param>
@@ -1048,8 +1056,9 @@ namespace AlibabaCloud.SDK.Dingtalkapp_market_1_0
         /// <returns>
         /// QueryMarketOrderResponse
         /// </returns>
-        public async Task<QueryMarketOrderResponse> QueryMarketOrderWithOptionsAsync(string orderId, QueryMarketOrderHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<QueryMarketOrderResponse> QueryMarketOrderWithOptionsAsync(string orderId, QueryMarketOrderRequest request, QueryMarketOrderHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1083,14 +1092,18 @@ namespace AlibabaCloud.SDK.Dingtalkapp_market_1_0
         /// <para>应用市场订单查询</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryMarketOrderRequest
+        /// </param>
+        /// 
         /// <returns>
         /// QueryMarketOrderResponse
         /// </returns>
-        public QueryMarketOrderResponse QueryMarketOrder(string orderId)
+        public QueryMarketOrderResponse QueryMarketOrder(string orderId, QueryMarketOrderRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             QueryMarketOrderHeaders headers = new QueryMarketOrderHeaders();
-            return QueryMarketOrderWithOptions(orderId, headers, runtime);
+            return QueryMarketOrderWithOptions(orderId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1098,14 +1111,18 @@ namespace AlibabaCloud.SDK.Dingtalkapp_market_1_0
         /// <para>应用市场订单查询</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryMarketOrderRequest
+        /// </param>
+        /// 
         /// <returns>
         /// QueryMarketOrderResponse
         /// </returns>
-        public async Task<QueryMarketOrderResponse> QueryMarketOrderAsync(string orderId)
+        public async Task<QueryMarketOrderResponse> QueryMarketOrderAsync(string orderId, QueryMarketOrderRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             QueryMarketOrderHeaders headers = new QueryMarketOrderHeaders();
-            return await QueryMarketOrderWithOptionsAsync(orderId, headers, runtime);
+            return await QueryMarketOrderWithOptionsAsync(orderId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

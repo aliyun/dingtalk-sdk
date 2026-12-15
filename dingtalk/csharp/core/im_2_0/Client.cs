@@ -18,9 +18,9 @@ namespace AlibabaCloud.SDK.Dingtalkim_2_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
-            this._signatureAlgorithm = "v2";
             this._endpointRule = "";
             if (AlibabaCloud.TeaUtil.Common.Empty(_endpoint))
             {
@@ -866,6 +866,9 @@ namespace AlibabaCloud.SDK.Dingtalkim_2_0
         /// <para>群设备市场管理</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GroupManagerDeviceMarketRequest
+        /// </param>
         /// <param name="headers">
         /// map
         /// </param>
@@ -876,8 +879,9 @@ namespace AlibabaCloud.SDK.Dingtalkim_2_0
         /// <returns>
         /// GroupManagerDeviceMarketResponse
         /// </returns>
-        public GroupManagerDeviceMarketResponse GroupManagerDeviceMarketWithOptions(Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GroupManagerDeviceMarketResponse GroupManagerDeviceMarketWithOptions(GroupManagerDeviceMarketRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -902,6 +906,9 @@ namespace AlibabaCloud.SDK.Dingtalkim_2_0
         /// <para>群设备市场管理</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GroupManagerDeviceMarketRequest
+        /// </param>
         /// <param name="headers">
         /// map
         /// </param>
@@ -912,8 +919,9 @@ namespace AlibabaCloud.SDK.Dingtalkim_2_0
         /// <returns>
         /// GroupManagerDeviceMarketResponse
         /// </returns>
-        public async Task<GroupManagerDeviceMarketResponse> GroupManagerDeviceMarketWithOptionsAsync(Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GroupManagerDeviceMarketResponse> GroupManagerDeviceMarketWithOptionsAsync(GroupManagerDeviceMarketRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -938,14 +946,18 @@ namespace AlibabaCloud.SDK.Dingtalkim_2_0
         /// <para>群设备市场管理</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GroupManagerDeviceMarketRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GroupManagerDeviceMarketResponse
         /// </returns>
-        public GroupManagerDeviceMarketResponse GroupManagerDeviceMarket()
+        public GroupManagerDeviceMarketResponse GroupManagerDeviceMarket(GroupManagerDeviceMarketRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return GroupManagerDeviceMarketWithOptions(headers, runtime);
+            return GroupManagerDeviceMarketWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -953,14 +965,18 @@ namespace AlibabaCloud.SDK.Dingtalkim_2_0
         /// <para>群设备市场管理</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GroupManagerDeviceMarketRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GroupManagerDeviceMarketResponse
         /// </returns>
-        public async Task<GroupManagerDeviceMarketResponse> GroupManagerDeviceMarketAsync()
+        public async Task<GroupManagerDeviceMarketResponse> GroupManagerDeviceMarketAsync(GroupManagerDeviceMarketRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await GroupManagerDeviceMarketWithOptionsAsync(headers, runtime);
+            return await GroupManagerDeviceMarketWithOptionsAsync(request, headers, runtime);
         }
 
     }

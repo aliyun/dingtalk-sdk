@@ -18,6 +18,7 @@ namespace AlibabaCloud.SDK.Dingtalksearch_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
             this._endpointRule = "";
@@ -369,6 +370,9 @@ namespace AlibabaCloud.SDK.Dingtalksearch_1_0
         /// <para>从指定的数据源中删除一条数据项</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeleteSearchItemRequest
+        /// </param>
         /// <param name="headers">
         /// DeleteSearchItemHeaders
         /// </param>
@@ -379,8 +383,9 @@ namespace AlibabaCloud.SDK.Dingtalksearch_1_0
         /// <returns>
         /// DeleteSearchItemResponse
         /// </returns>
-        public DeleteSearchItemResponse DeleteSearchItemWithOptions(string tabId, string itemId, DeleteSearchItemHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DeleteSearchItemResponse DeleteSearchItemWithOptions(string tabId, string itemId, DeleteSearchItemRequest request, DeleteSearchItemHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -414,6 +419,9 @@ namespace AlibabaCloud.SDK.Dingtalksearch_1_0
         /// <para>从指定的数据源中删除一条数据项</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeleteSearchItemRequest
+        /// </param>
         /// <param name="headers">
         /// DeleteSearchItemHeaders
         /// </param>
@@ -424,8 +432,9 @@ namespace AlibabaCloud.SDK.Dingtalksearch_1_0
         /// <returns>
         /// DeleteSearchItemResponse
         /// </returns>
-        public async Task<DeleteSearchItemResponse> DeleteSearchItemWithOptionsAsync(string tabId, string itemId, DeleteSearchItemHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DeleteSearchItemResponse> DeleteSearchItemWithOptionsAsync(string tabId, string itemId, DeleteSearchItemRequest request, DeleteSearchItemHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -459,14 +468,18 @@ namespace AlibabaCloud.SDK.Dingtalksearch_1_0
         /// <para>从指定的数据源中删除一条数据项</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeleteSearchItemRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DeleteSearchItemResponse
         /// </returns>
-        public DeleteSearchItemResponse DeleteSearchItem(string tabId, string itemId)
+        public DeleteSearchItemResponse DeleteSearchItem(string tabId, string itemId, DeleteSearchItemRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             DeleteSearchItemHeaders headers = new DeleteSearchItemHeaders();
-            return DeleteSearchItemWithOptions(tabId, itemId, headers, runtime);
+            return DeleteSearchItemWithOptions(tabId, itemId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -474,14 +487,18 @@ namespace AlibabaCloud.SDK.Dingtalksearch_1_0
         /// <para>从指定的数据源中删除一条数据项</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeleteSearchItemRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DeleteSearchItemResponse
         /// </returns>
-        public async Task<DeleteSearchItemResponse> DeleteSearchItemAsync(string tabId, string itemId)
+        public async Task<DeleteSearchItemResponse> DeleteSearchItemAsync(string tabId, string itemId, DeleteSearchItemRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             DeleteSearchItemHeaders headers = new DeleteSearchItemHeaders();
-            return await DeleteSearchItemWithOptionsAsync(tabId, itemId, headers, runtime);
+            return await DeleteSearchItemWithOptionsAsync(tabId, itemId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -489,6 +506,9 @@ namespace AlibabaCloud.SDK.Dingtalksearch_1_0
         /// <para>删除搜索数据源</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeleteSearchTabRequest
+        /// </param>
         /// <param name="headers">
         /// DeleteSearchTabHeaders
         /// </param>
@@ -499,8 +519,9 @@ namespace AlibabaCloud.SDK.Dingtalksearch_1_0
         /// <returns>
         /// DeleteSearchTabResponse
         /// </returns>
-        public DeleteSearchTabResponse DeleteSearchTabWithOptions(string tabId, DeleteSearchTabHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DeleteSearchTabResponse DeleteSearchTabWithOptions(string tabId, DeleteSearchTabRequest request, DeleteSearchTabHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -534,6 +555,9 @@ namespace AlibabaCloud.SDK.Dingtalksearch_1_0
         /// <para>删除搜索数据源</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeleteSearchTabRequest
+        /// </param>
         /// <param name="headers">
         /// DeleteSearchTabHeaders
         /// </param>
@@ -544,8 +568,9 @@ namespace AlibabaCloud.SDK.Dingtalksearch_1_0
         /// <returns>
         /// DeleteSearchTabResponse
         /// </returns>
-        public async Task<DeleteSearchTabResponse> DeleteSearchTabWithOptionsAsync(string tabId, DeleteSearchTabHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DeleteSearchTabResponse> DeleteSearchTabWithOptionsAsync(string tabId, DeleteSearchTabRequest request, DeleteSearchTabHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -579,14 +604,18 @@ namespace AlibabaCloud.SDK.Dingtalksearch_1_0
         /// <para>删除搜索数据源</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeleteSearchTabRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DeleteSearchTabResponse
         /// </returns>
-        public DeleteSearchTabResponse DeleteSearchTab(string tabId)
+        public DeleteSearchTabResponse DeleteSearchTab(string tabId, DeleteSearchTabRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             DeleteSearchTabHeaders headers = new DeleteSearchTabHeaders();
-            return DeleteSearchTabWithOptions(tabId, headers, runtime);
+            return DeleteSearchTabWithOptions(tabId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -594,14 +623,18 @@ namespace AlibabaCloud.SDK.Dingtalksearch_1_0
         /// <para>删除搜索数据源</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeleteSearchTabRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DeleteSearchTabResponse
         /// </returns>
-        public async Task<DeleteSearchTabResponse> DeleteSearchTabAsync(string tabId)
+        public async Task<DeleteSearchTabResponse> DeleteSearchTabAsync(string tabId, DeleteSearchTabRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             DeleteSearchTabHeaders headers = new DeleteSearchTabHeaders();
-            return await DeleteSearchTabWithOptionsAsync(tabId, headers, runtime);
+            return await DeleteSearchTabWithOptionsAsync(tabId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -609,6 +642,9 @@ namespace AlibabaCloud.SDK.Dingtalksearch_1_0
         /// <para>获取指定数据源中的一条数据项</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetSearchItemRequest
+        /// </param>
         /// <param name="headers">
         /// GetSearchItemHeaders
         /// </param>
@@ -619,8 +655,9 @@ namespace AlibabaCloud.SDK.Dingtalksearch_1_0
         /// <returns>
         /// GetSearchItemResponse
         /// </returns>
-        public GetSearchItemResponse GetSearchItemWithOptions(string tabId, string itemId, GetSearchItemHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetSearchItemResponse GetSearchItemWithOptions(string tabId, string itemId, GetSearchItemRequest request, GetSearchItemHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -654,6 +691,9 @@ namespace AlibabaCloud.SDK.Dingtalksearch_1_0
         /// <para>获取指定数据源中的一条数据项</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetSearchItemRequest
+        /// </param>
         /// <param name="headers">
         /// GetSearchItemHeaders
         /// </param>
@@ -664,8 +704,9 @@ namespace AlibabaCloud.SDK.Dingtalksearch_1_0
         /// <returns>
         /// GetSearchItemResponse
         /// </returns>
-        public async Task<GetSearchItemResponse> GetSearchItemWithOptionsAsync(string tabId, string itemId, GetSearchItemHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetSearchItemResponse> GetSearchItemWithOptionsAsync(string tabId, string itemId, GetSearchItemRequest request, GetSearchItemHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -699,14 +740,18 @@ namespace AlibabaCloud.SDK.Dingtalksearch_1_0
         /// <para>获取指定数据源中的一条数据项</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetSearchItemRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetSearchItemResponse
         /// </returns>
-        public GetSearchItemResponse GetSearchItem(string tabId, string itemId)
+        public GetSearchItemResponse GetSearchItem(string tabId, string itemId, GetSearchItemRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetSearchItemHeaders headers = new GetSearchItemHeaders();
-            return GetSearchItemWithOptions(tabId, itemId, headers, runtime);
+            return GetSearchItemWithOptions(tabId, itemId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -714,14 +759,18 @@ namespace AlibabaCloud.SDK.Dingtalksearch_1_0
         /// <para>获取指定数据源中的一条数据项</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetSearchItemRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetSearchItemResponse
         /// </returns>
-        public async Task<GetSearchItemResponse> GetSearchItemAsync(string tabId, string itemId)
+        public async Task<GetSearchItemResponse> GetSearchItemAsync(string tabId, string itemId, GetSearchItemRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetSearchItemHeaders headers = new GetSearchItemHeaders();
-            return await GetSearchItemWithOptionsAsync(tabId, itemId, headers, runtime);
+            return await GetSearchItemWithOptionsAsync(tabId, itemId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -893,6 +942,9 @@ namespace AlibabaCloud.SDK.Dingtalksearch_1_0
         /// <para>获取搜索数据源</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetSearchTabRequest
+        /// </param>
         /// <param name="headers">
         /// GetSearchTabHeaders
         /// </param>
@@ -903,8 +955,9 @@ namespace AlibabaCloud.SDK.Dingtalksearch_1_0
         /// <returns>
         /// GetSearchTabResponse
         /// </returns>
-        public GetSearchTabResponse GetSearchTabWithOptions(string tabId, GetSearchTabHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetSearchTabResponse GetSearchTabWithOptions(string tabId, GetSearchTabRequest request, GetSearchTabHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -938,6 +991,9 @@ namespace AlibabaCloud.SDK.Dingtalksearch_1_0
         /// <para>获取搜索数据源</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetSearchTabRequest
+        /// </param>
         /// <param name="headers">
         /// GetSearchTabHeaders
         /// </param>
@@ -948,8 +1004,9 @@ namespace AlibabaCloud.SDK.Dingtalksearch_1_0
         /// <returns>
         /// GetSearchTabResponse
         /// </returns>
-        public async Task<GetSearchTabResponse> GetSearchTabWithOptionsAsync(string tabId, GetSearchTabHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetSearchTabResponse> GetSearchTabWithOptionsAsync(string tabId, GetSearchTabRequest request, GetSearchTabHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -983,14 +1040,18 @@ namespace AlibabaCloud.SDK.Dingtalksearch_1_0
         /// <para>获取搜索数据源</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetSearchTabRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetSearchTabResponse
         /// </returns>
-        public GetSearchTabResponse GetSearchTab(string tabId)
+        public GetSearchTabResponse GetSearchTab(string tabId, GetSearchTabRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetSearchTabHeaders headers = new GetSearchTabHeaders();
-            return GetSearchTabWithOptions(tabId, headers, runtime);
+            return GetSearchTabWithOptions(tabId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -998,14 +1059,18 @@ namespace AlibabaCloud.SDK.Dingtalksearch_1_0
         /// <para>获取搜索数据源</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetSearchTabRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetSearchTabResponse
         /// </returns>
-        public async Task<GetSearchTabResponse> GetSearchTabAsync(string tabId)
+        public async Task<GetSearchTabResponse> GetSearchTabAsync(string tabId, GetSearchTabRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetSearchTabHeaders headers = new GetSearchTabHeaders();
-            return await GetSearchTabWithOptionsAsync(tabId, headers, runtime);
+            return await GetSearchTabWithOptionsAsync(tabId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1217,6 +1282,9 @@ namespace AlibabaCloud.SDK.Dingtalksearch_1_0
         /// <para>列出企业所有的搜索数据源</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListSearchTabsByOrgIdRequest
+        /// </param>
         /// <param name="headers">
         /// ListSearchTabsByOrgIdHeaders
         /// </param>
@@ -1227,8 +1295,9 @@ namespace AlibabaCloud.SDK.Dingtalksearch_1_0
         /// <returns>
         /// ListSearchTabsByOrgIdResponse
         /// </returns>
-        public ListSearchTabsByOrgIdResponse ListSearchTabsByOrgIdWithOptions(ListSearchTabsByOrgIdHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public ListSearchTabsByOrgIdResponse ListSearchTabsByOrgIdWithOptions(ListSearchTabsByOrgIdRequest request, ListSearchTabsByOrgIdHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1262,6 +1331,9 @@ namespace AlibabaCloud.SDK.Dingtalksearch_1_0
         /// <para>列出企业所有的搜索数据源</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListSearchTabsByOrgIdRequest
+        /// </param>
         /// <param name="headers">
         /// ListSearchTabsByOrgIdHeaders
         /// </param>
@@ -1272,8 +1344,9 @@ namespace AlibabaCloud.SDK.Dingtalksearch_1_0
         /// <returns>
         /// ListSearchTabsByOrgIdResponse
         /// </returns>
-        public async Task<ListSearchTabsByOrgIdResponse> ListSearchTabsByOrgIdWithOptionsAsync(ListSearchTabsByOrgIdHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<ListSearchTabsByOrgIdResponse> ListSearchTabsByOrgIdWithOptionsAsync(ListSearchTabsByOrgIdRequest request, ListSearchTabsByOrgIdHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1307,14 +1380,18 @@ namespace AlibabaCloud.SDK.Dingtalksearch_1_0
         /// <para>列出企业所有的搜索数据源</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListSearchTabsByOrgIdRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListSearchTabsByOrgIdResponse
         /// </returns>
-        public ListSearchTabsByOrgIdResponse ListSearchTabsByOrgId()
+        public ListSearchTabsByOrgIdResponse ListSearchTabsByOrgId(ListSearchTabsByOrgIdRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ListSearchTabsByOrgIdHeaders headers = new ListSearchTabsByOrgIdHeaders();
-            return ListSearchTabsByOrgIdWithOptions(headers, runtime);
+            return ListSearchTabsByOrgIdWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1322,14 +1399,18 @@ namespace AlibabaCloud.SDK.Dingtalksearch_1_0
         /// <para>列出企业所有的搜索数据源</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListSearchTabsByOrgIdRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListSearchTabsByOrgIdResponse
         /// </returns>
-        public async Task<ListSearchTabsByOrgIdResponse> ListSearchTabsByOrgIdAsync()
+        public async Task<ListSearchTabsByOrgIdResponse> ListSearchTabsByOrgIdAsync(ListSearchTabsByOrgIdRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ListSearchTabsByOrgIdHeaders headers = new ListSearchTabsByOrgIdHeaders();
-            return await ListSearchTabsByOrgIdWithOptionsAsync(headers, runtime);
+            return await ListSearchTabsByOrgIdWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

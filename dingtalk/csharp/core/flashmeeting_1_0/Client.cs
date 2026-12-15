@@ -18,6 +18,7 @@ namespace AlibabaCloud.SDK.Dingtalkflashmeeting_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
             this._endpointRule = "";
@@ -861,6 +862,9 @@ namespace AlibabaCloud.SDK.Dingtalkflashmeeting_1_0
         /// <para>根据闪会key来闪会的信息，包含关联的日程、会议时间、议题等</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetShanhuiByShanhuiKeyRequest
+        /// </param>
         /// <param name="headers">
         /// GetShanhuiByShanhuiKeyHeaders
         /// </param>
@@ -871,8 +875,9 @@ namespace AlibabaCloud.SDK.Dingtalkflashmeeting_1_0
         /// <returns>
         /// GetShanhuiByShanhuiKeyResponse
         /// </returns>
-        public GetShanhuiByShanhuiKeyResponse GetShanhuiByShanhuiKeyWithOptions(string flashmeetingKey, GetShanhuiByShanhuiKeyHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetShanhuiByShanhuiKeyResponse GetShanhuiByShanhuiKeyWithOptions(string flashmeetingKey, GetShanhuiByShanhuiKeyRequest request, GetShanhuiByShanhuiKeyHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -906,6 +911,9 @@ namespace AlibabaCloud.SDK.Dingtalkflashmeeting_1_0
         /// <para>根据闪会key来闪会的信息，包含关联的日程、会议时间、议题等</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetShanhuiByShanhuiKeyRequest
+        /// </param>
         /// <param name="headers">
         /// GetShanhuiByShanhuiKeyHeaders
         /// </param>
@@ -916,8 +924,9 @@ namespace AlibabaCloud.SDK.Dingtalkflashmeeting_1_0
         /// <returns>
         /// GetShanhuiByShanhuiKeyResponse
         /// </returns>
-        public async Task<GetShanhuiByShanhuiKeyResponse> GetShanhuiByShanhuiKeyWithOptionsAsync(string flashmeetingKey, GetShanhuiByShanhuiKeyHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetShanhuiByShanhuiKeyResponse> GetShanhuiByShanhuiKeyWithOptionsAsync(string flashmeetingKey, GetShanhuiByShanhuiKeyRequest request, GetShanhuiByShanhuiKeyHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -951,14 +960,18 @@ namespace AlibabaCloud.SDK.Dingtalkflashmeeting_1_0
         /// <para>根据闪会key来闪会的信息，包含关联的日程、会议时间、议题等</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetShanhuiByShanhuiKeyRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetShanhuiByShanhuiKeyResponse
         /// </returns>
-        public GetShanhuiByShanhuiKeyResponse GetShanhuiByShanhuiKey(string flashmeetingKey)
+        public GetShanhuiByShanhuiKeyResponse GetShanhuiByShanhuiKey(string flashmeetingKey, GetShanhuiByShanhuiKeyRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetShanhuiByShanhuiKeyHeaders headers = new GetShanhuiByShanhuiKeyHeaders();
-            return GetShanhuiByShanhuiKeyWithOptions(flashmeetingKey, headers, runtime);
+            return GetShanhuiByShanhuiKeyWithOptions(flashmeetingKey, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -966,14 +979,18 @@ namespace AlibabaCloud.SDK.Dingtalkflashmeeting_1_0
         /// <para>根据闪会key来闪会的信息，包含关联的日程、会议时间、议题等</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetShanhuiByShanhuiKeyRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetShanhuiByShanhuiKeyResponse
         /// </returns>
-        public async Task<GetShanhuiByShanhuiKeyResponse> GetShanhuiByShanhuiKeyAsync(string flashmeetingKey)
+        public async Task<GetShanhuiByShanhuiKeyResponse> GetShanhuiByShanhuiKeyAsync(string flashmeetingKey, GetShanhuiByShanhuiKeyRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetShanhuiByShanhuiKeyHeaders headers = new GetShanhuiByShanhuiKeyHeaders();
-            return await GetShanhuiByShanhuiKeyWithOptionsAsync(flashmeetingKey, headers, runtime);
+            return await GetShanhuiByShanhuiKeyWithOptionsAsync(flashmeetingKey, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

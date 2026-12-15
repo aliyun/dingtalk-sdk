@@ -18,9 +18,9 @@ namespace AlibabaCloud.SDK.Dingtalkdiot_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
-            this._signatureAlgorithm = "v2";
             this._endpointRule = "";
             if (AlibabaCloud.TeaUtil.Common.Empty(_endpoint))
             {
@@ -1140,6 +1140,9 @@ namespace AlibabaCloud.SDK.Dingtalkdiot_1_0
         /// <para>钉钉物联Mama接口</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DiotMamaRequest
+        /// </param>
         /// <param name="headers">
         /// map
         /// </param>
@@ -1150,8 +1153,9 @@ namespace AlibabaCloud.SDK.Dingtalkdiot_1_0
         /// <returns>
         /// DiotMamaResponse
         /// </returns>
-        public DiotMamaResponse DiotMamaWithOptions(Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DiotMamaResponse DiotMamaWithOptions(DiotMamaRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -1176,6 +1180,9 @@ namespace AlibabaCloud.SDK.Dingtalkdiot_1_0
         /// <para>钉钉物联Mama接口</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DiotMamaRequest
+        /// </param>
         /// <param name="headers">
         /// map
         /// </param>
@@ -1186,8 +1193,9 @@ namespace AlibabaCloud.SDK.Dingtalkdiot_1_0
         /// <returns>
         /// DiotMamaResponse
         /// </returns>
-        public async Task<DiotMamaResponse> DiotMamaWithOptionsAsync(Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DiotMamaResponse> DiotMamaWithOptionsAsync(DiotMamaRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -1212,14 +1220,18 @@ namespace AlibabaCloud.SDK.Dingtalkdiot_1_0
         /// <para>钉钉物联Mama接口</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DiotMamaRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DiotMamaResponse
         /// </returns>
-        public DiotMamaResponse DiotMama()
+        public DiotMamaResponse DiotMama(DiotMamaRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return DiotMamaWithOptions(headers, runtime);
+            return DiotMamaWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1227,14 +1239,18 @@ namespace AlibabaCloud.SDK.Dingtalkdiot_1_0
         /// <para>钉钉物联Mama接口</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DiotMamaRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DiotMamaResponse
         /// </returns>
-        public async Task<DiotMamaResponse> DiotMamaAsync()
+        public async Task<DiotMamaResponse> DiotMamaAsync(DiotMamaRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await DiotMamaWithOptionsAsync(headers, runtime);
+            return await DiotMamaWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1242,6 +1258,9 @@ namespace AlibabaCloud.SDK.Dingtalkdiot_1_0
         /// <para>diot官方市场处理</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DiotMarketManagerTestRequest
+        /// </param>
         /// <param name="headers">
         /// map
         /// </param>
@@ -1252,8 +1271,9 @@ namespace AlibabaCloud.SDK.Dingtalkdiot_1_0
         /// <returns>
         /// DiotMarketManagerTestResponse
         /// </returns>
-        public DiotMarketManagerTestResponse DiotMarketManagerTestWithOptions(Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DiotMarketManagerTestResponse DiotMarketManagerTestWithOptions(DiotMarketManagerTestRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -1278,6 +1298,9 @@ namespace AlibabaCloud.SDK.Dingtalkdiot_1_0
         /// <para>diot官方市场处理</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DiotMarketManagerTestRequest
+        /// </param>
         /// <param name="headers">
         /// map
         /// </param>
@@ -1288,8 +1311,9 @@ namespace AlibabaCloud.SDK.Dingtalkdiot_1_0
         /// <returns>
         /// DiotMarketManagerTestResponse
         /// </returns>
-        public async Task<DiotMarketManagerTestResponse> DiotMarketManagerTestWithOptionsAsync(Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DiotMarketManagerTestResponse> DiotMarketManagerTestWithOptionsAsync(DiotMarketManagerTestRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -1314,14 +1338,18 @@ namespace AlibabaCloud.SDK.Dingtalkdiot_1_0
         /// <para>diot官方市场处理</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DiotMarketManagerTestRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DiotMarketManagerTestResponse
         /// </returns>
-        public DiotMarketManagerTestResponse DiotMarketManagerTest()
+        public DiotMarketManagerTestResponse DiotMarketManagerTest(DiotMarketManagerTestRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return DiotMarketManagerTestWithOptions(headers, runtime);
+            return DiotMarketManagerTestWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1329,14 +1357,18 @@ namespace AlibabaCloud.SDK.Dingtalkdiot_1_0
         /// <para>diot官方市场处理</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DiotMarketManagerTestRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DiotMarketManagerTestResponse
         /// </returns>
-        public async Task<DiotMarketManagerTestResponse> DiotMarketManagerTestAsync()
+        public async Task<DiotMarketManagerTestResponse> DiotMarketManagerTestAsync(DiotMarketManagerTestRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await DiotMarketManagerTestWithOptionsAsync(headers, runtime);
+            return await DiotMarketManagerTestWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1344,6 +1376,9 @@ namespace AlibabaCloud.SDK.Dingtalkdiot_1_0
         /// <para>钉钉物联系统测试</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DiotSystemMarkTestRequest
+        /// </param>
         /// <param name="headers">
         /// map
         /// </param>
@@ -1354,8 +1389,9 @@ namespace AlibabaCloud.SDK.Dingtalkdiot_1_0
         /// <returns>
         /// DiotSystemMarkTestResponse
         /// </returns>
-        public DiotSystemMarkTestResponse DiotSystemMarkTestWithOptions(Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DiotSystemMarkTestResponse DiotSystemMarkTestWithOptions(DiotSystemMarkTestRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -1380,6 +1416,9 @@ namespace AlibabaCloud.SDK.Dingtalkdiot_1_0
         /// <para>钉钉物联系统测试</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DiotSystemMarkTestRequest
+        /// </param>
         /// <param name="headers">
         /// map
         /// </param>
@@ -1390,8 +1429,9 @@ namespace AlibabaCloud.SDK.Dingtalkdiot_1_0
         /// <returns>
         /// DiotSystemMarkTestResponse
         /// </returns>
-        public async Task<DiotSystemMarkTestResponse> DiotSystemMarkTestWithOptionsAsync(Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DiotSystemMarkTestResponse> DiotSystemMarkTestWithOptionsAsync(DiotSystemMarkTestRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -1416,14 +1456,18 @@ namespace AlibabaCloud.SDK.Dingtalkdiot_1_0
         /// <para>钉钉物联系统测试</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DiotSystemMarkTestRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DiotSystemMarkTestResponse
         /// </returns>
-        public DiotSystemMarkTestResponse DiotSystemMarkTest()
+        public DiotSystemMarkTestResponse DiotSystemMarkTest(DiotSystemMarkTestRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return DiotSystemMarkTestWithOptions(headers, runtime);
+            return DiotSystemMarkTestWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1431,14 +1475,18 @@ namespace AlibabaCloud.SDK.Dingtalkdiot_1_0
         /// <para>钉钉物联系统测试</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DiotSystemMarkTestRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DiotSystemMarkTestResponse
         /// </returns>
-        public async Task<DiotSystemMarkTestResponse> DiotSystemMarkTestAsync()
+        public async Task<DiotSystemMarkTestResponse> DiotSystemMarkTestAsync(DiotSystemMarkTestRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await DiotSystemMarkTestWithOptionsAsync(headers, runtime);
+            return await DiotSystemMarkTestWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1446,6 +1494,9 @@ namespace AlibabaCloud.SDK.Dingtalkdiot_1_0
         /// <para>钉钉物联市场管理</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DiotMarketManagerRequest
+        /// </param>
         /// <param name="headers">
         /// map
         /// </param>
@@ -1456,8 +1507,9 @@ namespace AlibabaCloud.SDK.Dingtalkdiot_1_0
         /// <returns>
         /// DiotMarketManagerResponse
         /// </returns>
-        public DiotMarketManagerResponse Diot_Market_ManagerWithOptions(Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DiotMarketManagerResponse Diot_Market_ManagerWithOptions(DiotMarketManagerRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -1482,6 +1534,9 @@ namespace AlibabaCloud.SDK.Dingtalkdiot_1_0
         /// <para>钉钉物联市场管理</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DiotMarketManagerRequest
+        /// </param>
         /// <param name="headers">
         /// map
         /// </param>
@@ -1492,8 +1547,9 @@ namespace AlibabaCloud.SDK.Dingtalkdiot_1_0
         /// <returns>
         /// DiotMarketManagerResponse
         /// </returns>
-        public async Task<DiotMarketManagerResponse> Diot_Market_ManagerWithOptionsAsync(Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DiotMarketManagerResponse> Diot_Market_ManagerWithOptionsAsync(DiotMarketManagerRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -1518,14 +1574,18 @@ namespace AlibabaCloud.SDK.Dingtalkdiot_1_0
         /// <para>钉钉物联市场管理</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DiotMarketManagerRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DiotMarketManagerResponse
         /// </returns>
-        public DiotMarketManagerResponse Diot_Market_Manager()
+        public DiotMarketManagerResponse Diot_Market_Manager(DiotMarketManagerRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return Diot_Market_ManagerWithOptions(headers, runtime);
+            return Diot_Market_ManagerWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1533,14 +1593,18 @@ namespace AlibabaCloud.SDK.Dingtalkdiot_1_0
         /// <para>钉钉物联市场管理</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DiotMarketManagerRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DiotMarketManagerResponse
         /// </returns>
-        public async Task<DiotMarketManagerResponse> Diot_Market_ManagerAsync()
+        public async Task<DiotMarketManagerResponse> Diot_Market_ManagerAsync(DiotMarketManagerRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await Diot_Market_ManagerWithOptionsAsync(headers, runtime);
+            return await Diot_Market_ManagerWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -2520,6 +2584,9 @@ namespace AlibabaCloud.SDK.Dingtalkdiot_1_0
         /// <para>升级设备</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// UpgradeDeviceRequest
+        /// </param>
         /// <param name="headers">
         /// map
         /// </param>
@@ -2530,8 +2597,9 @@ namespace AlibabaCloud.SDK.Dingtalkdiot_1_0
         /// <returns>
         /// UpgradeDeviceResponse
         /// </returns>
-        public UpgradeDeviceResponse UpgradeDeviceWithOptions(Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public UpgradeDeviceResponse UpgradeDeviceWithOptions(UpgradeDeviceRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -2556,6 +2624,9 @@ namespace AlibabaCloud.SDK.Dingtalkdiot_1_0
         /// <para>升级设备</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// UpgradeDeviceRequest
+        /// </param>
         /// <param name="headers">
         /// map
         /// </param>
@@ -2566,8 +2637,9 @@ namespace AlibabaCloud.SDK.Dingtalkdiot_1_0
         /// <returns>
         /// UpgradeDeviceResponse
         /// </returns>
-        public async Task<UpgradeDeviceResponse> UpgradeDeviceWithOptionsAsync(Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<UpgradeDeviceResponse> UpgradeDeviceWithOptionsAsync(UpgradeDeviceRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -2592,14 +2664,18 @@ namespace AlibabaCloud.SDK.Dingtalkdiot_1_0
         /// <para>升级设备</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// UpgradeDeviceRequest
+        /// </param>
+        /// 
         /// <returns>
         /// UpgradeDeviceResponse
         /// </returns>
-        public UpgradeDeviceResponse UpgradeDevice()
+        public UpgradeDeviceResponse UpgradeDevice(UpgradeDeviceRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return UpgradeDeviceWithOptions(headers, runtime);
+            return UpgradeDeviceWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -2607,14 +2683,18 @@ namespace AlibabaCloud.SDK.Dingtalkdiot_1_0
         /// <para>升级设备</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// UpgradeDeviceRequest
+        /// </param>
+        /// 
         /// <returns>
         /// UpgradeDeviceResponse
         /// </returns>
-        public async Task<UpgradeDeviceResponse> UpgradeDeviceAsync()
+        public async Task<UpgradeDeviceResponse> UpgradeDeviceAsync(UpgradeDeviceRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await UpgradeDeviceWithOptionsAsync(headers, runtime);
+            return await UpgradeDeviceWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -2622,6 +2702,9 @@ namespace AlibabaCloud.SDK.Dingtalkdiot_1_0
         /// <para>获取工作台流转物联信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// WorkbenchTransformInfoRequest
+        /// </param>
         /// <param name="headers">
         /// map
         /// </param>
@@ -2632,8 +2715,9 @@ namespace AlibabaCloud.SDK.Dingtalkdiot_1_0
         /// <returns>
         /// WorkbenchTransformInfoResponse
         /// </returns>
-        public WorkbenchTransformInfoResponse WorkbenchTransformInfoWithOptions(Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public WorkbenchTransformInfoResponse WorkbenchTransformInfoWithOptions(WorkbenchTransformInfoRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -2658,6 +2742,9 @@ namespace AlibabaCloud.SDK.Dingtalkdiot_1_0
         /// <para>获取工作台流转物联信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// WorkbenchTransformInfoRequest
+        /// </param>
         /// <param name="headers">
         /// map
         /// </param>
@@ -2668,8 +2755,9 @@ namespace AlibabaCloud.SDK.Dingtalkdiot_1_0
         /// <returns>
         /// WorkbenchTransformInfoResponse
         /// </returns>
-        public async Task<WorkbenchTransformInfoResponse> WorkbenchTransformInfoWithOptionsAsync(Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<WorkbenchTransformInfoResponse> WorkbenchTransformInfoWithOptionsAsync(WorkbenchTransformInfoRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -2694,14 +2782,18 @@ namespace AlibabaCloud.SDK.Dingtalkdiot_1_0
         /// <para>获取工作台流转物联信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// WorkbenchTransformInfoRequest
+        /// </param>
+        /// 
         /// <returns>
         /// WorkbenchTransformInfoResponse
         /// </returns>
-        public WorkbenchTransformInfoResponse WorkbenchTransformInfo()
+        public WorkbenchTransformInfoResponse WorkbenchTransformInfo(WorkbenchTransformInfoRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return WorkbenchTransformInfoWithOptions(headers, runtime);
+            return WorkbenchTransformInfoWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -2709,14 +2801,18 @@ namespace AlibabaCloud.SDK.Dingtalkdiot_1_0
         /// <para>获取工作台流转物联信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// WorkbenchTransformInfoRequest
+        /// </param>
+        /// 
         /// <returns>
         /// WorkbenchTransformInfoResponse
         /// </returns>
-        public async Task<WorkbenchTransformInfoResponse> WorkbenchTransformInfoAsync()
+        public async Task<WorkbenchTransformInfoResponse> WorkbenchTransformInfoAsync(WorkbenchTransformInfoRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await WorkbenchTransformInfoWithOptionsAsync(headers, runtime);
+            return await WorkbenchTransformInfoWithOptionsAsync(request, headers, runtime);
         }
 
     }

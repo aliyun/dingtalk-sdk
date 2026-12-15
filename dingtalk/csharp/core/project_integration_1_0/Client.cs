@@ -18,6 +18,7 @@ namespace AlibabaCloud.SDK.Dingtalkproject_integration_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
             this._endpointRule = "";
@@ -33,6 +34,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_integration_1_0
         /// <para>在项目事件会话中加人</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// AddAttendeeToEventGroupRequest
+        /// </param>
         /// <param name="headers">
         /// AddAttendeeToEventGroupHeaders
         /// </param>
@@ -43,8 +47,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_integration_1_0
         /// <returns>
         /// AddAttendeeToEventGroupResponse
         /// </returns>
-        public AddAttendeeToEventGroupResponse AddAttendeeToEventGroupWithOptions(string userId, string groupId, AddAttendeeToEventGroupHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public AddAttendeeToEventGroupResponse AddAttendeeToEventGroupWithOptions(string userId, string groupId, AddAttendeeToEventGroupRequest request, AddAttendeeToEventGroupHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -78,6 +83,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_integration_1_0
         /// <para>在项目事件会话中加人</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// AddAttendeeToEventGroupRequest
+        /// </param>
         /// <param name="headers">
         /// AddAttendeeToEventGroupHeaders
         /// </param>
@@ -88,8 +96,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_integration_1_0
         /// <returns>
         /// AddAttendeeToEventGroupResponse
         /// </returns>
-        public async Task<AddAttendeeToEventGroupResponse> AddAttendeeToEventGroupWithOptionsAsync(string userId, string groupId, AddAttendeeToEventGroupHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<AddAttendeeToEventGroupResponse> AddAttendeeToEventGroupWithOptionsAsync(string userId, string groupId, AddAttendeeToEventGroupRequest request, AddAttendeeToEventGroupHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -123,14 +132,18 @@ namespace AlibabaCloud.SDK.Dingtalkproject_integration_1_0
         /// <para>在项目事件会话中加人</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// AddAttendeeToEventGroupRequest
+        /// </param>
+        /// 
         /// <returns>
         /// AddAttendeeToEventGroupResponse
         /// </returns>
-        public AddAttendeeToEventGroupResponse AddAttendeeToEventGroup(string userId, string groupId)
+        public AddAttendeeToEventGroupResponse AddAttendeeToEventGroup(string userId, string groupId, AddAttendeeToEventGroupRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             AddAttendeeToEventGroupHeaders headers = new AddAttendeeToEventGroupHeaders();
-            return AddAttendeeToEventGroupWithOptions(userId, groupId, headers, runtime);
+            return AddAttendeeToEventGroupWithOptions(userId, groupId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -138,14 +151,18 @@ namespace AlibabaCloud.SDK.Dingtalkproject_integration_1_0
         /// <para>在项目事件会话中加人</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// AddAttendeeToEventGroupRequest
+        /// </param>
+        /// 
         /// <returns>
         /// AddAttendeeToEventGroupResponse
         /// </returns>
-        public async Task<AddAttendeeToEventGroupResponse> AddAttendeeToEventGroupAsync(string userId, string groupId)
+        public async Task<AddAttendeeToEventGroupResponse> AddAttendeeToEventGroupAsync(string userId, string groupId, AddAttendeeToEventGroupRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             AddAttendeeToEventGroupHeaders headers = new AddAttendeeToEventGroupHeaders();
-            return await AddAttendeeToEventGroupWithOptionsAsync(userId, groupId, headers, runtime);
+            return await AddAttendeeToEventGroupWithOptionsAsync(userId, groupId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -153,6 +170,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_integration_1_0
         /// <para>创建项目事件会话</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// CreateEventGroupRequest
+        /// </param>
         /// <param name="headers">
         /// CreateEventGroupHeaders
         /// </param>
@@ -163,8 +183,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_integration_1_0
         /// <returns>
         /// CreateEventGroupResponse
         /// </returns>
-        public CreateEventGroupResponse CreateEventGroupWithOptions(string userId, CreateEventGroupHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public CreateEventGroupResponse CreateEventGroupWithOptions(string userId, CreateEventGroupRequest request, CreateEventGroupHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -198,6 +219,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_integration_1_0
         /// <para>创建项目事件会话</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// CreateEventGroupRequest
+        /// </param>
         /// <param name="headers">
         /// CreateEventGroupHeaders
         /// </param>
@@ -208,8 +232,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_integration_1_0
         /// <returns>
         /// CreateEventGroupResponse
         /// </returns>
-        public async Task<CreateEventGroupResponse> CreateEventGroupWithOptionsAsync(string userId, CreateEventGroupHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<CreateEventGroupResponse> CreateEventGroupWithOptionsAsync(string userId, CreateEventGroupRequest request, CreateEventGroupHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -243,14 +268,18 @@ namespace AlibabaCloud.SDK.Dingtalkproject_integration_1_0
         /// <para>创建项目事件会话</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// CreateEventGroupRequest
+        /// </param>
+        /// 
         /// <returns>
         /// CreateEventGroupResponse
         /// </returns>
-        public CreateEventGroupResponse CreateEventGroup(string userId)
+        public CreateEventGroupResponse CreateEventGroup(string userId, CreateEventGroupRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             CreateEventGroupHeaders headers = new CreateEventGroupHeaders();
-            return CreateEventGroupWithOptions(userId, headers, runtime);
+            return CreateEventGroupWithOptions(userId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -258,14 +287,18 @@ namespace AlibabaCloud.SDK.Dingtalkproject_integration_1_0
         /// <para>创建项目事件会话</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// CreateEventGroupRequest
+        /// </param>
+        /// 
         /// <returns>
         /// CreateEventGroupResponse
         /// </returns>
-        public async Task<CreateEventGroupResponse> CreateEventGroupAsync(string userId)
+        public async Task<CreateEventGroupResponse> CreateEventGroupAsync(string userId, CreateEventGroupRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             CreateEventGroupHeaders headers = new CreateEventGroupHeaders();
-            return await CreateEventGroupWithOptionsAsync(userId, headers, runtime);
+            return await CreateEventGroupWithOptionsAsync(userId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -273,6 +306,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_integration_1_0
         /// <para>在群会话发送项目卡片消息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// SendInteractiveCardRequest
+        /// </param>
         /// <param name="headers">
         /// SendInteractiveCardHeaders
         /// </param>
@@ -283,8 +319,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_integration_1_0
         /// <returns>
         /// SendInteractiveCardResponse
         /// </returns>
-        public SendInteractiveCardResponse SendInteractiveCardWithOptions(string userId, SendInteractiveCardHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public SendInteractiveCardResponse SendInteractiveCardWithOptions(string userId, SendInteractiveCardRequest request, SendInteractiveCardHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -318,6 +355,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_integration_1_0
         /// <para>在群会话发送项目卡片消息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// SendInteractiveCardRequest
+        /// </param>
         /// <param name="headers">
         /// SendInteractiveCardHeaders
         /// </param>
@@ -328,8 +368,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_integration_1_0
         /// <returns>
         /// SendInteractiveCardResponse
         /// </returns>
-        public async Task<SendInteractiveCardResponse> SendInteractiveCardWithOptionsAsync(string userId, SendInteractiveCardHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<SendInteractiveCardResponse> SendInteractiveCardWithOptionsAsync(string userId, SendInteractiveCardRequest request, SendInteractiveCardHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -363,14 +404,18 @@ namespace AlibabaCloud.SDK.Dingtalkproject_integration_1_0
         /// <para>在群会话发送项目卡片消息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// SendInteractiveCardRequest
+        /// </param>
+        /// 
         /// <returns>
         /// SendInteractiveCardResponse
         /// </returns>
-        public SendInteractiveCardResponse SendInteractiveCard(string userId)
+        public SendInteractiveCardResponse SendInteractiveCard(string userId, SendInteractiveCardRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             SendInteractiveCardHeaders headers = new SendInteractiveCardHeaders();
-            return SendInteractiveCardWithOptions(userId, headers, runtime);
+            return SendInteractiveCardWithOptions(userId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -378,14 +423,18 @@ namespace AlibabaCloud.SDK.Dingtalkproject_integration_1_0
         /// <para>在群会话发送项目卡片消息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// SendInteractiveCardRequest
+        /// </param>
+        /// 
         /// <returns>
         /// SendInteractiveCardResponse
         /// </returns>
-        public async Task<SendInteractiveCardResponse> SendInteractiveCardAsync(string userId)
+        public async Task<SendInteractiveCardResponse> SendInteractiveCardAsync(string userId, SendInteractiveCardRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             SendInteractiveCardHeaders headers = new SendInteractiveCardHeaders();
-            return await SendInteractiveCardWithOptionsAsync(userId, headers, runtime);
+            return await SendInteractiveCardWithOptionsAsync(userId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -393,6 +442,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_integration_1_0
         /// <para>单聊会话发送项目卡片消息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// SendSingleInteractiveCardRequest
+        /// </param>
         /// <param name="headers">
         /// SendSingleInteractiveCardHeaders
         /// </param>
@@ -403,8 +455,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_integration_1_0
         /// <returns>
         /// SendSingleInteractiveCardResponse
         /// </returns>
-        public SendSingleInteractiveCardResponse SendSingleInteractiveCardWithOptions(string userId, SendSingleInteractiveCardHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public SendSingleInteractiveCardResponse SendSingleInteractiveCardWithOptions(string userId, SendSingleInteractiveCardRequest request, SendSingleInteractiveCardHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -438,6 +491,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_integration_1_0
         /// <para>单聊会话发送项目卡片消息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// SendSingleInteractiveCardRequest
+        /// </param>
         /// <param name="headers">
         /// SendSingleInteractiveCardHeaders
         /// </param>
@@ -448,8 +504,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_integration_1_0
         /// <returns>
         /// SendSingleInteractiveCardResponse
         /// </returns>
-        public async Task<SendSingleInteractiveCardResponse> SendSingleInteractiveCardWithOptionsAsync(string userId, SendSingleInteractiveCardHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<SendSingleInteractiveCardResponse> SendSingleInteractiveCardWithOptionsAsync(string userId, SendSingleInteractiveCardRequest request, SendSingleInteractiveCardHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -483,14 +540,18 @@ namespace AlibabaCloud.SDK.Dingtalkproject_integration_1_0
         /// <para>单聊会话发送项目卡片消息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// SendSingleInteractiveCardRequest
+        /// </param>
+        /// 
         /// <returns>
         /// SendSingleInteractiveCardResponse
         /// </returns>
-        public SendSingleInteractiveCardResponse SendSingleInteractiveCard(string userId)
+        public SendSingleInteractiveCardResponse SendSingleInteractiveCard(string userId, SendSingleInteractiveCardRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             SendSingleInteractiveCardHeaders headers = new SendSingleInteractiveCardHeaders();
-            return SendSingleInteractiveCardWithOptions(userId, headers, runtime);
+            return SendSingleInteractiveCardWithOptions(userId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -498,14 +559,18 @@ namespace AlibabaCloud.SDK.Dingtalkproject_integration_1_0
         /// <para>单聊会话发送项目卡片消息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// SendSingleInteractiveCardRequest
+        /// </param>
+        /// 
         /// <returns>
         /// SendSingleInteractiveCardResponse
         /// </returns>
-        public async Task<SendSingleInteractiveCardResponse> SendSingleInteractiveCardAsync(string userId)
+        public async Task<SendSingleInteractiveCardResponse> SendSingleInteractiveCardAsync(string userId, SendSingleInteractiveCardRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             SendSingleInteractiveCardHeaders headers = new SendSingleInteractiveCardHeaders();
-            return await SendSingleInteractiveCardWithOptionsAsync(userId, headers, runtime);
+            return await SendSingleInteractiveCardWithOptionsAsync(userId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -513,6 +578,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_integration_1_0
         /// <para>更新项目卡片消息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// UpdateInteractiveCardRequest
+        /// </param>
         /// <param name="headers">
         /// UpdateInteractiveCardHeaders
         /// </param>
@@ -523,8 +591,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_integration_1_0
         /// <returns>
         /// UpdateInteractiveCardResponse
         /// </returns>
-        public UpdateInteractiveCardResponse UpdateInteractiveCardWithOptions(string userId, UpdateInteractiveCardHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public UpdateInteractiveCardResponse UpdateInteractiveCardWithOptions(string userId, UpdateInteractiveCardRequest request, UpdateInteractiveCardHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -558,6 +627,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_integration_1_0
         /// <para>更新项目卡片消息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// UpdateInteractiveCardRequest
+        /// </param>
         /// <param name="headers">
         /// UpdateInteractiveCardHeaders
         /// </param>
@@ -568,8 +640,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_integration_1_0
         /// <returns>
         /// UpdateInteractiveCardResponse
         /// </returns>
-        public async Task<UpdateInteractiveCardResponse> UpdateInteractiveCardWithOptionsAsync(string userId, UpdateInteractiveCardHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<UpdateInteractiveCardResponse> UpdateInteractiveCardWithOptionsAsync(string userId, UpdateInteractiveCardRequest request, UpdateInteractiveCardHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -603,14 +676,18 @@ namespace AlibabaCloud.SDK.Dingtalkproject_integration_1_0
         /// <para>更新项目卡片消息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// UpdateInteractiveCardRequest
+        /// </param>
+        /// 
         /// <returns>
         /// UpdateInteractiveCardResponse
         /// </returns>
-        public UpdateInteractiveCardResponse UpdateInteractiveCard(string userId)
+        public UpdateInteractiveCardResponse UpdateInteractiveCard(string userId, UpdateInteractiveCardRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             UpdateInteractiveCardHeaders headers = new UpdateInteractiveCardHeaders();
-            return UpdateInteractiveCardWithOptions(userId, headers, runtime);
+            return UpdateInteractiveCardWithOptions(userId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -618,14 +695,18 @@ namespace AlibabaCloud.SDK.Dingtalkproject_integration_1_0
         /// <para>更新项目卡片消息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// UpdateInteractiveCardRequest
+        /// </param>
+        /// 
         /// <returns>
         /// UpdateInteractiveCardResponse
         /// </returns>
-        public async Task<UpdateInteractiveCardResponse> UpdateInteractiveCardAsync(string userId)
+        public async Task<UpdateInteractiveCardResponse> UpdateInteractiveCardAsync(string userId, UpdateInteractiveCardRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             UpdateInteractiveCardHeaders headers = new UpdateInteractiveCardHeaders();
-            return await UpdateInteractiveCardWithOptionsAsync(userId, headers, runtime);
+            return await UpdateInteractiveCardWithOptionsAsync(userId, request, headers, runtime);
         }
 
     }

@@ -18,6 +18,7 @@ namespace AlibabaCloud.SDK.Dingtalktalent_tag_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
             this._endpointRule = "";
@@ -1493,6 +1494,9 @@ namespace AlibabaCloud.SDK.Dingtalktalent_tag_1_0
         /// <para>人才标签：查询企业个性标签</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// TalentV2QueryPersonalityTagRequest
+        /// </param>
         /// <param name="headers">
         /// TalentV2QueryPersonalityTagHeaders
         /// </param>
@@ -1503,8 +1507,9 @@ namespace AlibabaCloud.SDK.Dingtalktalent_tag_1_0
         /// <returns>
         /// TalentV2QueryPersonalityTagResponse
         /// </returns>
-        public TalentV2QueryPersonalityTagResponse TalentV2QueryPersonalityTagWithOptions(TalentV2QueryPersonalityTagHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public TalentV2QueryPersonalityTagResponse TalentV2QueryPersonalityTagWithOptions(TalentV2QueryPersonalityTagRequest request, TalentV2QueryPersonalityTagHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1538,6 +1543,9 @@ namespace AlibabaCloud.SDK.Dingtalktalent_tag_1_0
         /// <para>人才标签：查询企业个性标签</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// TalentV2QueryPersonalityTagRequest
+        /// </param>
         /// <param name="headers">
         /// TalentV2QueryPersonalityTagHeaders
         /// </param>
@@ -1548,8 +1556,9 @@ namespace AlibabaCloud.SDK.Dingtalktalent_tag_1_0
         /// <returns>
         /// TalentV2QueryPersonalityTagResponse
         /// </returns>
-        public async Task<TalentV2QueryPersonalityTagResponse> TalentV2QueryPersonalityTagWithOptionsAsync(TalentV2QueryPersonalityTagHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<TalentV2QueryPersonalityTagResponse> TalentV2QueryPersonalityTagWithOptionsAsync(TalentV2QueryPersonalityTagRequest request, TalentV2QueryPersonalityTagHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1583,14 +1592,18 @@ namespace AlibabaCloud.SDK.Dingtalktalent_tag_1_0
         /// <para>人才标签：查询企业个性标签</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// TalentV2QueryPersonalityTagRequest
+        /// </param>
+        /// 
         /// <returns>
         /// TalentV2QueryPersonalityTagResponse
         /// </returns>
-        public TalentV2QueryPersonalityTagResponse TalentV2QueryPersonalityTag()
+        public TalentV2QueryPersonalityTagResponse TalentV2QueryPersonalityTag(TalentV2QueryPersonalityTagRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             TalentV2QueryPersonalityTagHeaders headers = new TalentV2QueryPersonalityTagHeaders();
-            return TalentV2QueryPersonalityTagWithOptions(headers, runtime);
+            return TalentV2QueryPersonalityTagWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1598,14 +1611,18 @@ namespace AlibabaCloud.SDK.Dingtalktalent_tag_1_0
         /// <para>人才标签：查询企业个性标签</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// TalentV2QueryPersonalityTagRequest
+        /// </param>
+        /// 
         /// <returns>
         /// TalentV2QueryPersonalityTagResponse
         /// </returns>
-        public async Task<TalentV2QueryPersonalityTagResponse> TalentV2QueryPersonalityTagAsync()
+        public async Task<TalentV2QueryPersonalityTagResponse> TalentV2QueryPersonalityTagAsync(TalentV2QueryPersonalityTagRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             TalentV2QueryPersonalityTagHeaders headers = new TalentV2QueryPersonalityTagHeaders();
-            return await TalentV2QueryPersonalityTagWithOptionsAsync(headers, runtime);
+            return await TalentV2QueryPersonalityTagWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

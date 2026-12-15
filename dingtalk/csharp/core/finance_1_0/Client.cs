@@ -18,6 +18,7 @@ namespace AlibabaCloud.SDK.Dingtalkfinance_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
             this._endpointRule = "";
@@ -3889,6 +3890,9 @@ namespace AlibabaCloud.SDK.Dingtalkfinance_1_0
         /// <para>查询付款账号列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryPayAccountListRequest
+        /// </param>
         /// <param name="headers">
         /// QueryPayAccountListHeaders
         /// </param>
@@ -3899,8 +3903,9 @@ namespace AlibabaCloud.SDK.Dingtalkfinance_1_0
         /// <returns>
         /// QueryPayAccountListResponse
         /// </returns>
-        public QueryPayAccountListResponse QueryPayAccountListWithOptions(QueryPayAccountListHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public QueryPayAccountListResponse QueryPayAccountListWithOptions(QueryPayAccountListRequest request, QueryPayAccountListHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -3934,6 +3939,9 @@ namespace AlibabaCloud.SDK.Dingtalkfinance_1_0
         /// <para>查询付款账号列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryPayAccountListRequest
+        /// </param>
         /// <param name="headers">
         /// QueryPayAccountListHeaders
         /// </param>
@@ -3944,8 +3952,9 @@ namespace AlibabaCloud.SDK.Dingtalkfinance_1_0
         /// <returns>
         /// QueryPayAccountListResponse
         /// </returns>
-        public async Task<QueryPayAccountListResponse> QueryPayAccountListWithOptionsAsync(QueryPayAccountListHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<QueryPayAccountListResponse> QueryPayAccountListWithOptionsAsync(QueryPayAccountListRequest request, QueryPayAccountListHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -3979,14 +3988,18 @@ namespace AlibabaCloud.SDK.Dingtalkfinance_1_0
         /// <para>查询付款账号列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryPayAccountListRequest
+        /// </param>
+        /// 
         /// <returns>
         /// QueryPayAccountListResponse
         /// </returns>
-        public QueryPayAccountListResponse QueryPayAccountList()
+        public QueryPayAccountListResponse QueryPayAccountList(QueryPayAccountListRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             QueryPayAccountListHeaders headers = new QueryPayAccountListHeaders();
-            return QueryPayAccountListWithOptions(headers, runtime);
+            return QueryPayAccountListWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -3994,14 +4007,18 @@ namespace AlibabaCloud.SDK.Dingtalkfinance_1_0
         /// <para>查询付款账号列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryPayAccountListRequest
+        /// </param>
+        /// 
         /// <returns>
         /// QueryPayAccountListResponse
         /// </returns>
-        public async Task<QueryPayAccountListResponse> QueryPayAccountListAsync()
+        public async Task<QueryPayAccountListResponse> QueryPayAccountListAsync(QueryPayAccountListRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             QueryPayAccountListHeaders headers = new QueryPayAccountListHeaders();
-            return await QueryPayAccountListWithOptionsAsync(headers, runtime);
+            return await QueryPayAccountListWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -4361,6 +4378,9 @@ namespace AlibabaCloud.SDK.Dingtalkfinance_1_0
         /// <para>获取用户绑定支付宝信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryUserAlipayAccountRequest
+        /// </param>
         /// <param name="headers">
         /// QueryUserAlipayAccountHeaders
         /// </param>
@@ -4371,8 +4391,9 @@ namespace AlibabaCloud.SDK.Dingtalkfinance_1_0
         /// <returns>
         /// QueryUserAlipayAccountResponse
         /// </returns>
-        public QueryUserAlipayAccountResponse QueryUserAlipayAccountWithOptions(QueryUserAlipayAccountHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public QueryUserAlipayAccountResponse QueryUserAlipayAccountWithOptions(QueryUserAlipayAccountRequest request, QueryUserAlipayAccountHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -4406,6 +4427,9 @@ namespace AlibabaCloud.SDK.Dingtalkfinance_1_0
         /// <para>获取用户绑定支付宝信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryUserAlipayAccountRequest
+        /// </param>
         /// <param name="headers">
         /// QueryUserAlipayAccountHeaders
         /// </param>
@@ -4416,8 +4440,9 @@ namespace AlibabaCloud.SDK.Dingtalkfinance_1_0
         /// <returns>
         /// QueryUserAlipayAccountResponse
         /// </returns>
-        public async Task<QueryUserAlipayAccountResponse> QueryUserAlipayAccountWithOptionsAsync(QueryUserAlipayAccountHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<QueryUserAlipayAccountResponse> QueryUserAlipayAccountWithOptionsAsync(QueryUserAlipayAccountRequest request, QueryUserAlipayAccountHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -4451,14 +4476,18 @@ namespace AlibabaCloud.SDK.Dingtalkfinance_1_0
         /// <para>获取用户绑定支付宝信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryUserAlipayAccountRequest
+        /// </param>
+        /// 
         /// <returns>
         /// QueryUserAlipayAccountResponse
         /// </returns>
-        public QueryUserAlipayAccountResponse QueryUserAlipayAccount()
+        public QueryUserAlipayAccountResponse QueryUserAlipayAccount(QueryUserAlipayAccountRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             QueryUserAlipayAccountHeaders headers = new QueryUserAlipayAccountHeaders();
-            return QueryUserAlipayAccountWithOptions(headers, runtime);
+            return QueryUserAlipayAccountWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -4466,14 +4495,18 @@ namespace AlibabaCloud.SDK.Dingtalkfinance_1_0
         /// <para>获取用户绑定支付宝信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryUserAlipayAccountRequest
+        /// </param>
+        /// 
         /// <returns>
         /// QueryUserAlipayAccountResponse
         /// </returns>
-        public async Task<QueryUserAlipayAccountResponse> QueryUserAlipayAccountAsync()
+        public async Task<QueryUserAlipayAccountResponse> QueryUserAlipayAccountAsync(QueryUserAlipayAccountRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             QueryUserAlipayAccountHeaders headers = new QueryUserAlipayAccountHeaders();
-            return await QueryUserAlipayAccountWithOptionsAsync(headers, runtime);
+            return await QueryUserAlipayAccountWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

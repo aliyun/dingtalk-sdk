@@ -18,6 +18,7 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
             this._endpointRule = "";
@@ -913,6 +914,9 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <para>以用户个人身份删除待办</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeletePersonalTodoTaskRequest
+        /// </param>
         /// <param name="headers">
         /// DeletePersonalTodoTaskHeaders
         /// </param>
@@ -923,8 +927,9 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <returns>
         /// DeletePersonalTodoTaskResponse
         /// </returns>
-        public DeletePersonalTodoTaskResponse DeletePersonalTodoTaskWithOptions(string taskId, DeletePersonalTodoTaskHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DeletePersonalTodoTaskResponse DeletePersonalTodoTaskWithOptions(string taskId, DeletePersonalTodoTaskRequest request, DeletePersonalTodoTaskHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -958,6 +963,9 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <para>以用户个人身份删除待办</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeletePersonalTodoTaskRequest
+        /// </param>
         /// <param name="headers">
         /// DeletePersonalTodoTaskHeaders
         /// </param>
@@ -968,8 +976,9 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <returns>
         /// DeletePersonalTodoTaskResponse
         /// </returns>
-        public async Task<DeletePersonalTodoTaskResponse> DeletePersonalTodoTaskWithOptionsAsync(string taskId, DeletePersonalTodoTaskHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DeletePersonalTodoTaskResponse> DeletePersonalTodoTaskWithOptionsAsync(string taskId, DeletePersonalTodoTaskRequest request, DeletePersonalTodoTaskHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1003,14 +1012,18 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <para>以用户个人身份删除待办</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeletePersonalTodoTaskRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DeletePersonalTodoTaskResponse
         /// </returns>
-        public DeletePersonalTodoTaskResponse DeletePersonalTodoTask(string taskId)
+        public DeletePersonalTodoTaskResponse DeletePersonalTodoTask(string taskId, DeletePersonalTodoTaskRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             DeletePersonalTodoTaskHeaders headers = new DeletePersonalTodoTaskHeaders();
-            return DeletePersonalTodoTaskWithOptions(taskId, headers, runtime);
+            return DeletePersonalTodoTaskWithOptions(taskId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1018,14 +1031,18 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <para>以用户个人身份删除待办</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeletePersonalTodoTaskRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DeletePersonalTodoTaskResponse
         /// </returns>
-        public async Task<DeletePersonalTodoTaskResponse> DeletePersonalTodoTaskAsync(string taskId)
+        public async Task<DeletePersonalTodoTaskResponse> DeletePersonalTodoTaskAsync(string taskId, DeletePersonalTodoTaskRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             DeletePersonalTodoTaskHeaders headers = new DeletePersonalTodoTaskHeaders();
-            return await DeletePersonalTodoTaskWithOptionsAsync(taskId, headers, runtime);
+            return await DeletePersonalTodoTaskWithOptionsAsync(taskId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1181,6 +1198,9 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <para>查询待办</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetTodoTaskRequest
+        /// </param>
         /// <param name="headers">
         /// GetTodoTaskHeaders
         /// </param>
@@ -1191,8 +1211,9 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <returns>
         /// GetTodoTaskResponse
         /// </returns>
-        public GetTodoTaskResponse GetTodoTaskWithOptions(string unionId, string taskId, GetTodoTaskHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetTodoTaskResponse GetTodoTaskWithOptions(string unionId, string taskId, GetTodoTaskRequest request, GetTodoTaskHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1226,6 +1247,9 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <para>查询待办</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetTodoTaskRequest
+        /// </param>
         /// <param name="headers">
         /// GetTodoTaskHeaders
         /// </param>
@@ -1236,8 +1260,9 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <returns>
         /// GetTodoTaskResponse
         /// </returns>
-        public async Task<GetTodoTaskResponse> GetTodoTaskWithOptionsAsync(string unionId, string taskId, GetTodoTaskHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetTodoTaskResponse> GetTodoTaskWithOptionsAsync(string unionId, string taskId, GetTodoTaskRequest request, GetTodoTaskHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1271,14 +1296,18 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <para>查询待办</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetTodoTaskRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetTodoTaskResponse
         /// </returns>
-        public GetTodoTaskResponse GetTodoTask(string unionId, string taskId)
+        public GetTodoTaskResponse GetTodoTask(string unionId, string taskId, GetTodoTaskRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetTodoTaskHeaders headers = new GetTodoTaskHeaders();
-            return GetTodoTaskWithOptions(unionId, taskId, headers, runtime);
+            return GetTodoTaskWithOptions(unionId, taskId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1286,14 +1315,18 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <para>查询待办</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetTodoTaskRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetTodoTaskResponse
         /// </returns>
-        public async Task<GetTodoTaskResponse> GetTodoTaskAsync(string unionId, string taskId)
+        public async Task<GetTodoTaskResponse> GetTodoTaskAsync(string unionId, string taskId, GetTodoTaskRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetTodoTaskHeaders headers = new GetTodoTaskHeaders();
-            return await GetTodoTaskWithOptionsAsync(unionId, taskId, headers, runtime);
+            return await GetTodoTaskWithOptionsAsync(unionId, taskId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1301,6 +1334,9 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <para>根据sourceId查询待办详情</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetTodoTaskBySourceIdRequest
+        /// </param>
         /// <param name="headers">
         /// GetTodoTaskBySourceIdHeaders
         /// </param>
@@ -1311,8 +1347,9 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <returns>
         /// GetTodoTaskBySourceIdResponse
         /// </returns>
-        public GetTodoTaskBySourceIdResponse GetTodoTaskBySourceIdWithOptions(string unionId, string sourceId, GetTodoTaskBySourceIdHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetTodoTaskBySourceIdResponse GetTodoTaskBySourceIdWithOptions(string unionId, string sourceId, GetTodoTaskBySourceIdRequest request, GetTodoTaskBySourceIdHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1346,6 +1383,9 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <para>根据sourceId查询待办详情</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetTodoTaskBySourceIdRequest
+        /// </param>
         /// <param name="headers">
         /// GetTodoTaskBySourceIdHeaders
         /// </param>
@@ -1356,8 +1396,9 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <returns>
         /// GetTodoTaskBySourceIdResponse
         /// </returns>
-        public async Task<GetTodoTaskBySourceIdResponse> GetTodoTaskBySourceIdWithOptionsAsync(string unionId, string sourceId, GetTodoTaskBySourceIdHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetTodoTaskBySourceIdResponse> GetTodoTaskBySourceIdWithOptionsAsync(string unionId, string sourceId, GetTodoTaskBySourceIdRequest request, GetTodoTaskBySourceIdHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1391,14 +1432,18 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <para>根据sourceId查询待办详情</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetTodoTaskBySourceIdRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetTodoTaskBySourceIdResponse
         /// </returns>
-        public GetTodoTaskBySourceIdResponse GetTodoTaskBySourceId(string unionId, string sourceId)
+        public GetTodoTaskBySourceIdResponse GetTodoTaskBySourceId(string unionId, string sourceId, GetTodoTaskBySourceIdRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetTodoTaskBySourceIdHeaders headers = new GetTodoTaskBySourceIdHeaders();
-            return GetTodoTaskBySourceIdWithOptions(unionId, sourceId, headers, runtime);
+            return GetTodoTaskBySourceIdWithOptions(unionId, sourceId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1406,14 +1451,18 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <para>根据sourceId查询待办详情</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetTodoTaskBySourceIdRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetTodoTaskBySourceIdResponse
         /// </returns>
-        public async Task<GetTodoTaskBySourceIdResponse> GetTodoTaskBySourceIdAsync(string unionId, string sourceId)
+        public async Task<GetTodoTaskBySourceIdResponse> GetTodoTaskBySourceIdAsync(string unionId, string sourceId, GetTodoTaskBySourceIdRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetTodoTaskBySourceIdHeaders headers = new GetTodoTaskBySourceIdHeaders();
-            return await GetTodoTaskBySourceIdWithOptionsAsync(unionId, sourceId, headers, runtime);
+            return await GetTodoTaskBySourceIdWithOptionsAsync(unionId, sourceId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1421,6 +1470,9 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <para>专属钉根据待办ID查询待办详情</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetTodoTaskDetailRequest
+        /// </param>
         /// <param name="headers">
         /// GetTodoTaskDetailHeaders
         /// </param>
@@ -1431,8 +1483,9 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <returns>
         /// GetTodoTaskDetailResponse
         /// </returns>
-        public GetTodoTaskDetailResponse GetTodoTaskDetailWithOptions(string taskId, string unionId, GetTodoTaskDetailHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetTodoTaskDetailResponse GetTodoTaskDetailWithOptions(string taskId, string unionId, GetTodoTaskDetailRequest request, GetTodoTaskDetailHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1466,6 +1519,9 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <para>专属钉根据待办ID查询待办详情</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetTodoTaskDetailRequest
+        /// </param>
         /// <param name="headers">
         /// GetTodoTaskDetailHeaders
         /// </param>
@@ -1476,8 +1532,9 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <returns>
         /// GetTodoTaskDetailResponse
         /// </returns>
-        public async Task<GetTodoTaskDetailResponse> GetTodoTaskDetailWithOptionsAsync(string taskId, string unionId, GetTodoTaskDetailHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetTodoTaskDetailResponse> GetTodoTaskDetailWithOptionsAsync(string taskId, string unionId, GetTodoTaskDetailRequest request, GetTodoTaskDetailHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1511,14 +1568,18 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <para>专属钉根据待办ID查询待办详情</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetTodoTaskDetailRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetTodoTaskDetailResponse
         /// </returns>
-        public GetTodoTaskDetailResponse GetTodoTaskDetail(string taskId, string unionId)
+        public GetTodoTaskDetailResponse GetTodoTaskDetail(string taskId, string unionId, GetTodoTaskDetailRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetTodoTaskDetailHeaders headers = new GetTodoTaskDetailHeaders();
-            return GetTodoTaskDetailWithOptions(taskId, unionId, headers, runtime);
+            return GetTodoTaskDetailWithOptions(taskId, unionId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1526,14 +1587,18 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <para>专属钉根据待办ID查询待办详情</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetTodoTaskDetailRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetTodoTaskDetailResponse
         /// </returns>
-        public async Task<GetTodoTaskDetailResponse> GetTodoTaskDetailAsync(string taskId, string unionId)
+        public async Task<GetTodoTaskDetailResponse> GetTodoTaskDetailAsync(string taskId, string unionId, GetTodoTaskDetailRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetTodoTaskDetailHeaders headers = new GetTodoTaskDetailHeaders();
-            return await GetTodoTaskDetailWithOptionsAsync(taskId, unionId, headers, runtime);
+            return await GetTodoTaskDetailWithOptionsAsync(taskId, unionId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1541,6 +1606,9 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <para>根据id获取待办卡片类型配置</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetTodoTypeConfigRequest
+        /// </param>
         /// <param name="headers">
         /// GetTodoTypeConfigHeaders
         /// </param>
@@ -1551,8 +1619,9 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <returns>
         /// GetTodoTypeConfigResponse
         /// </returns>
-        public GetTodoTypeConfigResponse GetTodoTypeConfigWithOptions(string unionId, string cardTypeId, GetTodoTypeConfigHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetTodoTypeConfigResponse GetTodoTypeConfigWithOptions(string unionId, string cardTypeId, GetTodoTypeConfigRequest request, GetTodoTypeConfigHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1586,6 +1655,9 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <para>根据id获取待办卡片类型配置</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetTodoTypeConfigRequest
+        /// </param>
         /// <param name="headers">
         /// GetTodoTypeConfigHeaders
         /// </param>
@@ -1596,8 +1668,9 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <returns>
         /// GetTodoTypeConfigResponse
         /// </returns>
-        public async Task<GetTodoTypeConfigResponse> GetTodoTypeConfigWithOptionsAsync(string unionId, string cardTypeId, GetTodoTypeConfigHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetTodoTypeConfigResponse> GetTodoTypeConfigWithOptionsAsync(string unionId, string cardTypeId, GetTodoTypeConfigRequest request, GetTodoTypeConfigHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1631,14 +1704,18 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <para>根据id获取待办卡片类型配置</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetTodoTypeConfigRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetTodoTypeConfigResponse
         /// </returns>
-        public GetTodoTypeConfigResponse GetTodoTypeConfig(string unionId, string cardTypeId)
+        public GetTodoTypeConfigResponse GetTodoTypeConfig(string unionId, string cardTypeId, GetTodoTypeConfigRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetTodoTypeConfigHeaders headers = new GetTodoTypeConfigHeaders();
-            return GetTodoTypeConfigWithOptions(unionId, cardTypeId, headers, runtime);
+            return GetTodoTypeConfigWithOptions(unionId, cardTypeId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1646,14 +1723,18 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <para>根据id获取待办卡片类型配置</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetTodoTypeConfigRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetTodoTypeConfigResponse
         /// </returns>
-        public async Task<GetTodoTypeConfigResponse> GetTodoTypeConfigAsync(string unionId, string cardTypeId)
+        public async Task<GetTodoTypeConfigResponse> GetTodoTypeConfigAsync(string unionId, string cardTypeId, GetTodoTypeConfigRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetTodoTypeConfigHeaders headers = new GetTodoTypeConfigHeaders();
-            return await GetTodoTypeConfigWithOptionsAsync(unionId, cardTypeId, headers, runtime);
+            return await GetTodoTypeConfigWithOptionsAsync(unionId, cardTypeId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1661,6 +1742,9 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <para>根据待办ID删除用户的某条待办任务。该操作仅删除某个用户自己的待办视图，该待办本身依然还存在，其他执行者依然可以看见该待办。</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// HideUserTodoTaskRequest
+        /// </param>
         /// <param name="headers">
         /// HideUserTodoTaskHeaders
         /// </param>
@@ -1671,8 +1755,9 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <returns>
         /// HideUserTodoTaskResponse
         /// </returns>
-        public HideUserTodoTaskResponse HideUserTodoTaskWithOptions(string unionId, string taskId, HideUserTodoTaskHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public HideUserTodoTaskResponse HideUserTodoTaskWithOptions(string unionId, string taskId, HideUserTodoTaskRequest request, HideUserTodoTaskHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1706,6 +1791,9 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <para>根据待办ID删除用户的某条待办任务。该操作仅删除某个用户自己的待办视图，该待办本身依然还存在，其他执行者依然可以看见该待办。</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// HideUserTodoTaskRequest
+        /// </param>
         /// <param name="headers">
         /// HideUserTodoTaskHeaders
         /// </param>
@@ -1716,8 +1804,9 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <returns>
         /// HideUserTodoTaskResponse
         /// </returns>
-        public async Task<HideUserTodoTaskResponse> HideUserTodoTaskWithOptionsAsync(string unionId, string taskId, HideUserTodoTaskHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<HideUserTodoTaskResponse> HideUserTodoTaskWithOptionsAsync(string unionId, string taskId, HideUserTodoTaskRequest request, HideUserTodoTaskHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1751,14 +1840,18 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <para>根据待办ID删除用户的某条待办任务。该操作仅删除某个用户自己的待办视图，该待办本身依然还存在，其他执行者依然可以看见该待办。</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// HideUserTodoTaskRequest
+        /// </param>
+        /// 
         /// <returns>
         /// HideUserTodoTaskResponse
         /// </returns>
-        public HideUserTodoTaskResponse HideUserTodoTask(string unionId, string taskId)
+        public HideUserTodoTaskResponse HideUserTodoTask(string unionId, string taskId, HideUserTodoTaskRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             HideUserTodoTaskHeaders headers = new HideUserTodoTaskHeaders();
-            return HideUserTodoTaskWithOptions(unionId, taskId, headers, runtime);
+            return HideUserTodoTaskWithOptions(unionId, taskId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1766,14 +1859,18 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <para>根据待办ID删除用户的某条待办任务。该操作仅删除某个用户自己的待办视图，该待办本身依然还存在，其他执行者依然可以看见该待办。</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// HideUserTodoTaskRequest
+        /// </param>
+        /// 
         /// <returns>
         /// HideUserTodoTaskResponse
         /// </returns>
-        public async Task<HideUserTodoTaskResponse> HideUserTodoTaskAsync(string unionId, string taskId)
+        public async Task<HideUserTodoTaskResponse> HideUserTodoTaskAsync(string unionId, string taskId, HideUserTodoTaskRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             HideUserTodoTaskHeaders headers = new HideUserTodoTaskHeaders();
-            return await HideUserTodoTaskWithOptionsAsync(unionId, taskId, headers, runtime);
+            return await HideUserTodoTaskWithOptionsAsync(unionId, taskId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1781,6 +1878,9 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <para>查询待办应用下所有二级分类</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListAllBizCategoryRequest
+        /// </param>
         /// <param name="headers">
         /// ListAllBizCategoryHeaders
         /// </param>
@@ -1791,8 +1891,9 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <returns>
         /// ListAllBizCategoryResponse
         /// </returns>
-        public ListAllBizCategoryResponse ListAllBizCategoryWithOptions(ListAllBizCategoryHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public ListAllBizCategoryResponse ListAllBizCategoryWithOptions(ListAllBizCategoryRequest request, ListAllBizCategoryHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1826,6 +1927,9 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <para>查询待办应用下所有二级分类</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListAllBizCategoryRequest
+        /// </param>
         /// <param name="headers">
         /// ListAllBizCategoryHeaders
         /// </param>
@@ -1836,8 +1940,9 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <returns>
         /// ListAllBizCategoryResponse
         /// </returns>
-        public async Task<ListAllBizCategoryResponse> ListAllBizCategoryWithOptionsAsync(ListAllBizCategoryHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<ListAllBizCategoryResponse> ListAllBizCategoryWithOptionsAsync(ListAllBizCategoryRequest request, ListAllBizCategoryHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1871,14 +1976,18 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <para>查询待办应用下所有二级分类</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListAllBizCategoryRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListAllBizCategoryResponse
         /// </returns>
-        public ListAllBizCategoryResponse ListAllBizCategory()
+        public ListAllBizCategoryResponse ListAllBizCategory(ListAllBizCategoryRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ListAllBizCategoryHeaders headers = new ListAllBizCategoryHeaders();
-            return ListAllBizCategoryWithOptions(headers, runtime);
+            return ListAllBizCategoryWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1886,14 +1995,18 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <para>查询待办应用下所有二级分类</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListAllBizCategoryRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListAllBizCategoryResponse
         /// </returns>
-        public async Task<ListAllBizCategoryResponse> ListAllBizCategoryAsync()
+        public async Task<ListAllBizCategoryResponse> ListAllBizCategoryAsync(ListAllBizCategoryRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ListAllBizCategoryHeaders headers = new ListAllBizCategoryHeaders();
-            return await ListAllBizCategoryWithOptionsAsync(headers, runtime);
+            return await ListAllBizCategoryWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1901,6 +2014,9 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <para>查询企业配置</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryOrgConfigRequest
+        /// </param>
         /// <param name="headers">
         /// QueryOrgConfigHeaders
         /// </param>
@@ -1911,8 +2027,9 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <returns>
         /// QueryOrgConfigResponse
         /// </returns>
-        public QueryOrgConfigResponse QueryOrgConfigWithOptions(QueryOrgConfigHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public QueryOrgConfigResponse QueryOrgConfigWithOptions(QueryOrgConfigRequest request, QueryOrgConfigHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1946,6 +2063,9 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <para>查询企业配置</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryOrgConfigRequest
+        /// </param>
         /// <param name="headers">
         /// QueryOrgConfigHeaders
         /// </param>
@@ -1956,8 +2076,9 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <returns>
         /// QueryOrgConfigResponse
         /// </returns>
-        public async Task<QueryOrgConfigResponse> QueryOrgConfigWithOptionsAsync(QueryOrgConfigHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<QueryOrgConfigResponse> QueryOrgConfigWithOptionsAsync(QueryOrgConfigRequest request, QueryOrgConfigHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1991,14 +2112,18 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <para>查询企业配置</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryOrgConfigRequest
+        /// </param>
+        /// 
         /// <returns>
         /// QueryOrgConfigResponse
         /// </returns>
-        public QueryOrgConfigResponse QueryOrgConfig()
+        public QueryOrgConfigResponse QueryOrgConfig(QueryOrgConfigRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             QueryOrgConfigHeaders headers = new QueryOrgConfigHeaders();
-            return QueryOrgConfigWithOptions(headers, runtime);
+            return QueryOrgConfigWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -2006,14 +2131,18 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
         /// <para>查询企业配置</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryOrgConfigRequest
+        /// </param>
+        /// 
         /// <returns>
         /// QueryOrgConfigResponse
         /// </returns>
-        public async Task<QueryOrgConfigResponse> QueryOrgConfigAsync()
+        public async Task<QueryOrgConfigResponse> QueryOrgConfigAsync(QueryOrgConfigRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             QueryOrgConfigHeaders headers = new QueryOrgConfigHeaders();
-            return await QueryOrgConfigWithOptionsAsync(headers, runtime);
+            return await QueryOrgConfigWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -2049,6 +2178,10 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
             {
                 body["maxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModifiedTime))
+            {
+                body["modifiedTime"] = request.ModifiedTime;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NeedPersonalTodo))
             {
@@ -2144,6 +2277,10 @@ namespace AlibabaCloud.SDK.Dingtalktodo_1_0
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
             {
                 body["maxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModifiedTime))
+            {
+                body["modifiedTime"] = request.ModifiedTime;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NeedPersonalTodo))
             {

@@ -18,6 +18,7 @@ namespace AlibabaCloud.SDK.Dingtalkorg_culture_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
             this._endpointRule = "";
@@ -1769,6 +1770,9 @@ namespace AlibabaCloud.SDK.Dingtalkorg_culture_1_0
         /// <para>查询积分自动发放行为规则</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryPointActionAutoAssignRuleRequest
+        /// </param>
         /// <param name="headers">
         /// QueryPointActionAutoAssignRuleHeaders
         /// </param>
@@ -1779,8 +1783,9 @@ namespace AlibabaCloud.SDK.Dingtalkorg_culture_1_0
         /// <returns>
         /// QueryPointActionAutoAssignRuleResponse
         /// </returns>
-        public QueryPointActionAutoAssignRuleResponse QueryPointActionAutoAssignRuleWithOptions(QueryPointActionAutoAssignRuleHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public QueryPointActionAutoAssignRuleResponse QueryPointActionAutoAssignRuleWithOptions(QueryPointActionAutoAssignRuleRequest request, QueryPointActionAutoAssignRuleHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1814,6 +1819,9 @@ namespace AlibabaCloud.SDK.Dingtalkorg_culture_1_0
         /// <para>查询积分自动发放行为规则</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryPointActionAutoAssignRuleRequest
+        /// </param>
         /// <param name="headers">
         /// QueryPointActionAutoAssignRuleHeaders
         /// </param>
@@ -1824,8 +1832,9 @@ namespace AlibabaCloud.SDK.Dingtalkorg_culture_1_0
         /// <returns>
         /// QueryPointActionAutoAssignRuleResponse
         /// </returns>
-        public async Task<QueryPointActionAutoAssignRuleResponse> QueryPointActionAutoAssignRuleWithOptionsAsync(QueryPointActionAutoAssignRuleHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<QueryPointActionAutoAssignRuleResponse> QueryPointActionAutoAssignRuleWithOptionsAsync(QueryPointActionAutoAssignRuleRequest request, QueryPointActionAutoAssignRuleHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1859,14 +1868,18 @@ namespace AlibabaCloud.SDK.Dingtalkorg_culture_1_0
         /// <para>查询积分自动发放行为规则</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryPointActionAutoAssignRuleRequest
+        /// </param>
+        /// 
         /// <returns>
         /// QueryPointActionAutoAssignRuleResponse
         /// </returns>
-        public QueryPointActionAutoAssignRuleResponse QueryPointActionAutoAssignRule()
+        public QueryPointActionAutoAssignRuleResponse QueryPointActionAutoAssignRule(QueryPointActionAutoAssignRuleRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             QueryPointActionAutoAssignRuleHeaders headers = new QueryPointActionAutoAssignRuleHeaders();
-            return QueryPointActionAutoAssignRuleWithOptions(headers, runtime);
+            return QueryPointActionAutoAssignRuleWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1874,14 +1887,18 @@ namespace AlibabaCloud.SDK.Dingtalkorg_culture_1_0
         /// <para>查询积分自动发放行为规则</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryPointActionAutoAssignRuleRequest
+        /// </param>
+        /// 
         /// <returns>
         /// QueryPointActionAutoAssignRuleResponse
         /// </returns>
-        public async Task<QueryPointActionAutoAssignRuleResponse> QueryPointActionAutoAssignRuleAsync()
+        public async Task<QueryPointActionAutoAssignRuleResponse> QueryPointActionAutoAssignRuleAsync(QueryPointActionAutoAssignRuleRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             QueryPointActionAutoAssignRuleHeaders headers = new QueryPointActionAutoAssignRuleHeaders();
-            return await QueryPointActionAutoAssignRuleWithOptionsAsync(headers, runtime);
+            return await QueryPointActionAutoAssignRuleWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1889,6 +1906,9 @@ namespace AlibabaCloud.SDK.Dingtalkorg_culture_1_0
         /// <para>每月自动发放额度查询</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryPointAutoIssueSettingRequest
+        /// </param>
         /// <param name="headers">
         /// QueryPointAutoIssueSettingHeaders
         /// </param>
@@ -1899,8 +1919,9 @@ namespace AlibabaCloud.SDK.Dingtalkorg_culture_1_0
         /// <returns>
         /// QueryPointAutoIssueSettingResponse
         /// </returns>
-        public QueryPointAutoIssueSettingResponse QueryPointAutoIssueSettingWithOptions(QueryPointAutoIssueSettingHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public QueryPointAutoIssueSettingResponse QueryPointAutoIssueSettingWithOptions(QueryPointAutoIssueSettingRequest request, QueryPointAutoIssueSettingHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1934,6 +1955,9 @@ namespace AlibabaCloud.SDK.Dingtalkorg_culture_1_0
         /// <para>每月自动发放额度查询</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryPointAutoIssueSettingRequest
+        /// </param>
         /// <param name="headers">
         /// QueryPointAutoIssueSettingHeaders
         /// </param>
@@ -1944,8 +1968,9 @@ namespace AlibabaCloud.SDK.Dingtalkorg_culture_1_0
         /// <returns>
         /// QueryPointAutoIssueSettingResponse
         /// </returns>
-        public async Task<QueryPointAutoIssueSettingResponse> QueryPointAutoIssueSettingWithOptionsAsync(QueryPointAutoIssueSettingHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<QueryPointAutoIssueSettingResponse> QueryPointAutoIssueSettingWithOptionsAsync(QueryPointAutoIssueSettingRequest request, QueryPointAutoIssueSettingHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1979,14 +2004,18 @@ namespace AlibabaCloud.SDK.Dingtalkorg_culture_1_0
         /// <para>每月自动发放额度查询</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryPointAutoIssueSettingRequest
+        /// </param>
+        /// 
         /// <returns>
         /// QueryPointAutoIssueSettingResponse
         /// </returns>
-        public QueryPointAutoIssueSettingResponse QueryPointAutoIssueSetting()
+        public QueryPointAutoIssueSettingResponse QueryPointAutoIssueSetting(QueryPointAutoIssueSettingRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             QueryPointAutoIssueSettingHeaders headers = new QueryPointAutoIssueSettingHeaders();
-            return QueryPointAutoIssueSettingWithOptions(headers, runtime);
+            return QueryPointAutoIssueSettingWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1994,14 +2023,18 @@ namespace AlibabaCloud.SDK.Dingtalkorg_culture_1_0
         /// <para>每月自动发放额度查询</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryPointAutoIssueSettingRequest
+        /// </param>
+        /// 
         /// <returns>
         /// QueryPointAutoIssueSettingResponse
         /// </returns>
-        public async Task<QueryPointAutoIssueSettingResponse> QueryPointAutoIssueSettingAsync()
+        public async Task<QueryPointAutoIssueSettingResponse> QueryPointAutoIssueSettingAsync(QueryPointAutoIssueSettingRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             QueryPointAutoIssueSettingHeaders headers = new QueryPointAutoIssueSettingHeaders();
-            return await QueryPointAutoIssueSettingWithOptionsAsync(headers, runtime);
+            return await QueryPointAutoIssueSettingWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -2165,6 +2198,9 @@ namespace AlibabaCloud.SDK.Dingtalkorg_culture_1_0
         /// <para>查询员工已获得的积分</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryUserPointsRequest
+        /// </param>
         /// <param name="headers">
         /// QueryUserPointsHeaders
         /// </param>
@@ -2175,8 +2211,9 @@ namespace AlibabaCloud.SDK.Dingtalkorg_culture_1_0
         /// <returns>
         /// QueryUserPointsResponse
         /// </returns>
-        public QueryUserPointsResponse QueryUserPointsWithOptions(string userId, QueryUserPointsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public QueryUserPointsResponse QueryUserPointsWithOptions(string userId, QueryUserPointsRequest request, QueryUserPointsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -2210,6 +2247,9 @@ namespace AlibabaCloud.SDK.Dingtalkorg_culture_1_0
         /// <para>查询员工已获得的积分</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryUserPointsRequest
+        /// </param>
         /// <param name="headers">
         /// QueryUserPointsHeaders
         /// </param>
@@ -2220,8 +2260,9 @@ namespace AlibabaCloud.SDK.Dingtalkorg_culture_1_0
         /// <returns>
         /// QueryUserPointsResponse
         /// </returns>
-        public async Task<QueryUserPointsResponse> QueryUserPointsWithOptionsAsync(string userId, QueryUserPointsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<QueryUserPointsResponse> QueryUserPointsWithOptionsAsync(string userId, QueryUserPointsRequest request, QueryUserPointsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -2255,14 +2296,18 @@ namespace AlibabaCloud.SDK.Dingtalkorg_culture_1_0
         /// <para>查询员工已获得的积分</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryUserPointsRequest
+        /// </param>
+        /// 
         /// <returns>
         /// QueryUserPointsResponse
         /// </returns>
-        public QueryUserPointsResponse QueryUserPoints(string userId)
+        public QueryUserPointsResponse QueryUserPoints(string userId, QueryUserPointsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             QueryUserPointsHeaders headers = new QueryUserPointsHeaders();
-            return QueryUserPointsWithOptions(userId, headers, runtime);
+            return QueryUserPointsWithOptions(userId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -2270,14 +2315,18 @@ namespace AlibabaCloud.SDK.Dingtalkorg_culture_1_0
         /// <para>查询员工已获得的积分</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryUserPointsRequest
+        /// </param>
+        /// 
         /// <returns>
         /// QueryUserPointsResponse
         /// </returns>
-        public async Task<QueryUserPointsResponse> QueryUserPointsAsync(string userId)
+        public async Task<QueryUserPointsResponse> QueryUserPointsAsync(string userId, QueryUserPointsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             QueryUserPointsHeaders headers = new QueryUserPointsHeaders();
-            return await QueryUserPointsWithOptionsAsync(userId, headers, runtime);
+            return await QueryUserPointsWithOptionsAsync(userId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

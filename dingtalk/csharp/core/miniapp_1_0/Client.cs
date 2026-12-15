@@ -18,9 +18,9 @@ namespace AlibabaCloud.SDK.Dingtalkminiapp_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
-            this._signatureAlgorithm = "v2";
             this._endpointRule = "";
             if (AlibabaCloud.TeaUtil.Common.Empty(_endpoint))
             {
@@ -926,6 +926,9 @@ namespace AlibabaCloud.SDK.Dingtalkminiapp_1_0
         /// <para>查询小程序配置</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetSettingByMiniAppIdRequest
+        /// </param>
         /// <param name="headers">
         /// GetSettingByMiniAppIdHeaders
         /// </param>
@@ -936,8 +939,9 @@ namespace AlibabaCloud.SDK.Dingtalkminiapp_1_0
         /// <returns>
         /// GetSettingByMiniAppIdResponse
         /// </returns>
-        public GetSettingByMiniAppIdResponse GetSettingByMiniAppIdWithOptions(string miniAppId, GetSettingByMiniAppIdHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetSettingByMiniAppIdResponse GetSettingByMiniAppIdWithOptions(string miniAppId, GetSettingByMiniAppIdRequest request, GetSettingByMiniAppIdHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -971,6 +975,9 @@ namespace AlibabaCloud.SDK.Dingtalkminiapp_1_0
         /// <para>查询小程序配置</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetSettingByMiniAppIdRequest
+        /// </param>
         /// <param name="headers">
         /// GetSettingByMiniAppIdHeaders
         /// </param>
@@ -981,8 +988,9 @@ namespace AlibabaCloud.SDK.Dingtalkminiapp_1_0
         /// <returns>
         /// GetSettingByMiniAppIdResponse
         /// </returns>
-        public async Task<GetSettingByMiniAppIdResponse> GetSettingByMiniAppIdWithOptionsAsync(string miniAppId, GetSettingByMiniAppIdHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetSettingByMiniAppIdResponse> GetSettingByMiniAppIdWithOptionsAsync(string miniAppId, GetSettingByMiniAppIdRequest request, GetSettingByMiniAppIdHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1016,14 +1024,18 @@ namespace AlibabaCloud.SDK.Dingtalkminiapp_1_0
         /// <para>查询小程序配置</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetSettingByMiniAppIdRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetSettingByMiniAppIdResponse
         /// </returns>
-        public GetSettingByMiniAppIdResponse GetSettingByMiniAppId(string miniAppId)
+        public GetSettingByMiniAppIdResponse GetSettingByMiniAppId(string miniAppId, GetSettingByMiniAppIdRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetSettingByMiniAppIdHeaders headers = new GetSettingByMiniAppIdHeaders();
-            return GetSettingByMiniAppIdWithOptions(miniAppId, headers, runtime);
+            return GetSettingByMiniAppIdWithOptions(miniAppId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1031,14 +1043,18 @@ namespace AlibabaCloud.SDK.Dingtalkminiapp_1_0
         /// <para>查询小程序配置</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetSettingByMiniAppIdRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetSettingByMiniAppIdResponse
         /// </returns>
-        public async Task<GetSettingByMiniAppIdResponse> GetSettingByMiniAppIdAsync(string miniAppId)
+        public async Task<GetSettingByMiniAppIdResponse> GetSettingByMiniAppIdAsync(string miniAppId, GetSettingByMiniAppIdRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetSettingByMiniAppIdHeaders headers = new GetSettingByMiniAppIdHeaders();
-            return await GetSettingByMiniAppIdWithOptionsAsync(miniAppId, headers, runtime);
+            return await GetSettingByMiniAppIdWithOptionsAsync(miniAppId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

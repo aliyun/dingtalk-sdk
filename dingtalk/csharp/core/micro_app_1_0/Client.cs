@@ -18,9 +18,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
-            this._signatureAlgorithm = "v2";
             this._endpointRule = "";
             if (AlibabaCloud.TeaUtil.Common.Empty(_endpoint))
             {
@@ -542,6 +542,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>AnheiP</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// AnheiPRequest
+        /// </param>
         /// <param name="headers">
         /// map
         /// </param>
@@ -552,8 +555,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <returns>
         /// AnheiPResponse
         /// </returns>
-        public AnheiPResponse AnheiPWithOptions(Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public AnheiPResponse AnheiPWithOptions(AnheiPRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -578,6 +582,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>AnheiP</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// AnheiPRequest
+        /// </param>
         /// <param name="headers">
         /// map
         /// </param>
@@ -588,8 +595,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <returns>
         /// AnheiPResponse
         /// </returns>
-        public async Task<AnheiPResponse> AnheiPWithOptionsAsync(Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<AnheiPResponse> AnheiPWithOptionsAsync(AnheiPRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -614,14 +622,18 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>AnheiP</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// AnheiPRequest
+        /// </param>
+        /// 
         /// <returns>
         /// AnheiPResponse
         /// </returns>
-        public AnheiPResponse AnheiP()
+        public AnheiPResponse AnheiP(AnheiPRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return AnheiPWithOptions(headers, runtime);
+            return AnheiPWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -629,14 +641,18 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>AnheiP</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// AnheiPRequest
+        /// </param>
+        /// 
         /// <returns>
         /// AnheiPResponse
         /// </returns>
-        public async Task<AnheiPResponse> AnheiPAsync()
+        public async Task<AnheiPResponse> AnheiPAsync(AnheiPRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await AnheiPWithOptionsAsync(headers, runtime);
+            return await AnheiPWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -644,6 +660,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>AnheiTest888</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// AnheiTest888Request
+        /// </param>
         /// <param name="headers">
         /// map
         /// </param>
@@ -654,8 +673,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <returns>
         /// AnheiTest888Response
         /// </returns>
-        public AnheiTest888Response AnheiTest888WithOptions(Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public AnheiTest888Response AnheiTest888WithOptions(AnheiTest888Request request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -680,6 +700,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>AnheiTest888</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// AnheiTest888Request
+        /// </param>
         /// <param name="headers">
         /// map
         /// </param>
@@ -690,8 +713,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <returns>
         /// AnheiTest888Response
         /// </returns>
-        public async Task<AnheiTest888Response> AnheiTest888WithOptionsAsync(Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<AnheiTest888Response> AnheiTest888WithOptionsAsync(AnheiTest888Request request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -716,14 +740,18 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>AnheiTest888</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// AnheiTest888Request
+        /// </param>
+        /// 
         /// <returns>
         /// AnheiTest888Response
         /// </returns>
-        public AnheiTest888Response AnheiTest888()
+        public AnheiTest888Response AnheiTest888(AnheiTest888Request request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return AnheiTest888WithOptions(headers, runtime);
+            return AnheiTest888WithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -731,14 +759,18 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>AnheiTest888</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// AnheiTest888Request
+        /// </param>
+        /// 
         /// <returns>
         /// AnheiTest888Response
         /// </returns>
-        public async Task<AnheiTest888Response> AnheiTest888Async()
+        public async Task<AnheiTest888Response> AnheiTest888Async(AnheiTest888Request request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await AnheiTest888WithOptionsAsync(headers, runtime);
+            return await AnheiTest888WithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -746,6 +778,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>AnheiTestB</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// AnheiTestBRequest
+        /// </param>
         /// <param name="headers">
         /// map
         /// </param>
@@ -756,8 +791,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <returns>
         /// AnheiTestBResponse
         /// </returns>
-        public AnheiTestBResponse AnheiTestBWithOptions(Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public AnheiTestBResponse AnheiTestBWithOptions(AnheiTestBRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -782,6 +818,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>AnheiTestB</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// AnheiTestBRequest
+        /// </param>
         /// <param name="headers">
         /// map
         /// </param>
@@ -792,8 +831,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <returns>
         /// AnheiTestBResponse
         /// </returns>
-        public async Task<AnheiTestBResponse> AnheiTestBWithOptionsAsync(Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<AnheiTestBResponse> AnheiTestBWithOptionsAsync(AnheiTestBRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -818,14 +858,18 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>AnheiTestB</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// AnheiTestBRequest
+        /// </param>
+        /// 
         /// <returns>
         /// AnheiTestBResponse
         /// </returns>
-        public AnheiTestBResponse AnheiTestB()
+        public AnheiTestBResponse AnheiTestB(AnheiTestBRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return AnheiTestBWithOptions(headers, runtime);
+            return AnheiTestBWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -833,14 +877,18 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>AnheiTestB</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// AnheiTestBRequest
+        /// </param>
+        /// 
         /// <returns>
         /// AnheiTestBResponse
         /// </returns>
-        public async Task<AnheiTestBResponse> AnheiTestBAsync()
+        public async Task<AnheiTestBResponse> AnheiTestBAsync(AnheiTestBRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await AnheiTestBWithOptionsAsync(headers, runtime);
+            return await AnheiTestBWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -848,6 +896,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>暗黑测试</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// AnheiTestNineRequest
+        /// </param>
         /// <param name="headers">
         /// map
         /// </param>
@@ -858,8 +909,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <returns>
         /// AnheiTestNineResponse
         /// </returns>
-        public AnheiTestNineResponse AnheiTestNineWithOptions(Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public AnheiTestNineResponse AnheiTestNineWithOptions(AnheiTestNineRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -884,6 +936,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>暗黑测试</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// AnheiTestNineRequest
+        /// </param>
         /// <param name="headers">
         /// map
         /// </param>
@@ -894,8 +949,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <returns>
         /// AnheiTestNineResponse
         /// </returns>
-        public async Task<AnheiTestNineResponse> AnheiTestNineWithOptionsAsync(Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<AnheiTestNineResponse> AnheiTestNineWithOptionsAsync(AnheiTestNineRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -920,14 +976,18 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>暗黑测试</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// AnheiTestNineRequest
+        /// </param>
+        /// 
         /// <returns>
         /// AnheiTestNineResponse
         /// </returns>
-        public AnheiTestNineResponse AnheiTestNine()
+        public AnheiTestNineResponse AnheiTestNine(AnheiTestNineRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return AnheiTestNineWithOptions(headers, runtime);
+            return AnheiTestNineWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -935,14 +995,18 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>暗黑测试</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// AnheiTestNineRequest
+        /// </param>
+        /// 
         /// <returns>
         /// AnheiTestNineResponse
         /// </returns>
-        public async Task<AnheiTestNineResponse> AnheiTestNineAsync()
+        public async Task<AnheiTestNineResponse> AnheiTestNineAsync(AnheiTestNineRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await AnheiTestNineWithOptionsAsync(headers, runtime);
+            return await AnheiTestNineWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1080,6 +1144,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>能力开放中心录入测试数据</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// AyunTestRequest
+        /// </param>
         /// <param name="headers">
         /// map
         /// </param>
@@ -1090,8 +1157,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <returns>
         /// AyunTestResponse
         /// </returns>
-        public AyunTestResponse AyunTestWithOptions(Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public AyunTestResponse AyunTestWithOptions(AyunTestRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -1116,6 +1184,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>能力开放中心录入测试数据</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// AyunTestRequest
+        /// </param>
         /// <param name="headers">
         /// map
         /// </param>
@@ -1126,8 +1197,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <returns>
         /// AyunTestResponse
         /// </returns>
-        public async Task<AyunTestResponse> AyunTestWithOptionsAsync(Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<AyunTestResponse> AyunTestWithOptionsAsync(AyunTestRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -1152,14 +1224,18 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>能力开放中心录入测试数据</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// AyunTestRequest
+        /// </param>
+        /// 
         /// <returns>
         /// AyunTestResponse
         /// </returns>
-        public AyunTestResponse AyunTest()
+        public AyunTestResponse AyunTest(AyunTestRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return AyunTestWithOptions(headers, runtime);
+            return AyunTestWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1167,14 +1243,18 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>能力开放中心录入测试数据</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// AyunTestRequest
+        /// </param>
+        /// 
         /// <returns>
         /// AyunTestResponse
         /// </returns>
-        public async Task<AyunTestResponse> AyunTestAsync()
+        public async Task<AyunTestResponse> AyunTestAsync(AyunTestRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await AyunTestWithOptionsAsync(headers, runtime);
+            return await AyunTestWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1182,6 +1262,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>openAPI录入上线后的测试</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// AyunTestOnlineRequest
+        /// </param>
         /// <param name="headers">
         /// map
         /// </param>
@@ -1192,8 +1275,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <returns>
         /// AyunTestOnlineResponse
         /// </returns>
-        public AyunTestOnlineResponse AyunTestOnlineWithOptions(Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public AyunTestOnlineResponse AyunTestOnlineWithOptions(AyunTestOnlineRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -1218,6 +1302,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>openAPI录入上线后的测试</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// AyunTestOnlineRequest
+        /// </param>
         /// <param name="headers">
         /// map
         /// </param>
@@ -1228,8 +1315,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <returns>
         /// AyunTestOnlineResponse
         /// </returns>
-        public async Task<AyunTestOnlineResponse> AyunTestOnlineWithOptionsAsync(Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<AyunTestOnlineResponse> AyunTestOnlineWithOptionsAsync(AyunTestOnlineRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -1254,14 +1342,18 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>openAPI录入上线后的测试</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// AyunTestOnlineRequest
+        /// </param>
+        /// 
         /// <returns>
         /// AyunTestOnlineResponse
         /// </returns>
-        public AyunTestOnlineResponse AyunTestOnline()
+        public AyunTestOnlineResponse AyunTestOnline(AyunTestOnlineRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return AyunTestOnlineWithOptions(headers, runtime);
+            return AyunTestOnlineWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1269,14 +1361,18 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>openAPI录入上线后的测试</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// AyunTestOnlineRequest
+        /// </param>
+        /// 
         /// <returns>
         /// AyunTestOnlineResponse
         /// </returns>
-        public async Task<AyunTestOnlineResponse> AyunTestOnlineAsync()
+        public async Task<AyunTestOnlineResponse> AyunTestOnlineAsync(AyunTestOnlineRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await AyunTestOnlineWithOptionsAsync(headers, runtime);
+            return await AyunTestOnlineWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -2536,6 +2632,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>查询Apaas应用</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetApaasAppRequest
+        /// </param>
         /// <param name="headers">
         /// GetApaasAppHeaders
         /// </param>
@@ -2546,8 +2645,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <returns>
         /// GetApaasAppResponse
         /// </returns>
-        public GetApaasAppResponse GetApaasAppWithOptions(string bizAppId, GetApaasAppHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetApaasAppResponse GetApaasAppWithOptions(string bizAppId, GetApaasAppRequest request, GetApaasAppHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -2581,6 +2681,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>查询Apaas应用</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetApaasAppRequest
+        /// </param>
         /// <param name="headers">
         /// GetApaasAppHeaders
         /// </param>
@@ -2591,8 +2694,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <returns>
         /// GetApaasAppResponse
         /// </returns>
-        public async Task<GetApaasAppResponse> GetApaasAppWithOptionsAsync(string bizAppId, GetApaasAppHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetApaasAppResponse> GetApaasAppWithOptionsAsync(string bizAppId, GetApaasAppRequest request, GetApaasAppHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -2626,14 +2730,18 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>查询Apaas应用</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetApaasAppRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetApaasAppResponse
         /// </returns>
-        public GetApaasAppResponse GetApaasApp(string bizAppId)
+        public GetApaasAppResponse GetApaasApp(string bizAppId, GetApaasAppRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetApaasAppHeaders headers = new GetApaasAppHeaders();
-            return GetApaasAppWithOptions(bizAppId, headers, runtime);
+            return GetApaasAppWithOptions(bizAppId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -2641,14 +2749,18 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>查询Apaas应用</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetApaasAppRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetApaasAppResponse
         /// </returns>
-        public async Task<GetApaasAppResponse> GetApaasAppAsync(string bizAppId)
+        public async Task<GetApaasAppResponse> GetApaasAppAsync(string bizAppId, GetApaasAppRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetApaasAppHeaders headers = new GetApaasAppHeaders();
-            return await GetApaasAppWithOptionsAsync(bizAppId, headers, runtime);
+            return await GetApaasAppWithOptionsAsync(bizAppId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -2828,6 +2940,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>查询指定角色的角色范围</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetAppRoleScopeByRoleIdRequest
+        /// </param>
         /// <param name="headers">
         /// GetAppRoleScopeByRoleIdHeaders
         /// </param>
@@ -2838,8 +2953,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <returns>
         /// GetAppRoleScopeByRoleIdResponse
         /// </returns>
-        public GetAppRoleScopeByRoleIdResponse GetAppRoleScopeByRoleIdWithOptions(string agentId, string roleId, GetAppRoleScopeByRoleIdHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetAppRoleScopeByRoleIdResponse GetAppRoleScopeByRoleIdWithOptions(string agentId, string roleId, GetAppRoleScopeByRoleIdRequest request, GetAppRoleScopeByRoleIdHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -2873,6 +2989,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>查询指定角色的角色范围</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetAppRoleScopeByRoleIdRequest
+        /// </param>
         /// <param name="headers">
         /// GetAppRoleScopeByRoleIdHeaders
         /// </param>
@@ -2883,8 +3002,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <returns>
         /// GetAppRoleScopeByRoleIdResponse
         /// </returns>
-        public async Task<GetAppRoleScopeByRoleIdResponse> GetAppRoleScopeByRoleIdWithOptionsAsync(string agentId, string roleId, GetAppRoleScopeByRoleIdHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetAppRoleScopeByRoleIdResponse> GetAppRoleScopeByRoleIdWithOptionsAsync(string agentId, string roleId, GetAppRoleScopeByRoleIdRequest request, GetAppRoleScopeByRoleIdHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -2918,14 +3038,18 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>查询指定角色的角色范围</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetAppRoleScopeByRoleIdRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetAppRoleScopeByRoleIdResponse
         /// </returns>
-        public GetAppRoleScopeByRoleIdResponse GetAppRoleScopeByRoleId(string agentId, string roleId)
+        public GetAppRoleScopeByRoleIdResponse GetAppRoleScopeByRoleId(string agentId, string roleId, GetAppRoleScopeByRoleIdRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetAppRoleScopeByRoleIdHeaders headers = new GetAppRoleScopeByRoleIdHeaders();
-            return GetAppRoleScopeByRoleIdWithOptions(agentId, roleId, headers, runtime);
+            return GetAppRoleScopeByRoleIdWithOptions(agentId, roleId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -2933,14 +3057,18 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>查询指定角色的角色范围</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetAppRoleScopeByRoleIdRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetAppRoleScopeByRoleIdResponse
         /// </returns>
-        public async Task<GetAppRoleScopeByRoleIdResponse> GetAppRoleScopeByRoleIdAsync(string agentId, string roleId)
+        public async Task<GetAppRoleScopeByRoleIdResponse> GetAppRoleScopeByRoleIdAsync(string agentId, string roleId, GetAppRoleScopeByRoleIdRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetAppRoleScopeByRoleIdHeaders headers = new GetAppRoleScopeByRoleIdHeaders();
-            return await GetAppRoleScopeByRoleIdWithOptionsAsync(agentId, roleId, headers, runtime);
+            return await GetAppRoleScopeByRoleIdWithOptionsAsync(agentId, roleId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -2948,6 +3076,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>获取企业内部应用</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetInnerAppRequest
+        /// </param>
         /// <param name="headers">
         /// GetInnerAppHeaders
         /// </param>
@@ -2958,8 +3089,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <returns>
         /// GetInnerAppResponse
         /// </returns>
-        public GetInnerAppResponse GetInnerAppWithOptions(string agentId, GetInnerAppHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetInnerAppResponse GetInnerAppWithOptions(string agentId, GetInnerAppRequest request, GetInnerAppHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -2993,6 +3125,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>获取企业内部应用</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetInnerAppRequest
+        /// </param>
         /// <param name="headers">
         /// GetInnerAppHeaders
         /// </param>
@@ -3003,8 +3138,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <returns>
         /// GetInnerAppResponse
         /// </returns>
-        public async Task<GetInnerAppResponse> GetInnerAppWithOptionsAsync(string agentId, GetInnerAppHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetInnerAppResponse> GetInnerAppWithOptionsAsync(string agentId, GetInnerAppRequest request, GetInnerAppHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -3038,14 +3174,18 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>获取企业内部应用</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetInnerAppRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetInnerAppResponse
         /// </returns>
-        public GetInnerAppResponse GetInnerApp(string agentId)
+        public GetInnerAppResponse GetInnerApp(string agentId, GetInnerAppRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetInnerAppHeaders headers = new GetInnerAppHeaders();
-            return GetInnerAppWithOptions(agentId, headers, runtime);
+            return GetInnerAppWithOptions(agentId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -3053,14 +3193,18 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>获取企业内部应用</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetInnerAppRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetInnerAppResponse
         /// </returns>
-        public async Task<GetInnerAppResponse> GetInnerAppAsync(string agentId)
+        public async Task<GetInnerAppResponse> GetInnerAppAsync(string agentId, GetInnerAppRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetInnerAppHeaders headers = new GetInnerAppHeaders();
-            return await GetInnerAppWithOptionsAsync(agentId, headers, runtime);
+            return await GetInnerAppWithOptionsAsync(agentId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -3068,6 +3212,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>获取企业内部应用信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetInnerAppInfoRequest
+        /// </param>
         /// <param name="headers">
         /// GetInnerAppInfoHeaders
         /// </param>
@@ -3078,8 +3225,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <returns>
         /// GetInnerAppInfoResponse
         /// </returns>
-        public GetInnerAppInfoResponse GetInnerAppInfoWithOptions(string agentId, GetInnerAppInfoHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetInnerAppInfoResponse GetInnerAppInfoWithOptions(string agentId, GetInnerAppInfoRequest request, GetInnerAppInfoHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -3113,6 +3261,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>获取企业内部应用信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetInnerAppInfoRequest
+        /// </param>
         /// <param name="headers">
         /// GetInnerAppInfoHeaders
         /// </param>
@@ -3123,8 +3274,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <returns>
         /// GetInnerAppInfoResponse
         /// </returns>
-        public async Task<GetInnerAppInfoResponse> GetInnerAppInfoWithOptionsAsync(string agentId, GetInnerAppInfoHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetInnerAppInfoResponse> GetInnerAppInfoWithOptionsAsync(string agentId, GetInnerAppInfoRequest request, GetInnerAppInfoHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -3158,14 +3310,18 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>获取企业内部应用信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetInnerAppInfoRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetInnerAppInfoResponse
         /// </returns>
-        public GetInnerAppInfoResponse GetInnerAppInfo(string agentId)
+        public GetInnerAppInfoResponse GetInnerAppInfo(string agentId, GetInnerAppInfoRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetInnerAppInfoHeaders headers = new GetInnerAppInfoHeaders();
-            return GetInnerAppInfoWithOptions(agentId, headers, runtime);
+            return GetInnerAppInfoWithOptions(agentId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -3173,14 +3329,18 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>获取企业内部应用信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetInnerAppInfoRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetInnerAppInfoResponse
         /// </returns>
-        public async Task<GetInnerAppInfoResponse> GetInnerAppInfoAsync(string agentId)
+        public async Task<GetInnerAppInfoResponse> GetInnerAppInfoAsync(string agentId, GetInnerAppInfoRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetInnerAppInfoHeaders headers = new GetInnerAppInfoHeaders();
-            return await GetInnerAppInfoWithOptionsAsync(agentId, headers, runtime);
+            return await GetInnerAppInfoWithOptionsAsync(agentId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -3188,6 +3348,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>获取企业应用的可使用范围</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetMicroAppScopeRequest
+        /// </param>
         /// <param name="headers">
         /// GetMicroAppScopeHeaders
         /// </param>
@@ -3198,8 +3361,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <returns>
         /// GetMicroAppScopeResponse
         /// </returns>
-        public GetMicroAppScopeResponse GetMicroAppScopeWithOptions(string agentId, GetMicroAppScopeHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetMicroAppScopeResponse GetMicroAppScopeWithOptions(string agentId, GetMicroAppScopeRequest request, GetMicroAppScopeHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -3233,6 +3397,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>获取企业应用的可使用范围</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetMicroAppScopeRequest
+        /// </param>
         /// <param name="headers">
         /// GetMicroAppScopeHeaders
         /// </param>
@@ -3243,8 +3410,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <returns>
         /// GetMicroAppScopeResponse
         /// </returns>
-        public async Task<GetMicroAppScopeResponse> GetMicroAppScopeWithOptionsAsync(string agentId, GetMicroAppScopeHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetMicroAppScopeResponse> GetMicroAppScopeWithOptionsAsync(string agentId, GetMicroAppScopeRequest request, GetMicroAppScopeHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -3278,14 +3446,18 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>获取企业应用的可使用范围</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetMicroAppScopeRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetMicroAppScopeResponse
         /// </returns>
-        public GetMicroAppScopeResponse GetMicroAppScope(string agentId)
+        public GetMicroAppScopeResponse GetMicroAppScope(string agentId, GetMicroAppScopeRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetMicroAppScopeHeaders headers = new GetMicroAppScopeHeaders();
-            return GetMicroAppScopeWithOptions(agentId, headers, runtime);
+            return GetMicroAppScopeWithOptions(agentId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -3293,14 +3465,18 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>获取企业应用的可使用范围</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetMicroAppScopeRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetMicroAppScopeResponse
         /// </returns>
-        public async Task<GetMicroAppScopeResponse> GetMicroAppScopeAsync(string agentId)
+        public async Task<GetMicroAppScopeResponse> GetMicroAppScopeAsync(string agentId, GetMicroAppScopeRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetMicroAppScopeHeaders headers = new GetMicroAppScopeHeaders();
-            return await GetMicroAppScopeWithOptionsAsync(agentId, headers, runtime);
+            return await GetMicroAppScopeWithOptionsAsync(agentId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -3308,6 +3484,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>获取用户对应用的管理权限</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetMicroAppUserAccessRequest
+        /// </param>
         /// <param name="headers">
         /// GetMicroAppUserAccessHeaders
         /// </param>
@@ -3318,8 +3497,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <returns>
         /// GetMicroAppUserAccessResponse
         /// </returns>
-        public GetMicroAppUserAccessResponse GetMicroAppUserAccessWithOptions(string agentId, string userId, GetMicroAppUserAccessHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetMicroAppUserAccessResponse GetMicroAppUserAccessWithOptions(string agentId, string userId, GetMicroAppUserAccessRequest request, GetMicroAppUserAccessHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -3353,6 +3533,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>获取用户对应用的管理权限</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetMicroAppUserAccessRequest
+        /// </param>
         /// <param name="headers">
         /// GetMicroAppUserAccessHeaders
         /// </param>
@@ -3363,8 +3546,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <returns>
         /// GetMicroAppUserAccessResponse
         /// </returns>
-        public async Task<GetMicroAppUserAccessResponse> GetMicroAppUserAccessWithOptionsAsync(string agentId, string userId, GetMicroAppUserAccessHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetMicroAppUserAccessResponse> GetMicroAppUserAccessWithOptionsAsync(string agentId, string userId, GetMicroAppUserAccessRequest request, GetMicroAppUserAccessHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -3398,14 +3582,18 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>获取用户对应用的管理权限</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetMicroAppUserAccessRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetMicroAppUserAccessResponse
         /// </returns>
-        public GetMicroAppUserAccessResponse GetMicroAppUserAccess(string agentId, string userId)
+        public GetMicroAppUserAccessResponse GetMicroAppUserAccess(string agentId, string userId, GetMicroAppUserAccessRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetMicroAppUserAccessHeaders headers = new GetMicroAppUserAccessHeaders();
-            return GetMicroAppUserAccessWithOptions(agentId, userId, headers, runtime);
+            return GetMicroAppUserAccessWithOptions(agentId, userId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -3413,14 +3601,18 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>获取用户对应用的管理权限</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetMicroAppUserAccessRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetMicroAppUserAccessResponse
         /// </returns>
-        public async Task<GetMicroAppUserAccessResponse> GetMicroAppUserAccessAsync(string agentId, string userId)
+        public async Task<GetMicroAppUserAccessResponse> GetMicroAppUserAccessAsync(string agentId, string userId, GetMicroAppUserAccessRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetMicroAppUserAccessHeaders headers = new GetMicroAppUserAccessHeaders();
-            return await GetMicroAppUserAccessWithOptionsAsync(agentId, userId, headers, runtime);
+            return await GetMicroAppUserAccessWithOptionsAsync(agentId, userId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -3576,6 +3768,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>用户是否拥有开发者权限</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetUserAppDevAccessRequest
+        /// </param>
         /// <param name="headers">
         /// GetUserAppDevAccessHeaders
         /// </param>
@@ -3586,8 +3781,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <returns>
         /// GetUserAppDevAccessResponse
         /// </returns>
-        public GetUserAppDevAccessResponse GetUserAppDevAccessWithOptions(string userId, GetUserAppDevAccessHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetUserAppDevAccessResponse GetUserAppDevAccessWithOptions(string userId, GetUserAppDevAccessRequest request, GetUserAppDevAccessHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -3621,6 +3817,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>用户是否拥有开发者权限</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetUserAppDevAccessRequest
+        /// </param>
         /// <param name="headers">
         /// GetUserAppDevAccessHeaders
         /// </param>
@@ -3631,8 +3830,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <returns>
         /// GetUserAppDevAccessResponse
         /// </returns>
-        public async Task<GetUserAppDevAccessResponse> GetUserAppDevAccessWithOptionsAsync(string userId, GetUserAppDevAccessHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetUserAppDevAccessResponse> GetUserAppDevAccessWithOptionsAsync(string userId, GetUserAppDevAccessRequest request, GetUserAppDevAccessHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -3666,14 +3866,18 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>用户是否拥有开发者权限</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetUserAppDevAccessRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetUserAppDevAccessResponse
         /// </returns>
-        public GetUserAppDevAccessResponse GetUserAppDevAccess(string userId)
+        public GetUserAppDevAccessResponse GetUserAppDevAccess(string userId, GetUserAppDevAccessRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetUserAppDevAccessHeaders headers = new GetUserAppDevAccessHeaders();
-            return GetUserAppDevAccessWithOptions(userId, headers, runtime);
+            return GetUserAppDevAccessWithOptions(userId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -3681,14 +3885,18 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>用户是否拥有开发者权限</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetUserAppDevAccessRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetUserAppDevAccessResponse
         /// </returns>
-        public async Task<GetUserAppDevAccessResponse> GetUserAppDevAccessAsync(string userId)
+        public async Task<GetUserAppDevAccessResponse> GetUserAppDevAccessAsync(string userId, GetUserAppDevAccessRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetUserAppDevAccessHeaders headers = new GetUserAppDevAccessHeaders();
-            return await GetUserAppDevAccessWithOptionsAsync(userId, headers, runtime);
+            return await GetUserAppDevAccessWithOptionsAsync(userId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -4154,6 +4362,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>获取企业所有应用列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListAllAppRequest
+        /// </param>
         /// <param name="headers">
         /// ListAllAppHeaders
         /// </param>
@@ -4164,8 +4375,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <returns>
         /// ListAllAppResponse
         /// </returns>
-        public ListAllAppResponse ListAllAppWithOptions(ListAllAppHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public ListAllAppResponse ListAllAppWithOptions(ListAllAppRequest request, ListAllAppHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -4199,6 +4411,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>获取企业所有应用列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListAllAppRequest
+        /// </param>
         /// <param name="headers">
         /// ListAllAppHeaders
         /// </param>
@@ -4209,8 +4424,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <returns>
         /// ListAllAppResponse
         /// </returns>
-        public async Task<ListAllAppResponse> ListAllAppWithOptionsAsync(ListAllAppHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<ListAllAppResponse> ListAllAppWithOptionsAsync(ListAllAppRequest request, ListAllAppHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -4244,14 +4460,18 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>获取企业所有应用列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListAllAppRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListAllAppResponse
         /// </returns>
-        public ListAllAppResponse ListAllApp()
+        public ListAllAppResponse ListAllApp(ListAllAppRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ListAllAppHeaders headers = new ListAllAppHeaders();
-            return ListAllAppWithOptions(headers, runtime);
+            return ListAllAppWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -4259,14 +4479,18 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>获取企业所有应用列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListAllAppRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListAllAppResponse
         /// </returns>
-        public async Task<ListAllAppResponse> ListAllAppAsync()
+        public async Task<ListAllAppResponse> ListAllAppAsync(ListAllAppRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ListAllAppHeaders headers = new ListAllAppHeaders();
-            return await ListAllAppWithOptionsAsync(headers, runtime);
+            return await ListAllAppWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -4274,6 +4498,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>获取企业所有内部应用列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListAllInnerAppsRequest
+        /// </param>
         /// <param name="headers">
         /// ListAllInnerAppsHeaders
         /// </param>
@@ -4284,8 +4511,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <returns>
         /// ListAllInnerAppsResponse
         /// </returns>
-        public ListAllInnerAppsResponse ListAllInnerAppsWithOptions(ListAllInnerAppsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public ListAllInnerAppsResponse ListAllInnerAppsWithOptions(ListAllInnerAppsRequest request, ListAllInnerAppsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -4319,6 +4547,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>获取企业所有内部应用列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListAllInnerAppsRequest
+        /// </param>
         /// <param name="headers">
         /// ListAllInnerAppsHeaders
         /// </param>
@@ -4329,8 +4560,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <returns>
         /// ListAllInnerAppsResponse
         /// </returns>
-        public async Task<ListAllInnerAppsResponse> ListAllInnerAppsWithOptionsAsync(ListAllInnerAppsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<ListAllInnerAppsResponse> ListAllInnerAppsWithOptionsAsync(ListAllInnerAppsRequest request, ListAllInnerAppsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -4364,14 +4596,18 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>获取企业所有内部应用列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListAllInnerAppsRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListAllInnerAppsResponse
         /// </returns>
-        public ListAllInnerAppsResponse ListAllInnerApps()
+        public ListAllInnerAppsResponse ListAllInnerApps(ListAllInnerAppsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ListAllInnerAppsHeaders headers = new ListAllInnerAppsHeaders();
-            return ListAllInnerAppsWithOptions(headers, runtime);
+            return ListAllInnerAppsWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -4379,14 +4615,18 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>获取企业所有内部应用列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListAllInnerAppsRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListAllInnerAppsResponse
         /// </returns>
-        public async Task<ListAllInnerAppsResponse> ListAllInnerAppsAsync()
+        public async Task<ListAllInnerAppsResponse> ListAllInnerAppsAsync(ListAllInnerAppsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ListAllInnerAppsHeaders headers = new ListAllInnerAppsHeaders();
-            return await ListAllInnerAppsWithOptionsAsync(headers, runtime);
+            return await ListAllInnerAppsWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -4394,6 +4634,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>获取单个企业应用信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListAppByClientIdRequest
+        /// </param>
         /// <param name="headers">
         /// ListAppByClientIdHeaders
         /// </param>
@@ -4404,8 +4647,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <returns>
         /// ListAppByClientIdResponse
         /// </returns>
-        public ListAppByClientIdResponse ListAppByClientIdWithOptions(ListAppByClientIdHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public ListAppByClientIdResponse ListAppByClientIdWithOptions(ListAppByClientIdRequest request, ListAppByClientIdHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -4439,6 +4683,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>获取单个企业应用信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListAppByClientIdRequest
+        /// </param>
         /// <param name="headers">
         /// ListAppByClientIdHeaders
         /// </param>
@@ -4449,8 +4696,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <returns>
         /// ListAppByClientIdResponse
         /// </returns>
-        public async Task<ListAppByClientIdResponse> ListAppByClientIdWithOptionsAsync(ListAppByClientIdHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<ListAppByClientIdResponse> ListAppByClientIdWithOptionsAsync(ListAppByClientIdRequest request, ListAppByClientIdHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -4484,14 +4732,18 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>获取单个企业应用信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListAppByClientIdRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListAppByClientIdResponse
         /// </returns>
-        public ListAppByClientIdResponse ListAppByClientId()
+        public ListAppByClientIdResponse ListAppByClientId(ListAppByClientIdRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ListAppByClientIdHeaders headers = new ListAppByClientIdHeaders();
-            return ListAppByClientIdWithOptions(headers, runtime);
+            return ListAppByClientIdWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -4499,14 +4751,154 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>获取单个企业应用信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListAppByClientIdRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListAppByClientIdResponse
         /// </returns>
-        public async Task<ListAppByClientIdResponse> ListAppByClientIdAsync()
+        public async Task<ListAppByClientIdResponse> ListAppByClientIdAsync(ListAppByClientIdRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ListAppByClientIdHeaders headers = new ListAppByClientIdHeaders();
-            return await ListAppByClientIdWithOptionsAsync(headers, runtime);
+            return await ListAppByClientIdWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>查询应用已开通的权限</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListAppPermissionsRequest
+        /// </param>
+        /// <param name="headers">
+        /// ListAppPermissionsHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAppPermissionsResponse
+        /// </returns>
+        public ListAppPermissionsResponse ListAppPermissionsWithOptions(ListAppPermissionsRequest request, ListAppPermissionsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListAppPermissions",
+                Version = "microApp_1.0",
+                Protocol = "HTTP",
+                Pathname = "/v1.0/microApp/selfPermissions",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListAppPermissionsResponse>(Execute(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>查询应用已开通的权限</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListAppPermissionsRequest
+        /// </param>
+        /// <param name="headers">
+        /// ListAppPermissionsHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAppPermissionsResponse
+        /// </returns>
+        public async Task<ListAppPermissionsResponse> ListAppPermissionsWithOptionsAsync(ListAppPermissionsRequest request, ListAppPermissionsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListAppPermissions",
+                Version = "microApp_1.0",
+                Protocol = "HTTP",
+                Pathname = "/v1.0/microApp/selfPermissions",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListAppPermissionsResponse>(await ExecuteAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>查询应用已开通的权限</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListAppPermissionsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAppPermissionsResponse
+        /// </returns>
+        public ListAppPermissionsResponse ListAppPermissions(ListAppPermissionsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            ListAppPermissionsHeaders headers = new ListAppPermissionsHeaders();
+            return ListAppPermissionsWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>查询应用已开通的权限</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListAppPermissionsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAppPermissionsResponse
+        /// </returns>
+        public async Task<ListAppPermissionsResponse> ListAppPermissionsAsync(ListAppPermissionsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            ListAppPermissionsHeaders headers = new ListAppPermissionsHeaders();
+            return await ListAppPermissionsWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -4818,6 +5210,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>获取企业内部小程序的版本列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListInnerAppVersionRequest
+        /// </param>
         /// <param name="headers">
         /// ListInnerAppVersionHeaders
         /// </param>
@@ -4828,8 +5223,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <returns>
         /// ListInnerAppVersionResponse
         /// </returns>
-        public ListInnerAppVersionResponse ListInnerAppVersionWithOptions(string agentId, ListInnerAppVersionHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public ListInnerAppVersionResponse ListInnerAppVersionWithOptions(string agentId, ListInnerAppVersionRequest request, ListInnerAppVersionHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -4863,6 +5259,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>获取企业内部小程序的版本列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListInnerAppVersionRequest
+        /// </param>
         /// <param name="headers">
         /// ListInnerAppVersionHeaders
         /// </param>
@@ -4873,8 +5272,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <returns>
         /// ListInnerAppVersionResponse
         /// </returns>
-        public async Task<ListInnerAppVersionResponse> ListInnerAppVersionWithOptionsAsync(string agentId, ListInnerAppVersionHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<ListInnerAppVersionResponse> ListInnerAppVersionWithOptionsAsync(string agentId, ListInnerAppVersionRequest request, ListInnerAppVersionHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -4908,14 +5308,18 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>获取企业内部小程序的版本列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListInnerAppVersionRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListInnerAppVersionResponse
         /// </returns>
-        public ListInnerAppVersionResponse ListInnerAppVersion(string agentId)
+        public ListInnerAppVersionResponse ListInnerAppVersion(string agentId, ListInnerAppVersionRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ListInnerAppVersionHeaders headers = new ListInnerAppVersionHeaders();
-            return ListInnerAppVersionWithOptions(agentId, headers, runtime);
+            return ListInnerAppVersionWithOptions(agentId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -4923,14 +5327,18 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>获取企业内部小程序的版本列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListInnerAppVersionRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListInnerAppVersionResponse
         /// </returns>
-        public async Task<ListInnerAppVersionResponse> ListInnerAppVersionAsync(string agentId)
+        public async Task<ListInnerAppVersionResponse> ListInnerAppVersionAsync(string agentId, ListInnerAppVersionRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ListInnerAppVersionHeaders headers = new ListInnerAppVersionHeaders();
-            return await ListInnerAppVersionWithOptionsAsync(agentId, headers, runtime);
+            return await ListInnerAppVersionWithOptionsAsync(agentId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -5258,6 +5666,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>获取用户在应用中的角色信息列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListRoleInfoByUserRequest
+        /// </param>
         /// <param name="headers">
         /// ListRoleInfoByUserHeaders
         /// </param>
@@ -5268,8 +5679,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <returns>
         /// ListRoleInfoByUserResponse
         /// </returns>
-        public ListRoleInfoByUserResponse ListRoleInfoByUserWithOptions(string agentId, string userId, ListRoleInfoByUserHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public ListRoleInfoByUserResponse ListRoleInfoByUserWithOptions(string agentId, string userId, ListRoleInfoByUserRequest request, ListRoleInfoByUserHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -5303,6 +5715,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>获取用户在应用中的角色信息列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListRoleInfoByUserRequest
+        /// </param>
         /// <param name="headers">
         /// ListRoleInfoByUserHeaders
         /// </param>
@@ -5313,8 +5728,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <returns>
         /// ListRoleInfoByUserResponse
         /// </returns>
-        public async Task<ListRoleInfoByUserResponse> ListRoleInfoByUserWithOptionsAsync(string agentId, string userId, ListRoleInfoByUserHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<ListRoleInfoByUserResponse> ListRoleInfoByUserWithOptionsAsync(string agentId, string userId, ListRoleInfoByUserRequest request, ListRoleInfoByUserHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -5348,14 +5764,18 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>获取用户在应用中的角色信息列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListRoleInfoByUserRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListRoleInfoByUserResponse
         /// </returns>
-        public ListRoleInfoByUserResponse ListRoleInfoByUser(string agentId, string userId)
+        public ListRoleInfoByUserResponse ListRoleInfoByUser(string agentId, string userId, ListRoleInfoByUserRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ListRoleInfoByUserHeaders headers = new ListRoleInfoByUserHeaders();
-            return ListRoleInfoByUserWithOptions(agentId, userId, headers, runtime);
+            return ListRoleInfoByUserWithOptions(agentId, userId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -5363,14 +5783,18 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>获取用户在应用中的角色信息列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListRoleInfoByUserRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListRoleInfoByUserResponse
         /// </returns>
-        public async Task<ListRoleInfoByUserResponse> ListRoleInfoByUserAsync(string agentId, string userId)
+        public async Task<ListRoleInfoByUserResponse> ListRoleInfoByUserAsync(string agentId, string userId, ListRoleInfoByUserRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ListRoleInfoByUserHeaders headers = new ListRoleInfoByUserHeaders();
-            return await ListRoleInfoByUserWithOptionsAsync(agentId, userId, headers, runtime);
+            return await ListRoleInfoByUserWithOptionsAsync(agentId, userId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -5378,6 +5802,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>列出用户可见的企业应用</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListUserVilebleAppRequest
+        /// </param>
         /// <param name="headers">
         /// ListUserVilebleAppHeaders
         /// </param>
@@ -5388,8 +5815,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <returns>
         /// ListUserVilebleAppResponse
         /// </returns>
-        public ListUserVilebleAppResponse ListUserVilebleAppWithOptions(string userId, ListUserVilebleAppHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public ListUserVilebleAppResponse ListUserVilebleAppWithOptions(string userId, ListUserVilebleAppRequest request, ListUserVilebleAppHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -5423,6 +5851,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>列出用户可见的企业应用</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListUserVilebleAppRequest
+        /// </param>
         /// <param name="headers">
         /// ListUserVilebleAppHeaders
         /// </param>
@@ -5433,8 +5864,9 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <returns>
         /// ListUserVilebleAppResponse
         /// </returns>
-        public async Task<ListUserVilebleAppResponse> ListUserVilebleAppWithOptionsAsync(string userId, ListUserVilebleAppHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<ListUserVilebleAppResponse> ListUserVilebleAppWithOptionsAsync(string userId, ListUserVilebleAppRequest request, ListUserVilebleAppHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -5468,14 +5900,18 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>列出用户可见的企业应用</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListUserVilebleAppRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListUserVilebleAppResponse
         /// </returns>
-        public ListUserVilebleAppResponse ListUserVilebleApp(string userId)
+        public ListUserVilebleAppResponse ListUserVilebleApp(string userId, ListUserVilebleAppRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ListUserVilebleAppHeaders headers = new ListUserVilebleAppHeaders();
-            return ListUserVilebleAppWithOptions(userId, headers, runtime);
+            return ListUserVilebleAppWithOptions(userId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -5483,14 +5919,18 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
         /// <para>列出用户可见的企业应用</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListUserVilebleAppRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListUserVilebleAppResponse
         /// </returns>
-        public async Task<ListUserVilebleAppResponse> ListUserVilebleAppAsync(string userId)
+        public async Task<ListUserVilebleAppResponse> ListUserVilebleAppAsync(string userId, ListUserVilebleAppRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ListUserVilebleAppHeaders headers = new ListUserVilebleAppHeaders();
-            return await ListUserVilebleAppWithOptionsAsync(userId, headers, runtime);
+            return await ListUserVilebleAppWithOptionsAsync(userId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -8139,6 +8579,10 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
             {
                 body["outgoingUrl"] = request.OutgoingUrl;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PreviewMediaId))
+            {
+                body["previewMediaId"] = request.PreviewMediaId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UnifiedAppId))
             {
                 body["unifiedAppId"] = request.UnifiedAppId;
@@ -8225,6 +8669,10 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OutgoingUrl))
             {
                 body["outgoingUrl"] = request.OutgoingUrl;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PreviewMediaId))
+            {
+                body["previewMediaId"] = request.PreviewMediaId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UnifiedAppId))
             {

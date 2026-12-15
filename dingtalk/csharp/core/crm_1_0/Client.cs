@@ -18,6 +18,7 @@ namespace AlibabaCloud.SDK.Dingtalkcrm_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
             this._endpointRule = "";
@@ -5489,6 +5490,9 @@ namespace AlibabaCloud.SDK.Dingtalkcrm_1_0
         /// <para>获取单个客户群</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetCrmGroupChatRequest
+        /// </param>
         /// <param name="headers">
         /// GetCrmGroupChatHeaders
         /// </param>
@@ -5499,8 +5503,9 @@ namespace AlibabaCloud.SDK.Dingtalkcrm_1_0
         /// <returns>
         /// GetCrmGroupChatResponse
         /// </returns>
-        public GetCrmGroupChatResponse GetCrmGroupChatWithOptions(string openConversationId, GetCrmGroupChatHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetCrmGroupChatResponse GetCrmGroupChatWithOptions(string openConversationId, GetCrmGroupChatRequest request, GetCrmGroupChatHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -5534,6 +5539,9 @@ namespace AlibabaCloud.SDK.Dingtalkcrm_1_0
         /// <para>获取单个客户群</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetCrmGroupChatRequest
+        /// </param>
         /// <param name="headers">
         /// GetCrmGroupChatHeaders
         /// </param>
@@ -5544,8 +5552,9 @@ namespace AlibabaCloud.SDK.Dingtalkcrm_1_0
         /// <returns>
         /// GetCrmGroupChatResponse
         /// </returns>
-        public async Task<GetCrmGroupChatResponse> GetCrmGroupChatWithOptionsAsync(string openConversationId, GetCrmGroupChatHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetCrmGroupChatResponse> GetCrmGroupChatWithOptionsAsync(string openConversationId, GetCrmGroupChatRequest request, GetCrmGroupChatHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -5579,14 +5588,18 @@ namespace AlibabaCloud.SDK.Dingtalkcrm_1_0
         /// <para>获取单个客户群</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetCrmGroupChatRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetCrmGroupChatResponse
         /// </returns>
-        public GetCrmGroupChatResponse GetCrmGroupChat(string openConversationId)
+        public GetCrmGroupChatResponse GetCrmGroupChat(string openConversationId, GetCrmGroupChatRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetCrmGroupChatHeaders headers = new GetCrmGroupChatHeaders();
-            return GetCrmGroupChatWithOptions(openConversationId, headers, runtime);
+            return GetCrmGroupChatWithOptions(openConversationId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -5594,14 +5607,18 @@ namespace AlibabaCloud.SDK.Dingtalkcrm_1_0
         /// <para>获取单个客户群</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetCrmGroupChatRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetCrmGroupChatResponse
         /// </returns>
-        public async Task<GetCrmGroupChatResponse> GetCrmGroupChatAsync(string openConversationId)
+        public async Task<GetCrmGroupChatResponse> GetCrmGroupChatAsync(string openConversationId, GetCrmGroupChatRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetCrmGroupChatHeaders headers = new GetCrmGroupChatHeaders();
-            return await GetCrmGroupChatWithOptionsAsync(openConversationId, headers, runtime);
+            return await GetCrmGroupChatWithOptionsAsync(openConversationId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -6873,6 +6890,9 @@ namespace AlibabaCloud.SDK.Dingtalkcrm_1_0
         /// <para>获取关注服务窗的联系人信息，包括手机号、主企业等字段，调用前先进行用户授权</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetOfficialAccountContactInfoRequest
+        /// </param>
         /// <param name="headers">
         /// GetOfficialAccountContactInfoHeaders
         /// </param>
@@ -6883,8 +6903,9 @@ namespace AlibabaCloud.SDK.Dingtalkcrm_1_0
         /// <returns>
         /// GetOfficialAccountContactInfoResponse
         /// </returns>
-        public GetOfficialAccountContactInfoResponse GetOfficialAccountContactInfoWithOptions(string userId, GetOfficialAccountContactInfoHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetOfficialAccountContactInfoResponse GetOfficialAccountContactInfoWithOptions(string userId, GetOfficialAccountContactInfoRequest request, GetOfficialAccountContactInfoHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -6918,6 +6939,9 @@ namespace AlibabaCloud.SDK.Dingtalkcrm_1_0
         /// <para>获取关注服务窗的联系人信息，包括手机号、主企业等字段，调用前先进行用户授权</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetOfficialAccountContactInfoRequest
+        /// </param>
         /// <param name="headers">
         /// GetOfficialAccountContactInfoHeaders
         /// </param>
@@ -6928,8 +6952,9 @@ namespace AlibabaCloud.SDK.Dingtalkcrm_1_0
         /// <returns>
         /// GetOfficialAccountContactInfoResponse
         /// </returns>
-        public async Task<GetOfficialAccountContactInfoResponse> GetOfficialAccountContactInfoWithOptionsAsync(string userId, GetOfficialAccountContactInfoHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetOfficialAccountContactInfoResponse> GetOfficialAccountContactInfoWithOptionsAsync(string userId, GetOfficialAccountContactInfoRequest request, GetOfficialAccountContactInfoHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -6963,14 +6988,18 @@ namespace AlibabaCloud.SDK.Dingtalkcrm_1_0
         /// <para>获取关注服务窗的联系人信息，包括手机号、主企业等字段，调用前先进行用户授权</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetOfficialAccountContactInfoRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetOfficialAccountContactInfoResponse
         /// </returns>
-        public GetOfficialAccountContactInfoResponse GetOfficialAccountContactInfo(string userId)
+        public GetOfficialAccountContactInfoResponse GetOfficialAccountContactInfo(string userId, GetOfficialAccountContactInfoRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetOfficialAccountContactInfoHeaders headers = new GetOfficialAccountContactInfoHeaders();
-            return GetOfficialAccountContactInfoWithOptions(userId, headers, runtime);
+            return GetOfficialAccountContactInfoWithOptions(userId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -6978,14 +7007,18 @@ namespace AlibabaCloud.SDK.Dingtalkcrm_1_0
         /// <para>获取关注服务窗的联系人信息，包括手机号、主企业等字段，调用前先进行用户授权</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetOfficialAccountContactInfoRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetOfficialAccountContactInfoResponse
         /// </returns>
-        public async Task<GetOfficialAccountContactInfoResponse> GetOfficialAccountContactInfoAsync(string userId)
+        public async Task<GetOfficialAccountContactInfoResponse> GetOfficialAccountContactInfoAsync(string userId, GetOfficialAccountContactInfoRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetOfficialAccountContactInfoHeaders headers = new GetOfficialAccountContactInfoHeaders();
-            return await GetOfficialAccountContactInfoWithOptionsAsync(userId, headers, runtime);
+            return await GetOfficialAccountContactInfoWithOptionsAsync(userId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -8265,6 +8298,9 @@ namespace AlibabaCloud.SDK.Dingtalkcrm_1_0
         /// <para>获取线索标签列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListClueTagRequest
+        /// </param>
         /// <param name="headers">
         /// ListClueTagHeaders
         /// </param>
@@ -8275,8 +8311,9 @@ namespace AlibabaCloud.SDK.Dingtalkcrm_1_0
         /// <returns>
         /// ListClueTagResponse
         /// </returns>
-        public ListClueTagResponse ListClueTagWithOptions(ListClueTagHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public ListClueTagResponse ListClueTagWithOptions(ListClueTagRequest request, ListClueTagHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -8310,6 +8347,9 @@ namespace AlibabaCloud.SDK.Dingtalkcrm_1_0
         /// <para>获取线索标签列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListClueTagRequest
+        /// </param>
         /// <param name="headers">
         /// ListClueTagHeaders
         /// </param>
@@ -8320,8 +8360,9 @@ namespace AlibabaCloud.SDK.Dingtalkcrm_1_0
         /// <returns>
         /// ListClueTagResponse
         /// </returns>
-        public async Task<ListClueTagResponse> ListClueTagWithOptionsAsync(ListClueTagHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<ListClueTagResponse> ListClueTagWithOptionsAsync(ListClueTagRequest request, ListClueTagHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -8355,14 +8396,18 @@ namespace AlibabaCloud.SDK.Dingtalkcrm_1_0
         /// <para>获取线索标签列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListClueTagRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListClueTagResponse
         /// </returns>
-        public ListClueTagResponse ListClueTag()
+        public ListClueTagResponse ListClueTag(ListClueTagRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ListClueTagHeaders headers = new ListClueTagHeaders();
-            return ListClueTagWithOptions(headers, runtime);
+            return ListClueTagWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -8370,14 +8415,18 @@ namespace AlibabaCloud.SDK.Dingtalkcrm_1_0
         /// <para>获取线索标签列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListClueTagRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListClueTagResponse
         /// </returns>
-        public async Task<ListClueTagResponse> ListClueTagAsync()
+        public async Task<ListClueTagResponse> ListClueTagAsync(ListClueTagRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ListClueTagHeaders headers = new ListClueTagHeaders();
-            return await ListClueTagWithOptionsAsync(headers, runtime);
+            return await ListClueTagWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

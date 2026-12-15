@@ -18,6 +18,7 @@ namespace AlibabaCloud.SDK.Dingtalkim_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
             this._endpointRule = "";
@@ -941,6 +942,9 @@ namespace AlibabaCloud.SDK.Dingtalkim_1_0
         /// <para>自动开通钉钉客联微应用</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// AutoOpenDingTalkConnectRequest
+        /// </param>
         /// <param name="headers">
         /// AutoOpenDingTalkConnectHeaders
         /// </param>
@@ -951,8 +955,9 @@ namespace AlibabaCloud.SDK.Dingtalkim_1_0
         /// <returns>
         /// AutoOpenDingTalkConnectResponse
         /// </returns>
-        public AutoOpenDingTalkConnectResponse AutoOpenDingTalkConnectWithOptions(AutoOpenDingTalkConnectHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public AutoOpenDingTalkConnectResponse AutoOpenDingTalkConnectWithOptions(AutoOpenDingTalkConnectRequest request, AutoOpenDingTalkConnectHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -986,6 +991,9 @@ namespace AlibabaCloud.SDK.Dingtalkim_1_0
         /// <para>自动开通钉钉客联微应用</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// AutoOpenDingTalkConnectRequest
+        /// </param>
         /// <param name="headers">
         /// AutoOpenDingTalkConnectHeaders
         /// </param>
@@ -996,8 +1004,9 @@ namespace AlibabaCloud.SDK.Dingtalkim_1_0
         /// <returns>
         /// AutoOpenDingTalkConnectResponse
         /// </returns>
-        public async Task<AutoOpenDingTalkConnectResponse> AutoOpenDingTalkConnectWithOptionsAsync(AutoOpenDingTalkConnectHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<AutoOpenDingTalkConnectResponse> AutoOpenDingTalkConnectWithOptionsAsync(AutoOpenDingTalkConnectRequest request, AutoOpenDingTalkConnectHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1031,14 +1040,18 @@ namespace AlibabaCloud.SDK.Dingtalkim_1_0
         /// <para>自动开通钉钉客联微应用</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// AutoOpenDingTalkConnectRequest
+        /// </param>
+        /// 
         /// <returns>
         /// AutoOpenDingTalkConnectResponse
         /// </returns>
-        public AutoOpenDingTalkConnectResponse AutoOpenDingTalkConnect()
+        public AutoOpenDingTalkConnectResponse AutoOpenDingTalkConnect(AutoOpenDingTalkConnectRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             AutoOpenDingTalkConnectHeaders headers = new AutoOpenDingTalkConnectHeaders();
-            return AutoOpenDingTalkConnectWithOptions(headers, runtime);
+            return AutoOpenDingTalkConnectWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1046,14 +1059,18 @@ namespace AlibabaCloud.SDK.Dingtalkim_1_0
         /// <para>自动开通钉钉客联微应用</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// AutoOpenDingTalkConnectRequest
+        /// </param>
+        /// 
         /// <returns>
         /// AutoOpenDingTalkConnectResponse
         /// </returns>
-        public async Task<AutoOpenDingTalkConnectResponse> AutoOpenDingTalkConnectAsync()
+        public async Task<AutoOpenDingTalkConnectResponse> AutoOpenDingTalkConnectAsync(AutoOpenDingTalkConnectRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             AutoOpenDingTalkConnectHeaders headers = new AutoOpenDingTalkConnectHeaders();
-            return await AutoOpenDingTalkConnectWithOptionsAsync(headers, runtime);
+            return await AutoOpenDingTalkConnectWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1717,6 +1734,9 @@ namespace AlibabaCloud.SDK.Dingtalkim_1_0
         /// <para>会话开放的ChatId转OpenConversationId</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ChatIdToOpenConversationIdRequest
+        /// </param>
         /// <param name="headers">
         /// ChatIdToOpenConversationIdHeaders
         /// </param>
@@ -1727,8 +1747,9 @@ namespace AlibabaCloud.SDK.Dingtalkim_1_0
         /// <returns>
         /// ChatIdToOpenConversationIdResponse
         /// </returns>
-        public ChatIdToOpenConversationIdResponse ChatIdToOpenConversationIdWithOptions(string chatId, ChatIdToOpenConversationIdHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public ChatIdToOpenConversationIdResponse ChatIdToOpenConversationIdWithOptions(string chatId, ChatIdToOpenConversationIdRequest request, ChatIdToOpenConversationIdHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1762,6 +1783,9 @@ namespace AlibabaCloud.SDK.Dingtalkim_1_0
         /// <para>会话开放的ChatId转OpenConversationId</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ChatIdToOpenConversationIdRequest
+        /// </param>
         /// <param name="headers">
         /// ChatIdToOpenConversationIdHeaders
         /// </param>
@@ -1772,8 +1796,9 @@ namespace AlibabaCloud.SDK.Dingtalkim_1_0
         /// <returns>
         /// ChatIdToOpenConversationIdResponse
         /// </returns>
-        public async Task<ChatIdToOpenConversationIdResponse> ChatIdToOpenConversationIdWithOptionsAsync(string chatId, ChatIdToOpenConversationIdHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<ChatIdToOpenConversationIdResponse> ChatIdToOpenConversationIdWithOptionsAsync(string chatId, ChatIdToOpenConversationIdRequest request, ChatIdToOpenConversationIdHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1807,14 +1832,18 @@ namespace AlibabaCloud.SDK.Dingtalkim_1_0
         /// <para>会话开放的ChatId转OpenConversationId</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ChatIdToOpenConversationIdRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ChatIdToOpenConversationIdResponse
         /// </returns>
-        public ChatIdToOpenConversationIdResponse ChatIdToOpenConversationId(string chatId)
+        public ChatIdToOpenConversationIdResponse ChatIdToOpenConversationId(string chatId, ChatIdToOpenConversationIdRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ChatIdToOpenConversationIdHeaders headers = new ChatIdToOpenConversationIdHeaders();
-            return ChatIdToOpenConversationIdWithOptions(chatId, headers, runtime);
+            return ChatIdToOpenConversationIdWithOptions(chatId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1822,14 +1851,18 @@ namespace AlibabaCloud.SDK.Dingtalkim_1_0
         /// <para>会话开放的ChatId转OpenConversationId</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ChatIdToOpenConversationIdRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ChatIdToOpenConversationIdResponse
         /// </returns>
-        public async Task<ChatIdToOpenConversationIdResponse> ChatIdToOpenConversationIdAsync(string chatId)
+        public async Task<ChatIdToOpenConversationIdResponse> ChatIdToOpenConversationIdAsync(string chatId, ChatIdToOpenConversationIdRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ChatIdToOpenConversationIdHeaders headers = new ChatIdToOpenConversationIdHeaders();
-            return await ChatIdToOpenConversationIdWithOptionsAsync(chatId, headers, runtime);
+            return await ChatIdToOpenConversationIdWithOptionsAsync(chatId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -2469,6 +2502,9 @@ namespace AlibabaCloud.SDK.Dingtalkim_1_0
         /// <para>获取企业下消息开放场景群数量</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// CountOrgMessageOpenSceneGroupsRequest
+        /// </param>
         /// <param name="headers">
         /// CountOrgMessageOpenSceneGroupsHeaders
         /// </param>
@@ -2479,8 +2515,9 @@ namespace AlibabaCloud.SDK.Dingtalkim_1_0
         /// <returns>
         /// CountOrgMessageOpenSceneGroupsResponse
         /// </returns>
-        public CountOrgMessageOpenSceneGroupsResponse CountOrgMessageOpenSceneGroupsWithOptions(CountOrgMessageOpenSceneGroupsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public CountOrgMessageOpenSceneGroupsResponse CountOrgMessageOpenSceneGroupsWithOptions(CountOrgMessageOpenSceneGroupsRequest request, CountOrgMessageOpenSceneGroupsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -2514,6 +2551,9 @@ namespace AlibabaCloud.SDK.Dingtalkim_1_0
         /// <para>获取企业下消息开放场景群数量</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// CountOrgMessageOpenSceneGroupsRequest
+        /// </param>
         /// <param name="headers">
         /// CountOrgMessageOpenSceneGroupsHeaders
         /// </param>
@@ -2524,8 +2564,9 @@ namespace AlibabaCloud.SDK.Dingtalkim_1_0
         /// <returns>
         /// CountOrgMessageOpenSceneGroupsResponse
         /// </returns>
-        public async Task<CountOrgMessageOpenSceneGroupsResponse> CountOrgMessageOpenSceneGroupsWithOptionsAsync(CountOrgMessageOpenSceneGroupsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<CountOrgMessageOpenSceneGroupsResponse> CountOrgMessageOpenSceneGroupsWithOptionsAsync(CountOrgMessageOpenSceneGroupsRequest request, CountOrgMessageOpenSceneGroupsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -2559,14 +2600,18 @@ namespace AlibabaCloud.SDK.Dingtalkim_1_0
         /// <para>获取企业下消息开放场景群数量</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// CountOrgMessageOpenSceneGroupsRequest
+        /// </param>
+        /// 
         /// <returns>
         /// CountOrgMessageOpenSceneGroupsResponse
         /// </returns>
-        public CountOrgMessageOpenSceneGroupsResponse CountOrgMessageOpenSceneGroups()
+        public CountOrgMessageOpenSceneGroupsResponse CountOrgMessageOpenSceneGroups(CountOrgMessageOpenSceneGroupsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             CountOrgMessageOpenSceneGroupsHeaders headers = new CountOrgMessageOpenSceneGroupsHeaders();
-            return CountOrgMessageOpenSceneGroupsWithOptions(headers, runtime);
+            return CountOrgMessageOpenSceneGroupsWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -2574,14 +2619,18 @@ namespace AlibabaCloud.SDK.Dingtalkim_1_0
         /// <para>获取企业下消息开放场景群数量</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// CountOrgMessageOpenSceneGroupsRequest
+        /// </param>
+        /// 
         /// <returns>
         /// CountOrgMessageOpenSceneGroupsResponse
         /// </returns>
-        public async Task<CountOrgMessageOpenSceneGroupsResponse> CountOrgMessageOpenSceneGroupsAsync()
+        public async Task<CountOrgMessageOpenSceneGroupsResponse> CountOrgMessageOpenSceneGroupsAsync(CountOrgMessageOpenSceneGroupsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             CountOrgMessageOpenSceneGroupsHeaders headers = new CountOrgMessageOpenSceneGroupsHeaders();
-            return await CountOrgMessageOpenSceneGroupsWithOptionsAsync(headers, runtime);
+            return await CountOrgMessageOpenSceneGroupsWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -2589,6 +2638,9 @@ namespace AlibabaCloud.SDK.Dingtalkim_1_0
         /// <para>查询群模板关联的群数量</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// CountSceneGroupsByTemplateIdRequest
+        /// </param>
         /// <param name="headers">
         /// CountSceneGroupsByTemplateIdHeaders
         /// </param>
@@ -2599,8 +2651,9 @@ namespace AlibabaCloud.SDK.Dingtalkim_1_0
         /// <returns>
         /// CountSceneGroupsByTemplateIdResponse
         /// </returns>
-        public CountSceneGroupsByTemplateIdResponse CountSceneGroupsByTemplateIdWithOptions(string templateId, CountSceneGroupsByTemplateIdHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public CountSceneGroupsByTemplateIdResponse CountSceneGroupsByTemplateIdWithOptions(string templateId, CountSceneGroupsByTemplateIdRequest request, CountSceneGroupsByTemplateIdHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -2634,6 +2687,9 @@ namespace AlibabaCloud.SDK.Dingtalkim_1_0
         /// <para>查询群模板关联的群数量</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// CountSceneGroupsByTemplateIdRequest
+        /// </param>
         /// <param name="headers">
         /// CountSceneGroupsByTemplateIdHeaders
         /// </param>
@@ -2644,8 +2700,9 @@ namespace AlibabaCloud.SDK.Dingtalkim_1_0
         /// <returns>
         /// CountSceneGroupsByTemplateIdResponse
         /// </returns>
-        public async Task<CountSceneGroupsByTemplateIdResponse> CountSceneGroupsByTemplateIdWithOptionsAsync(string templateId, CountSceneGroupsByTemplateIdHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<CountSceneGroupsByTemplateIdResponse> CountSceneGroupsByTemplateIdWithOptionsAsync(string templateId, CountSceneGroupsByTemplateIdRequest request, CountSceneGroupsByTemplateIdHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -2679,14 +2736,18 @@ namespace AlibabaCloud.SDK.Dingtalkim_1_0
         /// <para>查询群模板关联的群数量</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// CountSceneGroupsByTemplateIdRequest
+        /// </param>
+        /// 
         /// <returns>
         /// CountSceneGroupsByTemplateIdResponse
         /// </returns>
-        public CountSceneGroupsByTemplateIdResponse CountSceneGroupsByTemplateId(string templateId)
+        public CountSceneGroupsByTemplateIdResponse CountSceneGroupsByTemplateId(string templateId, CountSceneGroupsByTemplateIdRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             CountSceneGroupsByTemplateIdHeaders headers = new CountSceneGroupsByTemplateIdHeaders();
-            return CountSceneGroupsByTemplateIdWithOptions(templateId, headers, runtime);
+            return CountSceneGroupsByTemplateIdWithOptions(templateId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -2694,14 +2755,18 @@ namespace AlibabaCloud.SDK.Dingtalkim_1_0
         /// <para>查询群模板关联的群数量</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// CountSceneGroupsByTemplateIdRequest
+        /// </param>
+        /// 
         /// <returns>
         /// CountSceneGroupsByTemplateIdResponse
         /// </returns>
-        public async Task<CountSceneGroupsByTemplateIdResponse> CountSceneGroupsByTemplateIdAsync(string templateId)
+        public async Task<CountSceneGroupsByTemplateIdResponse> CountSceneGroupsByTemplateIdAsync(string templateId, CountSceneGroupsByTemplateIdRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             CountSceneGroupsByTemplateIdHeaders headers = new CountSceneGroupsByTemplateIdHeaders();
-            return await CountSceneGroupsByTemplateIdWithOptionsAsync(templateId, headers, runtime);
+            return await CountSceneGroupsByTemplateIdWithOptionsAsync(templateId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -7237,6 +7302,9 @@ namespace AlibabaCloud.SDK.Dingtalkim_1_0
         /// <para>查询场景群模板消息存档能力开启状态</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetSceneGroupTemplateMessageOpenStatusRequest
+        /// </param>
         /// <param name="headers">
         /// GetSceneGroupTemplateMessageOpenStatusHeaders
         /// </param>
@@ -7247,8 +7315,9 @@ namespace AlibabaCloud.SDK.Dingtalkim_1_0
         /// <returns>
         /// GetSceneGroupTemplateMessageOpenStatusResponse
         /// </returns>
-        public GetSceneGroupTemplateMessageOpenStatusResponse GetSceneGroupTemplateMessageOpenStatusWithOptions(string templateId, GetSceneGroupTemplateMessageOpenStatusHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetSceneGroupTemplateMessageOpenStatusResponse GetSceneGroupTemplateMessageOpenStatusWithOptions(string templateId, GetSceneGroupTemplateMessageOpenStatusRequest request, GetSceneGroupTemplateMessageOpenStatusHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -7282,6 +7351,9 @@ namespace AlibabaCloud.SDK.Dingtalkim_1_0
         /// <para>查询场景群模板消息存档能力开启状态</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetSceneGroupTemplateMessageOpenStatusRequest
+        /// </param>
         /// <param name="headers">
         /// GetSceneGroupTemplateMessageOpenStatusHeaders
         /// </param>
@@ -7292,8 +7364,9 @@ namespace AlibabaCloud.SDK.Dingtalkim_1_0
         /// <returns>
         /// GetSceneGroupTemplateMessageOpenStatusResponse
         /// </returns>
-        public async Task<GetSceneGroupTemplateMessageOpenStatusResponse> GetSceneGroupTemplateMessageOpenStatusWithOptionsAsync(string templateId, GetSceneGroupTemplateMessageOpenStatusHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetSceneGroupTemplateMessageOpenStatusResponse> GetSceneGroupTemplateMessageOpenStatusWithOptionsAsync(string templateId, GetSceneGroupTemplateMessageOpenStatusRequest request, GetSceneGroupTemplateMessageOpenStatusHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -7327,14 +7400,18 @@ namespace AlibabaCloud.SDK.Dingtalkim_1_0
         /// <para>查询场景群模板消息存档能力开启状态</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetSceneGroupTemplateMessageOpenStatusRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetSceneGroupTemplateMessageOpenStatusResponse
         /// </returns>
-        public GetSceneGroupTemplateMessageOpenStatusResponse GetSceneGroupTemplateMessageOpenStatus(string templateId)
+        public GetSceneGroupTemplateMessageOpenStatusResponse GetSceneGroupTemplateMessageOpenStatus(string templateId, GetSceneGroupTemplateMessageOpenStatusRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetSceneGroupTemplateMessageOpenStatusHeaders headers = new GetSceneGroupTemplateMessageOpenStatusHeaders();
-            return GetSceneGroupTemplateMessageOpenStatusWithOptions(templateId, headers, runtime);
+            return GetSceneGroupTemplateMessageOpenStatusWithOptions(templateId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -7342,14 +7419,18 @@ namespace AlibabaCloud.SDK.Dingtalkim_1_0
         /// <para>查询场景群模板消息存档能力开启状态</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetSceneGroupTemplateMessageOpenStatusRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetSceneGroupTemplateMessageOpenStatusResponse
         /// </returns>
-        public async Task<GetSceneGroupTemplateMessageOpenStatusResponse> GetSceneGroupTemplateMessageOpenStatusAsync(string templateId)
+        public async Task<GetSceneGroupTemplateMessageOpenStatusResponse> GetSceneGroupTemplateMessageOpenStatusAsync(string templateId, GetSceneGroupTemplateMessageOpenStatusRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetSceneGroupTemplateMessageOpenStatusHeaders headers = new GetSceneGroupTemplateMessageOpenStatusHeaders();
-            return await GetSceneGroupTemplateMessageOpenStatusWithOptionsAsync(templateId, headers, runtime);
+            return await GetSceneGroupTemplateMessageOpenStatusWithOptionsAsync(templateId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -10137,6 +10218,9 @@ namespace AlibabaCloud.SDK.Dingtalkim_1_0
         /// <para>拉取企业的所有文字表情，包含正常使用的、已经删除了的、安全审核不通过的文字表情</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListOrgTextEmotionRequest
+        /// </param>
         /// <param name="headers">
         /// ListOrgTextEmotionHeaders
         /// </param>
@@ -10147,8 +10231,9 @@ namespace AlibabaCloud.SDK.Dingtalkim_1_0
         /// <returns>
         /// ListOrgTextEmotionResponse
         /// </returns>
-        public ListOrgTextEmotionResponse ListOrgTextEmotionWithOptions(ListOrgTextEmotionHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public ListOrgTextEmotionResponse ListOrgTextEmotionWithOptions(ListOrgTextEmotionRequest request, ListOrgTextEmotionHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -10182,6 +10267,9 @@ namespace AlibabaCloud.SDK.Dingtalkim_1_0
         /// <para>拉取企业的所有文字表情，包含正常使用的、已经删除了的、安全审核不通过的文字表情</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListOrgTextEmotionRequest
+        /// </param>
         /// <param name="headers">
         /// ListOrgTextEmotionHeaders
         /// </param>
@@ -10192,8 +10280,9 @@ namespace AlibabaCloud.SDK.Dingtalkim_1_0
         /// <returns>
         /// ListOrgTextEmotionResponse
         /// </returns>
-        public async Task<ListOrgTextEmotionResponse> ListOrgTextEmotionWithOptionsAsync(ListOrgTextEmotionHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<ListOrgTextEmotionResponse> ListOrgTextEmotionWithOptionsAsync(ListOrgTextEmotionRequest request, ListOrgTextEmotionHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -10227,14 +10316,18 @@ namespace AlibabaCloud.SDK.Dingtalkim_1_0
         /// <para>拉取企业的所有文字表情，包含正常使用的、已经删除了的、安全审核不通过的文字表情</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListOrgTextEmotionRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListOrgTextEmotionResponse
         /// </returns>
-        public ListOrgTextEmotionResponse ListOrgTextEmotion()
+        public ListOrgTextEmotionResponse ListOrgTextEmotion(ListOrgTextEmotionRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ListOrgTextEmotionHeaders headers = new ListOrgTextEmotionHeaders();
-            return ListOrgTextEmotionWithOptions(headers, runtime);
+            return ListOrgTextEmotionWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -10242,14 +10335,18 @@ namespace AlibabaCloud.SDK.Dingtalkim_1_0
         /// <para>拉取企业的所有文字表情，包含正常使用的、已经删除了的、安全审核不通过的文字表情</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListOrgTextEmotionRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListOrgTextEmotionResponse
         /// </returns>
-        public async Task<ListOrgTextEmotionResponse> ListOrgTextEmotionAsync()
+        public async Task<ListOrgTextEmotionResponse> ListOrgTextEmotionAsync(ListOrgTextEmotionRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ListOrgTextEmotionHeaders headers = new ListOrgTextEmotionHeaders();
-            return await ListOrgTextEmotionWithOptionsAsync(headers, runtime);
+            return await ListOrgTextEmotionWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

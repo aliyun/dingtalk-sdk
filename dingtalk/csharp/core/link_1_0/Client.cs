@@ -18,6 +18,7 @@ namespace AlibabaCloud.SDK.Dingtalklink_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
             this._endpointRule = "";
@@ -1165,6 +1166,9 @@ namespace AlibabaCloud.SDK.Dingtalklink_1_0
         /// <para>获取企业下服务窗帐号列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListAccountRequest
+        /// </param>
         /// <param name="headers">
         /// ListAccountHeaders
         /// </param>
@@ -1175,8 +1179,9 @@ namespace AlibabaCloud.SDK.Dingtalklink_1_0
         /// <returns>
         /// ListAccountResponse
         /// </returns>
-        public ListAccountResponse ListAccountWithOptions(ListAccountHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public ListAccountResponse ListAccountWithOptions(ListAccountRequest request, ListAccountHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1210,6 +1215,9 @@ namespace AlibabaCloud.SDK.Dingtalklink_1_0
         /// <para>获取企业下服务窗帐号列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListAccountRequest
+        /// </param>
         /// <param name="headers">
         /// ListAccountHeaders
         /// </param>
@@ -1220,8 +1228,9 @@ namespace AlibabaCloud.SDK.Dingtalklink_1_0
         /// <returns>
         /// ListAccountResponse
         /// </returns>
-        public async Task<ListAccountResponse> ListAccountWithOptionsAsync(ListAccountHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<ListAccountResponse> ListAccountWithOptionsAsync(ListAccountRequest request, ListAccountHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1255,14 +1264,18 @@ namespace AlibabaCloud.SDK.Dingtalklink_1_0
         /// <para>获取企业下服务窗帐号列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListAccountRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListAccountResponse
         /// </returns>
-        public ListAccountResponse ListAccount()
+        public ListAccountResponse ListAccount(ListAccountRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ListAccountHeaders headers = new ListAccountHeaders();
-            return ListAccountWithOptions(headers, runtime);
+            return ListAccountWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1270,14 +1283,18 @@ namespace AlibabaCloud.SDK.Dingtalklink_1_0
         /// <para>获取企业下服务窗帐号列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListAccountRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListAccountResponse
         /// </returns>
-        public async Task<ListAccountResponse> ListAccountAsync()
+        public async Task<ListAccountResponse> ListAccountAsync(ListAccountRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ListAccountHeaders headers = new ListAccountHeaders();
-            return await ListAccountWithOptionsAsync(headers, runtime);
+            return await ListAccountWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1285,6 +1302,9 @@ namespace AlibabaCloud.SDK.Dingtalklink_1_0
         /// <para>第三方企业应用查询服务窗帐号列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListAccountInfoRequest
+        /// </param>
         /// <param name="headers">
         /// ListAccountInfoHeaders
         /// </param>
@@ -1295,8 +1315,9 @@ namespace AlibabaCloud.SDK.Dingtalklink_1_0
         /// <returns>
         /// ListAccountInfoResponse
         /// </returns>
-        public ListAccountInfoResponse ListAccountInfoWithOptions(ListAccountInfoHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public ListAccountInfoResponse ListAccountInfoWithOptions(ListAccountInfoRequest request, ListAccountInfoHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1330,6 +1351,9 @@ namespace AlibabaCloud.SDK.Dingtalklink_1_0
         /// <para>第三方企业应用查询服务窗帐号列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListAccountInfoRequest
+        /// </param>
         /// <param name="headers">
         /// ListAccountInfoHeaders
         /// </param>
@@ -1340,8 +1364,9 @@ namespace AlibabaCloud.SDK.Dingtalklink_1_0
         /// <returns>
         /// ListAccountInfoResponse
         /// </returns>
-        public async Task<ListAccountInfoResponse> ListAccountInfoWithOptionsAsync(ListAccountInfoHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<ListAccountInfoResponse> ListAccountInfoWithOptionsAsync(ListAccountInfoRequest request, ListAccountInfoHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1375,14 +1400,18 @@ namespace AlibabaCloud.SDK.Dingtalklink_1_0
         /// <para>第三方企业应用查询服务窗帐号列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListAccountInfoRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListAccountInfoResponse
         /// </returns>
-        public ListAccountInfoResponse ListAccountInfo()
+        public ListAccountInfoResponse ListAccountInfo(ListAccountInfoRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ListAccountInfoHeaders headers = new ListAccountInfoHeaders();
-            return ListAccountInfoWithOptions(headers, runtime);
+            return ListAccountInfoWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1390,14 +1419,18 @@ namespace AlibabaCloud.SDK.Dingtalklink_1_0
         /// <para>第三方企业应用查询服务窗帐号列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListAccountInfoRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListAccountInfoResponse
         /// </returns>
-        public async Task<ListAccountInfoResponse> ListAccountInfoAsync()
+        public async Task<ListAccountInfoResponse> ListAccountInfoAsync(ListAccountInfoRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ListAccountInfoHeaders headers = new ListAccountInfoHeaders();
-            return await ListAccountInfoWithOptionsAsync(headers, runtime);
+            return await ListAccountInfoWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

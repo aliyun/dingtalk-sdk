@@ -18,6 +18,7 @@ namespace AlibabaCloud.SDK.Dingtalkvillage_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
             this._endpointRule = "";
@@ -805,6 +806,9 @@ namespace AlibabaCloud.SDK.Dingtalkvillage_1_0
         /// <para>获取对外开放的企业信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetVillageOrgInfoRequest
+        /// </param>
         /// <param name="headers">
         /// GetVillageOrgInfoHeaders
         /// </param>
@@ -815,8 +819,9 @@ namespace AlibabaCloud.SDK.Dingtalkvillage_1_0
         /// <returns>
         /// GetVillageOrgInfoResponse
         /// </returns>
-        public GetVillageOrgInfoResponse GetVillageOrgInfoWithOptions(string subCorpId, GetVillageOrgInfoHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetVillageOrgInfoResponse GetVillageOrgInfoWithOptions(string subCorpId, GetVillageOrgInfoRequest request, GetVillageOrgInfoHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -850,6 +855,9 @@ namespace AlibabaCloud.SDK.Dingtalkvillage_1_0
         /// <para>获取对外开放的企业信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetVillageOrgInfoRequest
+        /// </param>
         /// <param name="headers">
         /// GetVillageOrgInfoHeaders
         /// </param>
@@ -860,8 +868,9 @@ namespace AlibabaCloud.SDK.Dingtalkvillage_1_0
         /// <returns>
         /// GetVillageOrgInfoResponse
         /// </returns>
-        public async Task<GetVillageOrgInfoResponse> GetVillageOrgInfoWithOptionsAsync(string subCorpId, GetVillageOrgInfoHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetVillageOrgInfoResponse> GetVillageOrgInfoWithOptionsAsync(string subCorpId, GetVillageOrgInfoRequest request, GetVillageOrgInfoHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -895,14 +904,18 @@ namespace AlibabaCloud.SDK.Dingtalkvillage_1_0
         /// <para>获取对外开放的企业信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetVillageOrgInfoRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetVillageOrgInfoResponse
         /// </returns>
-        public GetVillageOrgInfoResponse GetVillageOrgInfo(string subCorpId)
+        public GetVillageOrgInfoResponse GetVillageOrgInfo(string subCorpId, GetVillageOrgInfoRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetVillageOrgInfoHeaders headers = new GetVillageOrgInfoHeaders();
-            return GetVillageOrgInfoWithOptions(subCorpId, headers, runtime);
+            return GetVillageOrgInfoWithOptions(subCorpId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -910,14 +923,18 @@ namespace AlibabaCloud.SDK.Dingtalkvillage_1_0
         /// <para>获取对外开放的企业信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetVillageOrgInfoRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetVillageOrgInfoResponse
         /// </returns>
-        public async Task<GetVillageOrgInfoResponse> GetVillageOrgInfoAsync(string subCorpId)
+        public async Task<GetVillageOrgInfoResponse> GetVillageOrgInfoAsync(string subCorpId, GetVillageOrgInfoRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetVillageOrgInfoHeaders headers = new GetVillageOrgInfoHeaders();
-            return await GetVillageOrgInfoWithOptionsAsync(subCorpId, headers, runtime);
+            return await GetVillageOrgInfoWithOptionsAsync(subCorpId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

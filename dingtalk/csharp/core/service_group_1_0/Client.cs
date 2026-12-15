@@ -18,6 +18,7 @@ namespace AlibabaCloud.SDK.Dingtalkservice_group_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
             this._endpointRule = "";
@@ -8221,6 +8222,9 @@ namespace AlibabaCloud.SDK.Dingtalkservice_group_1_0
         /// <para>查询用户所在团队</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListUserTeamsRequest
+        /// </param>
         /// <param name="headers">
         /// ListUserTeamsHeaders
         /// </param>
@@ -8231,8 +8235,9 @@ namespace AlibabaCloud.SDK.Dingtalkservice_group_1_0
         /// <returns>
         /// ListUserTeamsResponse
         /// </returns>
-        public ListUserTeamsResponse ListUserTeamsWithOptions(string userId, ListUserTeamsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public ListUserTeamsResponse ListUserTeamsWithOptions(string userId, ListUserTeamsRequest request, ListUserTeamsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -8266,6 +8271,9 @@ namespace AlibabaCloud.SDK.Dingtalkservice_group_1_0
         /// <para>查询用户所在团队</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListUserTeamsRequest
+        /// </param>
         /// <param name="headers">
         /// ListUserTeamsHeaders
         /// </param>
@@ -8276,8 +8284,9 @@ namespace AlibabaCloud.SDK.Dingtalkservice_group_1_0
         /// <returns>
         /// ListUserTeamsResponse
         /// </returns>
-        public async Task<ListUserTeamsResponse> ListUserTeamsWithOptionsAsync(string userId, ListUserTeamsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<ListUserTeamsResponse> ListUserTeamsWithOptionsAsync(string userId, ListUserTeamsRequest request, ListUserTeamsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -8311,14 +8320,18 @@ namespace AlibabaCloud.SDK.Dingtalkservice_group_1_0
         /// <para>查询用户所在团队</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListUserTeamsRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListUserTeamsResponse
         /// </returns>
-        public ListUserTeamsResponse ListUserTeams(string userId)
+        public ListUserTeamsResponse ListUserTeams(string userId, ListUserTeamsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ListUserTeamsHeaders headers = new ListUserTeamsHeaders();
-            return ListUserTeamsWithOptions(userId, headers, runtime);
+            return ListUserTeamsWithOptions(userId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -8326,14 +8339,18 @@ namespace AlibabaCloud.SDK.Dingtalkservice_group_1_0
         /// <para>查询用户所在团队</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListUserTeamsRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListUserTeamsResponse
         /// </returns>
-        public async Task<ListUserTeamsResponse> ListUserTeamsAsync(string userId)
+        public async Task<ListUserTeamsResponse> ListUserTeamsAsync(string userId, ListUserTeamsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ListUserTeamsHeaders headers = new ListUserTeamsHeaders();
-            return await ListUserTeamsWithOptionsAsync(userId, headers, runtime);
+            return await ListUserTeamsWithOptionsAsync(userId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

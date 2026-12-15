@@ -18,6 +18,7 @@ namespace AlibabaCloud.SDK.Dingtalkdevicemng_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
             this._endpointRule = "";
@@ -1557,6 +1558,9 @@ namespace AlibabaCloud.SDK.Dingtalkdevicemng_1_0
         /// <para>获取设备全员群标识</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetWholeDeviceGroupRequest
+        /// </param>
         /// <param name="headers">
         /// GetWholeDeviceGroupHeaders
         /// </param>
@@ -1567,8 +1571,9 @@ namespace AlibabaCloud.SDK.Dingtalkdevicemng_1_0
         /// <returns>
         /// GetWholeDeviceGroupResponse
         /// </returns>
-        public GetWholeDeviceGroupResponse GetWholeDeviceGroupWithOptions(GetWholeDeviceGroupHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetWholeDeviceGroupResponse GetWholeDeviceGroupWithOptions(GetWholeDeviceGroupRequest request, GetWholeDeviceGroupHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1602,6 +1607,9 @@ namespace AlibabaCloud.SDK.Dingtalkdevicemng_1_0
         /// <para>获取设备全员群标识</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetWholeDeviceGroupRequest
+        /// </param>
         /// <param name="headers">
         /// GetWholeDeviceGroupHeaders
         /// </param>
@@ -1612,8 +1620,9 @@ namespace AlibabaCloud.SDK.Dingtalkdevicemng_1_0
         /// <returns>
         /// GetWholeDeviceGroupResponse
         /// </returns>
-        public async Task<GetWholeDeviceGroupResponse> GetWholeDeviceGroupWithOptionsAsync(GetWholeDeviceGroupHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetWholeDeviceGroupResponse> GetWholeDeviceGroupWithOptionsAsync(GetWholeDeviceGroupRequest request, GetWholeDeviceGroupHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1647,14 +1656,18 @@ namespace AlibabaCloud.SDK.Dingtalkdevicemng_1_0
         /// <para>获取设备全员群标识</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetWholeDeviceGroupRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetWholeDeviceGroupResponse
         /// </returns>
-        public GetWholeDeviceGroupResponse GetWholeDeviceGroup()
+        public GetWholeDeviceGroupResponse GetWholeDeviceGroup(GetWholeDeviceGroupRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetWholeDeviceGroupHeaders headers = new GetWholeDeviceGroupHeaders();
-            return GetWholeDeviceGroupWithOptions(headers, runtime);
+            return GetWholeDeviceGroupWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1662,14 +1675,18 @@ namespace AlibabaCloud.SDK.Dingtalkdevicemng_1_0
         /// <para>获取设备全员群标识</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetWholeDeviceGroupRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetWholeDeviceGroupResponse
         /// </returns>
-        public async Task<GetWholeDeviceGroupResponse> GetWholeDeviceGroupAsync()
+        public async Task<GetWholeDeviceGroupResponse> GetWholeDeviceGroupAsync(GetWholeDeviceGroupRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetWholeDeviceGroupHeaders headers = new GetWholeDeviceGroupHeaders();
-            return await GetWholeDeviceGroupWithOptionsAsync(headers, runtime);
+            return await GetWholeDeviceGroupWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

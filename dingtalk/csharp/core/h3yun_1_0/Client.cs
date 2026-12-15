@@ -18,6 +18,7 @@ namespace AlibabaCloud.SDK.Dingtalkh3yun_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
             this._endpointRule = "";
@@ -1601,6 +1602,9 @@ namespace AlibabaCloud.SDK.Dingtalkh3yun_1_0
         /// <para>获取角色数据</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetRolesRequest
+        /// </param>
         /// <param name="headers">
         /// GetRolesHeaders
         /// </param>
@@ -1611,8 +1615,9 @@ namespace AlibabaCloud.SDK.Dingtalkh3yun_1_0
         /// <returns>
         /// GetRolesResponse
         /// </returns>
-        public GetRolesResponse GetRolesWithOptions(GetRolesHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetRolesResponse GetRolesWithOptions(GetRolesRequest request, GetRolesHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1646,6 +1651,9 @@ namespace AlibabaCloud.SDK.Dingtalkh3yun_1_0
         /// <para>获取角色数据</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetRolesRequest
+        /// </param>
         /// <param name="headers">
         /// GetRolesHeaders
         /// </param>
@@ -1656,8 +1664,9 @@ namespace AlibabaCloud.SDK.Dingtalkh3yun_1_0
         /// <returns>
         /// GetRolesResponse
         /// </returns>
-        public async Task<GetRolesResponse> GetRolesWithOptionsAsync(GetRolesHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetRolesResponse> GetRolesWithOptionsAsync(GetRolesRequest request, GetRolesHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1691,14 +1700,18 @@ namespace AlibabaCloud.SDK.Dingtalkh3yun_1_0
         /// <para>获取角色数据</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetRolesRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetRolesResponse
         /// </returns>
-        public GetRolesResponse GetRoles()
+        public GetRolesResponse GetRoles(GetRolesRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetRolesHeaders headers = new GetRolesHeaders();
-            return GetRolesWithOptions(headers, runtime);
+            return GetRolesWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1706,14 +1719,18 @@ namespace AlibabaCloud.SDK.Dingtalkh3yun_1_0
         /// <para>获取角色数据</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetRolesRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetRolesResponse
         /// </returns>
-        public async Task<GetRolesResponse> GetRolesAsync()
+        public async Task<GetRolesResponse> GetRolesAsync(GetRolesRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetRolesHeaders headers = new GetRolesHeaders();
-            return await GetRolesWithOptionsAsync(headers, runtime);
+            return await GetRolesWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

@@ -18,6 +18,7 @@ namespace AlibabaCloud.SDK.Dingtalkattendance_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
             this._endpointRule = "";
@@ -2885,6 +2886,9 @@ namespace AlibabaCloud.SDK.Dingtalkattendance_1_0
         /// <para>班次查询（包含已删除班次）</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetClassWithDeletedRequest
+        /// </param>
         /// <param name="headers">
         /// GetClassWithDeletedHeaders
         /// </param>
@@ -2895,8 +2899,9 @@ namespace AlibabaCloud.SDK.Dingtalkattendance_1_0
         /// <returns>
         /// GetClassWithDeletedResponse
         /// </returns>
-        public GetClassWithDeletedResponse GetClassWithDeletedWithOptions(string classId, GetClassWithDeletedHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetClassWithDeletedResponse GetClassWithDeletedWithOptions(string classId, GetClassWithDeletedRequest request, GetClassWithDeletedHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -2930,6 +2935,9 @@ namespace AlibabaCloud.SDK.Dingtalkattendance_1_0
         /// <para>班次查询（包含已删除班次）</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetClassWithDeletedRequest
+        /// </param>
         /// <param name="headers">
         /// GetClassWithDeletedHeaders
         /// </param>
@@ -2940,8 +2948,9 @@ namespace AlibabaCloud.SDK.Dingtalkattendance_1_0
         /// <returns>
         /// GetClassWithDeletedResponse
         /// </returns>
-        public async Task<GetClassWithDeletedResponse> GetClassWithDeletedWithOptionsAsync(string classId, GetClassWithDeletedHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetClassWithDeletedResponse> GetClassWithDeletedWithOptionsAsync(string classId, GetClassWithDeletedRequest request, GetClassWithDeletedHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -2975,14 +2984,18 @@ namespace AlibabaCloud.SDK.Dingtalkattendance_1_0
         /// <para>班次查询（包含已删除班次）</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetClassWithDeletedRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetClassWithDeletedResponse
         /// </returns>
-        public GetClassWithDeletedResponse GetClassWithDeleted(string classId)
+        public GetClassWithDeletedResponse GetClassWithDeleted(string classId, GetClassWithDeletedRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetClassWithDeletedHeaders headers = new GetClassWithDeletedHeaders();
-            return GetClassWithDeletedWithOptions(classId, headers, runtime);
+            return GetClassWithDeletedWithOptions(classId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -2990,14 +3003,18 @@ namespace AlibabaCloud.SDK.Dingtalkattendance_1_0
         /// <para>班次查询（包含已删除班次）</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetClassWithDeletedRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetClassWithDeletedResponse
         /// </returns>
-        public async Task<GetClassWithDeletedResponse> GetClassWithDeletedAsync(string classId)
+        public async Task<GetClassWithDeletedResponse> GetClassWithDeletedAsync(string classId, GetClassWithDeletedRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetClassWithDeletedHeaders headers = new GetClassWithDeletedHeaders();
-            return await GetClassWithDeletedWithOptionsAsync(classId, headers, runtime);
+            return await GetClassWithDeletedWithOptionsAsync(classId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -3661,6 +3678,9 @@ namespace AlibabaCloud.SDK.Dingtalkattendance_1_0
         /// <para>根据设备id获取考勤机信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetMachineRequest
+        /// </param>
         /// <param name="headers">
         /// GetMachineHeaders
         /// </param>
@@ -3671,8 +3691,9 @@ namespace AlibabaCloud.SDK.Dingtalkattendance_1_0
         /// <returns>
         /// GetMachineResponse
         /// </returns>
-        public GetMachineResponse GetMachineWithOptions(string devId, GetMachineHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetMachineResponse GetMachineWithOptions(string devId, GetMachineRequest request, GetMachineHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -3706,6 +3727,9 @@ namespace AlibabaCloud.SDK.Dingtalkattendance_1_0
         /// <para>根据设备id获取考勤机信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetMachineRequest
+        /// </param>
         /// <param name="headers">
         /// GetMachineHeaders
         /// </param>
@@ -3716,8 +3740,9 @@ namespace AlibabaCloud.SDK.Dingtalkattendance_1_0
         /// <returns>
         /// GetMachineResponse
         /// </returns>
-        public async Task<GetMachineResponse> GetMachineWithOptionsAsync(string devId, GetMachineHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetMachineResponse> GetMachineWithOptionsAsync(string devId, GetMachineRequest request, GetMachineHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -3751,14 +3776,18 @@ namespace AlibabaCloud.SDK.Dingtalkattendance_1_0
         /// <para>根据设备id获取考勤机信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetMachineRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetMachineResponse
         /// </returns>
-        public GetMachineResponse GetMachine(string devId)
+        public GetMachineResponse GetMachine(string devId, GetMachineRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetMachineHeaders headers = new GetMachineHeaders();
-            return GetMachineWithOptions(devId, headers, runtime);
+            return GetMachineWithOptions(devId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -3766,14 +3795,18 @@ namespace AlibabaCloud.SDK.Dingtalkattendance_1_0
         /// <para>根据设备id获取考勤机信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetMachineRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetMachineResponse
         /// </returns>
-        public async Task<GetMachineResponse> GetMachineAsync(string devId)
+        public async Task<GetMachineResponse> GetMachineAsync(string devId, GetMachineRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetMachineHeaders headers = new GetMachineHeaders();
-            return await GetMachineWithOptionsAsync(devId, headers, runtime);
+            return await GetMachineWithOptionsAsync(devId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

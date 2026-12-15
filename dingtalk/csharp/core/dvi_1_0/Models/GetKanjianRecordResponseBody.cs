@@ -53,6 +53,52 @@ namespace AlibabaCloud.SDK.Dingtalkdvi_1_0.Models
             [Validation(Required=false)]
             public string ExecutionId { get; set; }
 
+            [NameInMap("fields")]
+            [Validation(Required=false)]
+            public List<GetKanjianRecordResponseBodyResultFields> Fields { get; set; }
+            public class GetKanjianRecordResponseBodyResultFields : TeaModel {
+                /// <summary>
+                /// <b>Example:</b>
+                /// <para>f1</para>
+                /// </summary>
+                [NameInMap("id")]
+                [Validation(Required=false)]
+                public string Id { get; set; }
+
+                /// <summary>
+                /// <b>Example:</b>
+                /// <para>迎宾情况</para>
+                /// </summary>
+                [NameInMap("label")]
+                [Validation(Required=false)]
+                public string Label { get; set; }
+
+                [NameInMap("listVisible")]
+                [Validation(Required=false)]
+                public bool? ListVisible { get; set; }
+
+                /// <summary>
+                /// <b>Example:</b>
+                /// <para>FILLED</para>
+                /// </summary>
+                [NameInMap("status")]
+                [Validation(Required=false)]
+                public string Status { get; set; }
+
+                /// <summary>
+                /// <b>Example:</b>
+                /// <para>single_select</para>
+                /// </summary>
+                [NameInMap("type")]
+                [Validation(Required=false)]
+                public string Type { get; set; }
+
+                [NameInMap("value")]
+                [Validation(Required=false)]
+                public object Value { get; set; }
+
+            }
+
             /// <summary>
             /// <b>Example:</b>
             /// <para>task0001</para>

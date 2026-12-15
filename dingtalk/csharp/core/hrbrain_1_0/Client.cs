@@ -18,6 +18,7 @@ namespace AlibabaCloud.SDK.Dingtalkhrbrain_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
             this._endpointRule = "";
@@ -6087,6 +6088,9 @@ namespace AlibabaCloud.SDK.Dingtalkhrbrain_1_0
         /// <para>标签分类树查询</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// HrbrainLabelCategoryTreeRequest
+        /// </param>
         /// <param name="headers">
         /// HrbrainLabelCategoryTreeHeaders
         /// </param>
@@ -6097,8 +6101,9 @@ namespace AlibabaCloud.SDK.Dingtalkhrbrain_1_0
         /// <returns>
         /// HrbrainLabelCategoryTreeResponse
         /// </returns>
-        public HrbrainLabelCategoryTreeResponse HrbrainLabelCategoryTreeWithOptions(HrbrainLabelCategoryTreeHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public HrbrainLabelCategoryTreeResponse HrbrainLabelCategoryTreeWithOptions(HrbrainLabelCategoryTreeRequest request, HrbrainLabelCategoryTreeHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -6132,6 +6137,9 @@ namespace AlibabaCloud.SDK.Dingtalkhrbrain_1_0
         /// <para>标签分类树查询</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// HrbrainLabelCategoryTreeRequest
+        /// </param>
         /// <param name="headers">
         /// HrbrainLabelCategoryTreeHeaders
         /// </param>
@@ -6142,8 +6150,9 @@ namespace AlibabaCloud.SDK.Dingtalkhrbrain_1_0
         /// <returns>
         /// HrbrainLabelCategoryTreeResponse
         /// </returns>
-        public async Task<HrbrainLabelCategoryTreeResponse> HrbrainLabelCategoryTreeWithOptionsAsync(HrbrainLabelCategoryTreeHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<HrbrainLabelCategoryTreeResponse> HrbrainLabelCategoryTreeWithOptionsAsync(HrbrainLabelCategoryTreeRequest request, HrbrainLabelCategoryTreeHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -6177,14 +6186,18 @@ namespace AlibabaCloud.SDK.Dingtalkhrbrain_1_0
         /// <para>标签分类树查询</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// HrbrainLabelCategoryTreeRequest
+        /// </param>
+        /// 
         /// <returns>
         /// HrbrainLabelCategoryTreeResponse
         /// </returns>
-        public HrbrainLabelCategoryTreeResponse HrbrainLabelCategoryTree()
+        public HrbrainLabelCategoryTreeResponse HrbrainLabelCategoryTree(HrbrainLabelCategoryTreeRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             HrbrainLabelCategoryTreeHeaders headers = new HrbrainLabelCategoryTreeHeaders();
-            return HrbrainLabelCategoryTreeWithOptions(headers, runtime);
+            return HrbrainLabelCategoryTreeWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -6192,14 +6205,18 @@ namespace AlibabaCloud.SDK.Dingtalkhrbrain_1_0
         /// <para>标签分类树查询</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// HrbrainLabelCategoryTreeRequest
+        /// </param>
+        /// 
         /// <returns>
         /// HrbrainLabelCategoryTreeResponse
         /// </returns>
-        public async Task<HrbrainLabelCategoryTreeResponse> HrbrainLabelCategoryTreeAsync()
+        public async Task<HrbrainLabelCategoryTreeResponse> HrbrainLabelCategoryTreeAsync(HrbrainLabelCategoryTreeRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             HrbrainLabelCategoryTreeHeaders headers = new HrbrainLabelCategoryTreeHeaders();
-            return await HrbrainLabelCategoryTreeWithOptionsAsync(headers, runtime);
+            return await HrbrainLabelCategoryTreeWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

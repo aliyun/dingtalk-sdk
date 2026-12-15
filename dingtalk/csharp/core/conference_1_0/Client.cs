@@ -18,6 +18,7 @@ namespace AlibabaCloud.SDK.Dingtalkconference_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
             this._endpointRule = "";
@@ -4113,6 +4114,9 @@ namespace AlibabaCloud.SDK.Dingtalkconference_1_0
         /// <para>查询视频会议信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryConferenceInfoRequest
+        /// </param>
         /// <param name="headers">
         /// QueryConferenceInfoHeaders
         /// </param>
@@ -4123,8 +4127,9 @@ namespace AlibabaCloud.SDK.Dingtalkconference_1_0
         /// <returns>
         /// QueryConferenceInfoResponse
         /// </returns>
-        public QueryConferenceInfoResponse QueryConferenceInfoWithOptions(string conferenceId, QueryConferenceInfoHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public QueryConferenceInfoResponse QueryConferenceInfoWithOptions(string conferenceId, QueryConferenceInfoRequest request, QueryConferenceInfoHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -4158,6 +4163,9 @@ namespace AlibabaCloud.SDK.Dingtalkconference_1_0
         /// <para>查询视频会议信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryConferenceInfoRequest
+        /// </param>
         /// <param name="headers">
         /// QueryConferenceInfoHeaders
         /// </param>
@@ -4168,8 +4176,9 @@ namespace AlibabaCloud.SDK.Dingtalkconference_1_0
         /// <returns>
         /// QueryConferenceInfoResponse
         /// </returns>
-        public async Task<QueryConferenceInfoResponse> QueryConferenceInfoWithOptionsAsync(string conferenceId, QueryConferenceInfoHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<QueryConferenceInfoResponse> QueryConferenceInfoWithOptionsAsync(string conferenceId, QueryConferenceInfoRequest request, QueryConferenceInfoHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -4203,14 +4212,18 @@ namespace AlibabaCloud.SDK.Dingtalkconference_1_0
         /// <para>查询视频会议信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryConferenceInfoRequest
+        /// </param>
+        /// 
         /// <returns>
         /// QueryConferenceInfoResponse
         /// </returns>
-        public QueryConferenceInfoResponse QueryConferenceInfo(string conferenceId)
+        public QueryConferenceInfoResponse QueryConferenceInfo(string conferenceId, QueryConferenceInfoRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             QueryConferenceInfoHeaders headers = new QueryConferenceInfoHeaders();
-            return QueryConferenceInfoWithOptions(conferenceId, headers, runtime);
+            return QueryConferenceInfoWithOptions(conferenceId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -4218,14 +4231,18 @@ namespace AlibabaCloud.SDK.Dingtalkconference_1_0
         /// <para>查询视频会议信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryConferenceInfoRequest
+        /// </param>
+        /// 
         /// <returns>
         /// QueryConferenceInfoResponse
         /// </returns>
-        public async Task<QueryConferenceInfoResponse> QueryConferenceInfoAsync(string conferenceId)
+        public async Task<QueryConferenceInfoResponse> QueryConferenceInfoAsync(string conferenceId, QueryConferenceInfoRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             QueryConferenceInfoHeaders headers = new QueryConferenceInfoHeaders();
-            return await QueryConferenceInfoWithOptionsAsync(conferenceId, headers, runtime);
+            return await QueryConferenceInfoWithOptionsAsync(conferenceId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -8009,6 +8026,9 @@ namespace AlibabaCloud.SDK.Dingtalkconference_1_0
         /// <para>更新会议额外信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// UpdateVideoConferenceExtInfoRequest
+        /// </param>
         /// <param name="headers">
         /// UpdateVideoConferenceExtInfoHeaders
         /// </param>
@@ -8019,8 +8039,9 @@ namespace AlibabaCloud.SDK.Dingtalkconference_1_0
         /// <returns>
         /// UpdateVideoConferenceExtInfoResponse
         /// </returns>
-        public UpdateVideoConferenceExtInfoResponse UpdateVideoConferenceExtInfoWithOptions(string conferenceId, UpdateVideoConferenceExtInfoHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public UpdateVideoConferenceExtInfoResponse UpdateVideoConferenceExtInfoWithOptions(string conferenceId, UpdateVideoConferenceExtInfoRequest request, UpdateVideoConferenceExtInfoHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -8054,6 +8075,9 @@ namespace AlibabaCloud.SDK.Dingtalkconference_1_0
         /// <para>更新会议额外信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// UpdateVideoConferenceExtInfoRequest
+        /// </param>
         /// <param name="headers">
         /// UpdateVideoConferenceExtInfoHeaders
         /// </param>
@@ -8064,8 +8088,9 @@ namespace AlibabaCloud.SDK.Dingtalkconference_1_0
         /// <returns>
         /// UpdateVideoConferenceExtInfoResponse
         /// </returns>
-        public async Task<UpdateVideoConferenceExtInfoResponse> UpdateVideoConferenceExtInfoWithOptionsAsync(string conferenceId, UpdateVideoConferenceExtInfoHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<UpdateVideoConferenceExtInfoResponse> UpdateVideoConferenceExtInfoWithOptionsAsync(string conferenceId, UpdateVideoConferenceExtInfoRequest request, UpdateVideoConferenceExtInfoHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -8099,14 +8124,18 @@ namespace AlibabaCloud.SDK.Dingtalkconference_1_0
         /// <para>更新会议额外信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// UpdateVideoConferenceExtInfoRequest
+        /// </param>
+        /// 
         /// <returns>
         /// UpdateVideoConferenceExtInfoResponse
         /// </returns>
-        public UpdateVideoConferenceExtInfoResponse UpdateVideoConferenceExtInfo(string conferenceId)
+        public UpdateVideoConferenceExtInfoResponse UpdateVideoConferenceExtInfo(string conferenceId, UpdateVideoConferenceExtInfoRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             UpdateVideoConferenceExtInfoHeaders headers = new UpdateVideoConferenceExtInfoHeaders();
-            return UpdateVideoConferenceExtInfoWithOptions(conferenceId, headers, runtime);
+            return UpdateVideoConferenceExtInfoWithOptions(conferenceId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -8114,14 +8143,18 @@ namespace AlibabaCloud.SDK.Dingtalkconference_1_0
         /// <para>更新会议额外信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// UpdateVideoConferenceExtInfoRequest
+        /// </param>
+        /// 
         /// <returns>
         /// UpdateVideoConferenceExtInfoResponse
         /// </returns>
-        public async Task<UpdateVideoConferenceExtInfoResponse> UpdateVideoConferenceExtInfoAsync(string conferenceId)
+        public async Task<UpdateVideoConferenceExtInfoResponse> UpdateVideoConferenceExtInfoAsync(string conferenceId, UpdateVideoConferenceExtInfoRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             UpdateVideoConferenceExtInfoHeaders headers = new UpdateVideoConferenceExtInfoHeaders();
-            return await UpdateVideoConferenceExtInfoWithOptionsAsync(conferenceId, headers, runtime);
+            return await UpdateVideoConferenceExtInfoWithOptionsAsync(conferenceId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

@@ -18,6 +18,7 @@ namespace AlibabaCloud.SDK.Dingtalkassistant_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
             this._endpointRule = "";
@@ -1729,6 +1730,9 @@ namespace AlibabaCloud.SDK.Dingtalkassistant_1_0
         /// <para>删除AI助理的消息体</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeleteAssistantMessageRequest
+        /// </param>
         /// <param name="headers">
         /// DeleteAssistantMessageHeaders
         /// </param>
@@ -1739,8 +1743,9 @@ namespace AlibabaCloud.SDK.Dingtalkassistant_1_0
         /// <returns>
         /// DeleteAssistantMessageResponse
         /// </returns>
-        public DeleteAssistantMessageResponse DeleteAssistantMessageWithOptions(string threadId, string messageId, DeleteAssistantMessageHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DeleteAssistantMessageResponse DeleteAssistantMessageWithOptions(string threadId, string messageId, DeleteAssistantMessageRequest request, DeleteAssistantMessageHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1774,6 +1779,9 @@ namespace AlibabaCloud.SDK.Dingtalkassistant_1_0
         /// <para>删除AI助理的消息体</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeleteAssistantMessageRequest
+        /// </param>
         /// <param name="headers">
         /// DeleteAssistantMessageHeaders
         /// </param>
@@ -1784,8 +1792,9 @@ namespace AlibabaCloud.SDK.Dingtalkassistant_1_0
         /// <returns>
         /// DeleteAssistantMessageResponse
         /// </returns>
-        public async Task<DeleteAssistantMessageResponse> DeleteAssistantMessageWithOptionsAsync(string threadId, string messageId, DeleteAssistantMessageHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DeleteAssistantMessageResponse> DeleteAssistantMessageWithOptionsAsync(string threadId, string messageId, DeleteAssistantMessageRequest request, DeleteAssistantMessageHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1819,14 +1828,18 @@ namespace AlibabaCloud.SDK.Dingtalkassistant_1_0
         /// <para>删除AI助理的消息体</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeleteAssistantMessageRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DeleteAssistantMessageResponse
         /// </returns>
-        public DeleteAssistantMessageResponse DeleteAssistantMessage(string threadId, string messageId)
+        public DeleteAssistantMessageResponse DeleteAssistantMessage(string threadId, string messageId, DeleteAssistantMessageRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             DeleteAssistantMessageHeaders headers = new DeleteAssistantMessageHeaders();
-            return DeleteAssistantMessageWithOptions(threadId, messageId, headers, runtime);
+            return DeleteAssistantMessageWithOptions(threadId, messageId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1834,14 +1847,18 @@ namespace AlibabaCloud.SDK.Dingtalkassistant_1_0
         /// <para>删除AI助理的消息体</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeleteAssistantMessageRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DeleteAssistantMessageResponse
         /// </returns>
-        public async Task<DeleteAssistantMessageResponse> DeleteAssistantMessageAsync(string threadId, string messageId)
+        public async Task<DeleteAssistantMessageResponse> DeleteAssistantMessageAsync(string threadId, string messageId, DeleteAssistantMessageRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             DeleteAssistantMessageHeaders headers = new DeleteAssistantMessageHeaders();
-            return await DeleteAssistantMessageWithOptionsAsync(threadId, messageId, headers, runtime);
+            return await DeleteAssistantMessageWithOptionsAsync(threadId, messageId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1849,6 +1866,9 @@ namespace AlibabaCloud.SDK.Dingtalkassistant_1_0
         /// <para>删除AI助理线程实例</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeleteAssistantThreadRequest
+        /// </param>
         /// <param name="headers">
         /// DeleteAssistantThreadHeaders
         /// </param>
@@ -1859,8 +1879,9 @@ namespace AlibabaCloud.SDK.Dingtalkassistant_1_0
         /// <returns>
         /// DeleteAssistantThreadResponse
         /// </returns>
-        public DeleteAssistantThreadResponse DeleteAssistantThreadWithOptions(string threadId, DeleteAssistantThreadHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DeleteAssistantThreadResponse DeleteAssistantThreadWithOptions(string threadId, DeleteAssistantThreadRequest request, DeleteAssistantThreadHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1894,6 +1915,9 @@ namespace AlibabaCloud.SDK.Dingtalkassistant_1_0
         /// <para>删除AI助理线程实例</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeleteAssistantThreadRequest
+        /// </param>
         /// <param name="headers">
         /// DeleteAssistantThreadHeaders
         /// </param>
@@ -1904,8 +1928,9 @@ namespace AlibabaCloud.SDK.Dingtalkassistant_1_0
         /// <returns>
         /// DeleteAssistantThreadResponse
         /// </returns>
-        public async Task<DeleteAssistantThreadResponse> DeleteAssistantThreadWithOptionsAsync(string threadId, DeleteAssistantThreadHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DeleteAssistantThreadResponse> DeleteAssistantThreadWithOptionsAsync(string threadId, DeleteAssistantThreadRequest request, DeleteAssistantThreadHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1939,14 +1964,18 @@ namespace AlibabaCloud.SDK.Dingtalkassistant_1_0
         /// <para>删除AI助理线程实例</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeleteAssistantThreadRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DeleteAssistantThreadResponse
         /// </returns>
-        public DeleteAssistantThreadResponse DeleteAssistantThread(string threadId)
+        public DeleteAssistantThreadResponse DeleteAssistantThread(string threadId, DeleteAssistantThreadRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             DeleteAssistantThreadHeaders headers = new DeleteAssistantThreadHeaders();
-            return DeleteAssistantThreadWithOptions(threadId, headers, runtime);
+            return DeleteAssistantThreadWithOptions(threadId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1954,14 +1983,18 @@ namespace AlibabaCloud.SDK.Dingtalkassistant_1_0
         /// <para>删除AI助理线程实例</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeleteAssistantThreadRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DeleteAssistantThreadResponse
         /// </returns>
-        public async Task<DeleteAssistantThreadResponse> DeleteAssistantThreadAsync(string threadId)
+        public async Task<DeleteAssistantThreadResponse> DeleteAssistantThreadAsync(string threadId, DeleteAssistantThreadRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             DeleteAssistantThreadHeaders headers = new DeleteAssistantThreadHeaders();
-            return await DeleteAssistantThreadWithOptionsAsync(threadId, headers, runtime);
+            return await DeleteAssistantThreadWithOptionsAsync(threadId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -5281,6 +5314,9 @@ namespace AlibabaCloud.SDK.Dingtalkassistant_1_0
         /// <para>获取AI助理的消息体</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// RetrieveAssistantMessageRequest
+        /// </param>
         /// <param name="headers">
         /// RetrieveAssistantMessageHeaders
         /// </param>
@@ -5291,8 +5327,9 @@ namespace AlibabaCloud.SDK.Dingtalkassistant_1_0
         /// <returns>
         /// RetrieveAssistantMessageResponse
         /// </returns>
-        public RetrieveAssistantMessageResponse RetrieveAssistantMessageWithOptions(string threadId, string messageId, RetrieveAssistantMessageHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public RetrieveAssistantMessageResponse RetrieveAssistantMessageWithOptions(string threadId, string messageId, RetrieveAssistantMessageRequest request, RetrieveAssistantMessageHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -5326,6 +5363,9 @@ namespace AlibabaCloud.SDK.Dingtalkassistant_1_0
         /// <para>获取AI助理的消息体</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// RetrieveAssistantMessageRequest
+        /// </param>
         /// <param name="headers">
         /// RetrieveAssistantMessageHeaders
         /// </param>
@@ -5336,8 +5376,9 @@ namespace AlibabaCloud.SDK.Dingtalkassistant_1_0
         /// <returns>
         /// RetrieveAssistantMessageResponse
         /// </returns>
-        public async Task<RetrieveAssistantMessageResponse> RetrieveAssistantMessageWithOptionsAsync(string threadId, string messageId, RetrieveAssistantMessageHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<RetrieveAssistantMessageResponse> RetrieveAssistantMessageWithOptionsAsync(string threadId, string messageId, RetrieveAssistantMessageRequest request, RetrieveAssistantMessageHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -5371,14 +5412,18 @@ namespace AlibabaCloud.SDK.Dingtalkassistant_1_0
         /// <para>获取AI助理的消息体</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// RetrieveAssistantMessageRequest
+        /// </param>
+        /// 
         /// <returns>
         /// RetrieveAssistantMessageResponse
         /// </returns>
-        public RetrieveAssistantMessageResponse RetrieveAssistantMessage(string threadId, string messageId)
+        public RetrieveAssistantMessageResponse RetrieveAssistantMessage(string threadId, string messageId, RetrieveAssistantMessageRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             RetrieveAssistantMessageHeaders headers = new RetrieveAssistantMessageHeaders();
-            return RetrieveAssistantMessageWithOptions(threadId, messageId, headers, runtime);
+            return RetrieveAssistantMessageWithOptions(threadId, messageId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -5386,14 +5431,18 @@ namespace AlibabaCloud.SDK.Dingtalkassistant_1_0
         /// <para>获取AI助理的消息体</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// RetrieveAssistantMessageRequest
+        /// </param>
+        /// 
         /// <returns>
         /// RetrieveAssistantMessageResponse
         /// </returns>
-        public async Task<RetrieveAssistantMessageResponse> RetrieveAssistantMessageAsync(string threadId, string messageId)
+        public async Task<RetrieveAssistantMessageResponse> RetrieveAssistantMessageAsync(string threadId, string messageId, RetrieveAssistantMessageRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             RetrieveAssistantMessageHeaders headers = new RetrieveAssistantMessageHeaders();
-            return await RetrieveAssistantMessageWithOptionsAsync(threadId, messageId, headers, runtime);
+            return await RetrieveAssistantMessageWithOptionsAsync(threadId, messageId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -5401,6 +5450,9 @@ namespace AlibabaCloud.SDK.Dingtalkassistant_1_0
         /// <para>检索AI助理的运行任务</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// RetrieveAssistantRunRequest
+        /// </param>
         /// <param name="headers">
         /// RetrieveAssistantRunHeaders
         /// </param>
@@ -5411,8 +5463,9 @@ namespace AlibabaCloud.SDK.Dingtalkassistant_1_0
         /// <returns>
         /// RetrieveAssistantRunResponse
         /// </returns>
-        public RetrieveAssistantRunResponse RetrieveAssistantRunWithOptions(string threadId, string runId, RetrieveAssistantRunHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public RetrieveAssistantRunResponse RetrieveAssistantRunWithOptions(string threadId, string runId, RetrieveAssistantRunRequest request, RetrieveAssistantRunHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -5446,6 +5499,9 @@ namespace AlibabaCloud.SDK.Dingtalkassistant_1_0
         /// <para>检索AI助理的运行任务</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// RetrieveAssistantRunRequest
+        /// </param>
         /// <param name="headers">
         /// RetrieveAssistantRunHeaders
         /// </param>
@@ -5456,8 +5512,9 @@ namespace AlibabaCloud.SDK.Dingtalkassistant_1_0
         /// <returns>
         /// RetrieveAssistantRunResponse
         /// </returns>
-        public async Task<RetrieveAssistantRunResponse> RetrieveAssistantRunWithOptionsAsync(string threadId, string runId, RetrieveAssistantRunHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<RetrieveAssistantRunResponse> RetrieveAssistantRunWithOptionsAsync(string threadId, string runId, RetrieveAssistantRunRequest request, RetrieveAssistantRunHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -5491,14 +5548,18 @@ namespace AlibabaCloud.SDK.Dingtalkassistant_1_0
         /// <para>检索AI助理的运行任务</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// RetrieveAssistantRunRequest
+        /// </param>
+        /// 
         /// <returns>
         /// RetrieveAssistantRunResponse
         /// </returns>
-        public RetrieveAssistantRunResponse RetrieveAssistantRun(string threadId, string runId)
+        public RetrieveAssistantRunResponse RetrieveAssistantRun(string threadId, string runId, RetrieveAssistantRunRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             RetrieveAssistantRunHeaders headers = new RetrieveAssistantRunHeaders();
-            return RetrieveAssistantRunWithOptions(threadId, runId, headers, runtime);
+            return RetrieveAssistantRunWithOptions(threadId, runId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -5506,14 +5567,18 @@ namespace AlibabaCloud.SDK.Dingtalkassistant_1_0
         /// <para>检索AI助理的运行任务</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// RetrieveAssistantRunRequest
+        /// </param>
+        /// 
         /// <returns>
         /// RetrieveAssistantRunResponse
         /// </returns>
-        public async Task<RetrieveAssistantRunResponse> RetrieveAssistantRunAsync(string threadId, string runId)
+        public async Task<RetrieveAssistantRunResponse> RetrieveAssistantRunAsync(string threadId, string runId, RetrieveAssistantRunRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             RetrieveAssistantRunHeaders headers = new RetrieveAssistantRunHeaders();
-            return await RetrieveAssistantRunWithOptionsAsync(threadId, runId, headers, runtime);
+            return await RetrieveAssistantRunWithOptionsAsync(threadId, runId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -5669,6 +5734,9 @@ namespace AlibabaCloud.SDK.Dingtalkassistant_1_0
         /// <para>检索AI助理线程实例</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// RetrieveAssistantThreadRequest
+        /// </param>
         /// <param name="headers">
         /// RetrieveAssistantThreadHeaders
         /// </param>
@@ -5679,8 +5747,9 @@ namespace AlibabaCloud.SDK.Dingtalkassistant_1_0
         /// <returns>
         /// RetrieveAssistantThreadResponse
         /// </returns>
-        public RetrieveAssistantThreadResponse RetrieveAssistantThreadWithOptions(string threadId, RetrieveAssistantThreadHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public RetrieveAssistantThreadResponse RetrieveAssistantThreadWithOptions(string threadId, RetrieveAssistantThreadRequest request, RetrieveAssistantThreadHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -5714,6 +5783,9 @@ namespace AlibabaCloud.SDK.Dingtalkassistant_1_0
         /// <para>检索AI助理线程实例</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// RetrieveAssistantThreadRequest
+        /// </param>
         /// <param name="headers">
         /// RetrieveAssistantThreadHeaders
         /// </param>
@@ -5724,8 +5796,9 @@ namespace AlibabaCloud.SDK.Dingtalkassistant_1_0
         /// <returns>
         /// RetrieveAssistantThreadResponse
         /// </returns>
-        public async Task<RetrieveAssistantThreadResponse> RetrieveAssistantThreadWithOptionsAsync(string threadId, RetrieveAssistantThreadHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<RetrieveAssistantThreadResponse> RetrieveAssistantThreadWithOptionsAsync(string threadId, RetrieveAssistantThreadRequest request, RetrieveAssistantThreadHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -5759,14 +5832,18 @@ namespace AlibabaCloud.SDK.Dingtalkassistant_1_0
         /// <para>检索AI助理线程实例</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// RetrieveAssistantThreadRequest
+        /// </param>
+        /// 
         /// <returns>
         /// RetrieveAssistantThreadResponse
         /// </returns>
-        public RetrieveAssistantThreadResponse RetrieveAssistantThread(string threadId)
+        public RetrieveAssistantThreadResponse RetrieveAssistantThread(string threadId, RetrieveAssistantThreadRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             RetrieveAssistantThreadHeaders headers = new RetrieveAssistantThreadHeaders();
-            return RetrieveAssistantThreadWithOptions(threadId, headers, runtime);
+            return RetrieveAssistantThreadWithOptions(threadId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -5774,14 +5851,18 @@ namespace AlibabaCloud.SDK.Dingtalkassistant_1_0
         /// <para>检索AI助理线程实例</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// RetrieveAssistantThreadRequest
+        /// </param>
+        /// 
         /// <returns>
         /// RetrieveAssistantThreadResponse
         /// </returns>
-        public async Task<RetrieveAssistantThreadResponse> RetrieveAssistantThreadAsync(string threadId)
+        public async Task<RetrieveAssistantThreadResponse> RetrieveAssistantThreadAsync(string threadId, RetrieveAssistantThreadRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             RetrieveAssistantThreadHeaders headers = new RetrieveAssistantThreadHeaders();
-            return await RetrieveAssistantThreadWithOptionsAsync(threadId, headers, runtime);
+            return await RetrieveAssistantThreadWithOptionsAsync(threadId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

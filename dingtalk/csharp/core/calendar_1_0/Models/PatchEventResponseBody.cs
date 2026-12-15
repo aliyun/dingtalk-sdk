@@ -35,34 +35,6 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0.Models
 
         }
 
-        [NameInMap("cardInstances")]
-        [Validation(Required=false)]
-        public List<PatchEventResponseBodyCardInstances> CardInstances { get; set; }
-        public class PatchEventResponseBodyCardInstances : TeaModel {
-            [NameInMap("outTrackId")]
-            [Validation(Required=false)]
-            public string OutTrackId { get; set; }
-
-            [NameInMap("scenario")]
-            [Validation(Required=false)]
-            public string Scenario { get; set; }
-
-        }
-
-        [NameInMap("categories")]
-        [Validation(Required=false)]
-        public List<PatchEventResponseBodyCategories> Categories { get; set; }
-        public class PatchEventResponseBodyCategories : TeaModel {
-            [NameInMap("categoryId")]
-            [Validation(Required=false)]
-            public string CategoryId { get; set; }
-
-            [NameInMap("displayName")]
-            [Validation(Required=false)]
-            public string DisplayName { get; set; }
-
-        }
-
         /// <summary>
         /// <para>Use the UTC time format: yyyy-MM-ddTHH:mmZ</para>
         /// </summary>
@@ -112,6 +84,10 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0.Models
 
         }
 
+        [NameInMap("freeBusyStatus")]
+        [Validation(Required=false)]
+        public string FreeBusyStatus { get; set; }
+
         [NameInMap("id")]
         [Validation(Required=false)]
         public string Id { get; set; }
@@ -141,6 +117,10 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0.Models
             [NameInMap("conferenceId")]
             [Validation(Required=false)]
             public string ConferenceId { get; set; }
+
+            [NameInMap("extraInfo")]
+            [Validation(Required=false)]
+            public Dictionary<string, object> ExtraInfo { get; set; }
 
             [NameInMap("type")]
             [Validation(Required=false)]

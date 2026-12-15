@@ -9,6 +9,14 @@ using Tea;
 namespace AlibabaCloud.SDK.Dingtalkminutes_1_0.Models
 {
     public class QueryMinutesShareListRequest : TeaModel {
+        [NameInMap("gmtCreateEnd")]
+        [Validation(Required=false)]
+        public long? GmtCreateEnd { get; set; }
+
+        [NameInMap("gmtCreateStart")]
+        [Validation(Required=false)]
+        public long? GmtCreateStart { get; set; }
+
         /// <summary>
         /// <para>This parameter is required.</para>
         /// </summary>

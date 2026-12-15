@@ -6,15 +6,15 @@ using System.IO;
 
 using Tea;
 
-namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0.Models
+namespace AlibabaCloud.SDK.Dingtalkminutes_1_0.Models
 {
-    public class QueryPaymentBenefitClientIdShrinkRequest : TeaModel {
+    public class QueryDingTalkAoneDeviceStatusRequest : TeaModel {
         /// <summary>
         /// <para>This parameter is required.</para>
         /// </summary>
-        [NameInMap("queryPaymentBenefitRequest")]
+        [NameInMap("sn")]
         [Validation(Required=false)]
-        public string QueryPaymentBenefitRequestShrink { get; set; }
+        public string Sn { get; set; }
 
     }
 

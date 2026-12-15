@@ -18,9 +18,9 @@ namespace AlibabaCloud.SDK.Dingtalkoauth2_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
-            this._signatureAlgorithm = "v2";
             this._endpointRule = "";
             if (AlibabaCloud.TeaUtil.Common.Empty(_endpoint))
             {
@@ -34,6 +34,9 @@ namespace AlibabaCloud.SDK.Dingtalkoauth2_1_0
         /// <para>生成jsapi ticket</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// CreateJsapiTicketRequest
+        /// </param>
         /// <param name="headers">
         /// CreateJsapiTicketHeaders
         /// </param>
@@ -44,8 +47,9 @@ namespace AlibabaCloud.SDK.Dingtalkoauth2_1_0
         /// <returns>
         /// CreateJsapiTicketResponse
         /// </returns>
-        public CreateJsapiTicketResponse CreateJsapiTicketWithOptions(CreateJsapiTicketHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public CreateJsapiTicketResponse CreateJsapiTicketWithOptions(CreateJsapiTicketRequest request, CreateJsapiTicketHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -79,6 +83,9 @@ namespace AlibabaCloud.SDK.Dingtalkoauth2_1_0
         /// <para>生成jsapi ticket</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// CreateJsapiTicketRequest
+        /// </param>
         /// <param name="headers">
         /// CreateJsapiTicketHeaders
         /// </param>
@@ -89,8 +96,9 @@ namespace AlibabaCloud.SDK.Dingtalkoauth2_1_0
         /// <returns>
         /// CreateJsapiTicketResponse
         /// </returns>
-        public async Task<CreateJsapiTicketResponse> CreateJsapiTicketWithOptionsAsync(CreateJsapiTicketHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<CreateJsapiTicketResponse> CreateJsapiTicketWithOptionsAsync(CreateJsapiTicketRequest request, CreateJsapiTicketHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -124,14 +132,18 @@ namespace AlibabaCloud.SDK.Dingtalkoauth2_1_0
         /// <para>生成jsapi ticket</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// CreateJsapiTicketRequest
+        /// </param>
+        /// 
         /// <returns>
         /// CreateJsapiTicketResponse
         /// </returns>
-        public CreateJsapiTicketResponse CreateJsapiTicket()
+        public CreateJsapiTicketResponse CreateJsapiTicket(CreateJsapiTicketRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             CreateJsapiTicketHeaders headers = new CreateJsapiTicketHeaders();
-            return CreateJsapiTicketWithOptions(headers, runtime);
+            return CreateJsapiTicketWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -139,14 +151,18 @@ namespace AlibabaCloud.SDK.Dingtalkoauth2_1_0
         /// <para>生成jsapi ticket</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// CreateJsapiTicketRequest
+        /// </param>
+        /// 
         /// <returns>
         /// CreateJsapiTicketResponse
         /// </returns>
-        public async Task<CreateJsapiTicketResponse> CreateJsapiTicketAsync()
+        public async Task<CreateJsapiTicketResponse> CreateJsapiTicketAsync(CreateJsapiTicketRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             CreateJsapiTicketHeaders headers = new CreateJsapiTicketHeaders();
-            return await CreateJsapiTicketWithOptionsAsync(headers, runtime);
+            return await CreateJsapiTicketWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -594,6 +610,9 @@ namespace AlibabaCloud.SDK.Dingtalkoauth2_1_0
         /// <para>查询个人授权记录</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetPersonalAuthRuleRequest
+        /// </param>
         /// <param name="headers">
         /// GetPersonalAuthRuleHeaders
         /// </param>
@@ -604,8 +623,9 @@ namespace AlibabaCloud.SDK.Dingtalkoauth2_1_0
         /// <returns>
         /// GetPersonalAuthRuleResponse
         /// </returns>
-        public GetPersonalAuthRuleResponse GetPersonalAuthRuleWithOptions(GetPersonalAuthRuleHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetPersonalAuthRuleResponse GetPersonalAuthRuleWithOptions(GetPersonalAuthRuleRequest request, GetPersonalAuthRuleHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -639,6 +659,9 @@ namespace AlibabaCloud.SDK.Dingtalkoauth2_1_0
         /// <para>查询个人授权记录</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetPersonalAuthRuleRequest
+        /// </param>
         /// <param name="headers">
         /// GetPersonalAuthRuleHeaders
         /// </param>
@@ -649,8 +672,9 @@ namespace AlibabaCloud.SDK.Dingtalkoauth2_1_0
         /// <returns>
         /// GetPersonalAuthRuleResponse
         /// </returns>
-        public async Task<GetPersonalAuthRuleResponse> GetPersonalAuthRuleWithOptionsAsync(GetPersonalAuthRuleHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetPersonalAuthRuleResponse> GetPersonalAuthRuleWithOptionsAsync(GetPersonalAuthRuleRequest request, GetPersonalAuthRuleHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -684,14 +708,18 @@ namespace AlibabaCloud.SDK.Dingtalkoauth2_1_0
         /// <para>查询个人授权记录</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetPersonalAuthRuleRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetPersonalAuthRuleResponse
         /// </returns>
-        public GetPersonalAuthRuleResponse GetPersonalAuthRule()
+        public GetPersonalAuthRuleResponse GetPersonalAuthRule(GetPersonalAuthRuleRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetPersonalAuthRuleHeaders headers = new GetPersonalAuthRuleHeaders();
-            return GetPersonalAuthRuleWithOptions(headers, runtime);
+            return GetPersonalAuthRuleWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -699,14 +727,18 @@ namespace AlibabaCloud.SDK.Dingtalkoauth2_1_0
         /// <para>查询个人授权记录</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetPersonalAuthRuleRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetPersonalAuthRuleResponse
         /// </returns>
-        public async Task<GetPersonalAuthRuleResponse> GetPersonalAuthRuleAsync()
+        public async Task<GetPersonalAuthRuleResponse> GetPersonalAuthRuleAsync(GetPersonalAuthRuleRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetPersonalAuthRuleHeaders headers = new GetPersonalAuthRuleHeaders();
-            return await GetPersonalAuthRuleWithOptionsAsync(headers, runtime);
+            return await GetPersonalAuthRuleWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

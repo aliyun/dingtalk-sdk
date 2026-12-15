@@ -18,6 +18,7 @@ namespace AlibabaCloud.SDK.Dingtalksalary_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
             this._endpointRule = "";
@@ -189,6 +190,9 @@ namespace AlibabaCloud.SDK.Dingtalksalary_1_0
         /// <para>小微薪酬获取薪资组</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetSalaryGroupRequest
+        /// </param>
         /// <param name="headers">
         /// GetSalaryGroupHeaders
         /// </param>
@@ -199,8 +203,9 @@ namespace AlibabaCloud.SDK.Dingtalksalary_1_0
         /// <returns>
         /// GetSalaryGroupResponse
         /// </returns>
-        public GetSalaryGroupResponse GetSalaryGroupWithOptions(GetSalaryGroupHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetSalaryGroupResponse GetSalaryGroupWithOptions(GetSalaryGroupRequest request, GetSalaryGroupHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -234,6 +239,9 @@ namespace AlibabaCloud.SDK.Dingtalksalary_1_0
         /// <para>小微薪酬获取薪资组</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetSalaryGroupRequest
+        /// </param>
         /// <param name="headers">
         /// GetSalaryGroupHeaders
         /// </param>
@@ -244,8 +252,9 @@ namespace AlibabaCloud.SDK.Dingtalksalary_1_0
         /// <returns>
         /// GetSalaryGroupResponse
         /// </returns>
-        public async Task<GetSalaryGroupResponse> GetSalaryGroupWithOptionsAsync(GetSalaryGroupHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetSalaryGroupResponse> GetSalaryGroupWithOptionsAsync(GetSalaryGroupRequest request, GetSalaryGroupHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -279,14 +288,18 @@ namespace AlibabaCloud.SDK.Dingtalksalary_1_0
         /// <para>小微薪酬获取薪资组</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetSalaryGroupRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetSalaryGroupResponse
         /// </returns>
-        public GetSalaryGroupResponse GetSalaryGroup()
+        public GetSalaryGroupResponse GetSalaryGroup(GetSalaryGroupRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetSalaryGroupHeaders headers = new GetSalaryGroupHeaders();
-            return GetSalaryGroupWithOptions(headers, runtime);
+            return GetSalaryGroupWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -294,14 +307,18 @@ namespace AlibabaCloud.SDK.Dingtalksalary_1_0
         /// <para>小微薪酬获取薪资组</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetSalaryGroupRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetSalaryGroupResponse
         /// </returns>
-        public async Task<GetSalaryGroupResponse> GetSalaryGroupAsync()
+        public async Task<GetSalaryGroupResponse> GetSalaryGroupAsync(GetSalaryGroupRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetSalaryGroupHeaders headers = new GetSalaryGroupHeaders();
-            return await GetSalaryGroupWithOptionsAsync(headers, runtime);
+            return await GetSalaryGroupWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -457,6 +474,9 @@ namespace AlibabaCloud.SDK.Dingtalksalary_1_0
         /// <para>小微薪酬获取薪资项目大类</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetSalaryItemGroupRequest
+        /// </param>
         /// <param name="headers">
         /// GetSalaryItemGroupHeaders
         /// </param>
@@ -467,8 +487,9 @@ namespace AlibabaCloud.SDK.Dingtalksalary_1_0
         /// <returns>
         /// GetSalaryItemGroupResponse
         /// </returns>
-        public GetSalaryItemGroupResponse GetSalaryItemGroupWithOptions(GetSalaryItemGroupHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetSalaryItemGroupResponse GetSalaryItemGroupWithOptions(GetSalaryItemGroupRequest request, GetSalaryItemGroupHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -502,6 +523,9 @@ namespace AlibabaCloud.SDK.Dingtalksalary_1_0
         /// <para>小微薪酬获取薪资项目大类</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetSalaryItemGroupRequest
+        /// </param>
         /// <param name="headers">
         /// GetSalaryItemGroupHeaders
         /// </param>
@@ -512,8 +536,9 @@ namespace AlibabaCloud.SDK.Dingtalksalary_1_0
         /// <returns>
         /// GetSalaryItemGroupResponse
         /// </returns>
-        public async Task<GetSalaryItemGroupResponse> GetSalaryItemGroupWithOptionsAsync(GetSalaryItemGroupHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetSalaryItemGroupResponse> GetSalaryItemGroupWithOptionsAsync(GetSalaryItemGroupRequest request, GetSalaryItemGroupHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -547,14 +572,18 @@ namespace AlibabaCloud.SDK.Dingtalksalary_1_0
         /// <para>小微薪酬获取薪资项目大类</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetSalaryItemGroupRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetSalaryItemGroupResponse
         /// </returns>
-        public GetSalaryItemGroupResponse GetSalaryItemGroup()
+        public GetSalaryItemGroupResponse GetSalaryItemGroup(GetSalaryItemGroupRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetSalaryItemGroupHeaders headers = new GetSalaryItemGroupHeaders();
-            return GetSalaryItemGroupWithOptions(headers, runtime);
+            return GetSalaryItemGroupWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -562,14 +591,18 @@ namespace AlibabaCloud.SDK.Dingtalksalary_1_0
         /// <para>小微薪酬获取薪资项目大类</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetSalaryItemGroupRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetSalaryItemGroupResponse
         /// </returns>
-        public async Task<GetSalaryItemGroupResponse> GetSalaryItemGroupAsync()
+        public async Task<GetSalaryItemGroupResponse> GetSalaryItemGroupAsync(GetSalaryItemGroupRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetSalaryItemGroupHeaders headers = new GetSalaryItemGroupHeaders();
-            return await GetSalaryItemGroupWithOptionsAsync(headers, runtime);
+            return await GetSalaryItemGroupWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

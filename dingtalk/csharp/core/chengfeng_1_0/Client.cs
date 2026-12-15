@@ -18,6 +18,7 @@ namespace AlibabaCloud.SDK.Dingtalkchengfeng_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
             this._endpointRule = "";
@@ -33,6 +34,9 @@ namespace AlibabaCloud.SDK.Dingtalkchengfeng_1_0
         /// <para>获取组织下的全部职级</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetAllJobLevelRequest
+        /// </param>
         /// <param name="headers">
         /// GetAllJobLevelHeaders
         /// </param>
@@ -43,8 +47,9 @@ namespace AlibabaCloud.SDK.Dingtalkchengfeng_1_0
         /// <returns>
         /// GetAllJobLevelResponse
         /// </returns>
-        public GetAllJobLevelResponse GetAllJobLevelWithOptions(GetAllJobLevelHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetAllJobLevelResponse GetAllJobLevelWithOptions(GetAllJobLevelRequest request, GetAllJobLevelHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -78,6 +83,9 @@ namespace AlibabaCloud.SDK.Dingtalkchengfeng_1_0
         /// <para>获取组织下的全部职级</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetAllJobLevelRequest
+        /// </param>
         /// <param name="headers">
         /// GetAllJobLevelHeaders
         /// </param>
@@ -88,8 +96,9 @@ namespace AlibabaCloud.SDK.Dingtalkchengfeng_1_0
         /// <returns>
         /// GetAllJobLevelResponse
         /// </returns>
-        public async Task<GetAllJobLevelResponse> GetAllJobLevelWithOptionsAsync(GetAllJobLevelHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetAllJobLevelResponse> GetAllJobLevelWithOptionsAsync(GetAllJobLevelRequest request, GetAllJobLevelHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -123,14 +132,18 @@ namespace AlibabaCloud.SDK.Dingtalkchengfeng_1_0
         /// <para>获取组织下的全部职级</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetAllJobLevelRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetAllJobLevelResponse
         /// </returns>
-        public GetAllJobLevelResponse GetAllJobLevel()
+        public GetAllJobLevelResponse GetAllJobLevel(GetAllJobLevelRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetAllJobLevelHeaders headers = new GetAllJobLevelHeaders();
-            return GetAllJobLevelWithOptions(headers, runtime);
+            return GetAllJobLevelWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -138,14 +151,18 @@ namespace AlibabaCloud.SDK.Dingtalkchengfeng_1_0
         /// <para>获取组织下的全部职级</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetAllJobLevelRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetAllJobLevelResponse
         /// </returns>
-        public async Task<GetAllJobLevelResponse> GetAllJobLevelAsync()
+        public async Task<GetAllJobLevelResponse> GetAllJobLevelAsync(GetAllJobLevelRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetAllJobLevelHeaders headers = new GetAllJobLevelHeaders();
-            return await GetAllJobLevelWithOptionsAsync(headers, runtime);
+            return await GetAllJobLevelWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -153,6 +170,9 @@ namespace AlibabaCloud.SDK.Dingtalkchengfeng_1_0
         /// <para>获取公司全部职位</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetAllJobPositionRequest
+        /// </param>
         /// <param name="headers">
         /// GetAllJobPositionHeaders
         /// </param>
@@ -163,8 +183,9 @@ namespace AlibabaCloud.SDK.Dingtalkchengfeng_1_0
         /// <returns>
         /// GetAllJobPositionResponse
         /// </returns>
-        public GetAllJobPositionResponse GetAllJobPositionWithOptions(GetAllJobPositionHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetAllJobPositionResponse GetAllJobPositionWithOptions(GetAllJobPositionRequest request, GetAllJobPositionHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -198,6 +219,9 @@ namespace AlibabaCloud.SDK.Dingtalkchengfeng_1_0
         /// <para>获取公司全部职位</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetAllJobPositionRequest
+        /// </param>
         /// <param name="headers">
         /// GetAllJobPositionHeaders
         /// </param>
@@ -208,8 +232,9 @@ namespace AlibabaCloud.SDK.Dingtalkchengfeng_1_0
         /// <returns>
         /// GetAllJobPositionResponse
         /// </returns>
-        public async Task<GetAllJobPositionResponse> GetAllJobPositionWithOptionsAsync(GetAllJobPositionHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetAllJobPositionResponse> GetAllJobPositionWithOptionsAsync(GetAllJobPositionRequest request, GetAllJobPositionHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -243,14 +268,18 @@ namespace AlibabaCloud.SDK.Dingtalkchengfeng_1_0
         /// <para>获取公司全部职位</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetAllJobPositionRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetAllJobPositionResponse
         /// </returns>
-        public GetAllJobPositionResponse GetAllJobPosition()
+        public GetAllJobPositionResponse GetAllJobPosition(GetAllJobPositionRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetAllJobPositionHeaders headers = new GetAllJobPositionHeaders();
-            return GetAllJobPositionWithOptions(headers, runtime);
+            return GetAllJobPositionWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -258,14 +287,18 @@ namespace AlibabaCloud.SDK.Dingtalkchengfeng_1_0
         /// <para>获取公司全部职位</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetAllJobPositionRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetAllJobPositionResponse
         /// </returns>
-        public async Task<GetAllJobPositionResponse> GetAllJobPositionAsync()
+        public async Task<GetAllJobPositionResponse> GetAllJobPositionAsync(GetAllJobPositionRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetAllJobPositionHeaders headers = new GetAllJobPositionHeaders();
-            return await GetAllJobPositionWithOptionsAsync(headers, runtime);
+            return await GetAllJobPositionWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -273,6 +306,9 @@ namespace AlibabaCloud.SDK.Dingtalkchengfeng_1_0
         /// <para>获取组织下的所有职务</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetAllJobPostRequest
+        /// </param>
         /// <param name="headers">
         /// GetAllJobPostHeaders
         /// </param>
@@ -283,8 +319,9 @@ namespace AlibabaCloud.SDK.Dingtalkchengfeng_1_0
         /// <returns>
         /// GetAllJobPostResponse
         /// </returns>
-        public GetAllJobPostResponse GetAllJobPostWithOptions(GetAllJobPostHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetAllJobPostResponse GetAllJobPostWithOptions(GetAllJobPostRequest request, GetAllJobPostHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -318,6 +355,9 @@ namespace AlibabaCloud.SDK.Dingtalkchengfeng_1_0
         /// <para>获取组织下的所有职务</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetAllJobPostRequest
+        /// </param>
         /// <param name="headers">
         /// GetAllJobPostHeaders
         /// </param>
@@ -328,8 +368,9 @@ namespace AlibabaCloud.SDK.Dingtalkchengfeng_1_0
         /// <returns>
         /// GetAllJobPostResponse
         /// </returns>
-        public async Task<GetAllJobPostResponse> GetAllJobPostWithOptionsAsync(GetAllJobPostHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetAllJobPostResponse> GetAllJobPostWithOptionsAsync(GetAllJobPostRequest request, GetAllJobPostHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -363,14 +404,18 @@ namespace AlibabaCloud.SDK.Dingtalkchengfeng_1_0
         /// <para>获取组织下的所有职务</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetAllJobPostRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetAllJobPostResponse
         /// </returns>
-        public GetAllJobPostResponse GetAllJobPost()
+        public GetAllJobPostResponse GetAllJobPost(GetAllJobPostRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetAllJobPostHeaders headers = new GetAllJobPostHeaders();
-            return GetAllJobPostWithOptions(headers, runtime);
+            return GetAllJobPostWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -378,14 +423,18 @@ namespace AlibabaCloud.SDK.Dingtalkchengfeng_1_0
         /// <para>获取组织下的所有职务</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetAllJobPostRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetAllJobPostResponse
         /// </returns>
-        public async Task<GetAllJobPostResponse> GetAllJobPostAsync()
+        public async Task<GetAllJobPostResponse> GetAllJobPostAsync(GetAllJobPostRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetAllJobPostHeaders headers = new GetAllJobPostHeaders();
-            return await GetAllJobPostWithOptionsAsync(headers, runtime);
+            return await GetAllJobPostWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -849,6 +898,9 @@ namespace AlibabaCloud.SDK.Dingtalkchengfeng_1_0
         /// <para>根据人员工号查询人员任职记录</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetEmploymentRecordByWorkNoRequest
+        /// </param>
         /// <param name="headers">
         /// GetEmploymentRecordByWorkNoHeaders
         /// </param>
@@ -859,8 +911,9 @@ namespace AlibabaCloud.SDK.Dingtalkchengfeng_1_0
         /// <returns>
         /// GetEmploymentRecordByWorkNoResponse
         /// </returns>
-        public GetEmploymentRecordByWorkNoResponse GetEmploymentRecordByWorkNoWithOptions(string workNumbers, GetEmploymentRecordByWorkNoHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetEmploymentRecordByWorkNoResponse GetEmploymentRecordByWorkNoWithOptions(string workNumbers, GetEmploymentRecordByWorkNoRequest request, GetEmploymentRecordByWorkNoHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -894,6 +947,9 @@ namespace AlibabaCloud.SDK.Dingtalkchengfeng_1_0
         /// <para>根据人员工号查询人员任职记录</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetEmploymentRecordByWorkNoRequest
+        /// </param>
         /// <param name="headers">
         /// GetEmploymentRecordByWorkNoHeaders
         /// </param>
@@ -904,8 +960,9 @@ namespace AlibabaCloud.SDK.Dingtalkchengfeng_1_0
         /// <returns>
         /// GetEmploymentRecordByWorkNoResponse
         /// </returns>
-        public async Task<GetEmploymentRecordByWorkNoResponse> GetEmploymentRecordByWorkNoWithOptionsAsync(string workNumbers, GetEmploymentRecordByWorkNoHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetEmploymentRecordByWorkNoResponse> GetEmploymentRecordByWorkNoWithOptionsAsync(string workNumbers, GetEmploymentRecordByWorkNoRequest request, GetEmploymentRecordByWorkNoHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -939,14 +996,18 @@ namespace AlibabaCloud.SDK.Dingtalkchengfeng_1_0
         /// <para>根据人员工号查询人员任职记录</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetEmploymentRecordByWorkNoRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetEmploymentRecordByWorkNoResponse
         /// </returns>
-        public GetEmploymentRecordByWorkNoResponse GetEmploymentRecordByWorkNo(string workNumbers)
+        public GetEmploymentRecordByWorkNoResponse GetEmploymentRecordByWorkNo(string workNumbers, GetEmploymentRecordByWorkNoRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetEmploymentRecordByWorkNoHeaders headers = new GetEmploymentRecordByWorkNoHeaders();
-            return GetEmploymentRecordByWorkNoWithOptions(workNumbers, headers, runtime);
+            return GetEmploymentRecordByWorkNoWithOptions(workNumbers, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -954,14 +1015,18 @@ namespace AlibabaCloud.SDK.Dingtalkchengfeng_1_0
         /// <para>根据人员工号查询人员任职记录</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetEmploymentRecordByWorkNoRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetEmploymentRecordByWorkNoResponse
         /// </returns>
-        public async Task<GetEmploymentRecordByWorkNoResponse> GetEmploymentRecordByWorkNoAsync(string workNumbers)
+        public async Task<GetEmploymentRecordByWorkNoResponse> GetEmploymentRecordByWorkNoAsync(string workNumbers, GetEmploymentRecordByWorkNoRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetEmploymentRecordByWorkNoHeaders headers = new GetEmploymentRecordByWorkNoHeaders();
-            return await GetEmploymentRecordByWorkNoWithOptionsAsync(workNumbers, headers, runtime);
+            return await GetEmploymentRecordByWorkNoWithOptionsAsync(workNumbers, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1897,6 +1962,9 @@ namespace AlibabaCloud.SDK.Dingtalkchengfeng_1_0
         /// <para>运营数据分析下的周期列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListAnalyzePeriodsRequest
+        /// </param>
         /// <param name="headers">
         /// ListAnalyzePeriodsHeaders
         /// </param>
@@ -1907,8 +1975,9 @@ namespace AlibabaCloud.SDK.Dingtalkchengfeng_1_0
         /// <returns>
         /// ListAnalyzePeriodsResponse
         /// </returns>
-        public ListAnalyzePeriodsResponse ListAnalyzePeriodsWithOptions(ListAnalyzePeriodsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public ListAnalyzePeriodsResponse ListAnalyzePeriodsWithOptions(ListAnalyzePeriodsRequest request, ListAnalyzePeriodsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1942,6 +2011,9 @@ namespace AlibabaCloud.SDK.Dingtalkchengfeng_1_0
         /// <para>运营数据分析下的周期列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListAnalyzePeriodsRequest
+        /// </param>
         /// <param name="headers">
         /// ListAnalyzePeriodsHeaders
         /// </param>
@@ -1952,8 +2024,9 @@ namespace AlibabaCloud.SDK.Dingtalkchengfeng_1_0
         /// <returns>
         /// ListAnalyzePeriodsResponse
         /// </returns>
-        public async Task<ListAnalyzePeriodsResponse> ListAnalyzePeriodsWithOptionsAsync(ListAnalyzePeriodsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<ListAnalyzePeriodsResponse> ListAnalyzePeriodsWithOptionsAsync(ListAnalyzePeriodsRequest request, ListAnalyzePeriodsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1987,14 +2060,18 @@ namespace AlibabaCloud.SDK.Dingtalkchengfeng_1_0
         /// <para>运营数据分析下的周期列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListAnalyzePeriodsRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListAnalyzePeriodsResponse
         /// </returns>
-        public ListAnalyzePeriodsResponse ListAnalyzePeriods()
+        public ListAnalyzePeriodsResponse ListAnalyzePeriods(ListAnalyzePeriodsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ListAnalyzePeriodsHeaders headers = new ListAnalyzePeriodsHeaders();
-            return ListAnalyzePeriodsWithOptions(headers, runtime);
+            return ListAnalyzePeriodsWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -2002,14 +2079,18 @@ namespace AlibabaCloud.SDK.Dingtalkchengfeng_1_0
         /// <para>运营数据分析下的周期列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListAnalyzePeriodsRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListAnalyzePeriodsResponse
         /// </returns>
-        public async Task<ListAnalyzePeriodsResponse> ListAnalyzePeriodsAsync()
+        public async Task<ListAnalyzePeriodsResponse> ListAnalyzePeriodsAsync(ListAnalyzePeriodsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ListAnalyzePeriodsHeaders headers = new ListAnalyzePeriodsHeaders();
-            return await ListAnalyzePeriodsWithOptionsAsync(headers, runtime);
+            return await ListAnalyzePeriodsWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

@@ -18,6 +18,7 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
             this._endpointRule = "";
@@ -5495,6 +5496,9 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <para>查询企业支付绑定的付款账户列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// PageQueryCorpPayAccountsRequest
+        /// </param>
         /// <param name="headers">
         /// PageQueryCorpPayAccountsHeaders
         /// </param>
@@ -5505,8 +5509,9 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <returns>
         /// PageQueryCorpPayAccountsResponse
         /// </returns>
-        public PageQueryCorpPayAccountsResponse PageQueryCorpPayAccountsWithOptions(PageQueryCorpPayAccountsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public PageQueryCorpPayAccountsResponse PageQueryCorpPayAccountsWithOptions(PageQueryCorpPayAccountsRequest request, PageQueryCorpPayAccountsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -5540,6 +5545,9 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <para>查询企业支付绑定的付款账户列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// PageQueryCorpPayAccountsRequest
+        /// </param>
         /// <param name="headers">
         /// PageQueryCorpPayAccountsHeaders
         /// </param>
@@ -5550,8 +5558,9 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <returns>
         /// PageQueryCorpPayAccountsResponse
         /// </returns>
-        public async Task<PageQueryCorpPayAccountsResponse> PageQueryCorpPayAccountsWithOptionsAsync(PageQueryCorpPayAccountsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<PageQueryCorpPayAccountsResponse> PageQueryCorpPayAccountsWithOptionsAsync(PageQueryCorpPayAccountsRequest request, PageQueryCorpPayAccountsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -5585,14 +5594,18 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <para>查询企业支付绑定的付款账户列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// PageQueryCorpPayAccountsRequest
+        /// </param>
+        /// 
         /// <returns>
         /// PageQueryCorpPayAccountsResponse
         /// </returns>
-        public PageQueryCorpPayAccountsResponse PageQueryCorpPayAccounts()
+        public PageQueryCorpPayAccountsResponse PageQueryCorpPayAccounts(PageQueryCorpPayAccountsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             PageQueryCorpPayAccountsHeaders headers = new PageQueryCorpPayAccountsHeaders();
-            return PageQueryCorpPayAccountsWithOptions(headers, runtime);
+            return PageQueryCorpPayAccountsWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -5600,14 +5613,18 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <para>查询企业支付绑定的付款账户列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// PageQueryCorpPayAccountsRequest
+        /// </param>
+        /// 
         /// <returns>
         /// PageQueryCorpPayAccountsResponse
         /// </returns>
-        public async Task<PageQueryCorpPayAccountsResponse> PageQueryCorpPayAccountsAsync()
+        public async Task<PageQueryCorpPayAccountsResponse> PageQueryCorpPayAccountsAsync(PageQueryCorpPayAccountsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             PageQueryCorpPayAccountsHeaders headers = new PageQueryCorpPayAccountsHeaders();
-            return await PageQueryCorpPayAccountsWithOptionsAsync(headers, runtime);
+            return await PageQueryCorpPayAccountsWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -6123,6 +6140,9 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <para>查询银行列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryBankRequest
+        /// </param>
         /// <param name="headers">
         /// QueryBankHeaders
         /// </param>
@@ -6133,8 +6153,9 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <returns>
         /// QueryBankResponse
         /// </returns>
-        public QueryBankResponse QueryBankWithOptions(QueryBankHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public QueryBankResponse QueryBankWithOptions(QueryBankRequest request, QueryBankHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -6168,6 +6189,9 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <para>查询银行列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryBankRequest
+        /// </param>
         /// <param name="headers">
         /// QueryBankHeaders
         /// </param>
@@ -6178,8 +6202,9 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <returns>
         /// QueryBankResponse
         /// </returns>
-        public async Task<QueryBankResponse> QueryBankWithOptionsAsync(QueryBankHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<QueryBankResponse> QueryBankWithOptionsAsync(QueryBankRequest request, QueryBankHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -6213,14 +6238,18 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <para>查询银行列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryBankRequest
+        /// </param>
+        /// 
         /// <returns>
         /// QueryBankResponse
         /// </returns>
-        public QueryBankResponse QueryBank()
+        public QueryBankResponse QueryBank(QueryBankRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             QueryBankHeaders headers = new QueryBankHeaders();
-            return QueryBankWithOptions(headers, runtime);
+            return QueryBankWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -6228,14 +6257,18 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <para>查询银行列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryBankRequest
+        /// </param>
+        /// 
         /// <returns>
         /// QueryBankResponse
         /// </returns>
-        public async Task<QueryBankResponse> QueryBankAsync()
+        public async Task<QueryBankResponse> QueryBankAsync(QueryBankRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             QueryBankHeaders headers = new QueryBankHeaders();
-            return await QueryBankWithOptionsAsync(headers, runtime);
+            return await QueryBankWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -7651,6 +7684,9 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <para>查询组织的企业码开通情况</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryEnterpriseCodeOpenDetailRequest
+        /// </param>
         /// <param name="headers">
         /// QueryEnterpriseCodeOpenDetailHeaders
         /// </param>
@@ -7661,8 +7697,9 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <returns>
         /// QueryEnterpriseCodeOpenDetailResponse
         /// </returns>
-        public QueryEnterpriseCodeOpenDetailResponse QueryEnterpriseCodeOpenDetailWithOptions(QueryEnterpriseCodeOpenDetailHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public QueryEnterpriseCodeOpenDetailResponse QueryEnterpriseCodeOpenDetailWithOptions(QueryEnterpriseCodeOpenDetailRequest request, QueryEnterpriseCodeOpenDetailHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -7696,6 +7733,9 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <para>查询组织的企业码开通情况</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryEnterpriseCodeOpenDetailRequest
+        /// </param>
         /// <param name="headers">
         /// QueryEnterpriseCodeOpenDetailHeaders
         /// </param>
@@ -7706,8 +7746,9 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <returns>
         /// QueryEnterpriseCodeOpenDetailResponse
         /// </returns>
-        public async Task<QueryEnterpriseCodeOpenDetailResponse> QueryEnterpriseCodeOpenDetailWithOptionsAsync(QueryEnterpriseCodeOpenDetailHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<QueryEnterpriseCodeOpenDetailResponse> QueryEnterpriseCodeOpenDetailWithOptionsAsync(QueryEnterpriseCodeOpenDetailRequest request, QueryEnterpriseCodeOpenDetailHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -7741,14 +7782,18 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <para>查询组织的企业码开通情况</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryEnterpriseCodeOpenDetailRequest
+        /// </param>
+        /// 
         /// <returns>
         /// QueryEnterpriseCodeOpenDetailResponse
         /// </returns>
-        public QueryEnterpriseCodeOpenDetailResponse QueryEnterpriseCodeOpenDetail()
+        public QueryEnterpriseCodeOpenDetailResponse QueryEnterpriseCodeOpenDetail(QueryEnterpriseCodeOpenDetailRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             QueryEnterpriseCodeOpenDetailHeaders headers = new QueryEnterpriseCodeOpenDetailHeaders();
-            return QueryEnterpriseCodeOpenDetailWithOptions(headers, runtime);
+            return QueryEnterpriseCodeOpenDetailWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -7756,14 +7801,18 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <para>查询组织的企业码开通情况</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryEnterpriseCodeOpenDetailRequest
+        /// </param>
+        /// 
         /// <returns>
         /// QueryEnterpriseCodeOpenDetailResponse
         /// </returns>
-        public async Task<QueryEnterpriseCodeOpenDetailResponse> QueryEnterpriseCodeOpenDetailAsync()
+        public async Task<QueryEnterpriseCodeOpenDetailResponse> QueryEnterpriseCodeOpenDetailAsync(QueryEnterpriseCodeOpenDetailRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             QueryEnterpriseCodeOpenDetailHeaders headers = new QueryEnterpriseCodeOpenDetailHeaders();
-            return await QueryEnterpriseCodeOpenDetailWithOptionsAsync(headers, runtime);
+            return await QueryEnterpriseCodeOpenDetailWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -8227,7 +8276,7 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <para>支付笔数/主体权益查询</para>
         /// </summary>
         /// 
-        /// <param name="tmpReq">
+        /// <param name="request">
         /// QueryPaymentBenefitClientIdRequest
         /// </param>
         /// <param name="headers">
@@ -8240,19 +8289,21 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <returns>
         /// QueryPaymentBenefitClientIdResponse
         /// </returns>
-        public QueryPaymentBenefitClientIdResponse QueryPaymentBenefitClientIdWithOptions(QueryPaymentBenefitClientIdRequest tmpReq, QueryPaymentBenefitClientIdHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public QueryPaymentBenefitClientIdResponse QueryPaymentBenefitClientIdWithOptions(QueryPaymentBenefitClientIdRequest request, QueryPaymentBenefitClientIdHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
-            QueryPaymentBenefitClientIdShrinkRequest request = new QueryPaymentBenefitClientIdShrinkRequest();
-            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.QueryPaymentBenefitRequest))
-            {
-                request.QueryPaymentBenefitRequestShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.QueryPaymentBenefitRequest, "queryPaymentBenefitRequest", "json");
-            }
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.QueryPaymentBenefitRequestShrink))
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientId))
             {
-                query["queryPaymentBenefitRequest"] = request.QueryPaymentBenefitRequestShrink;
+                query["clientId"] = request.ClientId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CorpId))
+            {
+                query["corpId"] = request.CorpId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserId))
+            {
+                query["userId"] = request.UserId;
             }
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
@@ -8288,7 +8339,7 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <para>支付笔数/主体权益查询</para>
         /// </summary>
         /// 
-        /// <param name="tmpReq">
+        /// <param name="request">
         /// QueryPaymentBenefitClientIdRequest
         /// </param>
         /// <param name="headers">
@@ -8301,19 +8352,21 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <returns>
         /// QueryPaymentBenefitClientIdResponse
         /// </returns>
-        public async Task<QueryPaymentBenefitClientIdResponse> QueryPaymentBenefitClientIdWithOptionsAsync(QueryPaymentBenefitClientIdRequest tmpReq, QueryPaymentBenefitClientIdHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<QueryPaymentBenefitClientIdResponse> QueryPaymentBenefitClientIdWithOptionsAsync(QueryPaymentBenefitClientIdRequest request, QueryPaymentBenefitClientIdHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
-            QueryPaymentBenefitClientIdShrinkRequest request = new QueryPaymentBenefitClientIdShrinkRequest();
-            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.QueryPaymentBenefitRequest))
-            {
-                request.QueryPaymentBenefitRequestShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.QueryPaymentBenefitRequest, "queryPaymentBenefitRequest", "json");
-            }
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.QueryPaymentBenefitRequestShrink))
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientId))
             {
-                query["queryPaymentBenefitRequest"] = request.QueryPaymentBenefitRequestShrink;
+                query["clientId"] = request.ClientId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CorpId))
+            {
+                query["corpId"] = request.CorpId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserId))
+            {
+                query["userId"] = request.UserId;
             }
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
@@ -9015,6 +9068,9 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <para>查询对应权限点的人员staffId</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryPermissionUserIdsRequest
+        /// </param>
         /// <param name="headers">
         /// QueryPermissionUserIdsHeaders
         /// </param>
@@ -9025,8 +9081,9 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <returns>
         /// QueryPermissionUserIdsResponse
         /// </returns>
-        public QueryPermissionUserIdsResponse QueryPermissionUserIdsWithOptions(QueryPermissionUserIdsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public QueryPermissionUserIdsResponse QueryPermissionUserIdsWithOptions(QueryPermissionUserIdsRequest request, QueryPermissionUserIdsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -9060,6 +9117,9 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <para>查询对应权限点的人员staffId</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryPermissionUserIdsRequest
+        /// </param>
         /// <param name="headers">
         /// QueryPermissionUserIdsHeaders
         /// </param>
@@ -9070,8 +9130,9 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <returns>
         /// QueryPermissionUserIdsResponse
         /// </returns>
-        public async Task<QueryPermissionUserIdsResponse> QueryPermissionUserIdsWithOptionsAsync(QueryPermissionUserIdsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<QueryPermissionUserIdsResponse> QueryPermissionUserIdsWithOptionsAsync(QueryPermissionUserIdsRequest request, QueryPermissionUserIdsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -9105,14 +9166,18 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <para>查询对应权限点的人员staffId</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryPermissionUserIdsRequest
+        /// </param>
+        /// 
         /// <returns>
         /// QueryPermissionUserIdsResponse
         /// </returns>
-        public QueryPermissionUserIdsResponse QueryPermissionUserIds()
+        public QueryPermissionUserIdsResponse QueryPermissionUserIds(QueryPermissionUserIdsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             QueryPermissionUserIdsHeaders headers = new QueryPermissionUserIdsHeaders();
-            return QueryPermissionUserIdsWithOptions(headers, runtime);
+            return QueryPermissionUserIdsWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -9120,14 +9185,18 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <para>查询对应权限点的人员staffId</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryPermissionUserIdsRequest
+        /// </param>
+        /// 
         /// <returns>
         /// QueryPermissionUserIdsResponse
         /// </returns>
-        public async Task<QueryPermissionUserIdsResponse> QueryPermissionUserIdsAsync()
+        public async Task<QueryPermissionUserIdsResponse> QueryPermissionUserIdsAsync(QueryPermissionUserIdsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             QueryPermissionUserIdsHeaders headers = new QueryPermissionUserIdsHeaders();
-            return await QueryPermissionUserIdsWithOptionsAsync(headers, runtime);
+            return await QueryPermissionUserIdsWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -9447,6 +9516,9 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <para>查询省份列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryProvinceRequest
+        /// </param>
         /// <param name="headers">
         /// QueryProvinceHeaders
         /// </param>
@@ -9457,8 +9529,9 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <returns>
         /// QueryProvinceResponse
         /// </returns>
-        public QueryProvinceResponse QueryProvinceWithOptions(QueryProvinceHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public QueryProvinceResponse QueryProvinceWithOptions(QueryProvinceRequest request, QueryProvinceHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -9492,6 +9565,9 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <para>查询省份列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryProvinceRequest
+        /// </param>
         /// <param name="headers">
         /// QueryProvinceHeaders
         /// </param>
@@ -9502,8 +9578,9 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <returns>
         /// QueryProvinceResponse
         /// </returns>
-        public async Task<QueryProvinceResponse> QueryProvinceWithOptionsAsync(QueryProvinceHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<QueryProvinceResponse> QueryProvinceWithOptionsAsync(QueryProvinceRequest request, QueryProvinceHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -9537,14 +9614,18 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <para>查询省份列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryProvinceRequest
+        /// </param>
+        /// 
         /// <returns>
         /// QueryProvinceResponse
         /// </returns>
-        public QueryProvinceResponse QueryProvince()
+        public QueryProvinceResponse QueryProvince(QueryProvinceRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             QueryProvinceHeaders headers = new QueryProvinceHeaders();
-            return QueryProvinceWithOptions(headers, runtime);
+            return QueryProvinceWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -9552,14 +9633,18 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <para>查询省份列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryProvinceRequest
+        /// </param>
+        /// 
         /// <returns>
         /// QueryProvinceResponse
         /// </returns>
-        public async Task<QueryProvinceResponse> QueryProvinceAsync()
+        public async Task<QueryProvinceResponse> QueryProvinceAsync(QueryProvinceRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             QueryProvinceHeaders headers = new QueryProvinceHeaders();
-            return await QueryProvinceWithOptionsAsync(headers, runtime);
+            return await QueryProvinceWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -10151,6 +10236,9 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <para>查询组织是否命中走新发票应用</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryUseNewInvoiceAppRequest
+        /// </param>
         /// <param name="headers">
         /// QueryUseNewInvoiceAppHeaders
         /// </param>
@@ -10161,8 +10249,9 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <returns>
         /// QueryUseNewInvoiceAppResponse
         /// </returns>
-        public QueryUseNewInvoiceAppResponse QueryUseNewInvoiceAppWithOptions(QueryUseNewInvoiceAppHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public QueryUseNewInvoiceAppResponse QueryUseNewInvoiceAppWithOptions(QueryUseNewInvoiceAppRequest request, QueryUseNewInvoiceAppHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -10196,6 +10285,9 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <para>查询组织是否命中走新发票应用</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryUseNewInvoiceAppRequest
+        /// </param>
         /// <param name="headers">
         /// QueryUseNewInvoiceAppHeaders
         /// </param>
@@ -10206,8 +10298,9 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <returns>
         /// QueryUseNewInvoiceAppResponse
         /// </returns>
-        public async Task<QueryUseNewInvoiceAppResponse> QueryUseNewInvoiceAppWithOptionsAsync(QueryUseNewInvoiceAppHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<QueryUseNewInvoiceAppResponse> QueryUseNewInvoiceAppWithOptionsAsync(QueryUseNewInvoiceAppRequest request, QueryUseNewInvoiceAppHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -10241,14 +10334,18 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <para>查询组织是否命中走新发票应用</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryUseNewInvoiceAppRequest
+        /// </param>
+        /// 
         /// <returns>
         /// QueryUseNewInvoiceAppResponse
         /// </returns>
-        public QueryUseNewInvoiceAppResponse QueryUseNewInvoiceApp()
+        public QueryUseNewInvoiceAppResponse QueryUseNewInvoiceApp(QueryUseNewInvoiceAppRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             QueryUseNewInvoiceAppHeaders headers = new QueryUseNewInvoiceAppHeaders();
-            return QueryUseNewInvoiceAppWithOptions(headers, runtime);
+            return QueryUseNewInvoiceAppWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -10256,14 +10353,18 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <para>查询组织是否命中走新发票应用</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryUseNewInvoiceAppRequest
+        /// </param>
+        /// 
         /// <returns>
         /// QueryUseNewInvoiceAppResponse
         /// </returns>
-        public async Task<QueryUseNewInvoiceAppResponse> QueryUseNewInvoiceAppAsync()
+        public async Task<QueryUseNewInvoiceAppResponse> QueryUseNewInvoiceAppAsync(QueryUseNewInvoiceAppRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             QueryUseNewInvoiceAppHeaders headers = new QueryUseNewInvoiceAppHeaders();
-            return await QueryUseNewInvoiceAppWithOptionsAsync(headers, runtime);
+            return await QueryUseNewInvoiceAppWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -11591,6 +11692,9 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <para>发票数据迁移，新发票应用上报已成功搬移数据</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// UpdateInvoiceDataTransferDoneRequest
+        /// </param>
         /// <param name="headers">
         /// UpdateInvoiceDataTransferDoneHeaders
         /// </param>
@@ -11601,8 +11705,9 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <returns>
         /// UpdateInvoiceDataTransferDoneResponse
         /// </returns>
-        public UpdateInvoiceDataTransferDoneResponse UpdateInvoiceDataTransferDoneWithOptions(UpdateInvoiceDataTransferDoneHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public UpdateInvoiceDataTransferDoneResponse UpdateInvoiceDataTransferDoneWithOptions(UpdateInvoiceDataTransferDoneRequest request, UpdateInvoiceDataTransferDoneHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -11636,6 +11741,9 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <para>发票数据迁移，新发票应用上报已成功搬移数据</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// UpdateInvoiceDataTransferDoneRequest
+        /// </param>
         /// <param name="headers">
         /// UpdateInvoiceDataTransferDoneHeaders
         /// </param>
@@ -11646,8 +11754,9 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <returns>
         /// UpdateInvoiceDataTransferDoneResponse
         /// </returns>
-        public async Task<UpdateInvoiceDataTransferDoneResponse> UpdateInvoiceDataTransferDoneWithOptionsAsync(UpdateInvoiceDataTransferDoneHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<UpdateInvoiceDataTransferDoneResponse> UpdateInvoiceDataTransferDoneWithOptionsAsync(UpdateInvoiceDataTransferDoneRequest request, UpdateInvoiceDataTransferDoneHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -11681,14 +11790,18 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <para>发票数据迁移，新发票应用上报已成功搬移数据</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// UpdateInvoiceDataTransferDoneRequest
+        /// </param>
+        /// 
         /// <returns>
         /// UpdateInvoiceDataTransferDoneResponse
         /// </returns>
-        public UpdateInvoiceDataTransferDoneResponse UpdateInvoiceDataTransferDone()
+        public UpdateInvoiceDataTransferDoneResponse UpdateInvoiceDataTransferDone(UpdateInvoiceDataTransferDoneRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             UpdateInvoiceDataTransferDoneHeaders headers = new UpdateInvoiceDataTransferDoneHeaders();
-            return UpdateInvoiceDataTransferDoneWithOptions(headers, runtime);
+            return UpdateInvoiceDataTransferDoneWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -11696,14 +11809,18 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0
         /// <para>发票数据迁移，新发票应用上报已成功搬移数据</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// UpdateInvoiceDataTransferDoneRequest
+        /// </param>
+        /// 
         /// <returns>
         /// UpdateInvoiceDataTransferDoneResponse
         /// </returns>
-        public async Task<UpdateInvoiceDataTransferDoneResponse> UpdateInvoiceDataTransferDoneAsync()
+        public async Task<UpdateInvoiceDataTransferDoneResponse> UpdateInvoiceDataTransferDoneAsync(UpdateInvoiceDataTransferDoneRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             UpdateInvoiceDataTransferDoneHeaders headers = new UpdateInvoiceDataTransferDoneHeaders();
-            return await UpdateInvoiceDataTransferDoneWithOptionsAsync(headers, runtime);
+            return await UpdateInvoiceDataTransferDoneWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

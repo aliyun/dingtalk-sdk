@@ -18,6 +18,7 @@ namespace AlibabaCloud.SDK.Dingtalkminutes_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
             this._endpointRule = "";
@@ -1402,6 +1403,154 @@ namespace AlibabaCloud.SDK.Dingtalkminutes_1_0
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>结束听记</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// EndMinutesRequest
+        /// </param>
+        /// <param name="headers">
+        /// EndMinutesHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// EndMinutesResponse
+        /// </returns>
+        public EndMinutesResponse EndMinutesWithOptions(string taskUuid, EndMinutesRequest request, EndMinutesHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UnionId))
+            {
+                query["unionId"] = request.UnionId;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "EndMinutes",
+                Version = "minutes_1.0",
+                Protocol = "HTTP",
+                Pathname = "/v1.0/minutes/flashMinutes/tasks/" + taskUuid + "/end",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<EndMinutesResponse>(Execute(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>结束听记</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// EndMinutesRequest
+        /// </param>
+        /// <param name="headers">
+        /// EndMinutesHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// EndMinutesResponse
+        /// </returns>
+        public async Task<EndMinutesResponse> EndMinutesWithOptionsAsync(string taskUuid, EndMinutesRequest request, EndMinutesHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UnionId))
+            {
+                query["unionId"] = request.UnionId;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "EndMinutes",
+                Version = "minutes_1.0",
+                Protocol = "HTTP",
+                Pathname = "/v1.0/minutes/flashMinutes/tasks/" + taskUuid + "/end",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<EndMinutesResponse>(await ExecuteAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>结束听记</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// EndMinutesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// EndMinutesResponse
+        /// </returns>
+        public EndMinutesResponse EndMinutes(string taskUuid, EndMinutesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            EndMinutesHeaders headers = new EndMinutesHeaders();
+            return EndMinutesWithOptions(taskUuid, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>结束听记</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// EndMinutesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// EndMinutesResponse
+        /// </returns>
+        public async Task<EndMinutesResponse> EndMinutesAsync(string taskUuid, EndMinutesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            EndMinutesHeaders headers = new EndMinutesHeaders();
+            return await EndMinutesWithOptionsAsync(taskUuid, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>导出闪记任务结果</para>
         /// </summary>
         /// 
@@ -1962,6 +2111,154 @@ namespace AlibabaCloud.SDK.Dingtalkminutes_1_0
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ListMinutesAttachmentsHeaders headers = new ListMinutesAttachmentsHeaders();
             return await ListMinutesAttachmentsWithOptionsAsync(taskUuid, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>查询听记协作者列表</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListMinutesCollaboratorsRequest
+        /// </param>
+        /// <param name="headers">
+        /// ListMinutesCollaboratorsHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListMinutesCollaboratorsResponse
+        /// </returns>
+        public ListMinutesCollaboratorsResponse ListMinutesCollaboratorsWithOptions(string taskUuid, ListMinutesCollaboratorsRequest request, ListMinutesCollaboratorsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UnionId))
+            {
+                query["unionId"] = request.UnionId;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListMinutesCollaborators",
+                Version = "minutes_1.0",
+                Protocol = "HTTP",
+                Pathname = "/v1.0/minutes/" + taskUuid + "/collaborators",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListMinutesCollaboratorsResponse>(Execute(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>查询听记协作者列表</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListMinutesCollaboratorsRequest
+        /// </param>
+        /// <param name="headers">
+        /// ListMinutesCollaboratorsHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListMinutesCollaboratorsResponse
+        /// </returns>
+        public async Task<ListMinutesCollaboratorsResponse> ListMinutesCollaboratorsWithOptionsAsync(string taskUuid, ListMinutesCollaboratorsRequest request, ListMinutesCollaboratorsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UnionId))
+            {
+                query["unionId"] = request.UnionId;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListMinutesCollaborators",
+                Version = "minutes_1.0",
+                Protocol = "HTTP",
+                Pathname = "/v1.0/minutes/" + taskUuid + "/collaborators",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListMinutesCollaboratorsResponse>(await ExecuteAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>查询听记协作者列表</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListMinutesCollaboratorsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListMinutesCollaboratorsResponse
+        /// </returns>
+        public ListMinutesCollaboratorsResponse ListMinutesCollaborators(string taskUuid, ListMinutesCollaboratorsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            ListMinutesCollaboratorsHeaders headers = new ListMinutesCollaboratorsHeaders();
+            return ListMinutesCollaboratorsWithOptions(taskUuid, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>查询听记协作者列表</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListMinutesCollaboratorsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListMinutesCollaboratorsResponse
+        /// </returns>
+        public async Task<ListMinutesCollaboratorsResponse> ListMinutesCollaboratorsAsync(string taskUuid, ListMinutesCollaboratorsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            ListMinutesCollaboratorsHeaders headers = new ListMinutesCollaboratorsHeaders();
+            return await ListMinutesCollaboratorsWithOptionsAsync(taskUuid, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -2622,6 +2919,154 @@ namespace AlibabaCloud.SDK.Dingtalkminutes_1_0
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>查询A1设备状态</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// QueryDingTalkAoneDeviceStatusRequest
+        /// </param>
+        /// <param name="headers">
+        /// QueryDingTalkAoneDeviceStatusHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryDingTalkAoneDeviceStatusResponse
+        /// </returns>
+        public QueryDingTalkAoneDeviceStatusResponse QueryDingTalkAoneDeviceStatusWithOptions(QueryDingTalkAoneDeviceStatusRequest request, QueryDingTalkAoneDeviceStatusHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Sn))
+            {
+                body["sn"] = request.Sn;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "QueryDingTalkAoneDeviceStatus",
+                Version = "minutes_1.0",
+                Protocol = "HTTP",
+                Pathname = "/v1.0/minutes/smartdevice/device/status",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<QueryDingTalkAoneDeviceStatusResponse>(Execute(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>查询A1设备状态</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// QueryDingTalkAoneDeviceStatusRequest
+        /// </param>
+        /// <param name="headers">
+        /// QueryDingTalkAoneDeviceStatusHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryDingTalkAoneDeviceStatusResponse
+        /// </returns>
+        public async Task<QueryDingTalkAoneDeviceStatusResponse> QueryDingTalkAoneDeviceStatusWithOptionsAsync(QueryDingTalkAoneDeviceStatusRequest request, QueryDingTalkAoneDeviceStatusHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Sn))
+            {
+                body["sn"] = request.Sn;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "QueryDingTalkAoneDeviceStatus",
+                Version = "minutes_1.0",
+                Protocol = "HTTP",
+                Pathname = "/v1.0/minutes/smartdevice/device/status",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<QueryDingTalkAoneDeviceStatusResponse>(await ExecuteAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>查询A1设备状态</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// QueryDingTalkAoneDeviceStatusRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryDingTalkAoneDeviceStatusResponse
+        /// </returns>
+        public QueryDingTalkAoneDeviceStatusResponse QueryDingTalkAoneDeviceStatus(QueryDingTalkAoneDeviceStatusRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            QueryDingTalkAoneDeviceStatusHeaders headers = new QueryDingTalkAoneDeviceStatusHeaders();
+            return QueryDingTalkAoneDeviceStatusWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>查询A1设备状态</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// QueryDingTalkAoneDeviceStatusRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryDingTalkAoneDeviceStatusResponse
+        /// </returns>
+        public async Task<QueryDingTalkAoneDeviceStatusResponse> QueryDingTalkAoneDeviceStatusAsync(QueryDingTalkAoneDeviceStatusRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            QueryDingTalkAoneDeviceStatusHeaders headers = new QueryDingTalkAoneDeviceStatusHeaders();
+            return await QueryDingTalkAoneDeviceStatusWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>查询闪记基本信息</para>
         /// </summary>
         /// 
@@ -3242,6 +3687,14 @@ namespace AlibabaCloud.SDK.Dingtalkminutes_1_0
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GmtCreateEnd))
+            {
+                query["gmtCreateEnd"] = request.GmtCreateEnd;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GmtCreateStart))
+            {
+                query["gmtCreateStart"] = request.GmtCreateStart;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
             {
                 query["maxResults"] = request.MaxResults;
@@ -3309,6 +3762,14 @@ namespace AlibabaCloud.SDK.Dingtalkminutes_1_0
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GmtCreateEnd))
+            {
+                query["gmtCreateEnd"] = request.GmtCreateEnd;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GmtCreateStart))
+            {
+                query["gmtCreateStart"] = request.GmtCreateStart;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
             {
                 query["maxResults"] = request.MaxResults;
@@ -5129,6 +5590,9 @@ namespace AlibabaCloud.SDK.Dingtalkminutes_1_0
         /// <para>查询指定用户对某篇听记的权限</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryUserMinutesPermissionRequest
+        /// </param>
         /// <param name="headers">
         /// QueryUserMinutesPermissionHeaders
         /// </param>
@@ -5139,8 +5603,9 @@ namespace AlibabaCloud.SDK.Dingtalkminutes_1_0
         /// <returns>
         /// QueryUserMinutesPermissionResponse
         /// </returns>
-        public QueryUserMinutesPermissionResponse QueryUserMinutesPermissionWithOptions(string taskUuid, string unionId, QueryUserMinutesPermissionHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public QueryUserMinutesPermissionResponse QueryUserMinutesPermissionWithOptions(string taskUuid, string unionId, QueryUserMinutesPermissionRequest request, QueryUserMinutesPermissionHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -5174,6 +5639,9 @@ namespace AlibabaCloud.SDK.Dingtalkminutes_1_0
         /// <para>查询指定用户对某篇听记的权限</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryUserMinutesPermissionRequest
+        /// </param>
         /// <param name="headers">
         /// QueryUserMinutesPermissionHeaders
         /// </param>
@@ -5184,8 +5652,9 @@ namespace AlibabaCloud.SDK.Dingtalkminutes_1_0
         /// <returns>
         /// QueryUserMinutesPermissionResponse
         /// </returns>
-        public async Task<QueryUserMinutesPermissionResponse> QueryUserMinutesPermissionWithOptionsAsync(string taskUuid, string unionId, QueryUserMinutesPermissionHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<QueryUserMinutesPermissionResponse> QueryUserMinutesPermissionWithOptionsAsync(string taskUuid, string unionId, QueryUserMinutesPermissionRequest request, QueryUserMinutesPermissionHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -5219,14 +5688,18 @@ namespace AlibabaCloud.SDK.Dingtalkminutes_1_0
         /// <para>查询指定用户对某篇听记的权限</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryUserMinutesPermissionRequest
+        /// </param>
+        /// 
         /// <returns>
         /// QueryUserMinutesPermissionResponse
         /// </returns>
-        public QueryUserMinutesPermissionResponse QueryUserMinutesPermission(string taskUuid, string unionId)
+        public QueryUserMinutesPermissionResponse QueryUserMinutesPermission(string taskUuid, string unionId, QueryUserMinutesPermissionRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             QueryUserMinutesPermissionHeaders headers = new QueryUserMinutesPermissionHeaders();
-            return QueryUserMinutesPermissionWithOptions(taskUuid, unionId, headers, runtime);
+            return QueryUserMinutesPermissionWithOptions(taskUuid, unionId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -5234,14 +5707,18 @@ namespace AlibabaCloud.SDK.Dingtalkminutes_1_0
         /// <para>查询指定用户对某篇听记的权限</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryUserMinutesPermissionRequest
+        /// </param>
+        /// 
         /// <returns>
         /// QueryUserMinutesPermissionResponse
         /// </returns>
-        public async Task<QueryUserMinutesPermissionResponse> QueryUserMinutesPermissionAsync(string taskUuid, string unionId)
+        public async Task<QueryUserMinutesPermissionResponse> QueryUserMinutesPermissionAsync(string taskUuid, string unionId, QueryUserMinutesPermissionRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             QueryUserMinutesPermissionHeaders headers = new QueryUserMinutesPermissionHeaders();
-            return await QueryUserMinutesPermissionWithOptionsAsync(taskUuid, unionId, headers, runtime);
+            return await QueryUserMinutesPermissionWithOptionsAsync(taskUuid, unionId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -5410,6 +5887,186 @@ namespace AlibabaCloud.SDK.Dingtalkminutes_1_0
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             RegenerateChaptersHeaders headers = new RegenerateChaptersHeaders();
             return await RegenerateChaptersWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>发送智能硬件录音指令</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SendSmartDeviceRecordCommandRequest
+        /// </param>
+        /// <param name="headers">
+        /// SendSmartDeviceRecordCommandHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SendSmartDeviceRecordCommandResponse
+        /// </returns>
+        public SendSmartDeviceRecordCommandResponse SendSmartDeviceRecordCommandWithOptions(SendSmartDeviceRecordCommandRequest request, SendSmartDeviceRecordCommandHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Action))
+            {
+                body["action"] = request.Action;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Attributes))
+            {
+                body["attributes"] = request.Attributes;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpireTime))
+            {
+                body["expireTime"] = request.ExpireTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Sn))
+            {
+                body["sn"] = request.Sn;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TaskType))
+            {
+                body["taskType"] = request.TaskType;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SendSmartDeviceRecordCommand",
+                Version = "minutes_1.0",
+                Protocol = "HTTP",
+                Pathname = "/v1.0/minutes/smartdevice/record/command",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SendSmartDeviceRecordCommandResponse>(Execute(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>发送智能硬件录音指令</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SendSmartDeviceRecordCommandRequest
+        /// </param>
+        /// <param name="headers">
+        /// SendSmartDeviceRecordCommandHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SendSmartDeviceRecordCommandResponse
+        /// </returns>
+        public async Task<SendSmartDeviceRecordCommandResponse> SendSmartDeviceRecordCommandWithOptionsAsync(SendSmartDeviceRecordCommandRequest request, SendSmartDeviceRecordCommandHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Action))
+            {
+                body["action"] = request.Action;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Attributes))
+            {
+                body["attributes"] = request.Attributes;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpireTime))
+            {
+                body["expireTime"] = request.ExpireTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Sn))
+            {
+                body["sn"] = request.Sn;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TaskType))
+            {
+                body["taskType"] = request.TaskType;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SendSmartDeviceRecordCommand",
+                Version = "minutes_1.0",
+                Protocol = "HTTP",
+                Pathname = "/v1.0/minutes/smartdevice/record/command",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SendSmartDeviceRecordCommandResponse>(await ExecuteAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>发送智能硬件录音指令</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SendSmartDeviceRecordCommandRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SendSmartDeviceRecordCommandResponse
+        /// </returns>
+        public SendSmartDeviceRecordCommandResponse SendSmartDeviceRecordCommand(SendSmartDeviceRecordCommandRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            SendSmartDeviceRecordCommandHeaders headers = new SendSmartDeviceRecordCommandHeaders();
+            return SendSmartDeviceRecordCommandWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>发送智能硬件录音指令</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SendSmartDeviceRecordCommandRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SendSmartDeviceRecordCommandResponse
+        /// </returns>
+        public async Task<SendSmartDeviceRecordCommandResponse> SendSmartDeviceRecordCommandAsync(SendSmartDeviceRecordCommandRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            SendSmartDeviceRecordCommandHeaders headers = new SendSmartDeviceRecordCommandHeaders();
+            return await SendSmartDeviceRecordCommandWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -6206,6 +6863,162 @@ namespace AlibabaCloud.SDK.Dingtalkminutes_1_0
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             UpdateMinutesTitleHeaders headers = new UpdateMinutesTitleHeaders();
             return await UpdateMinutesTitleWithOptionsAsync(taskUuid, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>更新下次设备录音属性</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateNextDeviceRecordTaskAttributesRequest
+        /// </param>
+        /// <param name="headers">
+        /// UpdateNextDeviceRecordTaskAttributesHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateNextDeviceRecordTaskAttributesResponse
+        /// </returns>
+        public UpdateNextDeviceRecordTaskAttributesResponse UpdateNextDeviceRecordTaskAttributesWithOptions(UpdateNextDeviceRecordTaskAttributesRequest request, UpdateNextDeviceRecordTaskAttributesHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Attributes))
+            {
+                body["attributes"] = request.Attributes;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Sn))
+            {
+                body["sn"] = request.Sn;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateNextDeviceRecordTaskAttributes",
+                Version = "minutes_1.0",
+                Protocol = "HTTP",
+                Pathname = "/v1.0/minutes/smartdevice/task/record/attributes",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateNextDeviceRecordTaskAttributesResponse>(Execute(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>更新下次设备录音属性</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateNextDeviceRecordTaskAttributesRequest
+        /// </param>
+        /// <param name="headers">
+        /// UpdateNextDeviceRecordTaskAttributesHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateNextDeviceRecordTaskAttributesResponse
+        /// </returns>
+        public async Task<UpdateNextDeviceRecordTaskAttributesResponse> UpdateNextDeviceRecordTaskAttributesWithOptionsAsync(UpdateNextDeviceRecordTaskAttributesRequest request, UpdateNextDeviceRecordTaskAttributesHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Attributes))
+            {
+                body["attributes"] = request.Attributes;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Sn))
+            {
+                body["sn"] = request.Sn;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateNextDeviceRecordTaskAttributes",
+                Version = "minutes_1.0",
+                Protocol = "HTTP",
+                Pathname = "/v1.0/minutes/smartdevice/task/record/attributes",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateNextDeviceRecordTaskAttributesResponse>(await ExecuteAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>更新下次设备录音属性</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateNextDeviceRecordTaskAttributesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateNextDeviceRecordTaskAttributesResponse
+        /// </returns>
+        public UpdateNextDeviceRecordTaskAttributesResponse UpdateNextDeviceRecordTaskAttributes(UpdateNextDeviceRecordTaskAttributesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            UpdateNextDeviceRecordTaskAttributesHeaders headers = new UpdateNextDeviceRecordTaskAttributesHeaders();
+            return UpdateNextDeviceRecordTaskAttributesWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>更新下次设备录音属性</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateNextDeviceRecordTaskAttributesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateNextDeviceRecordTaskAttributesResponse
+        /// </returns>
+        public async Task<UpdateNextDeviceRecordTaskAttributesResponse> UpdateNextDeviceRecordTaskAttributesAsync(UpdateNextDeviceRecordTaskAttributesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            UpdateNextDeviceRecordTaskAttributesHeaders headers = new UpdateNextDeviceRecordTaskAttributesHeaders();
+            return await UpdateNextDeviceRecordTaskAttributesWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

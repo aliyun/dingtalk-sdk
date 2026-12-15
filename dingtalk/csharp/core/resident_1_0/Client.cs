@@ -18,6 +18,7 @@ namespace AlibabaCloud.SDK.Dingtalkresident_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
             this._endpointRule = "";
@@ -1705,6 +1706,9 @@ namespace AlibabaCloud.SDK.Dingtalkresident_1_0
         /// <para>获取组织的行业类型</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetIndustryTypeRequest
+        /// </param>
         /// <param name="headers">
         /// GetIndustryTypeHeaders
         /// </param>
@@ -1715,8 +1719,9 @@ namespace AlibabaCloud.SDK.Dingtalkresident_1_0
         /// <returns>
         /// GetIndustryTypeResponse
         /// </returns>
-        public GetIndustryTypeResponse GetIndustryTypeWithOptions(GetIndustryTypeHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetIndustryTypeResponse GetIndustryTypeWithOptions(GetIndustryTypeRequest request, GetIndustryTypeHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1750,6 +1755,9 @@ namespace AlibabaCloud.SDK.Dingtalkresident_1_0
         /// <para>获取组织的行业类型</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetIndustryTypeRequest
+        /// </param>
         /// <param name="headers">
         /// GetIndustryTypeHeaders
         /// </param>
@@ -1760,8 +1768,9 @@ namespace AlibabaCloud.SDK.Dingtalkresident_1_0
         /// <returns>
         /// GetIndustryTypeResponse
         /// </returns>
-        public async Task<GetIndustryTypeResponse> GetIndustryTypeWithOptionsAsync(GetIndustryTypeHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetIndustryTypeResponse> GetIndustryTypeWithOptionsAsync(GetIndustryTypeRequest request, GetIndustryTypeHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1795,14 +1804,18 @@ namespace AlibabaCloud.SDK.Dingtalkresident_1_0
         /// <para>获取组织的行业类型</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetIndustryTypeRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetIndustryTypeResponse
         /// </returns>
-        public GetIndustryTypeResponse GetIndustryType()
+        public GetIndustryTypeResponse GetIndustryType(GetIndustryTypeRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetIndustryTypeHeaders headers = new GetIndustryTypeHeaders();
-            return GetIndustryTypeWithOptions(headers, runtime);
+            return GetIndustryTypeWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1810,14 +1823,18 @@ namespace AlibabaCloud.SDK.Dingtalkresident_1_0
         /// <para>获取组织的行业类型</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetIndustryTypeRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetIndustryTypeResponse
         /// </returns>
-        public async Task<GetIndustryTypeResponse> GetIndustryTypeAsync()
+        public async Task<GetIndustryTypeResponse> GetIndustryTypeAsync(GetIndustryTypeRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetIndustryTypeHeaders headers = new GetIndustryTypeHeaders();
-            return await GetIndustryTypeWithOptionsAsync(headers, runtime);
+            return await GetIndustryTypeWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

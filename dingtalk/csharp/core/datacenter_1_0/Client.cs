@@ -18,6 +18,7 @@ namespace AlibabaCloud.SDK.Dingtalkdatacenter_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
             this._endpointRule = "";
@@ -5121,6 +5122,9 @@ namespace AlibabaCloud.SDK.Dingtalkdatacenter_1_0
         /// <para>企业授权信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// PostCorpAuthInfoRequest
+        /// </param>
         /// <param name="headers">
         /// PostCorpAuthInfoHeaders
         /// </param>
@@ -5131,8 +5135,9 @@ namespace AlibabaCloud.SDK.Dingtalkdatacenter_1_0
         /// <returns>
         /// PostCorpAuthInfoResponse
         /// </returns>
-        public PostCorpAuthInfoResponse PostCorpAuthInfoWithOptions(PostCorpAuthInfoHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public PostCorpAuthInfoResponse PostCorpAuthInfoWithOptions(PostCorpAuthInfoRequest request, PostCorpAuthInfoHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -5166,6 +5171,9 @@ namespace AlibabaCloud.SDK.Dingtalkdatacenter_1_0
         /// <para>企业授权信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// PostCorpAuthInfoRequest
+        /// </param>
         /// <param name="headers">
         /// PostCorpAuthInfoHeaders
         /// </param>
@@ -5176,8 +5184,9 @@ namespace AlibabaCloud.SDK.Dingtalkdatacenter_1_0
         /// <returns>
         /// PostCorpAuthInfoResponse
         /// </returns>
-        public async Task<PostCorpAuthInfoResponse> PostCorpAuthInfoWithOptionsAsync(PostCorpAuthInfoHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<PostCorpAuthInfoResponse> PostCorpAuthInfoWithOptionsAsync(PostCorpAuthInfoRequest request, PostCorpAuthInfoHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -5211,14 +5220,18 @@ namespace AlibabaCloud.SDK.Dingtalkdatacenter_1_0
         /// <para>企业授权信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// PostCorpAuthInfoRequest
+        /// </param>
+        /// 
         /// <returns>
         /// PostCorpAuthInfoResponse
         /// </returns>
-        public PostCorpAuthInfoResponse PostCorpAuthInfo()
+        public PostCorpAuthInfoResponse PostCorpAuthInfo(PostCorpAuthInfoRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             PostCorpAuthInfoHeaders headers = new PostCorpAuthInfoHeaders();
-            return PostCorpAuthInfoWithOptions(headers, runtime);
+            return PostCorpAuthInfoWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -5226,14 +5239,18 @@ namespace AlibabaCloud.SDK.Dingtalkdatacenter_1_0
         /// <para>企业授权信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// PostCorpAuthInfoRequest
+        /// </param>
+        /// 
         /// <returns>
         /// PostCorpAuthInfoResponse
         /// </returns>
-        public async Task<PostCorpAuthInfoResponse> PostCorpAuthInfoAsync()
+        public async Task<PostCorpAuthInfoResponse> PostCorpAuthInfoAsync(PostCorpAuthInfoRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             PostCorpAuthInfoHeaders headers = new PostCorpAuthInfoHeaders();
-            return await PostCorpAuthInfoWithOptionsAsync(headers, runtime);
+            return await PostCorpAuthInfoWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -7361,6 +7378,9 @@ namespace AlibabaCloud.SDK.Dingtalkdatacenter_1_0
         /// <para>查询数据资产平台增购包购买信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryDpaasDataPackageRequest
+        /// </param>
         /// <param name="headers">
         /// QueryDpaasDataPackageHeaders
         /// </param>
@@ -7371,8 +7391,9 @@ namespace AlibabaCloud.SDK.Dingtalkdatacenter_1_0
         /// <returns>
         /// QueryDpaasDataPackageResponse
         /// </returns>
-        public QueryDpaasDataPackageResponse QueryDpaasDataPackageWithOptions(QueryDpaasDataPackageHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public QueryDpaasDataPackageResponse QueryDpaasDataPackageWithOptions(QueryDpaasDataPackageRequest request, QueryDpaasDataPackageHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -7406,6 +7427,9 @@ namespace AlibabaCloud.SDK.Dingtalkdatacenter_1_0
         /// <para>查询数据资产平台增购包购买信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryDpaasDataPackageRequest
+        /// </param>
         /// <param name="headers">
         /// QueryDpaasDataPackageHeaders
         /// </param>
@@ -7416,8 +7440,9 @@ namespace AlibabaCloud.SDK.Dingtalkdatacenter_1_0
         /// <returns>
         /// QueryDpaasDataPackageResponse
         /// </returns>
-        public async Task<QueryDpaasDataPackageResponse> QueryDpaasDataPackageWithOptionsAsync(QueryDpaasDataPackageHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<QueryDpaasDataPackageResponse> QueryDpaasDataPackageWithOptionsAsync(QueryDpaasDataPackageRequest request, QueryDpaasDataPackageHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -7451,14 +7476,18 @@ namespace AlibabaCloud.SDK.Dingtalkdatacenter_1_0
         /// <para>查询数据资产平台增购包购买信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryDpaasDataPackageRequest
+        /// </param>
+        /// 
         /// <returns>
         /// QueryDpaasDataPackageResponse
         /// </returns>
-        public QueryDpaasDataPackageResponse QueryDpaasDataPackage()
+        public QueryDpaasDataPackageResponse QueryDpaasDataPackage(QueryDpaasDataPackageRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             QueryDpaasDataPackageHeaders headers = new QueryDpaasDataPackageHeaders();
-            return QueryDpaasDataPackageWithOptions(headers, runtime);
+            return QueryDpaasDataPackageWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -7466,14 +7495,18 @@ namespace AlibabaCloud.SDK.Dingtalkdatacenter_1_0
         /// <para>查询数据资产平台增购包购买信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryDpaasDataPackageRequest
+        /// </param>
+        /// 
         /// <returns>
         /// QueryDpaasDataPackageResponse
         /// </returns>
-        public async Task<QueryDpaasDataPackageResponse> QueryDpaasDataPackageAsync()
+        public async Task<QueryDpaasDataPackageResponse> QueryDpaasDataPackageAsync(QueryDpaasDataPackageRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             QueryDpaasDataPackageHeaders headers = new QueryDpaasDataPackageHeaders();
-            return await QueryDpaasDataPackageWithOptionsAsync(headers, runtime);
+            return await QueryDpaasDataPackageWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

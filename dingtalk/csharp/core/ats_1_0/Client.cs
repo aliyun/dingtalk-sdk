@@ -18,6 +18,7 @@ namespace AlibabaCloud.SDK.Dingtalkats_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
             this._endpointRule = "";
@@ -2045,6 +2046,9 @@ namespace AlibabaCloud.SDK.Dingtalkats_1_0
         /// <para>根据流程id获取流程详情</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetFlowByIdRequest
+        /// </param>
         /// <param name="headers">
         /// GetFlowByIdHeaders
         /// </param>
@@ -2055,8 +2059,9 @@ namespace AlibabaCloud.SDK.Dingtalkats_1_0
         /// <returns>
         /// GetFlowByIdResponse
         /// </returns>
-        public GetFlowByIdResponse GetFlowByIdWithOptions(string flowId, GetFlowByIdHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetFlowByIdResponse GetFlowByIdWithOptions(string flowId, GetFlowByIdRequest request, GetFlowByIdHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -2090,6 +2095,9 @@ namespace AlibabaCloud.SDK.Dingtalkats_1_0
         /// <para>根据流程id获取流程详情</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetFlowByIdRequest
+        /// </param>
         /// <param name="headers">
         /// GetFlowByIdHeaders
         /// </param>
@@ -2100,8 +2108,9 @@ namespace AlibabaCloud.SDK.Dingtalkats_1_0
         /// <returns>
         /// GetFlowByIdResponse
         /// </returns>
-        public async Task<GetFlowByIdResponse> GetFlowByIdWithOptionsAsync(string flowId, GetFlowByIdHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetFlowByIdResponse> GetFlowByIdWithOptionsAsync(string flowId, GetFlowByIdRequest request, GetFlowByIdHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -2135,14 +2144,18 @@ namespace AlibabaCloud.SDK.Dingtalkats_1_0
         /// <para>根据流程id获取流程详情</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetFlowByIdRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetFlowByIdResponse
         /// </returns>
-        public GetFlowByIdResponse GetFlowById(string flowId)
+        public GetFlowByIdResponse GetFlowById(string flowId, GetFlowByIdRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetFlowByIdHeaders headers = new GetFlowByIdHeaders();
-            return GetFlowByIdWithOptions(flowId, headers, runtime);
+            return GetFlowByIdWithOptions(flowId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -2150,14 +2163,18 @@ namespace AlibabaCloud.SDK.Dingtalkats_1_0
         /// <para>根据流程id获取流程详情</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetFlowByIdRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetFlowByIdResponse
         /// </returns>
-        public async Task<GetFlowByIdResponse> GetFlowByIdAsync(string flowId)
+        public async Task<GetFlowByIdResponse> GetFlowByIdAsync(string flowId, GetFlowByIdRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetFlowByIdHeaders headers = new GetFlowByIdHeaders();
-            return await GetFlowByIdWithOptionsAsync(flowId, headers, runtime);
+            return await GetFlowByIdWithOptionsAsync(flowId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -2477,6 +2494,9 @@ namespace AlibabaCloud.SDK.Dingtalkats_1_0
         /// <para>根据职位id获取职位信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetJobInfoByJobIdRequest
+        /// </param>
         /// <param name="headers">
         /// GetJobInfoByJobIdHeaders
         /// </param>
@@ -2487,8 +2507,9 @@ namespace AlibabaCloud.SDK.Dingtalkats_1_0
         /// <returns>
         /// GetJobInfoByJobIdResponse
         /// </returns>
-        public GetJobInfoByJobIdResponse GetJobInfoByJobIdWithOptions(string jobId, GetJobInfoByJobIdHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetJobInfoByJobIdResponse GetJobInfoByJobIdWithOptions(string jobId, GetJobInfoByJobIdRequest request, GetJobInfoByJobIdHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -2522,6 +2543,9 @@ namespace AlibabaCloud.SDK.Dingtalkats_1_0
         /// <para>根据职位id获取职位信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetJobInfoByJobIdRequest
+        /// </param>
         /// <param name="headers">
         /// GetJobInfoByJobIdHeaders
         /// </param>
@@ -2532,8 +2556,9 @@ namespace AlibabaCloud.SDK.Dingtalkats_1_0
         /// <returns>
         /// GetJobInfoByJobIdResponse
         /// </returns>
-        public async Task<GetJobInfoByJobIdResponse> GetJobInfoByJobIdWithOptionsAsync(string jobId, GetJobInfoByJobIdHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetJobInfoByJobIdResponse> GetJobInfoByJobIdWithOptionsAsync(string jobId, GetJobInfoByJobIdRequest request, GetJobInfoByJobIdHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -2567,14 +2592,18 @@ namespace AlibabaCloud.SDK.Dingtalkats_1_0
         /// <para>根据职位id获取职位信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetJobInfoByJobIdRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetJobInfoByJobIdResponse
         /// </returns>
-        public GetJobInfoByJobIdResponse GetJobInfoByJobId(string jobId)
+        public GetJobInfoByJobIdResponse GetJobInfoByJobId(string jobId, GetJobInfoByJobIdRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetJobInfoByJobIdHeaders headers = new GetJobInfoByJobIdHeaders();
-            return GetJobInfoByJobIdWithOptions(jobId, headers, runtime);
+            return GetJobInfoByJobIdWithOptions(jobId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -2582,14 +2611,18 @@ namespace AlibabaCloud.SDK.Dingtalkats_1_0
         /// <para>根据职位id获取职位信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetJobInfoByJobIdRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetJobInfoByJobIdResponse
         /// </returns>
-        public async Task<GetJobInfoByJobIdResponse> GetJobInfoByJobIdAsync(string jobId)
+        public async Task<GetJobInfoByJobIdResponse> GetJobInfoByJobIdAsync(string jobId, GetJobInfoByJobIdRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetJobInfoByJobIdHeaders headers = new GetJobInfoByJobIdHeaders();
-            return await GetJobInfoByJobIdWithOptionsAsync(jobId, headers, runtime);
+            return await GetJobInfoByJobIdWithOptionsAsync(jobId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

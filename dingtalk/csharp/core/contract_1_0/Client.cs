@@ -18,9 +18,9 @@ namespace AlibabaCloud.SDK.Dingtalkcontract_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
-            this._signatureAlgorithm = "v2";
             this._endpointRule = "";
             if (AlibabaCloud.TeaUtil.Common.Empty(_endpoint))
             {
@@ -3819,9 +3819,240 @@ namespace AlibabaCloud.SDK.Dingtalkcontract_1_0
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>通过模板发起电子签署流程</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateTemplateSignFlowRequest
+        /// </param>
+        /// <param name="headers">
+        /// CreateTemplateSignFlowHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateTemplateSignFlowResponse
+        /// </returns>
+        public CreateTemplateSignFlowResponse CreateTemplateSignFlowWithOptions(CreateTemplateSignFlowRequest request, CreateTemplateSignFlowHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizFlowId))
+            {
+                body["bizFlowId"] = request.BizFlowId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CorpId))
+            {
+                body["corpId"] = request.CorpId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FillerAssignments))
+            {
+                body["fillerAssignments"] = request.FillerAssignments;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PrefillData))
+            {
+                body["prefillData"] = request.PrefillData;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RequestId))
+            {
+                body["requestId"] = request.RequestId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SignFlowConfig))
+            {
+                body["signFlowConfig"] = request.SignFlowConfig;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SignFlowInitiator))
+            {
+                body["signFlowInitiator"] = request.SignFlowInitiator;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SignerAssignments))
+            {
+                body["signerAssignments"] = request.SignerAssignments;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TemplateId))
+            {
+                body["templateId"] = request.TemplateId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserId))
+            {
+                body["userId"] = request.UserId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VersionId))
+            {
+                body["versionId"] = request.VersionId;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateTemplateSignFlow",
+                Version = "contract_1.0",
+                Protocol = "HTTP",
+                Pathname = "/v1.0/contract/dingEsign/templateSignFlow",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateTemplateSignFlowResponse>(Execute(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>通过模板发起电子签署流程</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateTemplateSignFlowRequest
+        /// </param>
+        /// <param name="headers">
+        /// CreateTemplateSignFlowHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateTemplateSignFlowResponse
+        /// </returns>
+        public async Task<CreateTemplateSignFlowResponse> CreateTemplateSignFlowWithOptionsAsync(CreateTemplateSignFlowRequest request, CreateTemplateSignFlowHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizFlowId))
+            {
+                body["bizFlowId"] = request.BizFlowId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CorpId))
+            {
+                body["corpId"] = request.CorpId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FillerAssignments))
+            {
+                body["fillerAssignments"] = request.FillerAssignments;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PrefillData))
+            {
+                body["prefillData"] = request.PrefillData;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RequestId))
+            {
+                body["requestId"] = request.RequestId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SignFlowConfig))
+            {
+                body["signFlowConfig"] = request.SignFlowConfig;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SignFlowInitiator))
+            {
+                body["signFlowInitiator"] = request.SignFlowInitiator;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SignerAssignments))
+            {
+                body["signerAssignments"] = request.SignerAssignments;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TemplateId))
+            {
+                body["templateId"] = request.TemplateId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserId))
+            {
+                body["userId"] = request.UserId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VersionId))
+            {
+                body["versionId"] = request.VersionId;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateTemplateSignFlow",
+                Version = "contract_1.0",
+                Protocol = "HTTP",
+                Pathname = "/v1.0/contract/dingEsign/templateSignFlow",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateTemplateSignFlowResponse>(await ExecuteAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>通过模板发起电子签署流程</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateTemplateSignFlowRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateTemplateSignFlowResponse
+        /// </returns>
+        public CreateTemplateSignFlowResponse CreateTemplateSignFlow(CreateTemplateSignFlowRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            CreateTemplateSignFlowHeaders headers = new CreateTemplateSignFlowHeaders();
+            return CreateTemplateSignFlowWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>通过模板发起电子签署流程</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateTemplateSignFlowRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateTemplateSignFlowResponse
+        /// </returns>
+        public async Task<CreateTemplateSignFlowResponse> CreateTemplateSignFlowAsync(CreateTemplateSignFlowRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            CreateTemplateSignFlowHeaders headers = new CreateTemplateSignFlowHeaders();
+            return await CreateTemplateSignFlowWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>删除审查清单里的自定义规则</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeleteChecklistRuleRequest
+        /// </param>
         /// <param name="headers">
         /// DeleteChecklistRuleHeaders
         /// </param>
@@ -3832,8 +4063,9 @@ namespace AlibabaCloud.SDK.Dingtalkcontract_1_0
         /// <returns>
         /// DeleteChecklistRuleResponse
         /// </returns>
-        public DeleteChecklistRuleResponse DeleteChecklistRuleWithOptions(string ruleId, string checklistId, DeleteChecklistRuleHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DeleteChecklistRuleResponse DeleteChecklistRuleWithOptions(string ruleId, string checklistId, DeleteChecklistRuleRequest request, DeleteChecklistRuleHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -3867,6 +4099,9 @@ namespace AlibabaCloud.SDK.Dingtalkcontract_1_0
         /// <para>删除审查清单里的自定义规则</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeleteChecklistRuleRequest
+        /// </param>
         /// <param name="headers">
         /// DeleteChecklistRuleHeaders
         /// </param>
@@ -3877,8 +4112,9 @@ namespace AlibabaCloud.SDK.Dingtalkcontract_1_0
         /// <returns>
         /// DeleteChecklistRuleResponse
         /// </returns>
-        public async Task<DeleteChecklistRuleResponse> DeleteChecklistRuleWithOptionsAsync(string ruleId, string checklistId, DeleteChecklistRuleHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DeleteChecklistRuleResponse> DeleteChecklistRuleWithOptionsAsync(string ruleId, string checklistId, DeleteChecklistRuleRequest request, DeleteChecklistRuleHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -3912,14 +4148,18 @@ namespace AlibabaCloud.SDK.Dingtalkcontract_1_0
         /// <para>删除审查清单里的自定义规则</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeleteChecklistRuleRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DeleteChecklistRuleResponse
         /// </returns>
-        public DeleteChecklistRuleResponse DeleteChecklistRule(string ruleId, string checklistId)
+        public DeleteChecklistRuleResponse DeleteChecklistRule(string ruleId, string checklistId, DeleteChecklistRuleRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             DeleteChecklistRuleHeaders headers = new DeleteChecklistRuleHeaders();
-            return DeleteChecklistRuleWithOptions(ruleId, checklistId, headers, runtime);
+            return DeleteChecklistRuleWithOptions(ruleId, checklistId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -3927,14 +4167,18 @@ namespace AlibabaCloud.SDK.Dingtalkcontract_1_0
         /// <para>删除审查清单里的自定义规则</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeleteChecklistRuleRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DeleteChecklistRuleResponse
         /// </returns>
-        public async Task<DeleteChecklistRuleResponse> DeleteChecklistRuleAsync(string ruleId, string checklistId)
+        public async Task<DeleteChecklistRuleResponse> DeleteChecklistRuleAsync(string ruleId, string checklistId, DeleteChecklistRuleRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             DeleteChecklistRuleHeaders headers = new DeleteChecklistRuleHeaders();
-            return await DeleteChecklistRuleWithOptionsAsync(ruleId, checklistId, headers, runtime);
+            return await DeleteChecklistRuleWithOptionsAsync(ruleId, checklistId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -3942,6 +4186,9 @@ namespace AlibabaCloud.SDK.Dingtalkcontract_1_0
         /// <para>删除自定义审查清单</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeleteReviewChecklistRequest
+        /// </param>
         /// <param name="headers">
         /// DeleteReviewChecklistHeaders
         /// </param>
@@ -3952,8 +4199,9 @@ namespace AlibabaCloud.SDK.Dingtalkcontract_1_0
         /// <returns>
         /// DeleteReviewChecklistResponse
         /// </returns>
-        public DeleteReviewChecklistResponse DeleteReviewChecklistWithOptions(string checklistId, DeleteReviewChecklistHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DeleteReviewChecklistResponse DeleteReviewChecklistWithOptions(string checklistId, DeleteReviewChecklistRequest request, DeleteReviewChecklistHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -3987,6 +4235,9 @@ namespace AlibabaCloud.SDK.Dingtalkcontract_1_0
         /// <para>删除自定义审查清单</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeleteReviewChecklistRequest
+        /// </param>
         /// <param name="headers">
         /// DeleteReviewChecklistHeaders
         /// </param>
@@ -3997,8 +4248,9 @@ namespace AlibabaCloud.SDK.Dingtalkcontract_1_0
         /// <returns>
         /// DeleteReviewChecklistResponse
         /// </returns>
-        public async Task<DeleteReviewChecklistResponse> DeleteReviewChecklistWithOptionsAsync(string checklistId, DeleteReviewChecklistHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DeleteReviewChecklistResponse> DeleteReviewChecklistWithOptionsAsync(string checklistId, DeleteReviewChecklistRequest request, DeleteReviewChecklistHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -4032,14 +4284,18 @@ namespace AlibabaCloud.SDK.Dingtalkcontract_1_0
         /// <para>删除自定义审查清单</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeleteReviewChecklistRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DeleteReviewChecklistResponse
         /// </returns>
-        public DeleteReviewChecklistResponse DeleteReviewChecklist(string checklistId)
+        public DeleteReviewChecklistResponse DeleteReviewChecklist(string checklistId, DeleteReviewChecklistRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             DeleteReviewChecklistHeaders headers = new DeleteReviewChecklistHeaders();
-            return DeleteReviewChecklistWithOptions(checklistId, headers, runtime);
+            return DeleteReviewChecklistWithOptions(checklistId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -4047,14 +4303,18 @@ namespace AlibabaCloud.SDK.Dingtalkcontract_1_0
         /// <para>删除自定义审查清单</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeleteReviewChecklistRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DeleteReviewChecklistResponse
         /// </returns>
-        public async Task<DeleteReviewChecklistResponse> DeleteReviewChecklistAsync(string checklistId)
+        public async Task<DeleteReviewChecklistResponse> DeleteReviewChecklistAsync(string checklistId, DeleteReviewChecklistRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             DeleteReviewChecklistHeaders headers = new DeleteReviewChecklistHeaders();
-            return await DeleteReviewChecklistWithOptionsAsync(checklistId, headers, runtime);
+            return await DeleteReviewChecklistWithOptionsAsync(checklistId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -6322,6 +6582,9 @@ namespace AlibabaCloud.SDK.Dingtalkcontract_1_0
         /// <para>获取自定义审查清单</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetReviewChecklistRequest
+        /// </param>
         /// <param name="headers">
         /// GetReviewChecklistHeaders
         /// </param>
@@ -6332,8 +6595,9 @@ namespace AlibabaCloud.SDK.Dingtalkcontract_1_0
         /// <returns>
         /// GetReviewChecklistResponse
         /// </returns>
-        public GetReviewChecklistResponse GetReviewChecklistWithOptions(string checklistId, GetReviewChecklistHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetReviewChecklistResponse GetReviewChecklistWithOptions(string checklistId, GetReviewChecklistRequest request, GetReviewChecklistHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -6367,6 +6631,9 @@ namespace AlibabaCloud.SDK.Dingtalkcontract_1_0
         /// <para>获取自定义审查清单</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetReviewChecklistRequest
+        /// </param>
         /// <param name="headers">
         /// GetReviewChecklistHeaders
         /// </param>
@@ -6377,8 +6644,9 @@ namespace AlibabaCloud.SDK.Dingtalkcontract_1_0
         /// <returns>
         /// GetReviewChecklistResponse
         /// </returns>
-        public async Task<GetReviewChecklistResponse> GetReviewChecklistWithOptionsAsync(string checklistId, GetReviewChecklistHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetReviewChecklistResponse> GetReviewChecklistWithOptionsAsync(string checklistId, GetReviewChecklistRequest request, GetReviewChecklistHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -6412,14 +6680,18 @@ namespace AlibabaCloud.SDK.Dingtalkcontract_1_0
         /// <para>获取自定义审查清单</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetReviewChecklistRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetReviewChecklistResponse
         /// </returns>
-        public GetReviewChecklistResponse GetReviewChecklist(string checklistId)
+        public GetReviewChecklistResponse GetReviewChecklist(string checklistId, GetReviewChecklistRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetReviewChecklistHeaders headers = new GetReviewChecklistHeaders();
-            return GetReviewChecklistWithOptions(checklistId, headers, runtime);
+            return GetReviewChecklistWithOptions(checklistId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -6427,14 +6699,18 @@ namespace AlibabaCloud.SDK.Dingtalkcontract_1_0
         /// <para>获取自定义审查清单</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetReviewChecklistRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetReviewChecklistResponse
         /// </returns>
-        public async Task<GetReviewChecklistResponse> GetReviewChecklistAsync(string checklistId)
+        public async Task<GetReviewChecklistResponse> GetReviewChecklistAsync(string checklistId, GetReviewChecklistRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetReviewChecklistHeaders headers = new GetReviewChecklistHeaders();
-            return await GetReviewChecklistWithOptionsAsync(checklistId, headers, runtime);
+            return await GetReviewChecklistWithOptionsAsync(checklistId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -6442,6 +6718,9 @@ namespace AlibabaCloud.SDK.Dingtalkcontract_1_0
         /// <para>列出企业审查清单</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListReviewChecklistsRequest
+        /// </param>
         /// <param name="headers">
         /// ListReviewChecklistsHeaders
         /// </param>
@@ -6452,8 +6731,9 @@ namespace AlibabaCloud.SDK.Dingtalkcontract_1_0
         /// <returns>
         /// ListReviewChecklistsResponse
         /// </returns>
-        public ListReviewChecklistsResponse ListReviewChecklistsWithOptions(ListReviewChecklistsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public ListReviewChecklistsResponse ListReviewChecklistsWithOptions(ListReviewChecklistsRequest request, ListReviewChecklistsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -6487,6 +6767,9 @@ namespace AlibabaCloud.SDK.Dingtalkcontract_1_0
         /// <para>列出企业审查清单</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListReviewChecklistsRequest
+        /// </param>
         /// <param name="headers">
         /// ListReviewChecklistsHeaders
         /// </param>
@@ -6497,8 +6780,9 @@ namespace AlibabaCloud.SDK.Dingtalkcontract_1_0
         /// <returns>
         /// ListReviewChecklistsResponse
         /// </returns>
-        public async Task<ListReviewChecklistsResponse> ListReviewChecklistsWithOptionsAsync(ListReviewChecklistsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<ListReviewChecklistsResponse> ListReviewChecklistsWithOptionsAsync(ListReviewChecklistsRequest request, ListReviewChecklistsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -6532,14 +6816,18 @@ namespace AlibabaCloud.SDK.Dingtalkcontract_1_0
         /// <para>列出企业审查清单</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListReviewChecklistsRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListReviewChecklistsResponse
         /// </returns>
-        public ListReviewChecklistsResponse ListReviewChecklists()
+        public ListReviewChecklistsResponse ListReviewChecklists(ListReviewChecklistsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ListReviewChecklistsHeaders headers = new ListReviewChecklistsHeaders();
-            return ListReviewChecklistsWithOptions(headers, runtime);
+            return ListReviewChecklistsWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -6547,14 +6835,18 @@ namespace AlibabaCloud.SDK.Dingtalkcontract_1_0
         /// <para>列出企业审查清单</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListReviewChecklistsRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListReviewChecklistsResponse
         /// </returns>
-        public async Task<ListReviewChecklistsResponse> ListReviewChecklistsAsync()
+        public async Task<ListReviewChecklistsResponse> ListReviewChecklistsAsync(ListReviewChecklistsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ListReviewChecklistsHeaders headers = new ListReviewChecklistsHeaders();
-            return await ListReviewChecklistsWithOptionsAsync(headers, runtime);
+            return await ListReviewChecklistsWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -9029,6 +9321,374 @@ namespace AlibabaCloud.SDK.Dingtalkcontract_1_0
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
             return await QuerySubjectPublicRiskWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>查询电子签模板详情</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// QueryTemplateDetailRequest
+        /// </param>
+        /// <param name="headers">
+        /// QueryTemplateDetailHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryTemplateDetailResponse
+        /// </returns>
+        public QueryTemplateDetailResponse QueryTemplateDetailWithOptions(QueryTemplateDetailRequest request, QueryTemplateDetailHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CorpId))
+            {
+                body["corpId"] = request.CorpId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RequestId))
+            {
+                body["requestId"] = request.RequestId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TemplateId))
+            {
+                body["templateId"] = request.TemplateId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserId))
+            {
+                body["userId"] = request.UserId;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "QueryTemplateDetail",
+                Version = "contract_1.0",
+                Protocol = "HTTP",
+                Pathname = "/v1.0/contract/dingEsign/templates/detail",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<QueryTemplateDetailResponse>(Execute(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>查询电子签模板详情</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// QueryTemplateDetailRequest
+        /// </param>
+        /// <param name="headers">
+        /// QueryTemplateDetailHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryTemplateDetailResponse
+        /// </returns>
+        public async Task<QueryTemplateDetailResponse> QueryTemplateDetailWithOptionsAsync(QueryTemplateDetailRequest request, QueryTemplateDetailHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CorpId))
+            {
+                body["corpId"] = request.CorpId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RequestId))
+            {
+                body["requestId"] = request.RequestId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TemplateId))
+            {
+                body["templateId"] = request.TemplateId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserId))
+            {
+                body["userId"] = request.UserId;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "QueryTemplateDetail",
+                Version = "contract_1.0",
+                Protocol = "HTTP",
+                Pathname = "/v1.0/contract/dingEsign/templates/detail",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<QueryTemplateDetailResponse>(await ExecuteAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>查询电子签模板详情</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// QueryTemplateDetailRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryTemplateDetailResponse
+        /// </returns>
+        public QueryTemplateDetailResponse QueryTemplateDetail(QueryTemplateDetailRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            QueryTemplateDetailHeaders headers = new QueryTemplateDetailHeaders();
+            return QueryTemplateDetailWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>查询电子签模板详情</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// QueryTemplateDetailRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryTemplateDetailResponse
+        /// </returns>
+        public async Task<QueryTemplateDetailResponse> QueryTemplateDetailAsync(QueryTemplateDetailRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            QueryTemplateDetailHeaders headers = new QueryTemplateDetailHeaders();
+            return await QueryTemplateDetailWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>查询电子签模板列表</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// QueryTemplatesRequest
+        /// </param>
+        /// <param name="headers">
+        /// QueryTemplatesHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryTemplatesResponse
+        /// </returns>
+        public QueryTemplatesResponse QueryTemplatesWithOptions(QueryTemplatesRequest request, QueryTemplatesHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CompanyId))
+            {
+                body["companyId"] = request.CompanyId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CompanyName))
+            {
+                body["companyName"] = request.CompanyName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CorpId))
+            {
+                body["corpId"] = request.CorpId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
+            {
+                body["pageNumber"] = request.PageNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                body["pageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RequestId))
+            {
+                body["requestId"] = request.RequestId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserId))
+            {
+                body["userId"] = request.UserId;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "QueryTemplates",
+                Version = "contract_1.0",
+                Protocol = "HTTP",
+                Pathname = "/v1.0/contract/dingEsign/templates/query",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<QueryTemplatesResponse>(Execute(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>查询电子签模板列表</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// QueryTemplatesRequest
+        /// </param>
+        /// <param name="headers">
+        /// QueryTemplatesHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryTemplatesResponse
+        /// </returns>
+        public async Task<QueryTemplatesResponse> QueryTemplatesWithOptionsAsync(QueryTemplatesRequest request, QueryTemplatesHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CompanyId))
+            {
+                body["companyId"] = request.CompanyId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CompanyName))
+            {
+                body["companyName"] = request.CompanyName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CorpId))
+            {
+                body["corpId"] = request.CorpId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
+            {
+                body["pageNumber"] = request.PageNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                body["pageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RequestId))
+            {
+                body["requestId"] = request.RequestId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserId))
+            {
+                body["userId"] = request.UserId;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "QueryTemplates",
+                Version = "contract_1.0",
+                Protocol = "HTTP",
+                Pathname = "/v1.0/contract/dingEsign/templates/query",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<QueryTemplatesResponse>(await ExecuteAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>查询电子签模板列表</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// QueryTemplatesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryTemplatesResponse
+        /// </returns>
+        public QueryTemplatesResponse QueryTemplates(QueryTemplatesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            QueryTemplatesHeaders headers = new QueryTemplatesHeaders();
+            return QueryTemplatesWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>查询电子签模板列表</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// QueryTemplatesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryTemplatesResponse
+        /// </returns>
+        public async Task<QueryTemplatesResponse> QueryTemplatesAsync(QueryTemplatesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            QueryTemplatesHeaders headers = new QueryTemplatesHeaders();
+            return await QueryTemplatesWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

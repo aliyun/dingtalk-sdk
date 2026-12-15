@@ -18,6 +18,7 @@ namespace AlibabaCloud.SDK.Dingtalkmcp_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
             this._endpointRule = "";
@@ -337,6 +338,9 @@ namespace AlibabaCloud.SDK.Dingtalkmcp_1_0
         /// <para>根据mcpId获取MCP详情</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetMcpDetailRequest
+        /// </param>
         /// <param name="headers">
         /// GetMcpDetailHeaders
         /// </param>
@@ -347,8 +351,9 @@ namespace AlibabaCloud.SDK.Dingtalkmcp_1_0
         /// <returns>
         /// GetMcpDetailResponse
         /// </returns>
-        public GetMcpDetailResponse GetMcpDetailWithOptions(string mcpId, GetMcpDetailHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetMcpDetailResponse GetMcpDetailWithOptions(string mcpId, GetMcpDetailRequest request, GetMcpDetailHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -382,6 +387,9 @@ namespace AlibabaCloud.SDK.Dingtalkmcp_1_0
         /// <para>根据mcpId获取MCP详情</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetMcpDetailRequest
+        /// </param>
         /// <param name="headers">
         /// GetMcpDetailHeaders
         /// </param>
@@ -392,8 +400,9 @@ namespace AlibabaCloud.SDK.Dingtalkmcp_1_0
         /// <returns>
         /// GetMcpDetailResponse
         /// </returns>
-        public async Task<GetMcpDetailResponse> GetMcpDetailWithOptionsAsync(string mcpId, GetMcpDetailHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetMcpDetailResponse> GetMcpDetailWithOptionsAsync(string mcpId, GetMcpDetailRequest request, GetMcpDetailHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -427,14 +436,18 @@ namespace AlibabaCloud.SDK.Dingtalkmcp_1_0
         /// <para>根据mcpId获取MCP详情</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetMcpDetailRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetMcpDetailResponse
         /// </returns>
-        public GetMcpDetailResponse GetMcpDetail(string mcpId)
+        public GetMcpDetailResponse GetMcpDetail(string mcpId, GetMcpDetailRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetMcpDetailHeaders headers = new GetMcpDetailHeaders();
-            return GetMcpDetailWithOptions(mcpId, headers, runtime);
+            return GetMcpDetailWithOptions(mcpId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -442,14 +455,18 @@ namespace AlibabaCloud.SDK.Dingtalkmcp_1_0
         /// <para>根据mcpId获取MCP详情</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetMcpDetailRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetMcpDetailResponse
         /// </returns>
-        public async Task<GetMcpDetailResponse> GetMcpDetailAsync(string mcpId)
+        public async Task<GetMcpDetailResponse> GetMcpDetailAsync(string mcpId, GetMcpDetailRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetMcpDetailHeaders headers = new GetMcpDetailHeaders();
-            return await GetMcpDetailWithOptionsAsync(mcpId, headers, runtime);
+            return await GetMcpDetailWithOptionsAsync(mcpId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -457,6 +474,9 @@ namespace AlibabaCloud.SDK.Dingtalkmcp_1_0
         /// <para>根据skillId查询Skill详情及安装包下载链接</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetSkillDetailRequest
+        /// </param>
         /// <param name="headers">
         /// GetSkillDetailHeaders
         /// </param>
@@ -467,8 +487,9 @@ namespace AlibabaCloud.SDK.Dingtalkmcp_1_0
         /// <returns>
         /// GetSkillDetailResponse
         /// </returns>
-        public GetSkillDetailResponse GetSkillDetailWithOptions(string skillId, GetSkillDetailHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetSkillDetailResponse GetSkillDetailWithOptions(string skillId, GetSkillDetailRequest request, GetSkillDetailHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -502,6 +523,9 @@ namespace AlibabaCloud.SDK.Dingtalkmcp_1_0
         /// <para>根据skillId查询Skill详情及安装包下载链接</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetSkillDetailRequest
+        /// </param>
         /// <param name="headers">
         /// GetSkillDetailHeaders
         /// </param>
@@ -512,8 +536,9 @@ namespace AlibabaCloud.SDK.Dingtalkmcp_1_0
         /// <returns>
         /// GetSkillDetailResponse
         /// </returns>
-        public async Task<GetSkillDetailResponse> GetSkillDetailWithOptionsAsync(string skillId, GetSkillDetailHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetSkillDetailResponse> GetSkillDetailWithOptionsAsync(string skillId, GetSkillDetailRequest request, GetSkillDetailHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -547,14 +572,18 @@ namespace AlibabaCloud.SDK.Dingtalkmcp_1_0
         /// <para>根据skillId查询Skill详情及安装包下载链接</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetSkillDetailRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetSkillDetailResponse
         /// </returns>
-        public GetSkillDetailResponse GetSkillDetail(string skillId)
+        public GetSkillDetailResponse GetSkillDetail(string skillId, GetSkillDetailRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetSkillDetailHeaders headers = new GetSkillDetailHeaders();
-            return GetSkillDetailWithOptions(skillId, headers, runtime);
+            return GetSkillDetailWithOptions(skillId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -562,14 +591,18 @@ namespace AlibabaCloud.SDK.Dingtalkmcp_1_0
         /// <para>根据skillId查询Skill详情及安装包下载链接</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetSkillDetailRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetSkillDetailResponse
         /// </returns>
-        public async Task<GetSkillDetailResponse> GetSkillDetailAsync(string skillId)
+        public async Task<GetSkillDetailResponse> GetSkillDetailAsync(string skillId, GetSkillDetailRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetSkillDetailHeaders headers = new GetSkillDetailHeaders();
-            return await GetSkillDetailWithOptionsAsync(skillId, headers, runtime);
+            return await GetSkillDetailWithOptionsAsync(skillId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

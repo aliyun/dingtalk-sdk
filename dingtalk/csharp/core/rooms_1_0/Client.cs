@@ -18,6 +18,7 @@ namespace AlibabaCloud.SDK.Dingtalkrooms_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
             this._endpointRule = "";
@@ -1841,6 +1842,9 @@ namespace AlibabaCloud.SDK.Dingtalkrooms_1_0
         /// <para>查询自定义屏幕模板</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryDeviceCustomTemplateRequest
+        /// </param>
         /// <param name="headers">
         /// QueryDeviceCustomTemplateHeaders
         /// </param>
@@ -1851,8 +1855,9 @@ namespace AlibabaCloud.SDK.Dingtalkrooms_1_0
         /// <returns>
         /// QueryDeviceCustomTemplateResponse
         /// </returns>
-        public QueryDeviceCustomTemplateResponse QueryDeviceCustomTemplateWithOptions(string templateId, QueryDeviceCustomTemplateHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public QueryDeviceCustomTemplateResponse QueryDeviceCustomTemplateWithOptions(string templateId, QueryDeviceCustomTemplateRequest request, QueryDeviceCustomTemplateHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1886,6 +1891,9 @@ namespace AlibabaCloud.SDK.Dingtalkrooms_1_0
         /// <para>查询自定义屏幕模板</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryDeviceCustomTemplateRequest
+        /// </param>
         /// <param name="headers">
         /// QueryDeviceCustomTemplateHeaders
         /// </param>
@@ -1896,8 +1904,9 @@ namespace AlibabaCloud.SDK.Dingtalkrooms_1_0
         /// <returns>
         /// QueryDeviceCustomTemplateResponse
         /// </returns>
-        public async Task<QueryDeviceCustomTemplateResponse> QueryDeviceCustomTemplateWithOptionsAsync(string templateId, QueryDeviceCustomTemplateHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<QueryDeviceCustomTemplateResponse> QueryDeviceCustomTemplateWithOptionsAsync(string templateId, QueryDeviceCustomTemplateRequest request, QueryDeviceCustomTemplateHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1931,14 +1940,18 @@ namespace AlibabaCloud.SDK.Dingtalkrooms_1_0
         /// <para>查询自定义屏幕模板</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryDeviceCustomTemplateRequest
+        /// </param>
+        /// 
         /// <returns>
         /// QueryDeviceCustomTemplateResponse
         /// </returns>
-        public QueryDeviceCustomTemplateResponse QueryDeviceCustomTemplate(string templateId)
+        public QueryDeviceCustomTemplateResponse QueryDeviceCustomTemplate(string templateId, QueryDeviceCustomTemplateRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             QueryDeviceCustomTemplateHeaders headers = new QueryDeviceCustomTemplateHeaders();
-            return QueryDeviceCustomTemplateWithOptions(templateId, headers, runtime);
+            return QueryDeviceCustomTemplateWithOptions(templateId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1946,14 +1959,18 @@ namespace AlibabaCloud.SDK.Dingtalkrooms_1_0
         /// <para>查询自定义屏幕模板</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryDeviceCustomTemplateRequest
+        /// </param>
+        /// 
         /// <returns>
         /// QueryDeviceCustomTemplateResponse
         /// </returns>
-        public async Task<QueryDeviceCustomTemplateResponse> QueryDeviceCustomTemplateAsync(string templateId)
+        public async Task<QueryDeviceCustomTemplateResponse> QueryDeviceCustomTemplateAsync(string templateId, QueryDeviceCustomTemplateRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             QueryDeviceCustomTemplateHeaders headers = new QueryDeviceCustomTemplateHeaders();
-            return await QueryDeviceCustomTemplateWithOptionsAsync(templateId, headers, runtime);
+            return await QueryDeviceCustomTemplateWithOptionsAsync(templateId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1961,6 +1978,9 @@ namespace AlibabaCloud.SDK.Dingtalkrooms_1_0
         /// <para>查询自定义屏幕模板列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryDeviceCustomTemplateListRequest
+        /// </param>
         /// <param name="headers">
         /// QueryDeviceCustomTemplateListHeaders
         /// </param>
@@ -1971,8 +1991,9 @@ namespace AlibabaCloud.SDK.Dingtalkrooms_1_0
         /// <returns>
         /// QueryDeviceCustomTemplateListResponse
         /// </returns>
-        public QueryDeviceCustomTemplateListResponse QueryDeviceCustomTemplateListWithOptions(QueryDeviceCustomTemplateListHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public QueryDeviceCustomTemplateListResponse QueryDeviceCustomTemplateListWithOptions(QueryDeviceCustomTemplateListRequest request, QueryDeviceCustomTemplateListHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -2006,6 +2027,9 @@ namespace AlibabaCloud.SDK.Dingtalkrooms_1_0
         /// <para>查询自定义屏幕模板列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryDeviceCustomTemplateListRequest
+        /// </param>
         /// <param name="headers">
         /// QueryDeviceCustomTemplateListHeaders
         /// </param>
@@ -2016,8 +2040,9 @@ namespace AlibabaCloud.SDK.Dingtalkrooms_1_0
         /// <returns>
         /// QueryDeviceCustomTemplateListResponse
         /// </returns>
-        public async Task<QueryDeviceCustomTemplateListResponse> QueryDeviceCustomTemplateListWithOptionsAsync(QueryDeviceCustomTemplateListHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<QueryDeviceCustomTemplateListResponse> QueryDeviceCustomTemplateListWithOptionsAsync(QueryDeviceCustomTemplateListRequest request, QueryDeviceCustomTemplateListHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -2051,14 +2076,18 @@ namespace AlibabaCloud.SDK.Dingtalkrooms_1_0
         /// <para>查询自定义屏幕模板列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryDeviceCustomTemplateListRequest
+        /// </param>
+        /// 
         /// <returns>
         /// QueryDeviceCustomTemplateListResponse
         /// </returns>
-        public QueryDeviceCustomTemplateListResponse QueryDeviceCustomTemplateList()
+        public QueryDeviceCustomTemplateListResponse QueryDeviceCustomTemplateList(QueryDeviceCustomTemplateListRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             QueryDeviceCustomTemplateListHeaders headers = new QueryDeviceCustomTemplateListHeaders();
-            return QueryDeviceCustomTemplateListWithOptions(headers, runtime);
+            return QueryDeviceCustomTemplateListWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -2066,14 +2095,18 @@ namespace AlibabaCloud.SDK.Dingtalkrooms_1_0
         /// <para>查询自定义屏幕模板列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryDeviceCustomTemplateListRequest
+        /// </param>
+        /// 
         /// <returns>
         /// QueryDeviceCustomTemplateListResponse
         /// </returns>
-        public async Task<QueryDeviceCustomTemplateListResponse> QueryDeviceCustomTemplateListAsync()
+        public async Task<QueryDeviceCustomTemplateListResponse> QueryDeviceCustomTemplateListAsync(QueryDeviceCustomTemplateListRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             QueryDeviceCustomTemplateListHeaders headers = new QueryDeviceCustomTemplateListHeaders();
-            return await QueryDeviceCustomTemplateListWithOptionsAsync(headers, runtime);
+            return await QueryDeviceCustomTemplateListWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

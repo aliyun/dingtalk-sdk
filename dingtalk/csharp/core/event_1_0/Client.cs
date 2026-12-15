@@ -18,9 +18,9 @@ namespace AlibabaCloud.SDK.Dingtalkevent_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
-            this._signatureAlgorithm = "v2";
             this._endpointRule = "";
             if (AlibabaCloud.TeaUtil.Common.Empty(_endpoint))
             {
@@ -579,6 +579,194 @@ namespace AlibabaCloud.SDK.Dingtalkevent_1_0
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             InstallCoolAppHeaders headers = new InstallCoolAppHeaders();
             return await InstallCoolAppWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>推送应用用户事件</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// PushAppUserEventRequest
+        /// </param>
+        /// <param name="headers">
+        /// PushAppUserEventHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// PushAppUserEventResponse
+        /// </returns>
+        public PushAppUserEventResponse PushAppUserEventWithOptions(PushAppUserEventRequest request, PushAppUserEventHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EventId))
+            {
+                body["eventId"] = request.EventId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EventKey))
+            {
+                body["eventKey"] = request.EventKey;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OccurredAt))
+            {
+                body["occurredAt"] = request.OccurredAt;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Payload))
+            {
+                body["payload"] = request.Payload;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PayloadSchemaVersion))
+            {
+                body["payloadSchemaVersion"] = request.PayloadSchemaVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserIds))
+            {
+                body["userIds"] = request.UserIds;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "PushAppUserEvent",
+                Version = "event_1.0",
+                Protocol = "HTTP",
+                Pathname = "/v1.0/event/user/push",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<PushAppUserEventResponse>(Execute(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>推送应用用户事件</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// PushAppUserEventRequest
+        /// </param>
+        /// <param name="headers">
+        /// PushAppUserEventHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// PushAppUserEventResponse
+        /// </returns>
+        public async Task<PushAppUserEventResponse> PushAppUserEventWithOptionsAsync(PushAppUserEventRequest request, PushAppUserEventHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EventId))
+            {
+                body["eventId"] = request.EventId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EventKey))
+            {
+                body["eventKey"] = request.EventKey;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OccurredAt))
+            {
+                body["occurredAt"] = request.OccurredAt;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Payload))
+            {
+                body["payload"] = request.Payload;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PayloadSchemaVersion))
+            {
+                body["payloadSchemaVersion"] = request.PayloadSchemaVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserIds))
+            {
+                body["userIds"] = request.UserIds;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsDingtalkAccessToken))
+            {
+                realHeaders["x-acs-dingtalk-access-token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsDingtalkAccessToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "PushAppUserEvent",
+                Version = "event_1.0",
+                Protocol = "HTTP",
+                Pathname = "/v1.0/event/user/push",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "none",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<PushAppUserEventResponse>(await ExecuteAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>推送应用用户事件</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// PushAppUserEventRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// PushAppUserEventResponse
+        /// </returns>
+        public PushAppUserEventResponse PushAppUserEvent(PushAppUserEventRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            PushAppUserEventHeaders headers = new PushAppUserEventHeaders();
+            return PushAppUserEventWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>推送应用用户事件</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// PushAppUserEventRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// PushAppUserEventResponse
+        /// </returns>
+        public async Task<PushAppUserEventResponse> PushAppUserEventAsync(PushAppUserEventRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            PushAppUserEventHeaders headers = new PushAppUserEventHeaders();
+            return await PushAppUserEventWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

@@ -18,6 +18,7 @@ namespace AlibabaCloud.SDK.Dingtalksmart_device_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
             this._endpointRule = "";
@@ -1345,6 +1346,9 @@ namespace AlibabaCloud.SDK.Dingtalksmart_device_1_0
         /// <para>查询硬件视频会议预约信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryDeviceVideoConferenceBookRequest
+        /// </param>
         /// <param name="headers">
         /// QueryDeviceVideoConferenceBookHeaders
         /// </param>
@@ -1355,8 +1359,9 @@ namespace AlibabaCloud.SDK.Dingtalksmart_device_1_0
         /// <returns>
         /// QueryDeviceVideoConferenceBookResponse
         /// </returns>
-        public QueryDeviceVideoConferenceBookResponse QueryDeviceVideoConferenceBookWithOptions(string deviceId, string bookId, QueryDeviceVideoConferenceBookHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public QueryDeviceVideoConferenceBookResponse QueryDeviceVideoConferenceBookWithOptions(string deviceId, string bookId, QueryDeviceVideoConferenceBookRequest request, QueryDeviceVideoConferenceBookHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1390,6 +1395,9 @@ namespace AlibabaCloud.SDK.Dingtalksmart_device_1_0
         /// <para>查询硬件视频会议预约信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryDeviceVideoConferenceBookRequest
+        /// </param>
         /// <param name="headers">
         /// QueryDeviceVideoConferenceBookHeaders
         /// </param>
@@ -1400,8 +1408,9 @@ namespace AlibabaCloud.SDK.Dingtalksmart_device_1_0
         /// <returns>
         /// QueryDeviceVideoConferenceBookResponse
         /// </returns>
-        public async Task<QueryDeviceVideoConferenceBookResponse> QueryDeviceVideoConferenceBookWithOptionsAsync(string deviceId, string bookId, QueryDeviceVideoConferenceBookHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<QueryDeviceVideoConferenceBookResponse> QueryDeviceVideoConferenceBookWithOptionsAsync(string deviceId, string bookId, QueryDeviceVideoConferenceBookRequest request, QueryDeviceVideoConferenceBookHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1435,14 +1444,18 @@ namespace AlibabaCloud.SDK.Dingtalksmart_device_1_0
         /// <para>查询硬件视频会议预约信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryDeviceVideoConferenceBookRequest
+        /// </param>
+        /// 
         /// <returns>
         /// QueryDeviceVideoConferenceBookResponse
         /// </returns>
-        public QueryDeviceVideoConferenceBookResponse QueryDeviceVideoConferenceBook(string deviceId, string bookId)
+        public QueryDeviceVideoConferenceBookResponse QueryDeviceVideoConferenceBook(string deviceId, string bookId, QueryDeviceVideoConferenceBookRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             QueryDeviceVideoConferenceBookHeaders headers = new QueryDeviceVideoConferenceBookHeaders();
-            return QueryDeviceVideoConferenceBookWithOptions(deviceId, bookId, headers, runtime);
+            return QueryDeviceVideoConferenceBookWithOptions(deviceId, bookId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1450,14 +1463,18 @@ namespace AlibabaCloud.SDK.Dingtalksmart_device_1_0
         /// <para>查询硬件视频会议预约信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryDeviceVideoConferenceBookRequest
+        /// </param>
+        /// 
         /// <returns>
         /// QueryDeviceVideoConferenceBookResponse
         /// </returns>
-        public async Task<QueryDeviceVideoConferenceBookResponse> QueryDeviceVideoConferenceBookAsync(string deviceId, string bookId)
+        public async Task<QueryDeviceVideoConferenceBookResponse> QueryDeviceVideoConferenceBookAsync(string deviceId, string bookId, QueryDeviceVideoConferenceBookRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             QueryDeviceVideoConferenceBookHeaders headers = new QueryDeviceVideoConferenceBookHeaders();
-            return await QueryDeviceVideoConferenceBookWithOptionsAsync(deviceId, bookId, headers, runtime);
+            return await QueryDeviceVideoConferenceBookWithOptionsAsync(deviceId, bookId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

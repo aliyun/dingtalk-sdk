@@ -37,6 +37,10 @@ namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0.Models
         [Validation(Required=false)]
         public string OutgoingUrl { get; set; }
 
+        [NameInMap("previewMediaId")]
+        [Validation(Required=false)]
+        public string PreviewMediaId { get; set; }
+
         [NameInMap("unifiedAppId")]
         [Validation(Required=false)]
         public string UnifiedAppId { get; set; }

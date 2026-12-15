@@ -18,9 +18,9 @@ namespace AlibabaCloud.SDK.Dingtalkcustomer_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
-            this._signatureAlgorithm = "v2";
             this._endpointRule = "";
             if (AlibabaCloud.TeaUtil.Common.Empty(_endpoint))
             {
@@ -202,6 +202,9 @@ namespace AlibabaCloud.SDK.Dingtalkcustomer_1_0
         /// <para>直签立项审批</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ProjectSetupRequest
+        /// </param>
         /// <param name="headers">
         /// map
         /// </param>
@@ -212,8 +215,9 @@ namespace AlibabaCloud.SDK.Dingtalkcustomer_1_0
         /// <returns>
         /// ProjectSetupResponse
         /// </returns>
-        public ProjectSetupResponse ProjectSetupWithOptions(Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public ProjectSetupResponse ProjectSetupWithOptions(ProjectSetupRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -238,6 +242,9 @@ namespace AlibabaCloud.SDK.Dingtalkcustomer_1_0
         /// <para>直签立项审批</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ProjectSetupRequest
+        /// </param>
         /// <param name="headers">
         /// map
         /// </param>
@@ -248,8 +255,9 @@ namespace AlibabaCloud.SDK.Dingtalkcustomer_1_0
         /// <returns>
         /// ProjectSetupResponse
         /// </returns>
-        public async Task<ProjectSetupResponse> ProjectSetupWithOptionsAsync(Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<ProjectSetupResponse> ProjectSetupWithOptionsAsync(ProjectSetupRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -274,14 +282,18 @@ namespace AlibabaCloud.SDK.Dingtalkcustomer_1_0
         /// <para>直签立项审批</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ProjectSetupRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ProjectSetupResponse
         /// </returns>
-        public ProjectSetupResponse ProjectSetup()
+        public ProjectSetupResponse ProjectSetup(ProjectSetupRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return ProjectSetupWithOptions(headers, runtime);
+            return ProjectSetupWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -289,14 +301,18 @@ namespace AlibabaCloud.SDK.Dingtalkcustomer_1_0
         /// <para>直签立项审批</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ProjectSetupRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ProjectSetupResponse
         /// </returns>
-        public async Task<ProjectSetupResponse> ProjectSetupAsync()
+        public async Task<ProjectSetupResponse> ProjectSetupAsync(ProjectSetupRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await ProjectSetupWithOptionsAsync(headers, runtime);
+            return await ProjectSetupWithOptionsAsync(request, headers, runtime);
         }
 
     }

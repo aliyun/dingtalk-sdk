@@ -18,6 +18,7 @@ namespace AlibabaCloud.SDK.Dingtalkworkflow_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
             this._endpointRule = "";
@@ -2657,6 +2658,9 @@ namespace AlibabaCloud.SDK.Dingtalkworkflow_1_0
         /// <para>获取CRM所有流程code</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetCrmProcCodesRequest
+        /// </param>
         /// <param name="headers">
         /// GetCrmProcCodesHeaders
         /// </param>
@@ -2667,8 +2671,9 @@ namespace AlibabaCloud.SDK.Dingtalkworkflow_1_0
         /// <returns>
         /// GetCrmProcCodesResponse
         /// </returns>
-        public GetCrmProcCodesResponse GetCrmProcCodesWithOptions(GetCrmProcCodesHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetCrmProcCodesResponse GetCrmProcCodesWithOptions(GetCrmProcCodesRequest request, GetCrmProcCodesHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -2702,6 +2707,9 @@ namespace AlibabaCloud.SDK.Dingtalkworkflow_1_0
         /// <para>获取CRM所有流程code</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetCrmProcCodesRequest
+        /// </param>
         /// <param name="headers">
         /// GetCrmProcCodesHeaders
         /// </param>
@@ -2712,8 +2720,9 @@ namespace AlibabaCloud.SDK.Dingtalkworkflow_1_0
         /// <returns>
         /// GetCrmProcCodesResponse
         /// </returns>
-        public async Task<GetCrmProcCodesResponse> GetCrmProcCodesWithOptionsAsync(GetCrmProcCodesHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetCrmProcCodesResponse> GetCrmProcCodesWithOptionsAsync(GetCrmProcCodesRequest request, GetCrmProcCodesHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -2747,14 +2756,18 @@ namespace AlibabaCloud.SDK.Dingtalkworkflow_1_0
         /// <para>获取CRM所有流程code</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetCrmProcCodesRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetCrmProcCodesResponse
         /// </returns>
-        public GetCrmProcCodesResponse GetCrmProcCodes()
+        public GetCrmProcCodesResponse GetCrmProcCodes(GetCrmProcCodesRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetCrmProcCodesHeaders headers = new GetCrmProcCodesHeaders();
-            return GetCrmProcCodesWithOptions(headers, runtime);
+            return GetCrmProcCodesWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -2762,14 +2775,18 @@ namespace AlibabaCloud.SDK.Dingtalkworkflow_1_0
         /// <para>获取CRM所有流程code</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetCrmProcCodesRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetCrmProcCodesResponse
         /// </returns>
-        public async Task<GetCrmProcCodesResponse> GetCrmProcCodesAsync()
+        public async Task<GetCrmProcCodesResponse> GetCrmProcCodesAsync(GetCrmProcCodesRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetCrmProcCodesHeaders headers = new GetCrmProcCodesHeaders();
-            return await GetCrmProcCodesWithOptionsAsync(headers, runtime);
+            return await GetCrmProcCodesWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

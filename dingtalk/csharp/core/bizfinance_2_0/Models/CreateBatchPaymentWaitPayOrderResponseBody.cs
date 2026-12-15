@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0.Models
 
             [NameInMap("subOrderList")]
             [Validation(Required=false)]
-            public CreateBatchPaymentWaitPayOrderResponseBodyResultSubOrderList SubOrderList { get; set; }
+            public List<CreateBatchPaymentWaitPayOrderResponseBodyResultSubOrderList> SubOrderList { get; set; }
             public class CreateBatchPaymentWaitPayOrderResponseBodyResultSubOrderList : TeaModel {
                 [NameInMap("amount")]
                 [Validation(Required=false)]

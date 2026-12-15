@@ -18,6 +18,7 @@ namespace AlibabaCloud.SDK.Dingtalkdoc_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
             this._endpointRule = "";
@@ -10037,6 +10038,9 @@ namespace AlibabaCloud.SDK.Dingtalkdoc_1_0
         /// <para>查询知识库信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetWorkspaceRequest
+        /// </param>
         /// <param name="headers">
         /// GetWorkspaceHeaders
         /// </param>
@@ -10047,8 +10051,9 @@ namespace AlibabaCloud.SDK.Dingtalkdoc_1_0
         /// <returns>
         /// GetWorkspaceResponse
         /// </returns>
-        public GetWorkspaceResponse GetWorkspaceWithOptions(string workspaceId, GetWorkspaceHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetWorkspaceResponse GetWorkspaceWithOptions(string workspaceId, GetWorkspaceRequest request, GetWorkspaceHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -10082,6 +10087,9 @@ namespace AlibabaCloud.SDK.Dingtalkdoc_1_0
         /// <para>查询知识库信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetWorkspaceRequest
+        /// </param>
         /// <param name="headers">
         /// GetWorkspaceHeaders
         /// </param>
@@ -10092,8 +10100,9 @@ namespace AlibabaCloud.SDK.Dingtalkdoc_1_0
         /// <returns>
         /// GetWorkspaceResponse
         /// </returns>
-        public async Task<GetWorkspaceResponse> GetWorkspaceWithOptionsAsync(string workspaceId, GetWorkspaceHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetWorkspaceResponse> GetWorkspaceWithOptionsAsync(string workspaceId, GetWorkspaceRequest request, GetWorkspaceHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -10127,14 +10136,18 @@ namespace AlibabaCloud.SDK.Dingtalkdoc_1_0
         /// <para>查询知识库信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetWorkspaceRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetWorkspaceResponse
         /// </returns>
-        public GetWorkspaceResponse GetWorkspace(string workspaceId)
+        public GetWorkspaceResponse GetWorkspace(string workspaceId, GetWorkspaceRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetWorkspaceHeaders headers = new GetWorkspaceHeaders();
-            return GetWorkspaceWithOptions(workspaceId, headers, runtime);
+            return GetWorkspaceWithOptions(workspaceId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -10142,14 +10155,18 @@ namespace AlibabaCloud.SDK.Dingtalkdoc_1_0
         /// <para>查询知识库信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetWorkspaceRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetWorkspaceResponse
         /// </returns>
-        public async Task<GetWorkspaceResponse> GetWorkspaceAsync(string workspaceId)
+        public async Task<GetWorkspaceResponse> GetWorkspaceAsync(string workspaceId, GetWorkspaceRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetWorkspaceHeaders headers = new GetWorkspaceHeaders();
-            return await GetWorkspaceWithOptionsAsync(workspaceId, headers, runtime);
+            return await GetWorkspaceWithOptionsAsync(workspaceId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

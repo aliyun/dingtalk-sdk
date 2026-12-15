@@ -18,6 +18,7 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
             this._endpointRule = "";
@@ -181,6 +182,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <para>项目放入回收站</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ArchiveProjectRequest
+        /// </param>
         /// <param name="headers">
         /// ArchiveProjectHeaders
         /// </param>
@@ -191,8 +195,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <returns>
         /// ArchiveProjectResponse
         /// </returns>
-        public ArchiveProjectResponse ArchiveProjectWithOptions(string userId, string projectId, ArchiveProjectHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public ArchiveProjectResponse ArchiveProjectWithOptions(string userId, string projectId, ArchiveProjectRequest request, ArchiveProjectHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -226,6 +231,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <para>项目放入回收站</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ArchiveProjectRequest
+        /// </param>
         /// <param name="headers">
         /// ArchiveProjectHeaders
         /// </param>
@@ -236,8 +244,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <returns>
         /// ArchiveProjectResponse
         /// </returns>
-        public async Task<ArchiveProjectResponse> ArchiveProjectWithOptionsAsync(string userId, string projectId, ArchiveProjectHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<ArchiveProjectResponse> ArchiveProjectWithOptionsAsync(string userId, string projectId, ArchiveProjectRequest request, ArchiveProjectHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -271,14 +280,18 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <para>项目放入回收站</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ArchiveProjectRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ArchiveProjectResponse
         /// </returns>
-        public ArchiveProjectResponse ArchiveProject(string userId, string projectId)
+        public ArchiveProjectResponse ArchiveProject(string userId, string projectId, ArchiveProjectRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ArchiveProjectHeaders headers = new ArchiveProjectHeaders();
-            return ArchiveProjectWithOptions(userId, projectId, headers, runtime);
+            return ArchiveProjectWithOptions(userId, projectId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -286,14 +299,18 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <para>项目放入回收站</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ArchiveProjectRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ArchiveProjectResponse
         /// </returns>
-        public async Task<ArchiveProjectResponse> ArchiveProjectAsync(string userId, string projectId)
+        public async Task<ArchiveProjectResponse> ArchiveProjectAsync(string userId, string projectId, ArchiveProjectRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ArchiveProjectHeaders headers = new ArchiveProjectHeaders();
-            return await ArchiveProjectWithOptionsAsync(userId, projectId, headers, runtime);
+            return await ArchiveProjectWithOptionsAsync(userId, projectId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -301,6 +318,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <para>任务迁移至回收站</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ArchiveTaskRequest
+        /// </param>
         /// <param name="headers">
         /// ArchiveTaskHeaders
         /// </param>
@@ -311,8 +331,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <returns>
         /// ArchiveTaskResponse
         /// </returns>
-        public ArchiveTaskResponse ArchiveTaskWithOptions(string userId, string taskId, ArchiveTaskHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public ArchiveTaskResponse ArchiveTaskWithOptions(string userId, string taskId, ArchiveTaskRequest request, ArchiveTaskHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -346,6 +367,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <para>任务迁移至回收站</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ArchiveTaskRequest
+        /// </param>
         /// <param name="headers">
         /// ArchiveTaskHeaders
         /// </param>
@@ -356,8 +380,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <returns>
         /// ArchiveTaskResponse
         /// </returns>
-        public async Task<ArchiveTaskResponse> ArchiveTaskWithOptionsAsync(string userId, string taskId, ArchiveTaskHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<ArchiveTaskResponse> ArchiveTaskWithOptionsAsync(string userId, string taskId, ArchiveTaskRequest request, ArchiveTaskHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -391,14 +416,18 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <para>任务迁移至回收站</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ArchiveTaskRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ArchiveTaskResponse
         /// </returns>
-        public ArchiveTaskResponse ArchiveTask(string userId, string taskId)
+        public ArchiveTaskResponse ArchiveTask(string userId, string taskId, ArchiveTaskRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ArchiveTaskHeaders headers = new ArchiveTaskHeaders();
-            return ArchiveTaskWithOptions(userId, taskId, headers, runtime);
+            return ArchiveTaskWithOptions(userId, taskId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -406,14 +435,18 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <para>任务迁移至回收站</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ArchiveTaskRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ArchiveTaskResponse
         /// </returns>
-        public async Task<ArchiveTaskResponse> ArchiveTaskAsync(string userId, string taskId)
+        public async Task<ArchiveTaskResponse> ArchiveTaskAsync(string userId, string taskId, ArchiveTaskRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ArchiveTaskHeaders headers = new ArchiveTaskHeaders();
-            return await ArchiveTaskWithOptionsAsync(userId, taskId, headers, runtime);
+            return await ArchiveTaskWithOptionsAsync(userId, taskId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -2389,6 +2422,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <para>删除任务</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeleteTaskRequest
+        /// </param>
         /// <param name="headers">
         /// DeleteTaskHeaders
         /// </param>
@@ -2399,8 +2435,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <returns>
         /// DeleteTaskResponse
         /// </returns>
-        public DeleteTaskResponse DeleteTaskWithOptions(string userId, string taskId, DeleteTaskHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DeleteTaskResponse DeleteTaskWithOptions(string userId, string taskId, DeleteTaskRequest request, DeleteTaskHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -2434,6 +2471,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <para>删除任务</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeleteTaskRequest
+        /// </param>
         /// <param name="headers">
         /// DeleteTaskHeaders
         /// </param>
@@ -2444,8 +2484,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <returns>
         /// DeleteTaskResponse
         /// </returns>
-        public async Task<DeleteTaskResponse> DeleteTaskWithOptionsAsync(string userId, string taskId, DeleteTaskHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DeleteTaskResponse> DeleteTaskWithOptionsAsync(string userId, string taskId, DeleteTaskRequest request, DeleteTaskHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -2479,14 +2520,18 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <para>删除任务</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeleteTaskRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DeleteTaskResponse
         /// </returns>
-        public DeleteTaskResponse DeleteTask(string userId, string taskId)
+        public DeleteTaskResponse DeleteTask(string userId, string taskId, DeleteTaskRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             DeleteTaskHeaders headers = new DeleteTaskHeaders();
-            return DeleteTaskWithOptions(userId, taskId, headers, runtime);
+            return DeleteTaskWithOptions(userId, taskId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -2494,14 +2539,18 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <para>删除任务</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeleteTaskRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DeleteTaskResponse
         /// </returns>
-        public async Task<DeleteTaskResponse> DeleteTaskAsync(string userId, string taskId)
+        public async Task<DeleteTaskResponse> DeleteTaskAsync(string userId, string taskId, DeleteTaskRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             DeleteTaskHeaders headers = new DeleteTaskHeaders();
-            return await DeleteTaskWithOptionsAsync(userId, taskId, headers, runtime);
+            return await DeleteTaskWithOptionsAsync(userId, taskId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -3017,6 +3066,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <para>获取企业优先级列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetOrganizationPriorityListRequest
+        /// </param>
         /// <param name="headers">
         /// GetOrganizationPriorityListHeaders
         /// </param>
@@ -3027,8 +3079,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <returns>
         /// GetOrganizationPriorityListResponse
         /// </returns>
-        public GetOrganizationPriorityListResponse GetOrganizationPriorityListWithOptions(string userId, GetOrganizationPriorityListHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetOrganizationPriorityListResponse GetOrganizationPriorityListWithOptions(string userId, GetOrganizationPriorityListRequest request, GetOrganizationPriorityListHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -3062,6 +3115,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <para>获取企业优先级列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetOrganizationPriorityListRequest
+        /// </param>
         /// <param name="headers">
         /// GetOrganizationPriorityListHeaders
         /// </param>
@@ -3072,8 +3128,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <returns>
         /// GetOrganizationPriorityListResponse
         /// </returns>
-        public async Task<GetOrganizationPriorityListResponse> GetOrganizationPriorityListWithOptionsAsync(string userId, GetOrganizationPriorityListHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetOrganizationPriorityListResponse> GetOrganizationPriorityListWithOptionsAsync(string userId, GetOrganizationPriorityListRequest request, GetOrganizationPriorityListHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -3107,14 +3164,18 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <para>获取企业优先级列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetOrganizationPriorityListRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetOrganizationPriorityListResponse
         /// </returns>
-        public GetOrganizationPriorityListResponse GetOrganizationPriorityList(string userId)
+        public GetOrganizationPriorityListResponse GetOrganizationPriorityList(string userId, GetOrganizationPriorityListRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetOrganizationPriorityListHeaders headers = new GetOrganizationPriorityListHeaders();
-            return GetOrganizationPriorityListWithOptions(userId, headers, runtime);
+            return GetOrganizationPriorityListWithOptions(userId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -3122,14 +3183,18 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <para>获取企业优先级列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetOrganizationPriorityListRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetOrganizationPriorityListResponse
         /// </returns>
-        public async Task<GetOrganizationPriorityListResponse> GetOrganizationPriorityListAsync(string userId)
+        public async Task<GetOrganizationPriorityListResponse> GetOrganizationPriorityListAsync(string userId, GetOrganizationPriorityListRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetOrganizationPriorityListHeaders headers = new GetOrganizationPriorityListHeaders();
-            return await GetOrganizationPriorityListWithOptionsAsync(userId, headers, runtime);
+            return await GetOrganizationPriorityListWithOptionsAsync(userId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -3137,6 +3202,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <para>获取自由任务详情</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetOrganizationTaskRequest
+        /// </param>
         /// <param name="headers">
         /// GetOrganizationTaskHeaders
         /// </param>
@@ -3147,8 +3215,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <returns>
         /// GetOrganizationTaskResponse
         /// </returns>
-        public GetOrganizationTaskResponse GetOrganizationTaskWithOptions(string taskId, string userId, GetOrganizationTaskHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetOrganizationTaskResponse GetOrganizationTaskWithOptions(string taskId, string userId, GetOrganizationTaskRequest request, GetOrganizationTaskHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -3182,6 +3251,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <para>获取自由任务详情</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetOrganizationTaskRequest
+        /// </param>
         /// <param name="headers">
         /// GetOrganizationTaskHeaders
         /// </param>
@@ -3192,8 +3264,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <returns>
         /// GetOrganizationTaskResponse
         /// </returns>
-        public async Task<GetOrganizationTaskResponse> GetOrganizationTaskWithOptionsAsync(string taskId, string userId, GetOrganizationTaskHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetOrganizationTaskResponse> GetOrganizationTaskWithOptionsAsync(string taskId, string userId, GetOrganizationTaskRequest request, GetOrganizationTaskHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -3227,14 +3300,18 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <para>获取自由任务详情</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetOrganizationTaskRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetOrganizationTaskResponse
         /// </returns>
-        public GetOrganizationTaskResponse GetOrganizationTask(string taskId, string userId)
+        public GetOrganizationTaskResponse GetOrganizationTask(string taskId, string userId, GetOrganizationTaskRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetOrganizationTaskHeaders headers = new GetOrganizationTaskHeaders();
-            return GetOrganizationTaskWithOptions(taskId, userId, headers, runtime);
+            return GetOrganizationTaskWithOptions(taskId, userId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -3242,14 +3319,18 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <para>获取自由任务详情</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetOrganizationTaskRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetOrganizationTaskResponse
         /// </returns>
-        public async Task<GetOrganizationTaskResponse> GetOrganizationTaskAsync(string taskId, string userId)
+        public async Task<GetOrganizationTaskResponse> GetOrganizationTaskAsync(string taskId, string userId, GetOrganizationTaskRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetOrganizationTaskHeaders headers = new GetOrganizationTaskHeaders();
-            return await GetOrganizationTaskWithOptionsAsync(taskId, userId, headers, runtime);
+            return await GetOrganizationTaskWithOptionsAsync(taskId, userId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -3585,6 +3666,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <para>查询项目状态</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetProjectStatusListRequest
+        /// </param>
         /// <param name="headers">
         /// GetProjectStatusListHeaders
         /// </param>
@@ -3595,8 +3679,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <returns>
         /// GetProjectStatusListResponse
         /// </returns>
-        public GetProjectStatusListResponse GetProjectStatusListWithOptions(string userId, string projectId, GetProjectStatusListHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetProjectStatusListResponse GetProjectStatusListWithOptions(string userId, string projectId, GetProjectStatusListRequest request, GetProjectStatusListHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -3630,6 +3715,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <para>查询项目状态</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetProjectStatusListRequest
+        /// </param>
         /// <param name="headers">
         /// GetProjectStatusListHeaders
         /// </param>
@@ -3640,8 +3728,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <returns>
         /// GetProjectStatusListResponse
         /// </returns>
-        public async Task<GetProjectStatusListResponse> GetProjectStatusListWithOptionsAsync(string userId, string projectId, GetProjectStatusListHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetProjectStatusListResponse> GetProjectStatusListWithOptionsAsync(string userId, string projectId, GetProjectStatusListRequest request, GetProjectStatusListHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -3675,14 +3764,18 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <para>查询项目状态</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetProjectStatusListRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetProjectStatusListResponse
         /// </returns>
-        public GetProjectStatusListResponse GetProjectStatusList(string userId, string projectId)
+        public GetProjectStatusListResponse GetProjectStatusList(string userId, string projectId, GetProjectStatusListRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetProjectStatusListHeaders headers = new GetProjectStatusListHeaders();
-            return GetProjectStatusListWithOptions(userId, projectId, headers, runtime);
+            return GetProjectStatusListWithOptions(userId, projectId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -3690,14 +3783,18 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <para>查询项目状态</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetProjectStatusListRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetProjectStatusListResponse
         /// </returns>
-        public async Task<GetProjectStatusListResponse> GetProjectStatusListAsync(string userId, string projectId)
+        public async Task<GetProjectStatusListResponse> GetProjectStatusListAsync(string userId, string projectId, GetProjectStatusListRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetProjectStatusListHeaders headers = new GetProjectStatusListHeaders();
-            return await GetProjectStatusListWithOptionsAsync(userId, projectId, headers, runtime);
+            return await GetProjectStatusListWithOptionsAsync(userId, projectId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -4197,6 +4294,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <para>获取项目来源</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetTbProjectSourceRequest
+        /// </param>
         /// <param name="headers">
         /// GetTbProjectSourceHeaders
         /// </param>
@@ -4207,8 +4307,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <returns>
         /// GetTbProjectSourceResponse
         /// </returns>
-        public GetTbProjectSourceResponse GetTbProjectSourceWithOptions(GetTbProjectSourceHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetTbProjectSourceResponse GetTbProjectSourceWithOptions(GetTbProjectSourceRequest request, GetTbProjectSourceHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -4262,6 +4363,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <para>获取项目来源</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetTbProjectSourceRequest
+        /// </param>
         /// <param name="headers">
         /// GetTbProjectSourceHeaders
         /// </param>
@@ -4272,8 +4376,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <returns>
         /// GetTbProjectSourceResponse
         /// </returns>
-        public async Task<GetTbProjectSourceResponse> GetTbProjectSourceWithOptionsAsync(GetTbProjectSourceHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetTbProjectSourceResponse> GetTbProjectSourceWithOptionsAsync(GetTbProjectSourceRequest request, GetTbProjectSourceHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -4327,14 +4432,18 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <para>获取项目来源</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetTbProjectSourceRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetTbProjectSourceResponse
         /// </returns>
-        public GetTbProjectSourceResponse GetTbProjectSource()
+        public GetTbProjectSourceResponse GetTbProjectSource(GetTbProjectSourceRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetTbProjectSourceHeaders headers = new GetTbProjectSourceHeaders();
-            return GetTbProjectSourceWithOptions(headers, runtime);
+            return GetTbProjectSourceWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -4342,14 +4451,18 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <para>获取项目来源</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetTbProjectSourceRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetTbProjectSourceResponse
         /// </returns>
-        public async Task<GetTbProjectSourceResponse> GetTbProjectSourceAsync()
+        public async Task<GetTbProjectSourceResponse> GetTbProjectSourceAsync(GetTbProjectSourceRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetTbProjectSourceHeaders headers = new GetTbProjectSourceHeaders();
-            return await GetTbProjectSourceWithOptionsAsync(headers, runtime);
+            return await GetTbProjectSourceWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -6577,6 +6690,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <para>归档项目</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// SuspendProjectRequest
+        /// </param>
         /// <param name="headers">
         /// SuspendProjectHeaders
         /// </param>
@@ -6587,8 +6703,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <returns>
         /// SuspendProjectResponse
         /// </returns>
-        public SuspendProjectResponse SuspendProjectWithOptions(string projectId, string userId, SuspendProjectHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public SuspendProjectResponse SuspendProjectWithOptions(string projectId, string userId, SuspendProjectRequest request, SuspendProjectHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -6622,6 +6739,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <para>归档项目</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// SuspendProjectRequest
+        /// </param>
         /// <param name="headers">
         /// SuspendProjectHeaders
         /// </param>
@@ -6632,8 +6752,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <returns>
         /// SuspendProjectResponse
         /// </returns>
-        public async Task<SuspendProjectResponse> SuspendProjectWithOptionsAsync(string projectId, string userId, SuspendProjectHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<SuspendProjectResponse> SuspendProjectWithOptionsAsync(string projectId, string userId, SuspendProjectRequest request, SuspendProjectHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -6667,14 +6788,18 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <para>归档项目</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// SuspendProjectRequest
+        /// </param>
+        /// 
         /// <returns>
         /// SuspendProjectResponse
         /// </returns>
-        public SuspendProjectResponse SuspendProject(string projectId, string userId)
+        public SuspendProjectResponse SuspendProject(string projectId, string userId, SuspendProjectRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             SuspendProjectHeaders headers = new SuspendProjectHeaders();
-            return SuspendProjectWithOptions(projectId, userId, headers, runtime);
+            return SuspendProjectWithOptions(projectId, userId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -6682,14 +6807,18 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <para>归档项目</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// SuspendProjectRequest
+        /// </param>
+        /// 
         /// <returns>
         /// SuspendProjectResponse
         /// </returns>
-        public async Task<SuspendProjectResponse> SuspendProjectAsync(string projectId, string userId)
+        public async Task<SuspendProjectResponse> SuspendProjectAsync(string projectId, string userId, SuspendProjectRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             SuspendProjectHeaders headers = new SuspendProjectHeaders();
-            return await SuspendProjectWithOptionsAsync(projectId, userId, headers, runtime);
+            return await SuspendProjectWithOptionsAsync(projectId, userId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -6697,6 +6826,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <para>恢复项目归档</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// UnSuspendProjectRequest
+        /// </param>
         /// <param name="headers">
         /// UnSuspendProjectHeaders
         /// </param>
@@ -6707,8 +6839,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <returns>
         /// UnSuspendProjectResponse
         /// </returns>
-        public UnSuspendProjectResponse UnSuspendProjectWithOptions(string projectId, string userId, UnSuspendProjectHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public UnSuspendProjectResponse UnSuspendProjectWithOptions(string projectId, string userId, UnSuspendProjectRequest request, UnSuspendProjectHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -6742,6 +6875,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <para>恢复项目归档</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// UnSuspendProjectRequest
+        /// </param>
         /// <param name="headers">
         /// UnSuspendProjectHeaders
         /// </param>
@@ -6752,8 +6888,9 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <returns>
         /// UnSuspendProjectResponse
         /// </returns>
-        public async Task<UnSuspendProjectResponse> UnSuspendProjectWithOptionsAsync(string projectId, string userId, UnSuspendProjectHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<UnSuspendProjectResponse> UnSuspendProjectWithOptionsAsync(string projectId, string userId, UnSuspendProjectRequest request, UnSuspendProjectHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -6787,14 +6924,18 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <para>恢复项目归档</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// UnSuspendProjectRequest
+        /// </param>
+        /// 
         /// <returns>
         /// UnSuspendProjectResponse
         /// </returns>
-        public UnSuspendProjectResponse UnSuspendProject(string projectId, string userId)
+        public UnSuspendProjectResponse UnSuspendProject(string projectId, string userId, UnSuspendProjectRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             UnSuspendProjectHeaders headers = new UnSuspendProjectHeaders();
-            return UnSuspendProjectWithOptions(projectId, userId, headers, runtime);
+            return UnSuspendProjectWithOptions(projectId, userId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -6802,14 +6943,18 @@ namespace AlibabaCloud.SDK.Dingtalkproject_1_0
         /// <para>恢复项目归档</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// UnSuspendProjectRequest
+        /// </param>
+        /// 
         /// <returns>
         /// UnSuspendProjectResponse
         /// </returns>
-        public async Task<UnSuspendProjectResponse> UnSuspendProjectAsync(string projectId, string userId)
+        public async Task<UnSuspendProjectResponse> UnSuspendProjectAsync(string projectId, string userId, UnSuspendProjectRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             UnSuspendProjectHeaders headers = new UnSuspendProjectHeaders();
-            return await UnSuspendProjectWithOptionsAsync(projectId, userId, headers, runtime);
+            return await UnSuspendProjectWithOptionsAsync(projectId, userId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

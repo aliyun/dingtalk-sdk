@@ -18,6 +18,7 @@ namespace AlibabaCloud.SDK.Dingtalkmail_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
             this._endpointRule = "";
@@ -517,6 +518,9 @@ namespace AlibabaCloud.SDK.Dingtalkmail_1_0
         /// <para>删除文件夹</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeleteMailFolderRequest
+        /// </param>
         /// <param name="headers">
         /// DeleteMailFolderHeaders
         /// </param>
@@ -527,8 +531,9 @@ namespace AlibabaCloud.SDK.Dingtalkmail_1_0
         /// <returns>
         /// DeleteMailFolderResponse
         /// </returns>
-        public DeleteMailFolderResponse DeleteMailFolderWithOptions(string email, string id, DeleteMailFolderHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DeleteMailFolderResponse DeleteMailFolderWithOptions(string email, string id, DeleteMailFolderRequest request, DeleteMailFolderHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -562,6 +567,9 @@ namespace AlibabaCloud.SDK.Dingtalkmail_1_0
         /// <para>删除文件夹</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeleteMailFolderRequest
+        /// </param>
         /// <param name="headers">
         /// DeleteMailFolderHeaders
         /// </param>
@@ -572,8 +580,9 @@ namespace AlibabaCloud.SDK.Dingtalkmail_1_0
         /// <returns>
         /// DeleteMailFolderResponse
         /// </returns>
-        public async Task<DeleteMailFolderResponse> DeleteMailFolderWithOptionsAsync(string email, string id, DeleteMailFolderHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DeleteMailFolderResponse> DeleteMailFolderWithOptionsAsync(string email, string id, DeleteMailFolderRequest request, DeleteMailFolderHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -607,14 +616,18 @@ namespace AlibabaCloud.SDK.Dingtalkmail_1_0
         /// <para>删除文件夹</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeleteMailFolderRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DeleteMailFolderResponse
         /// </returns>
-        public DeleteMailFolderResponse DeleteMailFolder(string email, string id)
+        public DeleteMailFolderResponse DeleteMailFolder(string email, string id, DeleteMailFolderRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             DeleteMailFolderHeaders headers = new DeleteMailFolderHeaders();
-            return DeleteMailFolderWithOptions(email, id, headers, runtime);
+            return DeleteMailFolderWithOptions(email, id, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -622,14 +635,18 @@ namespace AlibabaCloud.SDK.Dingtalkmail_1_0
         /// <para>删除文件夹</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeleteMailFolderRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DeleteMailFolderResponse
         /// </returns>
-        public async Task<DeleteMailFolderResponse> DeleteMailFolderAsync(string email, string id)
+        public async Task<DeleteMailFolderResponse> DeleteMailFolderAsync(string email, string id, DeleteMailFolderRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             DeleteMailFolderHeaders headers = new DeleteMailFolderHeaders();
-            return await DeleteMailFolderWithOptionsAsync(email, id, headers, runtime);
+            return await DeleteMailFolderWithOptionsAsync(email, id, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

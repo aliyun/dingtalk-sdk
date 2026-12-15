@@ -12,32 +12,23 @@ namespace AlibabaCloud.SDK.Dingtalkbizfinance_2_0.Models
         /// <summary>
         /// <para>This parameter is required.</para>
         /// </summary>
-        [NameInMap("queryPaymentBenefitRequest")]
+        [NameInMap("clientId")]
         [Validation(Required=false)]
-        public QueryPaymentBenefitClientIdRequestQueryPaymentBenefitRequest QueryPaymentBenefitRequest { get; set; }
-        public class QueryPaymentBenefitClientIdRequestQueryPaymentBenefitRequest : TeaModel {
-            /// <summary>
-            /// <para>This parameter is required.</para>
-            /// </summary>
-            [NameInMap("clientId")]
-            [Validation(Required=false)]
-            public string ClientId { get; set; }
+        public string ClientId { get; set; }
 
-            /// <summary>
-            /// <para>This parameter is required.</para>
-            /// </summary>
-            [NameInMap("corpId")]
-            [Validation(Required=false)]
-            public string CorpId { get; set; }
+        /// <summary>
+        /// <para>This parameter is required.</para>
+        /// </summary>
+        [NameInMap("corpId")]
+        [Validation(Required=false)]
+        public string CorpId { get; set; }
 
-            /// <summary>
-            /// <para>This parameter is required.</para>
-            /// </summary>
-            [NameInMap("userId")]
-            [Validation(Required=false)]
-            public string UserId { get; set; }
-
-        }
+        /// <summary>
+        /// <para>This parameter is required.</para>
+        /// </summary>
+        [NameInMap("userId")]
+        [Validation(Required=false)]
+        public string UserId { get; set; }
 
     }
 

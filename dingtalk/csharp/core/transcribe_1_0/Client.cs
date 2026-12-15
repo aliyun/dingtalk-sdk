@@ -18,6 +18,7 @@ namespace AlibabaCloud.SDK.Dingtalktranscribe_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
             this._endpointRule = "";
@@ -33,6 +34,9 @@ namespace AlibabaCloud.SDK.Dingtalktranscribe_1_0
         /// <para>获取闪记任务的概要信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetTranscribeBriefRequest
+        /// </param>
         /// <param name="headers">
         /// GetTranscribeBriefHeaders
         /// </param>
@@ -43,8 +47,9 @@ namespace AlibabaCloud.SDK.Dingtalktranscribe_1_0
         /// <returns>
         /// GetTranscribeBriefResponse
         /// </returns>
-        public GetTranscribeBriefResponse GetTranscribeBriefWithOptions(string taskUuid, GetTranscribeBriefHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetTranscribeBriefResponse GetTranscribeBriefWithOptions(string taskUuid, GetTranscribeBriefRequest request, GetTranscribeBriefHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -78,6 +83,9 @@ namespace AlibabaCloud.SDK.Dingtalktranscribe_1_0
         /// <para>获取闪记任务的概要信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetTranscribeBriefRequest
+        /// </param>
         /// <param name="headers">
         /// GetTranscribeBriefHeaders
         /// </param>
@@ -88,8 +96,9 @@ namespace AlibabaCloud.SDK.Dingtalktranscribe_1_0
         /// <returns>
         /// GetTranscribeBriefResponse
         /// </returns>
-        public async Task<GetTranscribeBriefResponse> GetTranscribeBriefWithOptionsAsync(string taskUuid, GetTranscribeBriefHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetTranscribeBriefResponse> GetTranscribeBriefWithOptionsAsync(string taskUuid, GetTranscribeBriefRequest request, GetTranscribeBriefHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -123,14 +132,18 @@ namespace AlibabaCloud.SDK.Dingtalktranscribe_1_0
         /// <para>获取闪记任务的概要信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetTranscribeBriefRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetTranscribeBriefResponse
         /// </returns>
-        public GetTranscribeBriefResponse GetTranscribeBrief(string taskUuid)
+        public GetTranscribeBriefResponse GetTranscribeBrief(string taskUuid, GetTranscribeBriefRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetTranscribeBriefHeaders headers = new GetTranscribeBriefHeaders();
-            return GetTranscribeBriefWithOptions(taskUuid, headers, runtime);
+            return GetTranscribeBriefWithOptions(taskUuid, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -138,14 +151,18 @@ namespace AlibabaCloud.SDK.Dingtalktranscribe_1_0
         /// <para>获取闪记任务的概要信息</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetTranscribeBriefRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetTranscribeBriefResponse
         /// </returns>
-        public async Task<GetTranscribeBriefResponse> GetTranscribeBriefAsync(string taskUuid)
+        public async Task<GetTranscribeBriefResponse> GetTranscribeBriefAsync(string taskUuid, GetTranscribeBriefRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetTranscribeBriefHeaders headers = new GetTranscribeBriefHeaders();
-            return await GetTranscribeBriefWithOptionsAsync(taskUuid, headers, runtime);
+            return await GetTranscribeBriefWithOptionsAsync(taskUuid, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

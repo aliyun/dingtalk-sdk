@@ -18,6 +18,7 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
             this._endpointRule = "";
@@ -517,6 +518,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>签到</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// CheckInRequest
+        /// </param>
         /// <param name="headers">
         /// CheckInHeaders
         /// </param>
@@ -527,8 +531,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <returns>
         /// CheckInResponse
         /// </returns>
-        public CheckInResponse CheckInWithOptions(string userId, string calendarId, string eventId, CheckInHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public CheckInResponse CheckInWithOptions(string userId, string calendarId, string eventId, CheckInRequest request, CheckInHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -562,6 +567,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>签到</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// CheckInRequest
+        /// </param>
         /// <param name="headers">
         /// CheckInHeaders
         /// </param>
@@ -572,8 +580,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <returns>
         /// CheckInResponse
         /// </returns>
-        public async Task<CheckInResponse> CheckInWithOptionsAsync(string userId, string calendarId, string eventId, CheckInHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<CheckInResponse> CheckInWithOptionsAsync(string userId, string calendarId, string eventId, CheckInRequest request, CheckInHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -607,14 +616,18 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>签到</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// CheckInRequest
+        /// </param>
+        /// 
         /// <returns>
         /// CheckInResponse
         /// </returns>
-        public CheckInResponse CheckIn(string userId, string calendarId, string eventId)
+        public CheckInResponse CheckIn(string userId, string calendarId, string eventId, CheckInRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             CheckInHeaders headers = new CheckInHeaders();
-            return CheckInWithOptions(userId, calendarId, eventId, headers, runtime);
+            return CheckInWithOptions(userId, calendarId, eventId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -622,14 +635,18 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>签到</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// CheckInRequest
+        /// </param>
+        /// 
         /// <returns>
         /// CheckInResponse
         /// </returns>
-        public async Task<CheckInResponse> CheckInAsync(string userId, string calendarId, string eventId)
+        public async Task<CheckInResponse> CheckInAsync(string userId, string calendarId, string eventId, CheckInRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             CheckInHeaders headers = new CheckInHeaders();
-            return await CheckInWithOptionsAsync(userId, calendarId, eventId, headers, runtime);
+            return await CheckInWithOptionsAsync(userId, calendarId, eventId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1657,6 +1674,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>删除访问控制</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeleteAclRequest
+        /// </param>
         /// <param name="headers">
         /// DeleteAclHeaders
         /// </param>
@@ -1667,8 +1687,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <returns>
         /// DeleteAclResponse
         /// </returns>
-        public DeleteAclResponse DeleteAclWithOptions(string userId, string calendarId, string aclId, DeleteAclHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DeleteAclResponse DeleteAclWithOptions(string userId, string calendarId, string aclId, DeleteAclRequest request, DeleteAclHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1702,6 +1723,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>删除访问控制</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeleteAclRequest
+        /// </param>
         /// <param name="headers">
         /// DeleteAclHeaders
         /// </param>
@@ -1712,8 +1736,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <returns>
         /// DeleteAclResponse
         /// </returns>
-        public async Task<DeleteAclResponse> DeleteAclWithOptionsAsync(string userId, string calendarId, string aclId, DeleteAclHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DeleteAclResponse> DeleteAclWithOptionsAsync(string userId, string calendarId, string aclId, DeleteAclRequest request, DeleteAclHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1747,14 +1772,18 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>删除访问控制</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeleteAclRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DeleteAclResponse
         /// </returns>
-        public DeleteAclResponse DeleteAcl(string userId, string calendarId, string aclId)
+        public DeleteAclResponse DeleteAcl(string userId, string calendarId, string aclId, DeleteAclRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             DeleteAclHeaders headers = new DeleteAclHeaders();
-            return DeleteAclWithOptions(userId, calendarId, aclId, headers, runtime);
+            return DeleteAclWithOptions(userId, calendarId, aclId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1762,14 +1791,18 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>删除访问控制</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeleteAclRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DeleteAclResponse
         /// </returns>
-        public async Task<DeleteAclResponse> DeleteAclAsync(string userId, string calendarId, string aclId)
+        public async Task<DeleteAclResponse> DeleteAclAsync(string userId, string calendarId, string aclId, DeleteAclRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             DeleteAclHeaders headers = new DeleteAclHeaders();
-            return await DeleteAclWithOptionsAsync(userId, calendarId, aclId, headers, runtime);
+            return await DeleteAclWithOptionsAsync(userId, calendarId, aclId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1933,6 +1966,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>删除指定订阅日历</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeleteSubscribedCalendarRequest
+        /// </param>
         /// <param name="headers">
         /// DeleteSubscribedCalendarHeaders
         /// </param>
@@ -1943,8 +1979,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <returns>
         /// DeleteSubscribedCalendarResponse
         /// </returns>
-        public DeleteSubscribedCalendarResponse DeleteSubscribedCalendarWithOptions(string userId, string calendarId, DeleteSubscribedCalendarHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DeleteSubscribedCalendarResponse DeleteSubscribedCalendarWithOptions(string userId, string calendarId, DeleteSubscribedCalendarRequest request, DeleteSubscribedCalendarHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -1978,6 +2015,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>删除指定订阅日历</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeleteSubscribedCalendarRequest
+        /// </param>
         /// <param name="headers">
         /// DeleteSubscribedCalendarHeaders
         /// </param>
@@ -1988,8 +2028,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <returns>
         /// DeleteSubscribedCalendarResponse
         /// </returns>
-        public async Task<DeleteSubscribedCalendarResponse> DeleteSubscribedCalendarWithOptionsAsync(string userId, string calendarId, DeleteSubscribedCalendarHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DeleteSubscribedCalendarResponse> DeleteSubscribedCalendarWithOptionsAsync(string userId, string calendarId, DeleteSubscribedCalendarRequest request, DeleteSubscribedCalendarHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -2023,14 +2064,18 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>删除指定订阅日历</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeleteSubscribedCalendarRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DeleteSubscribedCalendarResponse
         /// </returns>
-        public DeleteSubscribedCalendarResponse DeleteSubscribedCalendar(string userId, string calendarId)
+        public DeleteSubscribedCalendarResponse DeleteSubscribedCalendar(string userId, string calendarId, DeleteSubscribedCalendarRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             DeleteSubscribedCalendarHeaders headers = new DeleteSubscribedCalendarHeaders();
-            return DeleteSubscribedCalendarWithOptions(userId, calendarId, headers, runtime);
+            return DeleteSubscribedCalendarWithOptions(userId, calendarId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -2038,14 +2083,18 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>删除指定订阅日历</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeleteSubscribedCalendarRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DeleteSubscribedCalendarResponse
         /// </returns>
-        public async Task<DeleteSubscribedCalendarResponse> DeleteSubscribedCalendarAsync(string userId, string calendarId)
+        public async Task<DeleteSubscribedCalendarResponse> DeleteSubscribedCalendarAsync(string userId, string calendarId, DeleteSubscribedCalendarRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             DeleteSubscribedCalendarHeaders headers = new DeleteSubscribedCalendarHeaders();
-            return await DeleteSubscribedCalendarWithOptionsAsync(userId, calendarId, headers, runtime);
+            return await DeleteSubscribedCalendarWithOptionsAsync(userId, calendarId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -2857,6 +2906,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>获取签到链接</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetSignInLinkRequest
+        /// </param>
         /// <param name="headers">
         /// GetSignInLinkHeaders
         /// </param>
@@ -2867,8 +2919,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <returns>
         /// GetSignInLinkResponse
         /// </returns>
-        public GetSignInLinkResponse GetSignInLinkWithOptions(string calendarId, string userId, string eventId, GetSignInLinkHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetSignInLinkResponse GetSignInLinkWithOptions(string calendarId, string userId, string eventId, GetSignInLinkRequest request, GetSignInLinkHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -2902,6 +2955,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>获取签到链接</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetSignInLinkRequest
+        /// </param>
         /// <param name="headers">
         /// GetSignInLinkHeaders
         /// </param>
@@ -2912,8 +2968,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <returns>
         /// GetSignInLinkResponse
         /// </returns>
-        public async Task<GetSignInLinkResponse> GetSignInLinkWithOptionsAsync(string calendarId, string userId, string eventId, GetSignInLinkHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetSignInLinkResponse> GetSignInLinkWithOptionsAsync(string calendarId, string userId, string eventId, GetSignInLinkRequest request, GetSignInLinkHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -2947,14 +3004,18 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>获取签到链接</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetSignInLinkRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetSignInLinkResponse
         /// </returns>
-        public GetSignInLinkResponse GetSignInLink(string calendarId, string userId, string eventId)
+        public GetSignInLinkResponse GetSignInLink(string calendarId, string userId, string eventId, GetSignInLinkRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetSignInLinkHeaders headers = new GetSignInLinkHeaders();
-            return GetSignInLinkWithOptions(calendarId, userId, eventId, headers, runtime);
+            return GetSignInLinkWithOptions(calendarId, userId, eventId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -2962,14 +3023,18 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>获取签到链接</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetSignInLinkRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetSignInLinkResponse
         /// </returns>
-        public async Task<GetSignInLinkResponse> GetSignInLinkAsync(string calendarId, string userId, string eventId)
+        public async Task<GetSignInLinkResponse> GetSignInLinkAsync(string calendarId, string userId, string eventId, GetSignInLinkRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetSignInLinkHeaders headers = new GetSignInLinkHeaders();
-            return await GetSignInLinkWithOptionsAsync(calendarId, userId, eventId, headers, runtime);
+            return await GetSignInLinkWithOptionsAsync(calendarId, userId, eventId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -3141,6 +3206,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>获取签退链接</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetSignOutLinkRequest
+        /// </param>
         /// <param name="headers">
         /// GetSignOutLinkHeaders
         /// </param>
@@ -3151,8 +3219,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <returns>
         /// GetSignOutLinkResponse
         /// </returns>
-        public GetSignOutLinkResponse GetSignOutLinkWithOptions(string calendarId, string userId, string eventId, GetSignOutLinkHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetSignOutLinkResponse GetSignOutLinkWithOptions(string calendarId, string userId, string eventId, GetSignOutLinkRequest request, GetSignOutLinkHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -3186,6 +3255,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>获取签退链接</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetSignOutLinkRequest
+        /// </param>
         /// <param name="headers">
         /// GetSignOutLinkHeaders
         /// </param>
@@ -3196,8 +3268,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <returns>
         /// GetSignOutLinkResponse
         /// </returns>
-        public async Task<GetSignOutLinkResponse> GetSignOutLinkWithOptionsAsync(string calendarId, string userId, string eventId, GetSignOutLinkHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetSignOutLinkResponse> GetSignOutLinkWithOptionsAsync(string calendarId, string userId, string eventId, GetSignOutLinkRequest request, GetSignOutLinkHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -3231,14 +3304,18 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>获取签退链接</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetSignOutLinkRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetSignOutLinkResponse
         /// </returns>
-        public GetSignOutLinkResponse GetSignOutLink(string calendarId, string userId, string eventId)
+        public GetSignOutLinkResponse GetSignOutLink(string calendarId, string userId, string eventId, GetSignOutLinkRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetSignOutLinkHeaders headers = new GetSignOutLinkHeaders();
-            return GetSignOutLinkWithOptions(calendarId, userId, eventId, headers, runtime);
+            return GetSignOutLinkWithOptions(calendarId, userId, eventId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -3246,14 +3323,18 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>获取签退链接</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetSignOutLinkRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetSignOutLinkResponse
         /// </returns>
-        public async Task<GetSignOutLinkResponse> GetSignOutLinkAsync(string calendarId, string userId, string eventId)
+        public async Task<GetSignOutLinkResponse> GetSignOutLinkAsync(string calendarId, string userId, string eventId, GetSignOutLinkRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetSignOutLinkHeaders headers = new GetSignOutLinkHeaders();
-            return await GetSignOutLinkWithOptionsAsync(calendarId, userId, eventId, headers, runtime);
+            return await GetSignOutLinkWithOptionsAsync(calendarId, userId, eventId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -3425,6 +3506,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>获取指定订阅日历详情</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetSubscribedCalendarRequest
+        /// </param>
         /// <param name="headers">
         /// GetSubscribedCalendarHeaders
         /// </param>
@@ -3435,8 +3519,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <returns>
         /// GetSubscribedCalendarResponse
         /// </returns>
-        public GetSubscribedCalendarResponse GetSubscribedCalendarWithOptions(string userId, string calendarId, GetSubscribedCalendarHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetSubscribedCalendarResponse GetSubscribedCalendarWithOptions(string userId, string calendarId, GetSubscribedCalendarRequest request, GetSubscribedCalendarHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -3470,6 +3555,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>获取指定订阅日历详情</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetSubscribedCalendarRequest
+        /// </param>
         /// <param name="headers">
         /// GetSubscribedCalendarHeaders
         /// </param>
@@ -3480,8 +3568,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <returns>
         /// GetSubscribedCalendarResponse
         /// </returns>
-        public async Task<GetSubscribedCalendarResponse> GetSubscribedCalendarWithOptionsAsync(string userId, string calendarId, GetSubscribedCalendarHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetSubscribedCalendarResponse> GetSubscribedCalendarWithOptionsAsync(string userId, string calendarId, GetSubscribedCalendarRequest request, GetSubscribedCalendarHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -3515,14 +3604,18 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>获取指定订阅日历详情</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetSubscribedCalendarRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetSubscribedCalendarResponse
         /// </returns>
-        public GetSubscribedCalendarResponse GetSubscribedCalendar(string userId, string calendarId)
+        public GetSubscribedCalendarResponse GetSubscribedCalendar(string userId, string calendarId, GetSubscribedCalendarRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetSubscribedCalendarHeaders headers = new GetSubscribedCalendarHeaders();
-            return GetSubscribedCalendarWithOptions(userId, calendarId, headers, runtime);
+            return GetSubscribedCalendarWithOptions(userId, calendarId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -3530,14 +3623,18 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>获取指定订阅日历详情</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetSubscribedCalendarRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetSubscribedCalendarResponse
         /// </returns>
-        public async Task<GetSubscribedCalendarResponse> GetSubscribedCalendarAsync(string userId, string calendarId)
+        public async Task<GetSubscribedCalendarResponse> GetSubscribedCalendarAsync(string userId, string calendarId, GetSubscribedCalendarRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetSubscribedCalendarHeaders headers = new GetSubscribedCalendarHeaders();
-            return await GetSubscribedCalendarWithOptionsAsync(userId, calendarId, headers, runtime);
+            return await GetSubscribedCalendarWithOptionsAsync(userId, calendarId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -3545,6 +3642,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>获取访问控制列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListAclsRequest
+        /// </param>
         /// <param name="headers">
         /// ListAclsHeaders
         /// </param>
@@ -3555,8 +3655,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <returns>
         /// ListAclsResponse
         /// </returns>
-        public ListAclsResponse ListAclsWithOptions(string userId, string calendarId, ListAclsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public ListAclsResponse ListAclsWithOptions(string userId, string calendarId, ListAclsRequest request, ListAclsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -3590,6 +3691,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>获取访问控制列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListAclsRequest
+        /// </param>
         /// <param name="headers">
         /// ListAclsHeaders
         /// </param>
@@ -3600,8 +3704,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <returns>
         /// ListAclsResponse
         /// </returns>
-        public async Task<ListAclsResponse> ListAclsWithOptionsAsync(string userId, string calendarId, ListAclsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<ListAclsResponse> ListAclsWithOptionsAsync(string userId, string calendarId, ListAclsRequest request, ListAclsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -3635,14 +3740,18 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>获取访问控制列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListAclsRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListAclsResponse
         /// </returns>
-        public ListAclsResponse ListAcls(string userId, string calendarId)
+        public ListAclsResponse ListAcls(string userId, string calendarId, ListAclsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ListAclsHeaders headers = new ListAclsHeaders();
-            return ListAclsWithOptions(userId, calendarId, headers, runtime);
+            return ListAclsWithOptions(userId, calendarId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -3650,14 +3759,18 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>获取访问控制列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListAclsRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListAclsResponse
         /// </returns>
-        public async Task<ListAclsResponse> ListAclsAsync(string userId, string calendarId)
+        public async Task<ListAclsResponse> ListAclsAsync(string userId, string calendarId, ListAclsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ListAclsHeaders headers = new ListAclsHeaders();
-            return await ListAclsWithOptionsAsync(userId, calendarId, headers, runtime);
+            return await ListAclsWithOptionsAsync(userId, calendarId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -4009,6 +4122,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>日历本查询</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListCalendarsRequest
+        /// </param>
         /// <param name="headers">
         /// ListCalendarsHeaders
         /// </param>
@@ -4019,8 +4135,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <returns>
         /// ListCalendarsResponse
         /// </returns>
-        public ListCalendarsResponse ListCalendarsWithOptions(string userId, ListCalendarsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public ListCalendarsResponse ListCalendarsWithOptions(string userId, ListCalendarsRequest request, ListCalendarsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -4054,6 +4171,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>日历本查询</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListCalendarsRequest
+        /// </param>
         /// <param name="headers">
         /// ListCalendarsHeaders
         /// </param>
@@ -4064,8 +4184,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <returns>
         /// ListCalendarsResponse
         /// </returns>
-        public async Task<ListCalendarsResponse> ListCalendarsWithOptionsAsync(string userId, ListCalendarsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<ListCalendarsResponse> ListCalendarsWithOptionsAsync(string userId, ListCalendarsRequest request, ListCalendarsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -4099,14 +4220,18 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>日历本查询</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListCalendarsRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListCalendarsResponse
         /// </returns>
-        public ListCalendarsResponse ListCalendars(string userId)
+        public ListCalendarsResponse ListCalendars(string userId, ListCalendarsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ListCalendarsHeaders headers = new ListCalendarsHeaders();
-            return ListCalendarsWithOptions(userId, headers, runtime);
+            return ListCalendarsWithOptions(userId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -4114,14 +4239,18 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>日历本查询</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListCalendarsRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListCalendarsResponse
         /// </returns>
-        public async Task<ListCalendarsResponse> ListCalendarsAsync(string userId)
+        public async Task<ListCalendarsResponse> ListCalendarsAsync(string userId, ListCalendarsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ListCalendarsHeaders headers = new ListCalendarsHeaders();
-            return await ListCalendarsWithOptionsAsync(userId, headers, runtime);
+            return await ListCalendarsWithOptionsAsync(userId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -4129,6 +4258,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>获取会议类型列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListCategoriesRequest
+        /// </param>
         /// <param name="headers">
         /// ListCategoriesHeaders
         /// </param>
@@ -4139,8 +4271,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <returns>
         /// ListCategoriesResponse
         /// </returns>
-        public ListCategoriesResponse ListCategoriesWithOptions(string userId, ListCategoriesHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public ListCategoriesResponse ListCategoriesWithOptions(string userId, ListCategoriesRequest request, ListCategoriesHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -4178,6 +4311,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>获取会议类型列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListCategoriesRequest
+        /// </param>
         /// <param name="headers">
         /// ListCategoriesHeaders
         /// </param>
@@ -4188,8 +4324,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <returns>
         /// ListCategoriesResponse
         /// </returns>
-        public async Task<ListCategoriesResponse> ListCategoriesWithOptionsAsync(string userId, ListCategoriesHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<ListCategoriesResponse> ListCategoriesWithOptionsAsync(string userId, ListCategoriesRequest request, ListCategoriesHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -4227,14 +4364,18 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>获取会议类型列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListCategoriesRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListCategoriesResponse
         /// </returns>
-        public ListCategoriesResponse ListCategories(string userId)
+        public ListCategoriesResponse ListCategories(string userId, ListCategoriesRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ListCategoriesHeaders headers = new ListCategoriesHeaders();
-            return ListCategoriesWithOptions(userId, headers, runtime);
+            return ListCategoriesWithOptions(userId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -4242,14 +4383,18 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>获取会议类型列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListCategoriesRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListCategoriesResponse
         /// </returns>
-        public async Task<ListCategoriesResponse> ListCategoriesAsync(string userId)
+        public async Task<ListCategoriesResponse> ListCategoriesAsync(string userId, ListCategoriesRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ListCategoriesHeaders headers = new ListCategoriesHeaders();
-            return await ListCategoriesWithOptionsAsync(userId, headers, runtime);
+            return await ListCategoriesWithOptionsAsync(userId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -5181,6 +5326,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>拉取企业内插件列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListOrgPluginsRequest
+        /// </param>
         /// <param name="headers">
         /// ListOrgPluginsHeaders
         /// </param>
@@ -5191,8 +5339,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <returns>
         /// ListOrgPluginsResponse
         /// </returns>
-        public ListOrgPluginsResponse ListOrgPluginsWithOptions(ListOrgPluginsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public ListOrgPluginsResponse ListOrgPluginsWithOptions(ListOrgPluginsRequest request, ListOrgPluginsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -5250,6 +5399,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>拉取企业内插件列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListOrgPluginsRequest
+        /// </param>
         /// <param name="headers">
         /// ListOrgPluginsHeaders
         /// </param>
@@ -5260,8 +5412,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <returns>
         /// ListOrgPluginsResponse
         /// </returns>
-        public async Task<ListOrgPluginsResponse> ListOrgPluginsWithOptionsAsync(ListOrgPluginsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<ListOrgPluginsResponse> ListOrgPluginsWithOptionsAsync(ListOrgPluginsRequest request, ListOrgPluginsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -5319,14 +5472,18 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>拉取企业内插件列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListOrgPluginsRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListOrgPluginsResponse
         /// </returns>
-        public ListOrgPluginsResponse ListOrgPlugins()
+        public ListOrgPluginsResponse ListOrgPlugins(ListOrgPluginsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ListOrgPluginsHeaders headers = new ListOrgPluginsHeaders();
-            return ListOrgPluginsWithOptions(headers, runtime);
+            return ListOrgPluginsWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -5334,14 +5491,18 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>拉取企业内插件列表</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListOrgPluginsRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListOrgPluginsResponse
         /// </returns>
-        public async Task<ListOrgPluginsResponse> ListOrgPluginsAsync()
+        public async Task<ListOrgPluginsResponse> ListOrgPluginsAsync(ListOrgPluginsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ListOrgPluginsHeaders headers = new ListOrgPluginsHeaders();
-            return await ListOrgPluginsWithOptionsAsync(headers, runtime);
+            return await ListOrgPluginsWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -5534,14 +5695,6 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
             {
                 body["attendees"] = request.Attendees;
             }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CardInstances))
-            {
-                body["cardInstances"] = request.CardInstances;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Categories))
-            {
-                body["categories"] = request.Categories;
-            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
             {
                 body["description"] = request.Description;
@@ -5656,14 +5809,6 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Attendees))
             {
                 body["attendees"] = request.Attendees;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CardInstances))
-            {
-                body["cardInstances"] = request.CardInstances;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Categories))
-            {
-                body["categories"] = request.Categories;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
             {
@@ -6265,6 +6410,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>签到</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// SignInRequest
+        /// </param>
         /// <param name="headers">
         /// SignInHeaders
         /// </param>
@@ -6275,8 +6423,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <returns>
         /// SignInResponse
         /// </returns>
-        public SignInResponse SignInWithOptions(string userId, string calendarId, string eventId, SignInHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public SignInResponse SignInWithOptions(string userId, string calendarId, string eventId, SignInRequest request, SignInHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -6310,6 +6459,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>签到</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// SignInRequest
+        /// </param>
         /// <param name="headers">
         /// SignInHeaders
         /// </param>
@@ -6320,8 +6472,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <returns>
         /// SignInResponse
         /// </returns>
-        public async Task<SignInResponse> SignInWithOptionsAsync(string userId, string calendarId, string eventId, SignInHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<SignInResponse> SignInWithOptionsAsync(string userId, string calendarId, string eventId, SignInRequest request, SignInHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -6355,14 +6508,18 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>签到</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// SignInRequest
+        /// </param>
+        /// 
         /// <returns>
         /// SignInResponse
         /// </returns>
-        public SignInResponse SignIn(string userId, string calendarId, string eventId)
+        public SignInResponse SignIn(string userId, string calendarId, string eventId, SignInRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             SignInHeaders headers = new SignInHeaders();
-            return SignInWithOptions(userId, calendarId, eventId, headers, runtime);
+            return SignInWithOptions(userId, calendarId, eventId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -6370,14 +6527,18 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>签到</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// SignInRequest
+        /// </param>
+        /// 
         /// <returns>
         /// SignInResponse
         /// </returns>
-        public async Task<SignInResponse> SignInAsync(string userId, string calendarId, string eventId)
+        public async Task<SignInResponse> SignInAsync(string userId, string calendarId, string eventId, SignInRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             SignInHeaders headers = new SignInHeaders();
-            return await SignInWithOptionsAsync(userId, calendarId, eventId, headers, runtime);
+            return await SignInWithOptionsAsync(userId, calendarId, eventId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -6385,6 +6546,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>签退</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// SignOutRequest
+        /// </param>
         /// <param name="headers">
         /// SignOutHeaders
         /// </param>
@@ -6395,8 +6559,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <returns>
         /// SignOutResponse
         /// </returns>
-        public SignOutResponse SignOutWithOptions(string userId, string calendarId, string eventId, SignOutHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public SignOutResponse SignOutWithOptions(string userId, string calendarId, string eventId, SignOutRequest request, SignOutHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -6430,6 +6595,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>签退</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// SignOutRequest
+        /// </param>
         /// <param name="headers">
         /// SignOutHeaders
         /// </param>
@@ -6440,8 +6608,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <returns>
         /// SignOutResponse
         /// </returns>
-        public async Task<SignOutResponse> SignOutWithOptionsAsync(string userId, string calendarId, string eventId, SignOutHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<SignOutResponse> SignOutWithOptionsAsync(string userId, string calendarId, string eventId, SignOutRequest request, SignOutHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -6475,14 +6644,18 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>签退</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// SignOutRequest
+        /// </param>
+        /// 
         /// <returns>
         /// SignOutResponse
         /// </returns>
-        public SignOutResponse SignOut(string userId, string calendarId, string eventId)
+        public SignOutResponse SignOut(string userId, string calendarId, string eventId, SignOutRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             SignOutHeaders headers = new SignOutHeaders();
-            return SignOutWithOptions(userId, calendarId, eventId, headers, runtime);
+            return SignOutWithOptions(userId, calendarId, eventId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -6490,14 +6663,18 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>签退</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// SignOutRequest
+        /// </param>
+        /// 
         /// <returns>
         /// SignOutResponse
         /// </returns>
-        public async Task<SignOutResponse> SignOutAsync(string userId, string calendarId, string eventId)
+        public async Task<SignOutResponse> SignOutAsync(string userId, string calendarId, string eventId, SignOutRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             SignOutHeaders headers = new SignOutHeaders();
-            return await SignOutWithOptionsAsync(userId, calendarId, eventId, headers, runtime);
+            return await SignOutWithOptionsAsync(userId, calendarId, eventId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -6505,6 +6682,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>订阅公共日历</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// SubscribeCalendarRequest
+        /// </param>
         /// <param name="headers">
         /// SubscribeCalendarHeaders
         /// </param>
@@ -6515,8 +6695,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <returns>
         /// SubscribeCalendarResponse
         /// </returns>
-        public SubscribeCalendarResponse SubscribeCalendarWithOptions(string userId, string calendarId, SubscribeCalendarHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public SubscribeCalendarResponse SubscribeCalendarWithOptions(string userId, string calendarId, SubscribeCalendarRequest request, SubscribeCalendarHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -6550,6 +6731,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>订阅公共日历</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// SubscribeCalendarRequest
+        /// </param>
         /// <param name="headers">
         /// SubscribeCalendarHeaders
         /// </param>
@@ -6560,8 +6744,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <returns>
         /// SubscribeCalendarResponse
         /// </returns>
-        public async Task<SubscribeCalendarResponse> SubscribeCalendarWithOptionsAsync(string userId, string calendarId, SubscribeCalendarHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<SubscribeCalendarResponse> SubscribeCalendarWithOptionsAsync(string userId, string calendarId, SubscribeCalendarRequest request, SubscribeCalendarHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -6595,14 +6780,18 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>订阅公共日历</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// SubscribeCalendarRequest
+        /// </param>
+        /// 
         /// <returns>
         /// SubscribeCalendarResponse
         /// </returns>
-        public SubscribeCalendarResponse SubscribeCalendar(string userId, string calendarId)
+        public SubscribeCalendarResponse SubscribeCalendar(string userId, string calendarId, SubscribeCalendarRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             SubscribeCalendarHeaders headers = new SubscribeCalendarHeaders();
-            return SubscribeCalendarWithOptions(userId, calendarId, headers, runtime);
+            return SubscribeCalendarWithOptions(userId, calendarId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -6610,14 +6799,18 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>订阅公共日历</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// SubscribeCalendarRequest
+        /// </param>
+        /// 
         /// <returns>
         /// SubscribeCalendarResponse
         /// </returns>
-        public async Task<SubscribeCalendarResponse> SubscribeCalendarAsync(string userId, string calendarId)
+        public async Task<SubscribeCalendarResponse> SubscribeCalendarAsync(string userId, string calendarId, SubscribeCalendarRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             SubscribeCalendarHeaders headers = new SubscribeCalendarHeaders();
-            return await SubscribeCalendarWithOptionsAsync(userId, calendarId, headers, runtime);
+            return await SubscribeCalendarWithOptionsAsync(userId, calendarId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -6797,6 +6990,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>取消订阅公共日历</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// UnsubscribeCalendarRequest
+        /// </param>
         /// <param name="headers">
         /// UnsubscribeCalendarHeaders
         /// </param>
@@ -6807,8 +7003,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <returns>
         /// UnsubscribeCalendarResponse
         /// </returns>
-        public UnsubscribeCalendarResponse UnsubscribeCalendarWithOptions(string userId, string calendarId, UnsubscribeCalendarHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public UnsubscribeCalendarResponse UnsubscribeCalendarWithOptions(string userId, string calendarId, UnsubscribeCalendarRequest request, UnsubscribeCalendarHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -6842,6 +7039,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>取消订阅公共日历</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// UnsubscribeCalendarRequest
+        /// </param>
         /// <param name="headers">
         /// UnsubscribeCalendarHeaders
         /// </param>
@@ -6852,8 +7052,9 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <returns>
         /// UnsubscribeCalendarResponse
         /// </returns>
-        public async Task<UnsubscribeCalendarResponse> UnsubscribeCalendarWithOptionsAsync(string userId, string calendarId, UnsubscribeCalendarHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<UnsubscribeCalendarResponse> UnsubscribeCalendarWithOptionsAsync(string userId, string calendarId, UnsubscribeCalendarRequest request, UnsubscribeCalendarHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -6887,14 +7088,18 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>取消订阅公共日历</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// UnsubscribeCalendarRequest
+        /// </param>
+        /// 
         /// <returns>
         /// UnsubscribeCalendarResponse
         /// </returns>
-        public UnsubscribeCalendarResponse UnsubscribeCalendar(string userId, string calendarId)
+        public UnsubscribeCalendarResponse UnsubscribeCalendar(string userId, string calendarId, UnsubscribeCalendarRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             UnsubscribeCalendarHeaders headers = new UnsubscribeCalendarHeaders();
-            return UnsubscribeCalendarWithOptions(userId, calendarId, headers, runtime);
+            return UnsubscribeCalendarWithOptions(userId, calendarId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -6902,14 +7107,18 @@ namespace AlibabaCloud.SDK.Dingtalkcalendar_1_0
         /// <para>取消订阅公共日历</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// UnsubscribeCalendarRequest
+        /// </param>
+        /// 
         /// <returns>
         /// UnsubscribeCalendarResponse
         /// </returns>
-        public async Task<UnsubscribeCalendarResponse> UnsubscribeCalendarAsync(string userId, string calendarId)
+        public async Task<UnsubscribeCalendarResponse> UnsubscribeCalendarAsync(string userId, string calendarId, UnsubscribeCalendarRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             UnsubscribeCalendarHeaders headers = new UnsubscribeCalendarHeaders();
-            return await UnsubscribeCalendarWithOptionsAsync(userId, calendarId, headers, runtime);
+            return await UnsubscribeCalendarWithOptionsAsync(userId, calendarId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

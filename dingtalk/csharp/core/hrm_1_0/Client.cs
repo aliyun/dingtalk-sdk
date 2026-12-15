@@ -18,9 +18,9 @@ namespace AlibabaCloud.SDK.Dingtalkhrm_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
-            this._signatureAlgorithm = "v2";
             this._endpointRule = "";
             if (AlibabaCloud.TeaUtil.Common.Empty(_endpoint))
             {
@@ -3270,6 +3270,9 @@ namespace AlibabaCloud.SDK.Dingtalkhrm_1_0
         /// <para>智能人事设备市场管理</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeviceMarketManagerRequest
+        /// </param>
         /// <param name="headers">
         /// map
         /// </param>
@@ -3280,8 +3283,9 @@ namespace AlibabaCloud.SDK.Dingtalkhrm_1_0
         /// <returns>
         /// DeviceMarketManagerResponse
         /// </returns>
-        public DeviceMarketManagerResponse DeviceMarketManagerWithOptions(Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DeviceMarketManagerResponse DeviceMarketManagerWithOptions(DeviceMarketManagerRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -3306,6 +3310,9 @@ namespace AlibabaCloud.SDK.Dingtalkhrm_1_0
         /// <para>智能人事设备市场管理</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeviceMarketManagerRequest
+        /// </param>
         /// <param name="headers">
         /// map
         /// </param>
@@ -3316,8 +3323,9 @@ namespace AlibabaCloud.SDK.Dingtalkhrm_1_0
         /// <returns>
         /// DeviceMarketManagerResponse
         /// </returns>
-        public async Task<DeviceMarketManagerResponse> DeviceMarketManagerWithOptionsAsync(Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DeviceMarketManagerResponse> DeviceMarketManagerWithOptionsAsync(DeviceMarketManagerRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -3342,14 +3350,18 @@ namespace AlibabaCloud.SDK.Dingtalkhrm_1_0
         /// <para>智能人事设备市场管理</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeviceMarketManagerRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DeviceMarketManagerResponse
         /// </returns>
-        public DeviceMarketManagerResponse DeviceMarketManager()
+        public DeviceMarketManagerResponse DeviceMarketManager(DeviceMarketManagerRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return DeviceMarketManagerWithOptions(headers, runtime);
+            return DeviceMarketManagerWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -3357,14 +3369,18 @@ namespace AlibabaCloud.SDK.Dingtalkhrm_1_0
         /// <para>智能人事设备市场管理</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeviceMarketManagerRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DeviceMarketManagerResponse
         /// </returns>
-        public async Task<DeviceMarketManagerResponse> DeviceMarketManagerAsync()
+        public async Task<DeviceMarketManagerResponse> DeviceMarketManagerAsync(DeviceMarketManagerRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await DeviceMarketManagerWithOptionsAsync(headers, runtime);
+            return await DeviceMarketManagerWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -3372,6 +3388,9 @@ namespace AlibabaCloud.SDK.Dingtalkhrm_1_0
         /// <para>智能人事设备定向管理接口</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeviceMarketOrderManagerRequest
+        /// </param>
         /// <param name="headers">
         /// map
         /// </param>
@@ -3382,8 +3401,9 @@ namespace AlibabaCloud.SDK.Dingtalkhrm_1_0
         /// <returns>
         /// DeviceMarketOrderManagerResponse
         /// </returns>
-        public DeviceMarketOrderManagerResponse DeviceMarketOrderManagerWithOptions(Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DeviceMarketOrderManagerResponse DeviceMarketOrderManagerWithOptions(DeviceMarketOrderManagerRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -3408,6 +3428,9 @@ namespace AlibabaCloud.SDK.Dingtalkhrm_1_0
         /// <para>智能人事设备定向管理接口</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeviceMarketOrderManagerRequest
+        /// </param>
         /// <param name="headers">
         /// map
         /// </param>
@@ -3418,8 +3441,9 @@ namespace AlibabaCloud.SDK.Dingtalkhrm_1_0
         /// <returns>
         /// DeviceMarketOrderManagerResponse
         /// </returns>
-        public async Task<DeviceMarketOrderManagerResponse> DeviceMarketOrderManagerWithOptionsAsync(Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DeviceMarketOrderManagerResponse> DeviceMarketOrderManagerWithOptionsAsync(DeviceMarketOrderManagerRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -3444,14 +3468,18 @@ namespace AlibabaCloud.SDK.Dingtalkhrm_1_0
         /// <para>智能人事设备定向管理接口</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeviceMarketOrderManagerRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DeviceMarketOrderManagerResponse
         /// </returns>
-        public DeviceMarketOrderManagerResponse DeviceMarketOrderManager()
+        public DeviceMarketOrderManagerResponse DeviceMarketOrderManager(DeviceMarketOrderManagerRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return DeviceMarketOrderManagerWithOptions(headers, runtime);
+            return DeviceMarketOrderManagerWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -3459,14 +3487,18 @@ namespace AlibabaCloud.SDK.Dingtalkhrm_1_0
         /// <para>智能人事设备定向管理接口</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DeviceMarketOrderManagerRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DeviceMarketOrderManagerResponse
         /// </returns>
-        public async Task<DeviceMarketOrderManagerResponse> DeviceMarketOrderManagerAsync()
+        public async Task<DeviceMarketOrderManagerResponse> DeviceMarketOrderManagerAsync(DeviceMarketOrderManagerRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await DeviceMarketOrderManagerWithOptionsAsync(headers, runtime);
+            return await DeviceMarketOrderManagerWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -4166,6 +4198,9 @@ namespace AlibabaCloud.SDK.Dingtalkhrm_1_0
         /// <para>获取所有离职原因</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetAllDismissionReasonsRequest
+        /// </param>
         /// <param name="headers">
         /// GetAllDismissionReasonsHeaders
         /// </param>
@@ -4176,8 +4211,9 @@ namespace AlibabaCloud.SDK.Dingtalkhrm_1_0
         /// <returns>
         /// GetAllDismissionReasonsResponse
         /// </returns>
-        public GetAllDismissionReasonsResponse GetAllDismissionReasonsWithOptions(GetAllDismissionReasonsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetAllDismissionReasonsResponse GetAllDismissionReasonsWithOptions(GetAllDismissionReasonsRequest request, GetAllDismissionReasonsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -4211,6 +4247,9 @@ namespace AlibabaCloud.SDK.Dingtalkhrm_1_0
         /// <para>获取所有离职原因</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetAllDismissionReasonsRequest
+        /// </param>
         /// <param name="headers">
         /// GetAllDismissionReasonsHeaders
         /// </param>
@@ -4221,8 +4260,9 @@ namespace AlibabaCloud.SDK.Dingtalkhrm_1_0
         /// <returns>
         /// GetAllDismissionReasonsResponse
         /// </returns>
-        public async Task<GetAllDismissionReasonsResponse> GetAllDismissionReasonsWithOptionsAsync(GetAllDismissionReasonsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetAllDismissionReasonsResponse> GetAllDismissionReasonsWithOptionsAsync(GetAllDismissionReasonsRequest request, GetAllDismissionReasonsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -4256,14 +4296,18 @@ namespace AlibabaCloud.SDK.Dingtalkhrm_1_0
         /// <para>获取所有离职原因</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetAllDismissionReasonsRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetAllDismissionReasonsResponse
         /// </returns>
-        public GetAllDismissionReasonsResponse GetAllDismissionReasons()
+        public GetAllDismissionReasonsResponse GetAllDismissionReasons(GetAllDismissionReasonsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetAllDismissionReasonsHeaders headers = new GetAllDismissionReasonsHeaders();
-            return GetAllDismissionReasonsWithOptions(headers, runtime);
+            return GetAllDismissionReasonsWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -4271,14 +4315,18 @@ namespace AlibabaCloud.SDK.Dingtalkhrm_1_0
         /// <para>获取所有离职原因</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetAllDismissionReasonsRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetAllDismissionReasonsResponse
         /// </returns>
-        public async Task<GetAllDismissionReasonsResponse> GetAllDismissionReasonsAsync()
+        public async Task<GetAllDismissionReasonsResponse> GetAllDismissionReasonsAsync(GetAllDismissionReasonsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             GetAllDismissionReasonsHeaders headers = new GetAllDismissionReasonsHeaders();
-            return await GetAllDismissionReasonsWithOptionsAsync(headers, runtime);
+            return await GetAllDismissionReasonsWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -9626,6 +9674,9 @@ namespace AlibabaCloud.SDK.Dingtalkhrm_1_0
         /// <para>查询企业职位版本</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryPositionVersionRequest
+        /// </param>
         /// <param name="headers">
         /// QueryPositionVersionHeaders
         /// </param>
@@ -9636,8 +9687,9 @@ namespace AlibabaCloud.SDK.Dingtalkhrm_1_0
         /// <returns>
         /// QueryPositionVersionResponse
         /// </returns>
-        public QueryPositionVersionResponse QueryPositionVersionWithOptions(QueryPositionVersionHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public QueryPositionVersionResponse QueryPositionVersionWithOptions(QueryPositionVersionRequest request, QueryPositionVersionHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -9671,6 +9723,9 @@ namespace AlibabaCloud.SDK.Dingtalkhrm_1_0
         /// <para>查询企业职位版本</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryPositionVersionRequest
+        /// </param>
         /// <param name="headers">
         /// QueryPositionVersionHeaders
         /// </param>
@@ -9681,8 +9736,9 @@ namespace AlibabaCloud.SDK.Dingtalkhrm_1_0
         /// <returns>
         /// QueryPositionVersionResponse
         /// </returns>
-        public async Task<QueryPositionVersionResponse> QueryPositionVersionWithOptionsAsync(QueryPositionVersionHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<QueryPositionVersionResponse> QueryPositionVersionWithOptionsAsync(QueryPositionVersionRequest request, QueryPositionVersionHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -9716,14 +9772,18 @@ namespace AlibabaCloud.SDK.Dingtalkhrm_1_0
         /// <para>查询企业职位版本</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryPositionVersionRequest
+        /// </param>
+        /// 
         /// <returns>
         /// QueryPositionVersionResponse
         /// </returns>
-        public QueryPositionVersionResponse QueryPositionVersion()
+        public QueryPositionVersionResponse QueryPositionVersion(QueryPositionVersionRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             QueryPositionVersionHeaders headers = new QueryPositionVersionHeaders();
-            return QueryPositionVersionWithOptions(headers, runtime);
+            return QueryPositionVersionWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -9731,14 +9791,18 @@ namespace AlibabaCloud.SDK.Dingtalkhrm_1_0
         /// <para>查询企业职位版本</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryPositionVersionRequest
+        /// </param>
+        /// 
         /// <returns>
         /// QueryPositionVersionResponse
         /// </returns>
-        public async Task<QueryPositionVersionResponse> QueryPositionVersionAsync()
+        public async Task<QueryPositionVersionResponse> QueryPositionVersionAsync(QueryPositionVersionRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             QueryPositionVersionHeaders headers = new QueryPositionVersionHeaders();
-            return await QueryPositionVersionWithOptionsAsync(headers, runtime);
+            return await QueryPositionVersionWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
