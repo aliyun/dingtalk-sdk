@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -151,6 +152,132 @@ class Client(OpenApiClient):
         runtime = util_models.RuntimeOptions()
         headers = dingtalknotable__1__0_models.AddRoleMemberHeaders()
         return await self.add_role_member_with_options_async(base_id, request, headers, runtime)
+
+    def add_role_member_version_two_with_options(
+        self,
+        base_id: str,
+        request: dingtalknotable__1__0_models.AddRoleMemberVersionTwoRequest,
+        headers: dingtalknotable__1__0_models.AddRoleMemberVersionTwoHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalknotable__1__0_models.AddRoleMemberVersionTwoResponse:
+        """
+        @summary 添加角色成员V2
+        
+        @param request: AddRoleMemberVersionTwoRequest
+        @param headers: AddRoleMemberVersionTwoHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: AddRoleMemberVersionTwoResponse
+        """
+        UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.operator_id):
+            query['operatorId'] = request.operator_id
+        body = {}
+        if not UtilClient.is_unset(request.role_member_list):
+            body['roleMemberList'] = request.role_member_list
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query),
+            body=OpenApiUtilClient.parse_to_map(body)
+        )
+        params = open_api_models.Params(
+            action='AddRoleMemberVersionTwo',
+            version='notable_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/notable/auth/role/member/v2/{base_id}',
+            method='POST',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalknotable__1__0_models.AddRoleMemberVersionTwoResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def add_role_member_version_two_with_options_async(
+        self,
+        base_id: str,
+        request: dingtalknotable__1__0_models.AddRoleMemberVersionTwoRequest,
+        headers: dingtalknotable__1__0_models.AddRoleMemberVersionTwoHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalknotable__1__0_models.AddRoleMemberVersionTwoResponse:
+        """
+        @summary 添加角色成员V2
+        
+        @param request: AddRoleMemberVersionTwoRequest
+        @param headers: AddRoleMemberVersionTwoHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: AddRoleMemberVersionTwoResponse
+        """
+        UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.operator_id):
+            query['operatorId'] = request.operator_id
+        body = {}
+        if not UtilClient.is_unset(request.role_member_list):
+            body['roleMemberList'] = request.role_member_list
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query),
+            body=OpenApiUtilClient.parse_to_map(body)
+        )
+        params = open_api_models.Params(
+            action='AddRoleMemberVersionTwo',
+            version='notable_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/notable/auth/role/member/v2/{base_id}',
+            method='POST',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalknotable__1__0_models.AddRoleMemberVersionTwoResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def add_role_member_version_two(
+        self,
+        base_id: str,
+        request: dingtalknotable__1__0_models.AddRoleMemberVersionTwoRequest,
+    ) -> dingtalknotable__1__0_models.AddRoleMemberVersionTwoResponse:
+        """
+        @summary 添加角色成员V2
+        
+        @param request: AddRoleMemberVersionTwoRequest
+        @return: AddRoleMemberVersionTwoResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalknotable__1__0_models.AddRoleMemberVersionTwoHeaders()
+        return self.add_role_member_version_two_with_options(base_id, request, headers, runtime)
+
+    async def add_role_member_version_two_async(
+        self,
+        base_id: str,
+        request: dingtalknotable__1__0_models.AddRoleMemberVersionTwoRequest,
+    ) -> dingtalknotable__1__0_models.AddRoleMemberVersionTwoResponse:
+        """
+        @summary 添加角色成员V2
+        
+        @param request: AddRoleMemberVersionTwoRequest
+        @return: AddRoleMemberVersionTwoResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalknotable__1__0_models.AddRoleMemberVersionTwoHeaders()
+        return await self.add_role_member_version_two_with_options_async(base_id, request, headers, runtime)
 
     def change_switch_with_options(
         self,
@@ -415,6 +542,144 @@ class Client(OpenApiClient):
         runtime = util_models.RuntimeOptions()
         headers = dingtalknotable__1__0_models.CopyWorkflowHeaders()
         return await self.copy_workflow_with_options_async(base_id, request, headers, runtime)
+
+    def create_export_task_with_options(
+        self,
+        base_id: str,
+        request: dingtalknotable__1__0_models.CreateExportTaskRequest,
+        headers: dingtalknotable__1__0_models.CreateExportTaskHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalknotable__1__0_models.CreateExportTaskResponse:
+        """
+        @summary 创建导出任务
+        
+        @param request: CreateExportTaskRequest
+        @param headers: CreateExportTaskHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: CreateExportTaskResponse
+        """
+        UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.operator_id):
+            query['operatorId'] = request.operator_id
+        body = {}
+        if not UtilClient.is_unset(request.format):
+            body['format'] = request.format
+        if not UtilClient.is_unset(request.scope):
+            body['scope'] = request.scope
+        if not UtilClient.is_unset(request.table_id):
+            body['tableId'] = request.table_id
+        if not UtilClient.is_unset(request.view_id):
+            body['viewId'] = request.view_id
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query),
+            body=OpenApiUtilClient.parse_to_map(body)
+        )
+        params = open_api_models.Params(
+            action='CreateExportTask',
+            version='notable_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/notable/bases/{base_id}/export/tasks',
+            method='POST',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalknotable__1__0_models.CreateExportTaskResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def create_export_task_with_options_async(
+        self,
+        base_id: str,
+        request: dingtalknotable__1__0_models.CreateExportTaskRequest,
+        headers: dingtalknotable__1__0_models.CreateExportTaskHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalknotable__1__0_models.CreateExportTaskResponse:
+        """
+        @summary 创建导出任务
+        
+        @param request: CreateExportTaskRequest
+        @param headers: CreateExportTaskHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: CreateExportTaskResponse
+        """
+        UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.operator_id):
+            query['operatorId'] = request.operator_id
+        body = {}
+        if not UtilClient.is_unset(request.format):
+            body['format'] = request.format
+        if not UtilClient.is_unset(request.scope):
+            body['scope'] = request.scope
+        if not UtilClient.is_unset(request.table_id):
+            body['tableId'] = request.table_id
+        if not UtilClient.is_unset(request.view_id):
+            body['viewId'] = request.view_id
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query),
+            body=OpenApiUtilClient.parse_to_map(body)
+        )
+        params = open_api_models.Params(
+            action='CreateExportTask',
+            version='notable_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/notable/bases/{base_id}/export/tasks',
+            method='POST',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalknotable__1__0_models.CreateExportTaskResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def create_export_task(
+        self,
+        base_id: str,
+        request: dingtalknotable__1__0_models.CreateExportTaskRequest,
+    ) -> dingtalknotable__1__0_models.CreateExportTaskResponse:
+        """
+        @summary 创建导出任务
+        
+        @param request: CreateExportTaskRequest
+        @return: CreateExportTaskResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalknotable__1__0_models.CreateExportTaskHeaders()
+        return self.create_export_task_with_options(base_id, request, headers, runtime)
+
+    async def create_export_task_async(
+        self,
+        base_id: str,
+        request: dingtalknotable__1__0_models.CreateExportTaskRequest,
+    ) -> dingtalknotable__1__0_models.CreateExportTaskResponse:
+        """
+        @summary 创建导出任务
+        
+        @param request: CreateExportTaskRequest
+        @return: CreateExportTaskResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalknotable__1__0_models.CreateExportTaskHeaders()
+        return await self.create_export_task_with_options_async(base_id, request, headers, runtime)
 
     def create_field_with_options(
         self,
@@ -3358,6 +3623,128 @@ class Client(OpenApiClient):
         headers = dingtalknotable__1__0_models.MarkExternalAuthControlledSheetHeaders()
         return await self.mark_external_auth_controlled_sheet_with_options_async(base_id, sheet_id_or_name, request, headers, runtime)
 
+    def notable_query_export_task_with_options(
+        self,
+        base_id: str,
+        request: dingtalknotable__1__0_models.NotableQueryExportTaskRequest,
+        headers: dingtalknotable__1__0_models.NotableQueryExportTaskHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalknotable__1__0_models.NotableQueryExportTaskResponse:
+        """
+        @summary 查询导出任务
+        
+        @param request: NotableQueryExportTaskRequest
+        @param headers: NotableQueryExportTaskHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: NotableQueryExportTaskResponse
+        """
+        UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.operator_id):
+            query['operatorId'] = request.operator_id
+        if not UtilClient.is_unset(request.task_id):
+            query['taskId'] = request.task_id
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query)
+        )
+        params = open_api_models.Params(
+            action='NotableQueryExportTask',
+            version='notable_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/notable/bases/{base_id}/export/task',
+            method='GET',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalknotable__1__0_models.NotableQueryExportTaskResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def notable_query_export_task_with_options_async(
+        self,
+        base_id: str,
+        request: dingtalknotable__1__0_models.NotableQueryExportTaskRequest,
+        headers: dingtalknotable__1__0_models.NotableQueryExportTaskHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalknotable__1__0_models.NotableQueryExportTaskResponse:
+        """
+        @summary 查询导出任务
+        
+        @param request: NotableQueryExportTaskRequest
+        @param headers: NotableQueryExportTaskHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: NotableQueryExportTaskResponse
+        """
+        UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.operator_id):
+            query['operatorId'] = request.operator_id
+        if not UtilClient.is_unset(request.task_id):
+            query['taskId'] = request.task_id
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query)
+        )
+        params = open_api_models.Params(
+            action='NotableQueryExportTask',
+            version='notable_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/notable/bases/{base_id}/export/task',
+            method='GET',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalknotable__1__0_models.NotableQueryExportTaskResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def notable_query_export_task(
+        self,
+        base_id: str,
+        request: dingtalknotable__1__0_models.NotableQueryExportTaskRequest,
+    ) -> dingtalknotable__1__0_models.NotableQueryExportTaskResponse:
+        """
+        @summary 查询导出任务
+        
+        @param request: NotableQueryExportTaskRequest
+        @return: NotableQueryExportTaskResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalknotable__1__0_models.NotableQueryExportTaskHeaders()
+        return self.notable_query_export_task_with_options(base_id, request, headers, runtime)
+
+    async def notable_query_export_task_async(
+        self,
+        base_id: str,
+        request: dingtalknotable__1__0_models.NotableQueryExportTaskRequest,
+    ) -> dingtalknotable__1__0_models.NotableQueryExportTaskResponse:
+        """
+        @summary 查询导出任务
+        
+        @param request: NotableQueryExportTaskRequest
+        @return: NotableQueryExportTaskResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalknotable__1__0_models.NotableQueryExportTaskHeaders()
+        return await self.notable_query_export_task_with_options_async(base_id, request, headers, runtime)
+
     def prepare_import_upload_with_options(
         self,
         base_id: str,
@@ -3865,6 +4252,128 @@ class Client(OpenApiClient):
         runtime = util_models.RuntimeOptions()
         headers = dingtalknotable__1__0_models.QueryDocAllRolesHeaders()
         return await self.query_doc_all_roles_with_options_async(base_id, request, headers, runtime)
+
+    def query_export_task_with_options(
+        self,
+        base_id: str,
+        request: dingtalknotable__1__0_models.QueryExportTaskRequest,
+        headers: dingtalknotable__1__0_models.QueryExportTaskHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalknotable__1__0_models.QueryExportTaskResponse:
+        """
+        @summary 查询导出任务
+        
+        @param request: QueryExportTaskRequest
+        @param headers: QueryExportTaskHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: QueryExportTaskResponse
+        """
+        UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.operator_id):
+            query['operatorId'] = request.operator_id
+        if not UtilClient.is_unset(request.task_id):
+            query['taskId'] = request.task_id
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query)
+        )
+        params = open_api_models.Params(
+            action='QueryExportTask',
+            version='notable_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/notable/bases/{base_id}/export/tasks',
+            method='GET',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalknotable__1__0_models.QueryExportTaskResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def query_export_task_with_options_async(
+        self,
+        base_id: str,
+        request: dingtalknotable__1__0_models.QueryExportTaskRequest,
+        headers: dingtalknotable__1__0_models.QueryExportTaskHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalknotable__1__0_models.QueryExportTaskResponse:
+        """
+        @summary 查询导出任务
+        
+        @param request: QueryExportTaskRequest
+        @param headers: QueryExportTaskHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: QueryExportTaskResponse
+        """
+        UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.operator_id):
+            query['operatorId'] = request.operator_id
+        if not UtilClient.is_unset(request.task_id):
+            query['taskId'] = request.task_id
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query)
+        )
+        params = open_api_models.Params(
+            action='QueryExportTask',
+            version='notable_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/notable/bases/{base_id}/export/tasks',
+            method='GET',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalknotable__1__0_models.QueryExportTaskResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def query_export_task(
+        self,
+        base_id: str,
+        request: dingtalknotable__1__0_models.QueryExportTaskRequest,
+    ) -> dingtalknotable__1__0_models.QueryExportTaskResponse:
+        """
+        @summary 查询导出任务
+        
+        @param request: QueryExportTaskRequest
+        @return: QueryExportTaskResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalknotable__1__0_models.QueryExportTaskHeaders()
+        return self.query_export_task_with_options(base_id, request, headers, runtime)
+
+    async def query_export_task_async(
+        self,
+        base_id: str,
+        request: dingtalknotable__1__0_models.QueryExportTaskRequest,
+    ) -> dingtalknotable__1__0_models.QueryExportTaskResponse:
+        """
+        @summary 查询导出任务
+        
+        @param request: QueryExportTaskRequest
+        @return: QueryExportTaskResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalknotable__1__0_models.QueryExportTaskHeaders()
+        return await self.query_export_task_with_options_async(base_id, request, headers, runtime)
 
     def query_external_auth_controlled_sheets_with_options(
         self,

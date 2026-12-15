@@ -978,6 +978,26 @@ class AutoOpenDingTalkConnectHeaders(TeaModel):
         return self
 
 
+class AutoOpenDingTalkConnectRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class AutoOpenDingTalkConnectResponseBody(TeaModel):
     def __init__(
         self,
@@ -1809,6 +1829,26 @@ class ChatIdToOpenConversationIdHeaders(TeaModel):
         return self
 
 
+class ChatIdToOpenConversationIdRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class ChatIdToOpenConversationIdResponseBody(TeaModel):
     def __init__(
         self,
@@ -2504,6 +2544,26 @@ class CountOrgMessageOpenSceneGroupsHeaders(TeaModel):
         return self
 
 
+class CountOrgMessageOpenSceneGroupsRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class CountOrgMessageOpenSceneGroupsResponseBody(TeaModel):
     def __init__(
         self,
@@ -2608,6 +2668,26 @@ class CountSceneGroupsByTemplateIdHeaders(TeaModel):
             self.common_headers = m.get('commonHeaders')
         if m.get('x-acs-dingtalk-access-token') is not None:
             self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class CountSceneGroupsByTemplateIdRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 
@@ -7626,6 +7706,26 @@ class GetSceneGroupTemplateMessageOpenStatusHeaders(TeaModel):
         return self
 
 
+class GetSceneGroupTemplateMessageOpenStatusRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class GetSceneGroupTemplateMessageOpenStatusResponseBody(TeaModel):
     def __init__(
         self,
@@ -10754,6 +10854,26 @@ class ListOrgTextEmotionHeaders(TeaModel):
             self.common_headers = m.get('commonHeaders')
         if m.get('x-acs-dingtalk-access-token') is not None:
             self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class ListOrgTextEmotionRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 

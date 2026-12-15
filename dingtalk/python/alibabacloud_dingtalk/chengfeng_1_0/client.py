@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -28,16 +29,19 @@ class Client(OpenApiClient):
 
     def get_all_job_level_with_options(
         self,
+        request: dingtalkchengfeng__1__0_models.GetAllJobLevelRequest,
         headers: dingtalkchengfeng__1__0_models.GetAllJobLevelHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkchengfeng__1__0_models.GetAllJobLevelResponse:
         """
         @summary 获取组织下的全部职级
         
+        @param request: GetAllJobLevelRequest
         @param headers: GetAllJobLevelHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetAllJobLevelResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -64,16 +68,19 @@ class Client(OpenApiClient):
 
     async def get_all_job_level_with_options_async(
         self,
+        request: dingtalkchengfeng__1__0_models.GetAllJobLevelRequest,
         headers: dingtalkchengfeng__1__0_models.GetAllJobLevelHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkchengfeng__1__0_models.GetAllJobLevelResponse:
         """
         @summary 获取组织下的全部职级
         
+        @param request: GetAllJobLevelRequest
         @param headers: GetAllJobLevelHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetAllJobLevelResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -98,38 +105,49 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def get_all_job_level(self) -> dingtalkchengfeng__1__0_models.GetAllJobLevelResponse:
+    def get_all_job_level(
+        self,
+        request: dingtalkchengfeng__1__0_models.GetAllJobLevelRequest,
+    ) -> dingtalkchengfeng__1__0_models.GetAllJobLevelResponse:
         """
         @summary 获取组织下的全部职级
         
+        @param request: GetAllJobLevelRequest
         @return: GetAllJobLevelResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkchengfeng__1__0_models.GetAllJobLevelHeaders()
-        return self.get_all_job_level_with_options(headers, runtime)
+        return self.get_all_job_level_with_options(request, headers, runtime)
 
-    async def get_all_job_level_async(self) -> dingtalkchengfeng__1__0_models.GetAllJobLevelResponse:
+    async def get_all_job_level_async(
+        self,
+        request: dingtalkchengfeng__1__0_models.GetAllJobLevelRequest,
+    ) -> dingtalkchengfeng__1__0_models.GetAllJobLevelResponse:
         """
         @summary 获取组织下的全部职级
         
+        @param request: GetAllJobLevelRequest
         @return: GetAllJobLevelResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkchengfeng__1__0_models.GetAllJobLevelHeaders()
-        return await self.get_all_job_level_with_options_async(headers, runtime)
+        return await self.get_all_job_level_with_options_async(request, headers, runtime)
 
     def get_all_job_position_with_options(
         self,
+        request: dingtalkchengfeng__1__0_models.GetAllJobPositionRequest,
         headers: dingtalkchengfeng__1__0_models.GetAllJobPositionHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkchengfeng__1__0_models.GetAllJobPositionResponse:
         """
         @summary 获取公司全部职位
         
+        @param request: GetAllJobPositionRequest
         @param headers: GetAllJobPositionHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetAllJobPositionResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -156,16 +174,19 @@ class Client(OpenApiClient):
 
     async def get_all_job_position_with_options_async(
         self,
+        request: dingtalkchengfeng__1__0_models.GetAllJobPositionRequest,
         headers: dingtalkchengfeng__1__0_models.GetAllJobPositionHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkchengfeng__1__0_models.GetAllJobPositionResponse:
         """
         @summary 获取公司全部职位
         
+        @param request: GetAllJobPositionRequest
         @param headers: GetAllJobPositionHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetAllJobPositionResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -190,38 +211,49 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def get_all_job_position(self) -> dingtalkchengfeng__1__0_models.GetAllJobPositionResponse:
+    def get_all_job_position(
+        self,
+        request: dingtalkchengfeng__1__0_models.GetAllJobPositionRequest,
+    ) -> dingtalkchengfeng__1__0_models.GetAllJobPositionResponse:
         """
         @summary 获取公司全部职位
         
+        @param request: GetAllJobPositionRequest
         @return: GetAllJobPositionResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkchengfeng__1__0_models.GetAllJobPositionHeaders()
-        return self.get_all_job_position_with_options(headers, runtime)
+        return self.get_all_job_position_with_options(request, headers, runtime)
 
-    async def get_all_job_position_async(self) -> dingtalkchengfeng__1__0_models.GetAllJobPositionResponse:
+    async def get_all_job_position_async(
+        self,
+        request: dingtalkchengfeng__1__0_models.GetAllJobPositionRequest,
+    ) -> dingtalkchengfeng__1__0_models.GetAllJobPositionResponse:
         """
         @summary 获取公司全部职位
         
+        @param request: GetAllJobPositionRequest
         @return: GetAllJobPositionResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkchengfeng__1__0_models.GetAllJobPositionHeaders()
-        return await self.get_all_job_position_with_options_async(headers, runtime)
+        return await self.get_all_job_position_with_options_async(request, headers, runtime)
 
     def get_all_job_post_with_options(
         self,
+        request: dingtalkchengfeng__1__0_models.GetAllJobPostRequest,
         headers: dingtalkchengfeng__1__0_models.GetAllJobPostHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkchengfeng__1__0_models.GetAllJobPostResponse:
         """
         @summary 获取组织下的所有职务
         
+        @param request: GetAllJobPostRequest
         @param headers: GetAllJobPostHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetAllJobPostResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -248,16 +280,19 @@ class Client(OpenApiClient):
 
     async def get_all_job_post_with_options_async(
         self,
+        request: dingtalkchengfeng__1__0_models.GetAllJobPostRequest,
         headers: dingtalkchengfeng__1__0_models.GetAllJobPostHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkchengfeng__1__0_models.GetAllJobPostResponse:
         """
         @summary 获取组织下的所有职务
         
+        @param request: GetAllJobPostRequest
         @param headers: GetAllJobPostHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetAllJobPostResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -282,25 +317,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def get_all_job_post(self) -> dingtalkchengfeng__1__0_models.GetAllJobPostResponse:
+    def get_all_job_post(
+        self,
+        request: dingtalkchengfeng__1__0_models.GetAllJobPostRequest,
+    ) -> dingtalkchengfeng__1__0_models.GetAllJobPostResponse:
         """
         @summary 获取组织下的所有职务
         
+        @param request: GetAllJobPostRequest
         @return: GetAllJobPostResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkchengfeng__1__0_models.GetAllJobPostHeaders()
-        return self.get_all_job_post_with_options(headers, runtime)
+        return self.get_all_job_post_with_options(request, headers, runtime)
 
-    async def get_all_job_post_async(self) -> dingtalkchengfeng__1__0_models.GetAllJobPostResponse:
+    async def get_all_job_post_async(
+        self,
+        request: dingtalkchengfeng__1__0_models.GetAllJobPostRequest,
+    ) -> dingtalkchengfeng__1__0_models.GetAllJobPostResponse:
         """
         @summary 获取组织下的所有职务
         
+        @param request: GetAllJobPostRequest
         @return: GetAllJobPostResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkchengfeng__1__0_models.GetAllJobPostHeaders()
-        return await self.get_all_job_post_with_options_async(headers, runtime)
+        return await self.get_all_job_post_with_options_async(request, headers, runtime)
 
     def get_analyze_data_with_options(
         self,
@@ -655,16 +698,19 @@ class Client(OpenApiClient):
     def get_employment_record_by_work_no_with_options(
         self,
         work_numbers: str,
+        request: dingtalkchengfeng__1__0_models.GetEmploymentRecordByWorkNoRequest,
         headers: dingtalkchengfeng__1__0_models.GetEmploymentRecordByWorkNoHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkchengfeng__1__0_models.GetEmploymentRecordByWorkNoResponse:
         """
         @summary 根据人员工号查询人员任职记录
         
+        @param request: GetEmploymentRecordByWorkNoRequest
         @param headers: GetEmploymentRecordByWorkNoHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetEmploymentRecordByWorkNoResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -692,16 +738,19 @@ class Client(OpenApiClient):
     async def get_employment_record_by_work_no_with_options_async(
         self,
         work_numbers: str,
+        request: dingtalkchengfeng__1__0_models.GetEmploymentRecordByWorkNoRequest,
         headers: dingtalkchengfeng__1__0_models.GetEmploymentRecordByWorkNoHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkchengfeng__1__0_models.GetEmploymentRecordByWorkNoResponse:
         """
         @summary 根据人员工号查询人员任职记录
         
+        @param request: GetEmploymentRecordByWorkNoRequest
         @param headers: GetEmploymentRecordByWorkNoHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetEmploymentRecordByWorkNoResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -729,28 +778,32 @@ class Client(OpenApiClient):
     def get_employment_record_by_work_no(
         self,
         work_numbers: str,
+        request: dingtalkchengfeng__1__0_models.GetEmploymentRecordByWorkNoRequest,
     ) -> dingtalkchengfeng__1__0_models.GetEmploymentRecordByWorkNoResponse:
         """
         @summary 根据人员工号查询人员任职记录
         
+        @param request: GetEmploymentRecordByWorkNoRequest
         @return: GetEmploymentRecordByWorkNoResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkchengfeng__1__0_models.GetEmploymentRecordByWorkNoHeaders()
-        return self.get_employment_record_by_work_no_with_options(work_numbers, headers, runtime)
+        return self.get_employment_record_by_work_no_with_options(work_numbers, request, headers, runtime)
 
     async def get_employment_record_by_work_no_async(
         self,
         work_numbers: str,
+        request: dingtalkchengfeng__1__0_models.GetEmploymentRecordByWorkNoRequest,
     ) -> dingtalkchengfeng__1__0_models.GetEmploymentRecordByWorkNoResponse:
         """
         @summary 根据人员工号查询人员任职记录
         
+        @param request: GetEmploymentRecordByWorkNoRequest
         @return: GetEmploymentRecordByWorkNoResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkchengfeng__1__0_models.GetEmploymentRecordByWorkNoHeaders()
-        return await self.get_employment_record_by_work_no_with_options_async(work_numbers, headers, runtime)
+        return await self.get_employment_record_by_work_no_with_options_async(work_numbers, request, headers, runtime)
 
     def get_job_position_with_options(
         self,
@@ -1458,16 +1511,19 @@ class Client(OpenApiClient):
 
     def list_analyze_periods_with_options(
         self,
+        request: dingtalkchengfeng__1__0_models.ListAnalyzePeriodsRequest,
         headers: dingtalkchengfeng__1__0_models.ListAnalyzePeriodsHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkchengfeng__1__0_models.ListAnalyzePeriodsResponse:
         """
         @summary 运营数据分析下的周期列表
         
+        @param request: ListAnalyzePeriodsRequest
         @param headers: ListAnalyzePeriodsHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ListAnalyzePeriodsResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1494,16 +1550,19 @@ class Client(OpenApiClient):
 
     async def list_analyze_periods_with_options_async(
         self,
+        request: dingtalkchengfeng__1__0_models.ListAnalyzePeriodsRequest,
         headers: dingtalkchengfeng__1__0_models.ListAnalyzePeriodsHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkchengfeng__1__0_models.ListAnalyzePeriodsResponse:
         """
         @summary 运营数据分析下的周期列表
         
+        @param request: ListAnalyzePeriodsRequest
         @param headers: ListAnalyzePeriodsHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ListAnalyzePeriodsResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1528,25 +1587,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def list_analyze_periods(self) -> dingtalkchengfeng__1__0_models.ListAnalyzePeriodsResponse:
+    def list_analyze_periods(
+        self,
+        request: dingtalkchengfeng__1__0_models.ListAnalyzePeriodsRequest,
+    ) -> dingtalkchengfeng__1__0_models.ListAnalyzePeriodsResponse:
         """
         @summary 运营数据分析下的周期列表
         
+        @param request: ListAnalyzePeriodsRequest
         @return: ListAnalyzePeriodsResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkchengfeng__1__0_models.ListAnalyzePeriodsHeaders()
-        return self.list_analyze_periods_with_options(headers, runtime)
+        return self.list_analyze_periods_with_options(request, headers, runtime)
 
-    async def list_analyze_periods_async(self) -> dingtalkchengfeng__1__0_models.ListAnalyzePeriodsResponse:
+    async def list_analyze_periods_async(
+        self,
+        request: dingtalkchengfeng__1__0_models.ListAnalyzePeriodsRequest,
+    ) -> dingtalkchengfeng__1__0_models.ListAnalyzePeriodsResponse:
         """
         @summary 运营数据分析下的周期列表
         
+        @param request: ListAnalyzePeriodsRequest
         @return: ListAnalyzePeriodsResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkchengfeng__1__0_models.ListAnalyzePeriodsHeaders()
-        return await self.list_analyze_periods_with_options_async(headers, runtime)
+        return await self.list_analyze_periods_with_options_async(request, headers, runtime)
 
     def list_objective_by_ids_with_options(
         self,

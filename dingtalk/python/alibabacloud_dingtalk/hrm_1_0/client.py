@@ -21,9 +21,9 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
-        self._signature_algorithm = 'v2'
         self._endpoint_rule = ''
         if UtilClient.empty(self._endpoint):
             self._endpoint = 'api.dingtalk.com'
@@ -2370,16 +2370,19 @@ class Client(OpenApiClient):
 
     def device_market_manager_with_options(
         self,
+        request: dingtalkhrm__1__0_models.DeviceMarketManagerRequest,
         headers: Dict[str, str],
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkhrm__1__0_models.DeviceMarketManagerResponse:
         """
         @summary 智能人事设备市场管理
         
+        @param request: DeviceMarketManagerRequest
         @param headers: map
         @param runtime: runtime options for this request RuntimeOptions
         @return: DeviceMarketManagerResponse
         """
+        UtilClient.validate_model(request)
         req = open_api_models.OpenApiRequest(
             headers=headers
         )
@@ -2401,16 +2404,19 @@ class Client(OpenApiClient):
 
     async def device_market_manager_with_options_async(
         self,
+        request: dingtalkhrm__1__0_models.DeviceMarketManagerRequest,
         headers: Dict[str, str],
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkhrm__1__0_models.DeviceMarketManagerResponse:
         """
         @summary 智能人事设备市场管理
         
+        @param request: DeviceMarketManagerRequest
         @param headers: map
         @param runtime: runtime options for this request RuntimeOptions
         @return: DeviceMarketManagerResponse
         """
+        UtilClient.validate_model(request)
         req = open_api_models.OpenApiRequest(
             headers=headers
         )
@@ -2430,38 +2436,49 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def device_market_manager(self) -> dingtalkhrm__1__0_models.DeviceMarketManagerResponse:
+    def device_market_manager(
+        self,
+        request: dingtalkhrm__1__0_models.DeviceMarketManagerRequest,
+    ) -> dingtalkhrm__1__0_models.DeviceMarketManagerResponse:
         """
         @summary 智能人事设备市场管理
         
+        @param request: DeviceMarketManagerRequest
         @return: DeviceMarketManagerResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = {}
-        return self.device_market_manager_with_options(headers, runtime)
+        return self.device_market_manager_with_options(request, headers, runtime)
 
-    async def device_market_manager_async(self) -> dingtalkhrm__1__0_models.DeviceMarketManagerResponse:
+    async def device_market_manager_async(
+        self,
+        request: dingtalkhrm__1__0_models.DeviceMarketManagerRequest,
+    ) -> dingtalkhrm__1__0_models.DeviceMarketManagerResponse:
         """
         @summary 智能人事设备市场管理
         
+        @param request: DeviceMarketManagerRequest
         @return: DeviceMarketManagerResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = {}
-        return await self.device_market_manager_with_options_async(headers, runtime)
+        return await self.device_market_manager_with_options_async(request, headers, runtime)
 
     def device_market_order_manager_with_options(
         self,
+        request: dingtalkhrm__1__0_models.DeviceMarketOrderManagerRequest,
         headers: Dict[str, str],
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkhrm__1__0_models.DeviceMarketOrderManagerResponse:
         """
         @summary 智能人事设备定向管理接口
         
+        @param request: DeviceMarketOrderManagerRequest
         @param headers: map
         @param runtime: runtime options for this request RuntimeOptions
         @return: DeviceMarketOrderManagerResponse
         """
+        UtilClient.validate_model(request)
         req = open_api_models.OpenApiRequest(
             headers=headers
         )
@@ -2483,16 +2500,19 @@ class Client(OpenApiClient):
 
     async def device_market_order_manager_with_options_async(
         self,
+        request: dingtalkhrm__1__0_models.DeviceMarketOrderManagerRequest,
         headers: Dict[str, str],
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkhrm__1__0_models.DeviceMarketOrderManagerResponse:
         """
         @summary 智能人事设备定向管理接口
         
+        @param request: DeviceMarketOrderManagerRequest
         @param headers: map
         @param runtime: runtime options for this request RuntimeOptions
         @return: DeviceMarketOrderManagerResponse
         """
+        UtilClient.validate_model(request)
         req = open_api_models.OpenApiRequest(
             headers=headers
         )
@@ -2512,25 +2532,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def device_market_order_manager(self) -> dingtalkhrm__1__0_models.DeviceMarketOrderManagerResponse:
+    def device_market_order_manager(
+        self,
+        request: dingtalkhrm__1__0_models.DeviceMarketOrderManagerRequest,
+    ) -> dingtalkhrm__1__0_models.DeviceMarketOrderManagerResponse:
         """
         @summary 智能人事设备定向管理接口
         
+        @param request: DeviceMarketOrderManagerRequest
         @return: DeviceMarketOrderManagerResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = {}
-        return self.device_market_order_manager_with_options(headers, runtime)
+        return self.device_market_order_manager_with_options(request, headers, runtime)
 
-    async def device_market_order_manager_async(self) -> dingtalkhrm__1__0_models.DeviceMarketOrderManagerResponse:
+    async def device_market_order_manager_async(
+        self,
+        request: dingtalkhrm__1__0_models.DeviceMarketOrderManagerRequest,
+    ) -> dingtalkhrm__1__0_models.DeviceMarketOrderManagerResponse:
         """
         @summary 智能人事设备定向管理接口
         
+        @param request: DeviceMarketOrderManagerRequest
         @return: DeviceMarketOrderManagerResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = {}
-        return await self.device_market_order_manager_with_options_async(headers, runtime)
+        return await self.device_market_order_manager_with_options_async(request, headers, runtime)
 
     def e_cert_query_with_options(
         self,
@@ -3042,16 +3070,19 @@ class Client(OpenApiClient):
 
     def get_all_dismission_reasons_with_options(
         self,
+        request: dingtalkhrm__1__0_models.GetAllDismissionReasonsRequest,
         headers: dingtalkhrm__1__0_models.GetAllDismissionReasonsHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkhrm__1__0_models.GetAllDismissionReasonsResponse:
         """
         @summary 获取所有离职原因
         
+        @param request: GetAllDismissionReasonsRequest
         @param headers: GetAllDismissionReasonsHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetAllDismissionReasonsResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -3078,16 +3109,19 @@ class Client(OpenApiClient):
 
     async def get_all_dismission_reasons_with_options_async(
         self,
+        request: dingtalkhrm__1__0_models.GetAllDismissionReasonsRequest,
         headers: dingtalkhrm__1__0_models.GetAllDismissionReasonsHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkhrm__1__0_models.GetAllDismissionReasonsResponse:
         """
         @summary 获取所有离职原因
         
+        @param request: GetAllDismissionReasonsRequest
         @param headers: GetAllDismissionReasonsHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetAllDismissionReasonsResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -3112,25 +3146,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def get_all_dismission_reasons(self) -> dingtalkhrm__1__0_models.GetAllDismissionReasonsResponse:
+    def get_all_dismission_reasons(
+        self,
+        request: dingtalkhrm__1__0_models.GetAllDismissionReasonsRequest,
+    ) -> dingtalkhrm__1__0_models.GetAllDismissionReasonsResponse:
         """
         @summary 获取所有离职原因
         
+        @param request: GetAllDismissionReasonsRequest
         @return: GetAllDismissionReasonsResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkhrm__1__0_models.GetAllDismissionReasonsHeaders()
-        return self.get_all_dismission_reasons_with_options(headers, runtime)
+        return self.get_all_dismission_reasons_with_options(request, headers, runtime)
 
-    async def get_all_dismission_reasons_async(self) -> dingtalkhrm__1__0_models.GetAllDismissionReasonsResponse:
+    async def get_all_dismission_reasons_async(
+        self,
+        request: dingtalkhrm__1__0_models.GetAllDismissionReasonsRequest,
+    ) -> dingtalkhrm__1__0_models.GetAllDismissionReasonsResponse:
         """
         @summary 获取所有离职原因
         
+        @param request: GetAllDismissionReasonsRequest
         @return: GetAllDismissionReasonsResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkhrm__1__0_models.GetAllDismissionReasonsHeaders()
-        return await self.get_all_dismission_reasons_with_options_async(headers, runtime)
+        return await self.get_all_dismission_reasons_with_options_async(request, headers, runtime)
 
     def get_dismission_record_with_options(
         self,
@@ -7086,16 +7128,19 @@ class Client(OpenApiClient):
 
     def query_position_version_with_options(
         self,
+        request: dingtalkhrm__1__0_models.QueryPositionVersionRequest,
         headers: dingtalkhrm__1__0_models.QueryPositionVersionHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkhrm__1__0_models.QueryPositionVersionResponse:
         """
         @summary 查询企业职位版本
         
+        @param request: QueryPositionVersionRequest
         @param headers: QueryPositionVersionHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryPositionVersionResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -7122,16 +7167,19 @@ class Client(OpenApiClient):
 
     async def query_position_version_with_options_async(
         self,
+        request: dingtalkhrm__1__0_models.QueryPositionVersionRequest,
         headers: dingtalkhrm__1__0_models.QueryPositionVersionHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkhrm__1__0_models.QueryPositionVersionResponse:
         """
         @summary 查询企业职位版本
         
+        @param request: QueryPositionVersionRequest
         @param headers: QueryPositionVersionHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryPositionVersionResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -7156,25 +7204,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def query_position_version(self) -> dingtalkhrm__1__0_models.QueryPositionVersionResponse:
+    def query_position_version(
+        self,
+        request: dingtalkhrm__1__0_models.QueryPositionVersionRequest,
+    ) -> dingtalkhrm__1__0_models.QueryPositionVersionResponse:
         """
         @summary 查询企业职位版本
         
+        @param request: QueryPositionVersionRequest
         @return: QueryPositionVersionResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkhrm__1__0_models.QueryPositionVersionHeaders()
-        return self.query_position_version_with_options(headers, runtime)
+        return self.query_position_version_with_options(request, headers, runtime)
 
-    async def query_position_version_async(self) -> dingtalkhrm__1__0_models.QueryPositionVersionResponse:
+    async def query_position_version_async(
+        self,
+        request: dingtalkhrm__1__0_models.QueryPositionVersionRequest,
+    ) -> dingtalkhrm__1__0_models.QueryPositionVersionResponse:
         """
         @summary 查询企业职位版本
         
+        @param request: QueryPositionVersionRequest
         @return: QueryPositionVersionResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkhrm__1__0_models.QueryPositionVersionHeaders()
-        return await self.query_position_version_with_options_async(headers, runtime)
+        return await self.query_position_version_with_options_async(request, headers, runtime)
 
     def query_positions_with_options(
         self,

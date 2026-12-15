@@ -1238,6 +1238,26 @@ class DeviceConferenceResponse(TeaModel):
         return self
 
 
+class DiotMamaRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class DiotMamaResponseBody(TeaModel):
     def __init__(
         self,
@@ -1303,6 +1323,26 @@ class DiotMamaResponse(TeaModel):
         if m.get('body') is not None:
             temp_model = DiotMamaResponseBody()
             self.body = temp_model.from_map(m['body'])
+        return self
+
+
+class DiotMarketManagerTestRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 
@@ -1374,6 +1414,26 @@ class DiotMarketManagerTestResponse(TeaModel):
         return self
 
 
+class DiotSystemMarkTestRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class DiotSystemMarkTestResponseBody(TeaModel):
     def __init__(
         self,
@@ -1439,6 +1499,26 @@ class DiotSystemMarkTestResponse(TeaModel):
         if m.get('body') is not None:
             temp_model = DiotSystemMarkTestResponseBody()
             self.body = temp_model.from_map(m['body'])
+        return self
+
+
+class DiotMarketManagerRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 
@@ -2609,6 +2689,26 @@ class RegisterDeviceResponse(TeaModel):
         return self
 
 
+class UpgradeDeviceRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class UpgradeDeviceResponseBody(TeaModel):
     def __init__(
         self,
@@ -2674,6 +2774,26 @@ class UpgradeDeviceResponse(TeaModel):
         if m.get('body') is not None:
             temp_model = UpgradeDeviceResponseBody()
             self.body = temp_model.from_map(m['body'])
+        return self
+
+
+class WorkbenchTransformInfoRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 

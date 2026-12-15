@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -643,16 +644,19 @@ class Client(OpenApiClient):
     def get_shanhui_by_shanhui_key_with_options(
         self,
         flashmeeting_key: str,
+        request: dingtalkflashmeeting__1__0_models.GetShanhuiByShanhuiKeyRequest,
         headers: dingtalkflashmeeting__1__0_models.GetShanhuiByShanhuiKeyHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkflashmeeting__1__0_models.GetShanhuiByShanhuiKeyResponse:
         """
         @summary 根据闪会key来闪会的信息，包含关联的日程、会议时间、议题等
         
+        @param request: GetShanhuiByShanhuiKeyRequest
         @param headers: GetShanhuiByShanhuiKeyHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetShanhuiByShanhuiKeyResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -680,16 +684,19 @@ class Client(OpenApiClient):
     async def get_shanhui_by_shanhui_key_with_options_async(
         self,
         flashmeeting_key: str,
+        request: dingtalkflashmeeting__1__0_models.GetShanhuiByShanhuiKeyRequest,
         headers: dingtalkflashmeeting__1__0_models.GetShanhuiByShanhuiKeyHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkflashmeeting__1__0_models.GetShanhuiByShanhuiKeyResponse:
         """
         @summary 根据闪会key来闪会的信息，包含关联的日程、会议时间、议题等
         
+        @param request: GetShanhuiByShanhuiKeyRequest
         @param headers: GetShanhuiByShanhuiKeyHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetShanhuiByShanhuiKeyResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -717,28 +724,32 @@ class Client(OpenApiClient):
     def get_shanhui_by_shanhui_key(
         self,
         flashmeeting_key: str,
+        request: dingtalkflashmeeting__1__0_models.GetShanhuiByShanhuiKeyRequest,
     ) -> dingtalkflashmeeting__1__0_models.GetShanhuiByShanhuiKeyResponse:
         """
         @summary 根据闪会key来闪会的信息，包含关联的日程、会议时间、议题等
         
+        @param request: GetShanhuiByShanhuiKeyRequest
         @return: GetShanhuiByShanhuiKeyResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkflashmeeting__1__0_models.GetShanhuiByShanhuiKeyHeaders()
-        return self.get_shanhui_by_shanhui_key_with_options(flashmeeting_key, headers, runtime)
+        return self.get_shanhui_by_shanhui_key_with_options(flashmeeting_key, request, headers, runtime)
 
     async def get_shanhui_by_shanhui_key_async(
         self,
         flashmeeting_key: str,
+        request: dingtalkflashmeeting__1__0_models.GetShanhuiByShanhuiKeyRequest,
     ) -> dingtalkflashmeeting__1__0_models.GetShanhuiByShanhuiKeyResponse:
         """
         @summary 根据闪会key来闪会的信息，包含关联的日程、会议时间、议题等
         
+        @param request: GetShanhuiByShanhuiKeyRequest
         @return: GetShanhuiByShanhuiKeyResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkflashmeeting__1__0_models.GetShanhuiByShanhuiKeyHeaders()
-        return await self.get_shanhui_by_shanhui_key_with_options_async(flashmeeting_key, headers, runtime)
+        return await self.get_shanhui_by_shanhui_key_with_options_async(flashmeeting_key, request, headers, runtime)
 
     def get_task_from_shanhui_doc_with_options(
         self,

@@ -1091,6 +1091,244 @@ class DeleteMatrixDataByRowIdsResponse(TeaModel):
         return self
 
 
+class FileUploadCallbackHeaders(TeaModel):
+    def __init__(
+        self,
+        common_headers: Dict[str, str] = None,
+        x_acs_dingtalk_access_token: str = None,
+    ):
+        self.common_headers = common_headers
+        self.x_acs_dingtalk_access_token = x_acs_dingtalk_access_token
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.common_headers is not None:
+            result['commonHeaders'] = self.common_headers
+        if self.x_acs_dingtalk_access_token is not None:
+            result['x-acs-dingtalk-access-token'] = self.x_acs_dingtalk_access_token
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('commonHeaders') is not None:
+            self.common_headers = m.get('commonHeaders')
+        if m.get('x-acs-dingtalk-access-token') is not None:
+            self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class FileUploadCallbackRequest(TeaModel):
+    def __init__(
+        self,
+        business_type: str = None,
+        file_name: str = None,
+        file_size: int = None,
+        file_source: str = None,
+        form_uuid: str = None,
+        language: str = None,
+        object_name: str = None,
+        proc_inst_id: str = None,
+        system_token: str = None,
+        upload_token: str = None,
+        user_id: str = None,
+    ):
+        self.business_type = business_type
+        # This parameter is required.
+        self.file_name = file_name
+        self.file_size = file_size
+        self.file_source = file_source
+        self.form_uuid = form_uuid
+        self.language = language
+        # This parameter is required.
+        self.object_name = object_name
+        self.proc_inst_id = proc_inst_id
+        # This parameter is required.
+        self.system_token = system_token
+        # This parameter is required.
+        self.upload_token = upload_token
+        # This parameter is required.
+        self.user_id = user_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.business_type is not None:
+            result['businessType'] = self.business_type
+        if self.file_name is not None:
+            result['fileName'] = self.file_name
+        if self.file_size is not None:
+            result['fileSize'] = self.file_size
+        if self.file_source is not None:
+            result['fileSource'] = self.file_source
+        if self.form_uuid is not None:
+            result['formUuid'] = self.form_uuid
+        if self.language is not None:
+            result['language'] = self.language
+        if self.object_name is not None:
+            result['objectName'] = self.object_name
+        if self.proc_inst_id is not None:
+            result['procInstId'] = self.proc_inst_id
+        if self.system_token is not None:
+            result['systemToken'] = self.system_token
+        if self.upload_token is not None:
+            result['uploadToken'] = self.upload_token
+        if self.user_id is not None:
+            result['userId'] = self.user_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('businessType') is not None:
+            self.business_type = m.get('businessType')
+        if m.get('fileName') is not None:
+            self.file_name = m.get('fileName')
+        if m.get('fileSize') is not None:
+            self.file_size = m.get('fileSize')
+        if m.get('fileSource') is not None:
+            self.file_source = m.get('fileSource')
+        if m.get('formUuid') is not None:
+            self.form_uuid = m.get('formUuid')
+        if m.get('language') is not None:
+            self.language = m.get('language')
+        if m.get('objectName') is not None:
+            self.object_name = m.get('objectName')
+        if m.get('procInstId') is not None:
+            self.proc_inst_id = m.get('procInstId')
+        if m.get('systemToken') is not None:
+            self.system_token = m.get('systemToken')
+        if m.get('uploadToken') is not None:
+            self.upload_token = m.get('uploadToken')
+        if m.get('userId') is not None:
+            self.user_id = m.get('userId')
+        return self
+
+
+class FileUploadCallbackResponseBodyResult(TeaModel):
+    def __init__(
+        self,
+        file_upload_id: int = None,
+        object_name: str = None,
+    ):
+        # This parameter is required.
+        self.file_upload_id = file_upload_id
+        # This parameter is required.
+        self.object_name = object_name
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.file_upload_id is not None:
+            result['fileUploadId'] = self.file_upload_id
+        if self.object_name is not None:
+            result['objectName'] = self.object_name
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('fileUploadId') is not None:
+            self.file_upload_id = m.get('fileUploadId')
+        if m.get('objectName') is not None:
+            self.object_name = m.get('objectName')
+        return self
+
+
+class FileUploadCallbackResponseBody(TeaModel):
+    def __init__(
+        self,
+        result: FileUploadCallbackResponseBodyResult = None,
+        success: bool = None,
+    ):
+        # This parameter is required.
+        self.result = result
+        # This parameter is required.
+        self.success = success
+
+    def validate(self):
+        if self.result:
+            self.result.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.result is not None:
+            result['result'] = self.result.to_map()
+        if self.success is not None:
+            result['success'] = self.success
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('result') is not None:
+            temp_model = FileUploadCallbackResponseBodyResult()
+            self.result = temp_model.from_map(m['result'])
+        if m.get('success') is not None:
+            self.success = m.get('success')
+        return self
+
+
+class FileUploadCallbackResponse(TeaModel):
+    def __init__(
+        self,
+        headers: Dict[str, str] = None,
+        status_code: int = None,
+        body: FileUploadCallbackResponseBody = None,
+    ):
+        self.headers = headers
+        self.status_code = status_code
+        self.body = body
+
+    def validate(self):
+        if self.body:
+            self.body.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.headers is not None:
+            result['headers'] = self.headers
+        if self.status_code is not None:
+            result['statusCode'] = self.status_code
+        if self.body is not None:
+            result['body'] = self.body.to_map()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('headers') is not None:
+            self.headers = m.get('headers')
+        if m.get('statusCode') is not None:
+            self.status_code = m.get('statusCode')
+        if m.get('body') is not None:
+            temp_model = FileUploadCallbackResponseBody()
+            self.body = temp_model.from_map(m['body'])
+        return self
+
+
 class GetAgentTasksHeaders(TeaModel):
     def __init__(
         self,
@@ -3838,6 +4076,281 @@ class GetRoleDetailByIdResponse(TeaModel):
             self.status_code = m.get('statusCode')
         if m.get('body') is not None:
             temp_model = GetRoleDetailByIdResponseBody()
+            self.body = temp_model.from_map(m['body'])
+        return self
+
+
+class GetUploadCredentialHeaders(TeaModel):
+    def __init__(
+        self,
+        common_headers: Dict[str, str] = None,
+        x_acs_dingtalk_access_token: str = None,
+    ):
+        self.common_headers = common_headers
+        self.x_acs_dingtalk_access_token = x_acs_dingtalk_access_token
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.common_headers is not None:
+            result['commonHeaders'] = self.common_headers
+        if self.x_acs_dingtalk_access_token is not None:
+            result['x-acs-dingtalk-access-token'] = self.x_acs_dingtalk_access_token
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('commonHeaders') is not None:
+            self.common_headers = m.get('commonHeaders')
+        if m.get('x-acs-dingtalk-access-token') is not None:
+            self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class GetUploadCredentialRequest(TeaModel):
+    def __init__(
+        self,
+        content_type: str = None,
+        file_name: str = None,
+        file_size: int = None,
+        form_uuid: str = None,
+        proc_inst_id: str = None,
+        system_token: str = None,
+        user_id: str = None,
+    ):
+        self.content_type = content_type
+        # This parameter is required.
+        self.file_name = file_name
+        # This parameter is required.
+        self.file_size = file_size
+        self.form_uuid = form_uuid
+        self.proc_inst_id = proc_inst_id
+        # This parameter is required.
+        self.system_token = system_token
+        # This parameter is required.
+        self.user_id = user_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.content_type is not None:
+            result['contentType'] = self.content_type
+        if self.file_name is not None:
+            result['fileName'] = self.file_name
+        if self.file_size is not None:
+            result['fileSize'] = self.file_size
+        if self.form_uuid is not None:
+            result['formUuid'] = self.form_uuid
+        if self.proc_inst_id is not None:
+            result['procInstId'] = self.proc_inst_id
+        if self.system_token is not None:
+            result['systemToken'] = self.system_token
+        if self.user_id is not None:
+            result['userId'] = self.user_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('contentType') is not None:
+            self.content_type = m.get('contentType')
+        if m.get('fileName') is not None:
+            self.file_name = m.get('fileName')
+        if m.get('fileSize') is not None:
+            self.file_size = m.get('fileSize')
+        if m.get('formUuid') is not None:
+            self.form_uuid = m.get('formUuid')
+        if m.get('procInstId') is not None:
+            self.proc_inst_id = m.get('procInstId')
+        if m.get('systemToken') is not None:
+            self.system_token = m.get('systemToken')
+        if m.get('userId') is not None:
+            self.user_id = m.get('userId')
+        return self
+
+
+class GetUploadCredentialResponseBodyResult(TeaModel):
+    def __init__(
+        self,
+        accessid: str = None,
+        app_type: str = None,
+        expire: str = None,
+        file_name: str = None,
+        header_enabled: str = None,
+        headers: Dict[str, Any] = None,
+        host: str = None,
+        object_name: str = None,
+        oss_type: str = None,
+        policy: str = None,
+        private_network: bool = None,
+        signature: str = None,
+        upload_token: str = None,
+    ):
+        self.accessid = accessid
+        self.app_type = app_type
+        self.expire = expire
+        self.file_name = file_name
+        self.header_enabled = header_enabled
+        self.headers = headers
+        self.host = host
+        self.object_name = object_name
+        self.oss_type = oss_type
+        self.policy = policy
+        self.private_network = private_network
+        self.signature = signature
+        self.upload_token = upload_token
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.accessid is not None:
+            result['accessid'] = self.accessid
+        if self.app_type is not None:
+            result['appType'] = self.app_type
+        if self.expire is not None:
+            result['expire'] = self.expire
+        if self.file_name is not None:
+            result['fileName'] = self.file_name
+        if self.header_enabled is not None:
+            result['headerEnabled'] = self.header_enabled
+        if self.headers is not None:
+            result['headers'] = self.headers
+        if self.host is not None:
+            result['host'] = self.host
+        if self.object_name is not None:
+            result['objectName'] = self.object_name
+        if self.oss_type is not None:
+            result['ossType'] = self.oss_type
+        if self.policy is not None:
+            result['policy'] = self.policy
+        if self.private_network is not None:
+            result['privateNetwork'] = self.private_network
+        if self.signature is not None:
+            result['signature'] = self.signature
+        if self.upload_token is not None:
+            result['uploadToken'] = self.upload_token
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('accessid') is not None:
+            self.accessid = m.get('accessid')
+        if m.get('appType') is not None:
+            self.app_type = m.get('appType')
+        if m.get('expire') is not None:
+            self.expire = m.get('expire')
+        if m.get('fileName') is not None:
+            self.file_name = m.get('fileName')
+        if m.get('headerEnabled') is not None:
+            self.header_enabled = m.get('headerEnabled')
+        if m.get('headers') is not None:
+            self.headers = m.get('headers')
+        if m.get('host') is not None:
+            self.host = m.get('host')
+        if m.get('objectName') is not None:
+            self.object_name = m.get('objectName')
+        if m.get('ossType') is not None:
+            self.oss_type = m.get('ossType')
+        if m.get('policy') is not None:
+            self.policy = m.get('policy')
+        if m.get('privateNetwork') is not None:
+            self.private_network = m.get('privateNetwork')
+        if m.get('signature') is not None:
+            self.signature = m.get('signature')
+        if m.get('uploadToken') is not None:
+            self.upload_token = m.get('uploadToken')
+        return self
+
+
+class GetUploadCredentialResponseBody(TeaModel):
+    def __init__(
+        self,
+        result: GetUploadCredentialResponseBodyResult = None,
+        success: bool = None,
+    ):
+        self.result = result
+        self.success = success
+
+    def validate(self):
+        if self.result:
+            self.result.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.result is not None:
+            result['result'] = self.result.to_map()
+        if self.success is not None:
+            result['success'] = self.success
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('result') is not None:
+            temp_model = GetUploadCredentialResponseBodyResult()
+            self.result = temp_model.from_map(m['result'])
+        if m.get('success') is not None:
+            self.success = m.get('success')
+        return self
+
+
+class GetUploadCredentialResponse(TeaModel):
+    def __init__(
+        self,
+        headers: Dict[str, str] = None,
+        status_code: int = None,
+        body: GetUploadCredentialResponseBody = None,
+    ):
+        self.headers = headers
+        self.status_code = status_code
+        self.body = body
+
+    def validate(self):
+        if self.body:
+            self.body.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.headers is not None:
+            result['headers'] = self.headers
+        if self.status_code is not None:
+            result['statusCode'] = self.status_code
+        if self.body is not None:
+            result['body'] = self.body.to_map()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('headers') is not None:
+            self.headers = m.get('headers')
+        if m.get('statusCode') is not None:
+            self.status_code = m.get('statusCode')
+        if m.get('body') is not None:
+            temp_model = GetUploadCredentialResponseBody()
             self.body = temp_model.from_map(m['body'])
         return self
 

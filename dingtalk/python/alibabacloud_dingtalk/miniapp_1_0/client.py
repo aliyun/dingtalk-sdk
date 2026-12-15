@@ -21,9 +21,9 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
-        self._signature_algorithm = 'v2'
         self._endpoint_rule = ''
         if UtilClient.empty(self._endpoint):
             self._endpoint = 'api.dingtalk.com'
@@ -677,16 +677,19 @@ class Client(OpenApiClient):
     def get_setting_by_mini_app_id_with_options(
         self,
         mini_app_id: str,
+        request: dingtalkminiapp__1__0_models.GetSettingByMiniAppIdRequest,
         headers: dingtalkminiapp__1__0_models.GetSettingByMiniAppIdHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkminiapp__1__0_models.GetSettingByMiniAppIdResponse:
         """
         @summary 查询小程序配置
         
+        @param request: GetSettingByMiniAppIdRequest
         @param headers: GetSettingByMiniAppIdHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetSettingByMiniAppIdResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -714,16 +717,19 @@ class Client(OpenApiClient):
     async def get_setting_by_mini_app_id_with_options_async(
         self,
         mini_app_id: str,
+        request: dingtalkminiapp__1__0_models.GetSettingByMiniAppIdRequest,
         headers: dingtalkminiapp__1__0_models.GetSettingByMiniAppIdHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkminiapp__1__0_models.GetSettingByMiniAppIdResponse:
         """
         @summary 查询小程序配置
         
+        @param request: GetSettingByMiniAppIdRequest
         @param headers: GetSettingByMiniAppIdHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetSettingByMiniAppIdResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -751,28 +757,32 @@ class Client(OpenApiClient):
     def get_setting_by_mini_app_id(
         self,
         mini_app_id: str,
+        request: dingtalkminiapp__1__0_models.GetSettingByMiniAppIdRequest,
     ) -> dingtalkminiapp__1__0_models.GetSettingByMiniAppIdResponse:
         """
         @summary 查询小程序配置
         
+        @param request: GetSettingByMiniAppIdRequest
         @return: GetSettingByMiniAppIdResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkminiapp__1__0_models.GetSettingByMiniAppIdHeaders()
-        return self.get_setting_by_mini_app_id_with_options(mini_app_id, headers, runtime)
+        return self.get_setting_by_mini_app_id_with_options(mini_app_id, request, headers, runtime)
 
     async def get_setting_by_mini_app_id_async(
         self,
         mini_app_id: str,
+        request: dingtalkminiapp__1__0_models.GetSettingByMiniAppIdRequest,
     ) -> dingtalkminiapp__1__0_models.GetSettingByMiniAppIdResponse:
         """
         @summary 查询小程序配置
         
+        @param request: GetSettingByMiniAppIdRequest
         @return: GetSettingByMiniAppIdResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkminiapp__1__0_models.GetSettingByMiniAppIdHeaders()
-        return await self.get_setting_by_mini_app_id_with_options_async(mini_app_id, headers, runtime)
+        return await self.get_setting_by_mini_app_id_with_options_async(mini_app_id, request, headers, runtime)
 
     def invoke_html_bundle_build_with_options(
         self,

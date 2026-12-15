@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -635,16 +636,19 @@ class Client(OpenApiClient):
     def get_village_org_info_with_options(
         self,
         sub_corp_id: str,
+        request: dingtalkvillage__1__0_models.GetVillageOrgInfoRequest,
         headers: dingtalkvillage__1__0_models.GetVillageOrgInfoHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkvillage__1__0_models.GetVillageOrgInfoResponse:
         """
         @summary 获取对外开放的企业信息
         
+        @param request: GetVillageOrgInfoRequest
         @param headers: GetVillageOrgInfoHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetVillageOrgInfoResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -672,16 +676,19 @@ class Client(OpenApiClient):
     async def get_village_org_info_with_options_async(
         self,
         sub_corp_id: str,
+        request: dingtalkvillage__1__0_models.GetVillageOrgInfoRequest,
         headers: dingtalkvillage__1__0_models.GetVillageOrgInfoHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkvillage__1__0_models.GetVillageOrgInfoResponse:
         """
         @summary 获取对外开放的企业信息
         
+        @param request: GetVillageOrgInfoRequest
         @param headers: GetVillageOrgInfoHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetVillageOrgInfoResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -709,28 +716,32 @@ class Client(OpenApiClient):
     def get_village_org_info(
         self,
         sub_corp_id: str,
+        request: dingtalkvillage__1__0_models.GetVillageOrgInfoRequest,
     ) -> dingtalkvillage__1__0_models.GetVillageOrgInfoResponse:
         """
         @summary 获取对外开放的企业信息
         
+        @param request: GetVillageOrgInfoRequest
         @return: GetVillageOrgInfoResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkvillage__1__0_models.GetVillageOrgInfoHeaders()
-        return self.get_village_org_info_with_options(sub_corp_id, headers, runtime)
+        return self.get_village_org_info_with_options(sub_corp_id, request, headers, runtime)
 
     async def get_village_org_info_async(
         self,
         sub_corp_id: str,
+        request: dingtalkvillage__1__0_models.GetVillageOrgInfoRequest,
     ) -> dingtalkvillage__1__0_models.GetVillageOrgInfoResponse:
         """
         @summary 获取对外开放的企业信息
         
+        @param request: GetVillageOrgInfoRequest
         @return: GetVillageOrgInfoResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkvillage__1__0_models.GetVillageOrgInfoHeaders()
-        return await self.get_village_org_info_with_options_async(sub_corp_id, headers, runtime)
+        return await self.get_village_org_info_with_options_async(sub_corp_id, request, headers, runtime)
 
     def list_dept_simple_users_with_options(
         self,

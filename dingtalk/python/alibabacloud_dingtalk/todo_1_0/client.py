@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -645,16 +646,19 @@ class Client(OpenApiClient):
     def delete_personal_todo_task_with_options(
         self,
         task_id: str,
+        request: dingtalktodo__1__0_models.DeletePersonalTodoTaskRequest,
         headers: dingtalktodo__1__0_models.DeletePersonalTodoTaskHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalktodo__1__0_models.DeletePersonalTodoTaskResponse:
         """
         @summary 以用户个人身份删除待办
         
+        @param request: DeletePersonalTodoTaskRequest
         @param headers: DeletePersonalTodoTaskHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DeletePersonalTodoTaskResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -682,16 +686,19 @@ class Client(OpenApiClient):
     async def delete_personal_todo_task_with_options_async(
         self,
         task_id: str,
+        request: dingtalktodo__1__0_models.DeletePersonalTodoTaskRequest,
         headers: dingtalktodo__1__0_models.DeletePersonalTodoTaskHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalktodo__1__0_models.DeletePersonalTodoTaskResponse:
         """
         @summary 以用户个人身份删除待办
         
+        @param request: DeletePersonalTodoTaskRequest
         @param headers: DeletePersonalTodoTaskHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DeletePersonalTodoTaskResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -719,28 +726,32 @@ class Client(OpenApiClient):
     def delete_personal_todo_task(
         self,
         task_id: str,
+        request: dingtalktodo__1__0_models.DeletePersonalTodoTaskRequest,
     ) -> dingtalktodo__1__0_models.DeletePersonalTodoTaskResponse:
         """
         @summary 以用户个人身份删除待办
         
+        @param request: DeletePersonalTodoTaskRequest
         @return: DeletePersonalTodoTaskResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalktodo__1__0_models.DeletePersonalTodoTaskHeaders()
-        return self.delete_personal_todo_task_with_options(task_id, headers, runtime)
+        return self.delete_personal_todo_task_with_options(task_id, request, headers, runtime)
 
     async def delete_personal_todo_task_async(
         self,
         task_id: str,
+        request: dingtalktodo__1__0_models.DeletePersonalTodoTaskRequest,
     ) -> dingtalktodo__1__0_models.DeletePersonalTodoTaskResponse:
         """
         @summary 以用户个人身份删除待办
         
+        @param request: DeletePersonalTodoTaskRequest
         @return: DeletePersonalTodoTaskResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalktodo__1__0_models.DeletePersonalTodoTaskHeaders()
-        return await self.delete_personal_todo_task_with_options_async(task_id, headers, runtime)
+        return await self.delete_personal_todo_task_with_options_async(task_id, request, headers, runtime)
 
     def delete_todo_task_with_options(
         self,
@@ -868,16 +879,19 @@ class Client(OpenApiClient):
         self,
         union_id: str,
         task_id: str,
+        request: dingtalktodo__1__0_models.GetTodoTaskRequest,
         headers: dingtalktodo__1__0_models.GetTodoTaskHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalktodo__1__0_models.GetTodoTaskResponse:
         """
         @summary 查询待办
         
+        @param request: GetTodoTaskRequest
         @param headers: GetTodoTaskHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetTodoTaskResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -906,16 +920,19 @@ class Client(OpenApiClient):
         self,
         union_id: str,
         task_id: str,
+        request: dingtalktodo__1__0_models.GetTodoTaskRequest,
         headers: dingtalktodo__1__0_models.GetTodoTaskHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalktodo__1__0_models.GetTodoTaskResponse:
         """
         @summary 查询待办
         
+        @param request: GetTodoTaskRequest
         @param headers: GetTodoTaskHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetTodoTaskResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -944,44 +961,51 @@ class Client(OpenApiClient):
         self,
         union_id: str,
         task_id: str,
+        request: dingtalktodo__1__0_models.GetTodoTaskRequest,
     ) -> dingtalktodo__1__0_models.GetTodoTaskResponse:
         """
         @summary 查询待办
         
+        @param request: GetTodoTaskRequest
         @return: GetTodoTaskResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalktodo__1__0_models.GetTodoTaskHeaders()
-        return self.get_todo_task_with_options(union_id, task_id, headers, runtime)
+        return self.get_todo_task_with_options(union_id, task_id, request, headers, runtime)
 
     async def get_todo_task_async(
         self,
         union_id: str,
         task_id: str,
+        request: dingtalktodo__1__0_models.GetTodoTaskRequest,
     ) -> dingtalktodo__1__0_models.GetTodoTaskResponse:
         """
         @summary 查询待办
         
+        @param request: GetTodoTaskRequest
         @return: GetTodoTaskResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalktodo__1__0_models.GetTodoTaskHeaders()
-        return await self.get_todo_task_with_options_async(union_id, task_id, headers, runtime)
+        return await self.get_todo_task_with_options_async(union_id, task_id, request, headers, runtime)
 
     def get_todo_task_by_source_id_with_options(
         self,
         union_id: str,
         source_id: str,
+        request: dingtalktodo__1__0_models.GetTodoTaskBySourceIdRequest,
         headers: dingtalktodo__1__0_models.GetTodoTaskBySourceIdHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalktodo__1__0_models.GetTodoTaskBySourceIdResponse:
         """
         @summary 根据sourceId查询待办详情
         
+        @param request: GetTodoTaskBySourceIdRequest
         @param headers: GetTodoTaskBySourceIdHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetTodoTaskBySourceIdResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1010,16 +1034,19 @@ class Client(OpenApiClient):
         self,
         union_id: str,
         source_id: str,
+        request: dingtalktodo__1__0_models.GetTodoTaskBySourceIdRequest,
         headers: dingtalktodo__1__0_models.GetTodoTaskBySourceIdHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalktodo__1__0_models.GetTodoTaskBySourceIdResponse:
         """
         @summary 根据sourceId查询待办详情
         
+        @param request: GetTodoTaskBySourceIdRequest
         @param headers: GetTodoTaskBySourceIdHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetTodoTaskBySourceIdResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1048,44 +1075,51 @@ class Client(OpenApiClient):
         self,
         union_id: str,
         source_id: str,
+        request: dingtalktodo__1__0_models.GetTodoTaskBySourceIdRequest,
     ) -> dingtalktodo__1__0_models.GetTodoTaskBySourceIdResponse:
         """
         @summary 根据sourceId查询待办详情
         
+        @param request: GetTodoTaskBySourceIdRequest
         @return: GetTodoTaskBySourceIdResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalktodo__1__0_models.GetTodoTaskBySourceIdHeaders()
-        return self.get_todo_task_by_source_id_with_options(union_id, source_id, headers, runtime)
+        return self.get_todo_task_by_source_id_with_options(union_id, source_id, request, headers, runtime)
 
     async def get_todo_task_by_source_id_async(
         self,
         union_id: str,
         source_id: str,
+        request: dingtalktodo__1__0_models.GetTodoTaskBySourceIdRequest,
     ) -> dingtalktodo__1__0_models.GetTodoTaskBySourceIdResponse:
         """
         @summary 根据sourceId查询待办详情
         
+        @param request: GetTodoTaskBySourceIdRequest
         @return: GetTodoTaskBySourceIdResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalktodo__1__0_models.GetTodoTaskBySourceIdHeaders()
-        return await self.get_todo_task_by_source_id_with_options_async(union_id, source_id, headers, runtime)
+        return await self.get_todo_task_by_source_id_with_options_async(union_id, source_id, request, headers, runtime)
 
     def get_todo_task_detail_with_options(
         self,
         task_id: str,
         union_id: str,
+        request: dingtalktodo__1__0_models.GetTodoTaskDetailRequest,
         headers: dingtalktodo__1__0_models.GetTodoTaskDetailHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalktodo__1__0_models.GetTodoTaskDetailResponse:
         """
         @summary 专属钉根据待办ID查询待办详情
         
+        @param request: GetTodoTaskDetailRequest
         @param headers: GetTodoTaskDetailHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetTodoTaskDetailResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1114,16 +1148,19 @@ class Client(OpenApiClient):
         self,
         task_id: str,
         union_id: str,
+        request: dingtalktodo__1__0_models.GetTodoTaskDetailRequest,
         headers: dingtalktodo__1__0_models.GetTodoTaskDetailHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalktodo__1__0_models.GetTodoTaskDetailResponse:
         """
         @summary 专属钉根据待办ID查询待办详情
         
+        @param request: GetTodoTaskDetailRequest
         @param headers: GetTodoTaskDetailHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetTodoTaskDetailResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1152,44 +1189,51 @@ class Client(OpenApiClient):
         self,
         task_id: str,
         union_id: str,
+        request: dingtalktodo__1__0_models.GetTodoTaskDetailRequest,
     ) -> dingtalktodo__1__0_models.GetTodoTaskDetailResponse:
         """
         @summary 专属钉根据待办ID查询待办详情
         
+        @param request: GetTodoTaskDetailRequest
         @return: GetTodoTaskDetailResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalktodo__1__0_models.GetTodoTaskDetailHeaders()
-        return self.get_todo_task_detail_with_options(task_id, union_id, headers, runtime)
+        return self.get_todo_task_detail_with_options(task_id, union_id, request, headers, runtime)
 
     async def get_todo_task_detail_async(
         self,
         task_id: str,
         union_id: str,
+        request: dingtalktodo__1__0_models.GetTodoTaskDetailRequest,
     ) -> dingtalktodo__1__0_models.GetTodoTaskDetailResponse:
         """
         @summary 专属钉根据待办ID查询待办详情
         
+        @param request: GetTodoTaskDetailRequest
         @return: GetTodoTaskDetailResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalktodo__1__0_models.GetTodoTaskDetailHeaders()
-        return await self.get_todo_task_detail_with_options_async(task_id, union_id, headers, runtime)
+        return await self.get_todo_task_detail_with_options_async(task_id, union_id, request, headers, runtime)
 
     def get_todo_type_config_with_options(
         self,
         union_id: str,
         card_type_id: str,
+        request: dingtalktodo__1__0_models.GetTodoTypeConfigRequest,
         headers: dingtalktodo__1__0_models.GetTodoTypeConfigHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalktodo__1__0_models.GetTodoTypeConfigResponse:
         """
         @summary 根据id获取待办卡片类型配置
         
+        @param request: GetTodoTypeConfigRequest
         @param headers: GetTodoTypeConfigHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetTodoTypeConfigResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1218,16 +1262,19 @@ class Client(OpenApiClient):
         self,
         union_id: str,
         card_type_id: str,
+        request: dingtalktodo__1__0_models.GetTodoTypeConfigRequest,
         headers: dingtalktodo__1__0_models.GetTodoTypeConfigHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalktodo__1__0_models.GetTodoTypeConfigResponse:
         """
         @summary 根据id获取待办卡片类型配置
         
+        @param request: GetTodoTypeConfigRequest
         @param headers: GetTodoTypeConfigHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetTodoTypeConfigResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1256,44 +1303,51 @@ class Client(OpenApiClient):
         self,
         union_id: str,
         card_type_id: str,
+        request: dingtalktodo__1__0_models.GetTodoTypeConfigRequest,
     ) -> dingtalktodo__1__0_models.GetTodoTypeConfigResponse:
         """
         @summary 根据id获取待办卡片类型配置
         
+        @param request: GetTodoTypeConfigRequest
         @return: GetTodoTypeConfigResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalktodo__1__0_models.GetTodoTypeConfigHeaders()
-        return self.get_todo_type_config_with_options(union_id, card_type_id, headers, runtime)
+        return self.get_todo_type_config_with_options(union_id, card_type_id, request, headers, runtime)
 
     async def get_todo_type_config_async(
         self,
         union_id: str,
         card_type_id: str,
+        request: dingtalktodo__1__0_models.GetTodoTypeConfigRequest,
     ) -> dingtalktodo__1__0_models.GetTodoTypeConfigResponse:
         """
         @summary 根据id获取待办卡片类型配置
         
+        @param request: GetTodoTypeConfigRequest
         @return: GetTodoTypeConfigResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalktodo__1__0_models.GetTodoTypeConfigHeaders()
-        return await self.get_todo_type_config_with_options_async(union_id, card_type_id, headers, runtime)
+        return await self.get_todo_type_config_with_options_async(union_id, card_type_id, request, headers, runtime)
 
     def hide_user_todo_task_with_options(
         self,
         union_id: str,
         task_id: str,
+        request: dingtalktodo__1__0_models.HideUserTodoTaskRequest,
         headers: dingtalktodo__1__0_models.HideUserTodoTaskHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalktodo__1__0_models.HideUserTodoTaskResponse:
         """
         @summary 根据待办ID删除用户的某条待办任务。该操作仅删除某个用户自己的待办视图，该待办本身依然还存在，其他执行者依然可以看见该待办。
         
+        @param request: HideUserTodoTaskRequest
         @param headers: HideUserTodoTaskHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: HideUserTodoTaskResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1322,16 +1376,19 @@ class Client(OpenApiClient):
         self,
         union_id: str,
         task_id: str,
+        request: dingtalktodo__1__0_models.HideUserTodoTaskRequest,
         headers: dingtalktodo__1__0_models.HideUserTodoTaskHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalktodo__1__0_models.HideUserTodoTaskResponse:
         """
         @summary 根据待办ID删除用户的某条待办任务。该操作仅删除某个用户自己的待办视图，该待办本身依然还存在，其他执行者依然可以看见该待办。
         
+        @param request: HideUserTodoTaskRequest
         @param headers: HideUserTodoTaskHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: HideUserTodoTaskResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1360,42 +1417,49 @@ class Client(OpenApiClient):
         self,
         union_id: str,
         task_id: str,
+        request: dingtalktodo__1__0_models.HideUserTodoTaskRequest,
     ) -> dingtalktodo__1__0_models.HideUserTodoTaskResponse:
         """
         @summary 根据待办ID删除用户的某条待办任务。该操作仅删除某个用户自己的待办视图，该待办本身依然还存在，其他执行者依然可以看见该待办。
         
+        @param request: HideUserTodoTaskRequest
         @return: HideUserTodoTaskResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalktodo__1__0_models.HideUserTodoTaskHeaders()
-        return self.hide_user_todo_task_with_options(union_id, task_id, headers, runtime)
+        return self.hide_user_todo_task_with_options(union_id, task_id, request, headers, runtime)
 
     async def hide_user_todo_task_async(
         self,
         union_id: str,
         task_id: str,
+        request: dingtalktodo__1__0_models.HideUserTodoTaskRequest,
     ) -> dingtalktodo__1__0_models.HideUserTodoTaskResponse:
         """
         @summary 根据待办ID删除用户的某条待办任务。该操作仅删除某个用户自己的待办视图，该待办本身依然还存在，其他执行者依然可以看见该待办。
         
+        @param request: HideUserTodoTaskRequest
         @return: HideUserTodoTaskResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalktodo__1__0_models.HideUserTodoTaskHeaders()
-        return await self.hide_user_todo_task_with_options_async(union_id, task_id, headers, runtime)
+        return await self.hide_user_todo_task_with_options_async(union_id, task_id, request, headers, runtime)
 
     def list_all_biz_category_with_options(
         self,
+        request: dingtalktodo__1__0_models.ListAllBizCategoryRequest,
         headers: dingtalktodo__1__0_models.ListAllBizCategoryHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalktodo__1__0_models.ListAllBizCategoryResponse:
         """
         @summary 查询待办应用下所有二级分类
         
+        @param request: ListAllBizCategoryRequest
         @param headers: ListAllBizCategoryHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ListAllBizCategoryResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1422,16 +1486,19 @@ class Client(OpenApiClient):
 
     async def list_all_biz_category_with_options_async(
         self,
+        request: dingtalktodo__1__0_models.ListAllBizCategoryRequest,
         headers: dingtalktodo__1__0_models.ListAllBizCategoryHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalktodo__1__0_models.ListAllBizCategoryResponse:
         """
         @summary 查询待办应用下所有二级分类
         
+        @param request: ListAllBizCategoryRequest
         @param headers: ListAllBizCategoryHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ListAllBizCategoryResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1456,38 +1523,49 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def list_all_biz_category(self) -> dingtalktodo__1__0_models.ListAllBizCategoryResponse:
+    def list_all_biz_category(
+        self,
+        request: dingtalktodo__1__0_models.ListAllBizCategoryRequest,
+    ) -> dingtalktodo__1__0_models.ListAllBizCategoryResponse:
         """
         @summary 查询待办应用下所有二级分类
         
+        @param request: ListAllBizCategoryRequest
         @return: ListAllBizCategoryResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalktodo__1__0_models.ListAllBizCategoryHeaders()
-        return self.list_all_biz_category_with_options(headers, runtime)
+        return self.list_all_biz_category_with_options(request, headers, runtime)
 
-    async def list_all_biz_category_async(self) -> dingtalktodo__1__0_models.ListAllBizCategoryResponse:
+    async def list_all_biz_category_async(
+        self,
+        request: dingtalktodo__1__0_models.ListAllBizCategoryRequest,
+    ) -> dingtalktodo__1__0_models.ListAllBizCategoryResponse:
         """
         @summary 查询待办应用下所有二级分类
         
+        @param request: ListAllBizCategoryRequest
         @return: ListAllBizCategoryResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalktodo__1__0_models.ListAllBizCategoryHeaders()
-        return await self.list_all_biz_category_with_options_async(headers, runtime)
+        return await self.list_all_biz_category_with_options_async(request, headers, runtime)
 
     def query_org_config_with_options(
         self,
+        request: dingtalktodo__1__0_models.QueryOrgConfigRequest,
         headers: dingtalktodo__1__0_models.QueryOrgConfigHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalktodo__1__0_models.QueryOrgConfigResponse:
         """
         @summary 查询企业配置
         
+        @param request: QueryOrgConfigRequest
         @param headers: QueryOrgConfigHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryOrgConfigResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1514,16 +1592,19 @@ class Client(OpenApiClient):
 
     async def query_org_config_with_options_async(
         self,
+        request: dingtalktodo__1__0_models.QueryOrgConfigRequest,
         headers: dingtalktodo__1__0_models.QueryOrgConfigHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalktodo__1__0_models.QueryOrgConfigResponse:
         """
         @summary 查询企业配置
         
+        @param request: QueryOrgConfigRequest
         @param headers: QueryOrgConfigHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryOrgConfigResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1548,25 +1629,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def query_org_config(self) -> dingtalktodo__1__0_models.QueryOrgConfigResponse:
+    def query_org_config(
+        self,
+        request: dingtalktodo__1__0_models.QueryOrgConfigRequest,
+    ) -> dingtalktodo__1__0_models.QueryOrgConfigResponse:
         """
         @summary 查询企业配置
         
+        @param request: QueryOrgConfigRequest
         @return: QueryOrgConfigResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalktodo__1__0_models.QueryOrgConfigHeaders()
-        return self.query_org_config_with_options(headers, runtime)
+        return self.query_org_config_with_options(request, headers, runtime)
 
-    async def query_org_config_async(self) -> dingtalktodo__1__0_models.QueryOrgConfigResponse:
+    async def query_org_config_async(
+        self,
+        request: dingtalktodo__1__0_models.QueryOrgConfigRequest,
+    ) -> dingtalktodo__1__0_models.QueryOrgConfigResponse:
         """
         @summary 查询企业配置
         
+        @param request: QueryOrgConfigRequest
         @return: QueryOrgConfigResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalktodo__1__0_models.QueryOrgConfigHeaders()
-        return await self.query_org_config_with_options_async(headers, runtime)
+        return await self.query_org_config_with_options_async(request, headers, runtime)
 
     def query_org_todo_by_user_with_options(
         self,
@@ -1591,6 +1680,8 @@ class Client(OpenApiClient):
             body['isDone'] = request.is_done
         if not UtilClient.is_unset(request.max_results):
             body['maxResults'] = request.max_results
+        if not UtilClient.is_unset(request.modified_time):
+            body['modifiedTime'] = request.modified_time
         if not UtilClient.is_unset(request.need_personal_todo):
             body['needPersonalTodo'] = request.need_personal_todo
         if not UtilClient.is_unset(request.next_token):
@@ -1655,6 +1746,8 @@ class Client(OpenApiClient):
             body['isDone'] = request.is_done
         if not UtilClient.is_unset(request.max_results):
             body['maxResults'] = request.max_results
+        if not UtilClient.is_unset(request.modified_time):
+            body['modifiedTime'] = request.modified_time
         if not UtilClient.is_unset(request.need_personal_todo):
             body['needPersonalTodo'] = request.need_personal_todo
         if not UtilClient.is_unset(request.next_token):

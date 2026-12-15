@@ -5763,6 +5763,26 @@ class DeleteContactHideBySceneSettingHeaders(TeaModel):
         return self
 
 
+class DeleteContactHideBySceneSettingRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class DeleteContactHideBySceneSettingResponseBody(TeaModel):
     def __init__(
         self,
@@ -5864,6 +5884,26 @@ class DeleteContactHideSettingHeaders(TeaModel):
         return self
 
 
+class DeleteContactHideSettingRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class DeleteContactHideSettingResponse(TeaModel):
     def __init__(
         self,
@@ -5927,6 +5967,26 @@ class DeleteContactRestrictSettingHeaders(TeaModel):
             self.common_headers = m.get('commonHeaders')
         if m.get('x-acs-dingtalk-access-token') is not None:
             self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class DeleteContactRestrictSettingRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 
@@ -6031,6 +6091,26 @@ class DeleteEmpAttributeHideBySceneSettingHeaders(TeaModel):
         return self
 
 
+class DeleteEmpAttributeHideBySceneSettingRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class DeleteEmpAttributeHideBySceneSettingResponseBody(TeaModel):
     def __init__(
         self,
@@ -6132,6 +6212,26 @@ class DeleteEmpAttributeVisibilityHeaders(TeaModel):
         return self
 
 
+class DeleteEmpAttributeVisibilityRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class DeleteEmpAttributeVisibilityResponse(TeaModel):
     def __init__(
         self,
@@ -6195,6 +6295,26 @@ class DeleteManagementGroupHeaders(TeaModel):
             self.common_headers = m.get('commonHeaders')
         if m.get('x-acs-dingtalk-access-token') is not None:
             self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class DeleteManagementGroupRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 
@@ -7143,6 +7263,26 @@ class GetCardInUserHolderHeaders(TeaModel):
         return self
 
 
+class GetCardInUserHolderRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class GetCardInUserHolderResponseBody(TeaModel):
     def __init__(
         self,
@@ -7311,6 +7451,26 @@ class GetCardInfoHeaders(TeaModel):
             self.common_headers = m.get('commonHeaders')
         if m.get('x-acs-dingtalk-access-token') is not None:
             self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class GetCardInfoRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 
@@ -7865,6 +8025,26 @@ class GetContactHideBySceneSettingHeaders(TeaModel):
         return self
 
 
+class GetContactHideBySceneSettingRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class GetContactHideBySceneSettingResponseBodyNodeListSceneConfig(TeaModel):
     def __init__(
         self,
@@ -8133,6 +8313,26 @@ class GetCooperateOrgInviteInfoHeaders(TeaModel):
         return self
 
 
+class GetCooperateOrgInviteInfoRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class GetCooperateOrgInviteInfoResponseBody(TeaModel):
     def __init__(
         self,
@@ -8232,6 +8432,26 @@ class GetCorpCardStyleListHeaders(TeaModel):
             self.common_headers = m.get('commonHeaders')
         if m.get('x-acs-dingtalk-access-token') is not None:
             self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class GetCorpCardStyleListRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 
@@ -8463,6 +8683,26 @@ class GetEmpAttributeHideBySceneSettingHeaders(TeaModel):
             self.common_headers = m.get('commonHeaders')
         if m.get('x-acs-dingtalk-access-token') is not None:
             self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class GetEmpAttributeHideBySceneSettingRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 
@@ -8725,6 +8965,26 @@ class GetLatestDingIndexHeaders(TeaModel):
             self.common_headers = m.get('commonHeaders')
         if m.get('x-acs-dingtalk-access-token') is not None:
             self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class GetLatestDingIndexRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 
@@ -9551,6 +9811,26 @@ class GetUserHeaders(TeaModel):
             self.common_headers = m.get('commonHeaders')
         if m.get('x-acs-dingtalk-access-token') is not None:
             self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class GetUserRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 
@@ -15024,6 +15304,26 @@ class QueryResourceManagementMembersHeaders(TeaModel):
         return self
 
 
+class QueryResourceManagementMembersRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class QueryResourceManagementMembersResponseBodyMembers(TeaModel):
     def __init__(
         self,
@@ -15299,6 +15599,26 @@ class QueryUserManagementResourcesHeaders(TeaModel):
             self.common_headers = m.get('commonHeaders')
         if m.get('x-acs-dingtalk-access-token') is not None:
             self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class QueryUserManagementResourcesRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 
@@ -18512,6 +18832,26 @@ class TalentQueryPersonalityTagHeaders(TeaModel):
             self.common_headers = m.get('commonHeaders')
         if m.get('x-acs-dingtalk-access-token') is not None:
             self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class TalentQueryPersonalityTagRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 
@@ -21756,6 +22096,232 @@ class UpdateTitleAuditStatusResponse(TeaModel):
             self.status_code = m.get('statusCode')
         if m.get('body') is not None:
             temp_model = UpdateTitleAuditStatusResponseBody()
+            self.body = temp_model.from_map(m['body'])
+        return self
+
+
+class UpdateUserCustomFieldsHeaders(TeaModel):
+    def __init__(
+        self,
+        common_headers: Dict[str, str] = None,
+        x_acs_dingtalk_access_token: str = None,
+    ):
+        self.common_headers = common_headers
+        self.x_acs_dingtalk_access_token = x_acs_dingtalk_access_token
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.common_headers is not None:
+            result['commonHeaders'] = self.common_headers
+        if self.x_acs_dingtalk_access_token is not None:
+            result['x-acs-dingtalk-access-token'] = self.x_acs_dingtalk_access_token
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('commonHeaders') is not None:
+            self.common_headers = m.get('commonHeaders')
+        if m.get('x-acs-dingtalk-access-token') is not None:
+            self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class UpdateUserCustomFieldsRequestExtAttrsValue(TeaModel):
+    def __init__(
+        self,
+        images: List[str] = None,
+        text: str = None,
+        url: str = None,
+    ):
+        self.images = images
+        self.text = text
+        self.url = url
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.images is not None:
+            result['images'] = self.images
+        if self.text is not None:
+            result['text'] = self.text
+        if self.url is not None:
+            result['url'] = self.url
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('images') is not None:
+            self.images = m.get('images')
+        if m.get('text') is not None:
+            self.text = m.get('text')
+        if m.get('url') is not None:
+            self.url = m.get('url')
+        return self
+
+
+class UpdateUserCustomFieldsRequestExtAttrs(TeaModel):
+    def __init__(
+        self,
+        code: str = None,
+        value: UpdateUserCustomFieldsRequestExtAttrsValue = None,
+    ):
+        # This parameter is required.
+        self.code = code
+        # This parameter is required.
+        self.value = value
+
+    def validate(self):
+        if self.value:
+            self.value.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.code is not None:
+            result['code'] = self.code
+        if self.value is not None:
+            result['value'] = self.value.to_map()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('code') is not None:
+            self.code = m.get('code')
+        if m.get('value') is not None:
+            temp_model = UpdateUserCustomFieldsRequestExtAttrsValue()
+            self.value = temp_model.from_map(m['value'])
+        return self
+
+
+class UpdateUserCustomFieldsRequest(TeaModel):
+    def __init__(
+        self,
+        ext_attrs: List[UpdateUserCustomFieldsRequestExtAttrs] = None,
+        ext_attrs_update_mode: int = None,
+        user_id: str = None,
+    ):
+        # This parameter is required.
+        self.ext_attrs = ext_attrs
+        self.ext_attrs_update_mode = ext_attrs_update_mode
+        # This parameter is required.
+        self.user_id = user_id
+
+    def validate(self):
+        if self.ext_attrs:
+            for k in self.ext_attrs:
+                if k:
+                    k.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        result['extAttrs'] = []
+        if self.ext_attrs is not None:
+            for k in self.ext_attrs:
+                result['extAttrs'].append(k.to_map() if k else None)
+        if self.ext_attrs_update_mode is not None:
+            result['extAttrsUpdateMode'] = self.ext_attrs_update_mode
+        if self.user_id is not None:
+            result['userId'] = self.user_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        self.ext_attrs = []
+        if m.get('extAttrs') is not None:
+            for k in m.get('extAttrs'):
+                temp_model = UpdateUserCustomFieldsRequestExtAttrs()
+                self.ext_attrs.append(temp_model.from_map(k))
+        if m.get('extAttrsUpdateMode') is not None:
+            self.ext_attrs_update_mode = m.get('extAttrsUpdateMode')
+        if m.get('userId') is not None:
+            self.user_id = m.get('userId')
+        return self
+
+
+class UpdateUserCustomFieldsResponseBody(TeaModel):
+    def __init__(
+        self,
+        result: bool = None,
+    ):
+        self.result = result
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.result is not None:
+            result['result'] = self.result
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('result') is not None:
+            self.result = m.get('result')
+        return self
+
+
+class UpdateUserCustomFieldsResponse(TeaModel):
+    def __init__(
+        self,
+        headers: Dict[str, str] = None,
+        status_code: int = None,
+        body: UpdateUserCustomFieldsResponseBody = None,
+    ):
+        self.headers = headers
+        self.status_code = status_code
+        self.body = body
+
+    def validate(self):
+        if self.body:
+            self.body.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.headers is not None:
+            result['headers'] = self.headers
+        if self.status_code is not None:
+            result['statusCode'] = self.status_code
+        if self.body is not None:
+            result['body'] = self.body.to_map()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('headers') is not None:
+            self.headers = m.get('headers')
+        if m.get('statusCode') is not None:
+            self.status_code = m.get('statusCode')
+        if m.get('body') is not None:
+            temp_model = UpdateUserCustomFieldsResponseBody()
             self.body = temp_model.from_map(m['body'])
         return self
 

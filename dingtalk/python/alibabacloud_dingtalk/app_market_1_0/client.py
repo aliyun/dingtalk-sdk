@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -749,16 +750,19 @@ class Client(OpenApiClient):
     def query_market_order_with_options(
         self,
         order_id: str,
+        request: dingtalkapp_market__1__0_models.QueryMarketOrderRequest,
         headers: dingtalkapp_market__1__0_models.QueryMarketOrderHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkapp_market__1__0_models.QueryMarketOrderResponse:
         """
         @summary 应用市场订单查询
         
+        @param request: QueryMarketOrderRequest
         @param headers: QueryMarketOrderHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryMarketOrderResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -786,16 +790,19 @@ class Client(OpenApiClient):
     async def query_market_order_with_options_async(
         self,
         order_id: str,
+        request: dingtalkapp_market__1__0_models.QueryMarketOrderRequest,
         headers: dingtalkapp_market__1__0_models.QueryMarketOrderHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkapp_market__1__0_models.QueryMarketOrderResponse:
         """
         @summary 应用市场订单查询
         
+        @param request: QueryMarketOrderRequest
         @param headers: QueryMarketOrderHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryMarketOrderResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -823,28 +830,32 @@ class Client(OpenApiClient):
     def query_market_order(
         self,
         order_id: str,
+        request: dingtalkapp_market__1__0_models.QueryMarketOrderRequest,
     ) -> dingtalkapp_market__1__0_models.QueryMarketOrderResponse:
         """
         @summary 应用市场订单查询
         
+        @param request: QueryMarketOrderRequest
         @return: QueryMarketOrderResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkapp_market__1__0_models.QueryMarketOrderHeaders()
-        return self.query_market_order_with_options(order_id, headers, runtime)
+        return self.query_market_order_with_options(order_id, request, headers, runtime)
 
     async def query_market_order_async(
         self,
         order_id: str,
+        request: dingtalkapp_market__1__0_models.QueryMarketOrderRequest,
     ) -> dingtalkapp_market__1__0_models.QueryMarketOrderResponse:
         """
         @summary 应用市场订单查询
         
+        @param request: QueryMarketOrderRequest
         @return: QueryMarketOrderResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkapp_market__1__0_models.QueryMarketOrderHeaders()
-        return await self.query_market_order_with_options_async(order_id, headers, runtime)
+        return await self.query_market_order_with_options_async(order_id, request, headers, runtime)
 
     def update_app_visible_scope_with_options(
         self,

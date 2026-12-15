@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -370,16 +371,19 @@ class Client(OpenApiClient):
 
     def query_industry_tag_list_with_options(
         self,
+        request: dingtalkapaas__1__0_models.QueryIndustryTagListRequest,
         headers: dingtalkapaas__1__0_models.QueryIndustryTagListHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkapaas__1__0_models.QueryIndustryTagListResponse:
         """
         @summary 查询行业标签
         
+        @param request: QueryIndustryTagListRequest
         @param headers: QueryIndustryTagListHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryIndustryTagListResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -406,16 +410,19 @@ class Client(OpenApiClient):
 
     async def query_industry_tag_list_with_options_async(
         self,
+        request: dingtalkapaas__1__0_models.QueryIndustryTagListRequest,
         headers: dingtalkapaas__1__0_models.QueryIndustryTagListHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkapaas__1__0_models.QueryIndustryTagListResponse:
         """
         @summary 查询行业标签
         
+        @param request: QueryIndustryTagListRequest
         @param headers: QueryIndustryTagListHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryIndustryTagListResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -440,38 +447,49 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def query_industry_tag_list(self) -> dingtalkapaas__1__0_models.QueryIndustryTagListResponse:
+    def query_industry_tag_list(
+        self,
+        request: dingtalkapaas__1__0_models.QueryIndustryTagListRequest,
+    ) -> dingtalkapaas__1__0_models.QueryIndustryTagListResponse:
         """
         @summary 查询行业标签
         
+        @param request: QueryIndustryTagListRequest
         @return: QueryIndustryTagListResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkapaas__1__0_models.QueryIndustryTagListHeaders()
-        return self.query_industry_tag_list_with_options(headers, runtime)
+        return self.query_industry_tag_list_with_options(request, headers, runtime)
 
-    async def query_industry_tag_list_async(self) -> dingtalkapaas__1__0_models.QueryIndustryTagListResponse:
+    async def query_industry_tag_list_async(
+        self,
+        request: dingtalkapaas__1__0_models.QueryIndustryTagListRequest,
+    ) -> dingtalkapaas__1__0_models.QueryIndustryTagListResponse:
         """
         @summary 查询行业标签
         
+        @param request: QueryIndustryTagListRequest
         @return: QueryIndustryTagListResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkapaas__1__0_models.QueryIndustryTagListHeaders()
-        return await self.query_industry_tag_list_with_options_async(headers, runtime)
+        return await self.query_industry_tag_list_with_options_async(request, headers, runtime)
 
     def query_role_tag_list_with_options(
         self,
+        request: dingtalkapaas__1__0_models.QueryRoleTagListRequest,
         headers: dingtalkapaas__1__0_models.QueryRoleTagListHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkapaas__1__0_models.QueryRoleTagListResponse:
         """
         @summary 查询角色
         
+        @param request: QueryRoleTagListRequest
         @param headers: QueryRoleTagListHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryRoleTagListResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -498,16 +516,19 @@ class Client(OpenApiClient):
 
     async def query_role_tag_list_with_options_async(
         self,
+        request: dingtalkapaas__1__0_models.QueryRoleTagListRequest,
         headers: dingtalkapaas__1__0_models.QueryRoleTagListHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkapaas__1__0_models.QueryRoleTagListResponse:
         """
         @summary 查询角色
         
+        @param request: QueryRoleTagListRequest
         @param headers: QueryRoleTagListHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryRoleTagListResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -532,38 +553,49 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def query_role_tag_list(self) -> dingtalkapaas__1__0_models.QueryRoleTagListResponse:
+    def query_role_tag_list(
+        self,
+        request: dingtalkapaas__1__0_models.QueryRoleTagListRequest,
+    ) -> dingtalkapaas__1__0_models.QueryRoleTagListResponse:
         """
         @summary 查询角色
         
+        @param request: QueryRoleTagListRequest
         @return: QueryRoleTagListResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkapaas__1__0_models.QueryRoleTagListHeaders()
-        return self.query_role_tag_list_with_options(headers, runtime)
+        return self.query_role_tag_list_with_options(request, headers, runtime)
 
-    async def query_role_tag_list_async(self) -> dingtalkapaas__1__0_models.QueryRoleTagListResponse:
+    async def query_role_tag_list_async(
+        self,
+        request: dingtalkapaas__1__0_models.QueryRoleTagListRequest,
+    ) -> dingtalkapaas__1__0_models.QueryRoleTagListResponse:
         """
         @summary 查询角色
         
+        @param request: QueryRoleTagListRequest
         @return: QueryRoleTagListResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkapaas__1__0_models.QueryRoleTagListHeaders()
-        return await self.query_role_tag_list_with_options_async(headers, runtime)
+        return await self.query_role_tag_list_with_options_async(request, headers, runtime)
 
     def query_template_categorys_with_options(
         self,
+        request: dingtalkapaas__1__0_models.QueryTemplateCategorysRequest,
         headers: dingtalkapaas__1__0_models.QueryTemplateCategorysHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkapaas__1__0_models.QueryTemplateCategorysResponse:
         """
         @summary 查询模板分类
         
+        @param request: QueryTemplateCategorysRequest
         @param headers: QueryTemplateCategorysHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryTemplateCategorysResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -590,16 +622,19 @@ class Client(OpenApiClient):
 
     async def query_template_categorys_with_options_async(
         self,
+        request: dingtalkapaas__1__0_models.QueryTemplateCategorysRequest,
         headers: dingtalkapaas__1__0_models.QueryTemplateCategorysHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkapaas__1__0_models.QueryTemplateCategorysResponse:
         """
         @summary 查询模板分类
         
+        @param request: QueryTemplateCategorysRequest
         @param headers: QueryTemplateCategorysHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryTemplateCategorysResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -624,25 +659,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def query_template_categorys(self) -> dingtalkapaas__1__0_models.QueryTemplateCategorysResponse:
+    def query_template_categorys(
+        self,
+        request: dingtalkapaas__1__0_models.QueryTemplateCategorysRequest,
+    ) -> dingtalkapaas__1__0_models.QueryTemplateCategorysResponse:
         """
         @summary 查询模板分类
         
+        @param request: QueryTemplateCategorysRequest
         @return: QueryTemplateCategorysResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkapaas__1__0_models.QueryTemplateCategorysHeaders()
-        return self.query_template_categorys_with_options(headers, runtime)
+        return self.query_template_categorys_with_options(request, headers, runtime)
 
-    async def query_template_categorys_async(self) -> dingtalkapaas__1__0_models.QueryTemplateCategorysResponse:
+    async def query_template_categorys_async(
+        self,
+        request: dingtalkapaas__1__0_models.QueryTemplateCategorysRequest,
+    ) -> dingtalkapaas__1__0_models.QueryTemplateCategorysResponse:
         """
         @summary 查询模板分类
         
+        @param request: QueryTemplateCategorysRequest
         @return: QueryTemplateCategorysResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkapaas__1__0_models.QueryTemplateCategorysHeaders()
-        return await self.query_template_categorys_with_options_async(headers, runtime)
+        return await self.query_template_categorys_with_options_async(request, headers, runtime)
 
     def recall_audit_template_with_options(
         self,

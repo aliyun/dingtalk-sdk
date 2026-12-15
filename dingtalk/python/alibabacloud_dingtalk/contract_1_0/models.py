@@ -6975,6 +6975,739 @@ class CreateTemplateProcessTaskResponse(TeaModel):
         return self
 
 
+class CreateTemplateSignFlowHeaders(TeaModel):
+    def __init__(
+        self,
+        common_headers: Dict[str, str] = None,
+        x_acs_dingtalk_access_token: str = None,
+    ):
+        self.common_headers = common_headers
+        self.x_acs_dingtalk_access_token = x_acs_dingtalk_access_token
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.common_headers is not None:
+            result['commonHeaders'] = self.common_headers
+        if self.x_acs_dingtalk_access_token is not None:
+            result['x-acs-dingtalk-access-token'] = self.x_acs_dingtalk_access_token
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('commonHeaders') is not None:
+            self.common_headers = m.get('commonHeaders')
+        if m.get('x-acs-dingtalk-access-token') is not None:
+            self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class CreateTemplateSignFlowRequestFillerAssignmentsFillerInfo(TeaModel):
+    def __init__(
+        self,
+        psn_mobile: str = None,
+        psn_name: str = None,
+        user_id: str = None,
+    ):
+        # 个人手机号（条件必填）
+        self.psn_mobile = psn_mobile
+        # 个人姓名（条件必填）
+        self.psn_name = psn_name
+        # 经办人/个人的 OA 员工 UserID（条件必填，与 psnMobile + psnName 二选一）
+        self.user_id = user_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.psn_mobile is not None:
+            result['psnMobile'] = self.psn_mobile
+        if self.psn_name is not None:
+            result['psnName'] = self.psn_name
+        if self.user_id is not None:
+            result['userId'] = self.user_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('psnMobile') is not None:
+            self.psn_mobile = m.get('psnMobile')
+        if m.get('psnName') is not None:
+            self.psn_name = m.get('psnName')
+        if m.get('userId') is not None:
+            self.user_id = m.get('userId')
+        return self
+
+
+class CreateTemplateSignFlowRequestFillerAssignments(TeaModel):
+    def __init__(
+        self,
+        biz_fill_task_id: str = None,
+        filler_id: str = None,
+        filler_info: CreateTemplateSignFlowRequestFillerAssignmentsFillerInfo = None,
+    ):
+        # 调用方填写任务业务 ID。
+        self.biz_fill_task_id = biz_fill_task_id
+        # 模板填写方 ID。
+        self.filler_id = filler_id
+        # 动态填写方未跳过时必填；预填覆盖该方全部必填控件并跳过时可省略，但仍需 fillerId。
+        self.filler_info = filler_info
+
+    def validate(self):
+        if self.filler_info:
+            self.filler_info.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.biz_fill_task_id is not None:
+            result['bizFillTaskId'] = self.biz_fill_task_id
+        if self.filler_id is not None:
+            result['fillerId'] = self.filler_id
+        if self.filler_info is not None:
+            result['fillerInfo'] = self.filler_info.to_map()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('bizFillTaskId') is not None:
+            self.biz_fill_task_id = m.get('bizFillTaskId')
+        if m.get('fillerId') is not None:
+            self.filler_id = m.get('fillerId')
+        if m.get('fillerInfo') is not None:
+            temp_model = CreateTemplateSignFlowRequestFillerAssignmentsFillerInfo()
+            self.filler_info = temp_model.from_map(m['fillerInfo'])
+        return self
+
+
+class CreateTemplateSignFlowRequestPrefillDataComponents(TeaModel):
+    def __init__(
+        self,
+        component_id: str = None,
+        value: str = None,
+    ):
+        # 当前发布版本的控件 ID。
+        self.component_id = component_id
+        # 本注册 schema 统一使用字符串：TEXT/IMAGE 传字符串，NUMBER 传十进制字符串（如 123.45），DATE 传 yyyy-MM-dd；禁止 null、对象和数组。后端 Object 字段同时支持 NUMBER 的 JSON 数字，若需在网关保留该形式，应先确认注册平台的联合类型配置。
+        self.value = value
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.component_id is not None:
+            result['componentId'] = self.component_id
+        if self.value is not None:
+            result['value'] = self.value
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('componentId') is not None:
+            self.component_id = m.get('componentId')
+        if m.get('value') is not None:
+            self.value = m.get('value')
+        return self
+
+
+class CreateTemplateSignFlowRequestPrefillData(TeaModel):
+    def __init__(
+        self,
+        components: List[CreateTemplateSignFlowRequestPrefillDataComponents] = None,
+        file_template_id: str = None,
+    ):
+        # 普通控件预填值。
+        self.components = components
+        # 当前发布版本引用的文件模板 ID。
+        self.file_template_id = file_template_id
+
+    def validate(self):
+        if self.components:
+            for k in self.components:
+                if k:
+                    k.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        result['components'] = []
+        if self.components is not None:
+            for k in self.components:
+                result['components'].append(k.to_map() if k else None)
+        if self.file_template_id is not None:
+            result['fileTemplateId'] = self.file_template_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        self.components = []
+        if m.get('components') is not None:
+            for k in m.get('components'):
+                temp_model = CreateTemplateSignFlowRequestPrefillDataComponents()
+                self.components.append(temp_model.from_map(k))
+        if m.get('fileTemplateId') is not None:
+            self.file_template_id = m.get('fileTemplateId')
+        return self
+
+
+class CreateTemplateSignFlowRequestSignFlowConfig(TeaModel):
+    def __init__(
+        self,
+        auto_start: bool = None,
+        is_ordered_sign: bool = None,
+        sign_flow_name: str = None,
+    ):
+        # 兼容字段，本接口忽略；填写任务全部完成或跳过后异步启动签署。
+        self.auto_start = auto_start
+        # 兼容字段，本接口忽略；签署顺序继承模板配置。
+        self.is_ordered_sign = is_ordered_sign
+        # 仅当模板名称规则为 SPECIFIED_AT_USE 时必填，最多 512 字符；PRESET_PATTERN 时忽略该字段。
+        self.sign_flow_name = sign_flow_name
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auto_start is not None:
+            result['autoStart'] = self.auto_start
+        if self.is_ordered_sign is not None:
+            result['isOrderedSign'] = self.is_ordered_sign
+        if self.sign_flow_name is not None:
+            result['signFlowName'] = self.sign_flow_name
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('autoStart') is not None:
+            self.auto_start = m.get('autoStart')
+        if m.get('isOrderedSign') is not None:
+            self.is_ordered_sign = m.get('isOrderedSign')
+        if m.get('signFlowName') is not None:
+            self.sign_flow_name = m.get('signFlowName')
+        return self
+
+
+class CreateTemplateSignFlowRequestSignFlowInitiator(TeaModel):
+    def __init__(
+        self,
+        company_id: str = None,
+        org_name: str = None,
+        user_id: str = None,
+    ):
+        # 可选；传入时必须与模板所属主体 ID 一致。
+        self.company_id = company_id
+        # 可选；传入时必须与模板所属主体名称一致。
+        self.org_name = org_name
+        # 经办人/个人发起方的 OA 员工 UserID（必填）
+        # 
+        # This parameter is required.
+        self.user_id = user_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.company_id is not None:
+            result['companyId'] = self.company_id
+        if self.org_name is not None:
+            result['orgName'] = self.org_name
+        if self.user_id is not None:
+            result['userId'] = self.user_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('companyId') is not None:
+            self.company_id = m.get('companyId')
+        if m.get('orgName') is not None:
+            self.org_name = m.get('orgName')
+        if m.get('userId') is not None:
+            self.user_id = m.get('userId')
+        return self
+
+
+class CreateTemplateSignFlowRequestSignerAssignmentsOrgInfo(TeaModel):
+    def __init__(
+        self,
+        company_id: str = None,
+        org_name: str = None,
+    ):
+        # 企业ID（详情返回，创建时非必填）
+        self.company_id = company_id
+        # 企业名称（条件必填）
+        self.org_name = org_name
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.company_id is not None:
+            result['companyId'] = self.company_id
+        if self.org_name is not None:
+            result['orgName'] = self.org_name
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('companyId') is not None:
+            self.company_id = m.get('companyId')
+        if m.get('orgName') is not None:
+            self.org_name = m.get('orgName')
+        return self
+
+
+class CreateTemplateSignFlowRequestSignerAssignmentsSignerInfo(TeaModel):
+    def __init__(
+        self,
+        psn_mobile: str = None,
+        psn_name: str = None,
+        user_id: str = None,
+    ):
+        # 个人手机号（条件必填）
+        self.psn_mobile = psn_mobile
+        # 个人姓名（条件必填）
+        self.psn_name = psn_name
+        # 经办人/个人的 OA 员工 UserID（条件必填，与 psnMobile + psnName 二选一）
+        self.user_id = user_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.psn_mobile is not None:
+            result['psnMobile'] = self.psn_mobile
+        if self.psn_name is not None:
+            result['psnName'] = self.psn_name
+        if self.user_id is not None:
+            result['userId'] = self.user_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('psnMobile') is not None:
+            self.psn_mobile = m.get('psnMobile')
+        if m.get('psnName') is not None:
+            self.psn_name = m.get('psnName')
+        if m.get('userId') is not None:
+            self.user_id = m.get('userId')
+        return self
+
+
+class CreateTemplateSignFlowRequestSignerAssignments(TeaModel):
+    def __init__(
+        self,
+        biz_task_id: str = None,
+        org_info: CreateTemplateSignFlowRequestSignerAssignmentsOrgInfo = None,
+        signer_id: str = None,
+        signer_info: CreateTemplateSignFlowRequestSignerAssignmentsSignerInfo = None,
+    ):
+        # 调用方签署任务业务 ID。
+        self.biz_task_id = biz_task_id
+        # 动态企业签署方必填 orgName；可选 companyId 必须与 orgName 匹配。
+        self.org_info = org_info
+        # 模板签署方 ID。
+        self.signer_id = signer_id
+        # 动态签署方必填；OA userId 与 psnMobile + psnName 二选一。
+        self.signer_info = signer_info
+
+    def validate(self):
+        if self.org_info:
+            self.org_info.validate()
+        if self.signer_info:
+            self.signer_info.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.biz_task_id is not None:
+            result['bizTaskId'] = self.biz_task_id
+        if self.org_info is not None:
+            result['orgInfo'] = self.org_info.to_map()
+        if self.signer_id is not None:
+            result['signerId'] = self.signer_id
+        if self.signer_info is not None:
+            result['signerInfo'] = self.signer_info.to_map()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('bizTaskId') is not None:
+            self.biz_task_id = m.get('bizTaskId')
+        if m.get('orgInfo') is not None:
+            temp_model = CreateTemplateSignFlowRequestSignerAssignmentsOrgInfo()
+            self.org_info = temp_model.from_map(m['orgInfo'])
+        if m.get('signerId') is not None:
+            self.signer_id = m.get('signerId')
+        if m.get('signerInfo') is not None:
+            temp_model = CreateTemplateSignFlowRequestSignerAssignmentsSignerInfo()
+            self.signer_info = temp_model.from_map(m['signerInfo'])
+        return self
+
+
+class CreateTemplateSignFlowRequest(TeaModel):
+    def __init__(
+        self,
+        biz_flow_id: str = None,
+        corp_id: str = None,
+        filler_assignments: List[CreateTemplateSignFlowRequestFillerAssignments] = None,
+        prefill_data: List[CreateTemplateSignFlowRequestPrefillData] = None,
+        request_id: str = None,
+        sign_flow_config: CreateTemplateSignFlowRequestSignFlowConfig = None,
+        sign_flow_initiator: CreateTemplateSignFlowRequestSignFlowInitiator = None,
+        signer_assignments: List[CreateTemplateSignFlowRequestSignerAssignments] = None,
+        template_id: str = None,
+        user_id: str = None,
+        version_id: str = None,
+    ):
+        # 组织内唯一的业务流程幂等键。
+        # 
+        # This parameter is required.
+        self.biz_flow_id = biz_flow_id
+        # 企业ID（非必填，未传时从系统参数 orgId 转换获取）
+        self.corp_id = corp_id
+        # 按 fillerId 分配动态填写方；固定填写方和发起人本人不允许通过该参数替换身份。
+        self.filler_assignments = filler_assignments
+        # 普通控件预填。某填写方有任意预填时必须显式覆盖该方全部必填控件，其任务记为 SKIPPED；不支持表格组。
+        self.prefill_data = prefill_data
+        # 请求ID（非必填，用于链路追踪。未传时由服务端自动生成）
+        self.request_id = request_id
+        # 名称规则为 SPECIFIED_AT_USE 时必须传入名称。
+        self.sign_flow_config = sign_flow_config
+        # 实际发起人。
+        # 
+        # This parameter is required.
+        self.sign_flow_initiator = sign_flow_initiator
+        # 按 signerId 分配动态签署方；固定签署方身份继承模板。
+        self.signer_assignments = signer_assignments
+        # 模板 ID。
+        # 
+        # This parameter is required.
+        self.template_id = template_id
+        # 操作人userId（非必填，用于日志追踪）
+        self.user_id = user_id
+        # 调用方读取到的当前发布版本 ID。
+        # 
+        # This parameter is required.
+        self.version_id = version_id
+
+    def validate(self):
+        if self.filler_assignments:
+            for k in self.filler_assignments:
+                if k:
+                    k.validate()
+        if self.prefill_data:
+            for k in self.prefill_data:
+                if k:
+                    k.validate()
+        if self.sign_flow_config:
+            self.sign_flow_config.validate()
+        if self.sign_flow_initiator:
+            self.sign_flow_initiator.validate()
+        if self.signer_assignments:
+            for k in self.signer_assignments:
+                if k:
+                    k.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.biz_flow_id is not None:
+            result['bizFlowId'] = self.biz_flow_id
+        if self.corp_id is not None:
+            result['corpId'] = self.corp_id
+        result['fillerAssignments'] = []
+        if self.filler_assignments is not None:
+            for k in self.filler_assignments:
+                result['fillerAssignments'].append(k.to_map() if k else None)
+        result['prefillData'] = []
+        if self.prefill_data is not None:
+            for k in self.prefill_data:
+                result['prefillData'].append(k.to_map() if k else None)
+        if self.request_id is not None:
+            result['requestId'] = self.request_id
+        if self.sign_flow_config is not None:
+            result['signFlowConfig'] = self.sign_flow_config.to_map()
+        if self.sign_flow_initiator is not None:
+            result['signFlowInitiator'] = self.sign_flow_initiator.to_map()
+        result['signerAssignments'] = []
+        if self.signer_assignments is not None:
+            for k in self.signer_assignments:
+                result['signerAssignments'].append(k.to_map() if k else None)
+        if self.template_id is not None:
+            result['templateId'] = self.template_id
+        if self.user_id is not None:
+            result['userId'] = self.user_id
+        if self.version_id is not None:
+            result['versionId'] = self.version_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('bizFlowId') is not None:
+            self.biz_flow_id = m.get('bizFlowId')
+        if m.get('corpId') is not None:
+            self.corp_id = m.get('corpId')
+        self.filler_assignments = []
+        if m.get('fillerAssignments') is not None:
+            for k in m.get('fillerAssignments'):
+                temp_model = CreateTemplateSignFlowRequestFillerAssignments()
+                self.filler_assignments.append(temp_model.from_map(k))
+        self.prefill_data = []
+        if m.get('prefillData') is not None:
+            for k in m.get('prefillData'):
+                temp_model = CreateTemplateSignFlowRequestPrefillData()
+                self.prefill_data.append(temp_model.from_map(k))
+        if m.get('requestId') is not None:
+            self.request_id = m.get('requestId')
+        if m.get('signFlowConfig') is not None:
+            temp_model = CreateTemplateSignFlowRequestSignFlowConfig()
+            self.sign_flow_config = temp_model.from_map(m['signFlowConfig'])
+        if m.get('signFlowInitiator') is not None:
+            temp_model = CreateTemplateSignFlowRequestSignFlowInitiator()
+            self.sign_flow_initiator = temp_model.from_map(m['signFlowInitiator'])
+        self.signer_assignments = []
+        if m.get('signerAssignments') is not None:
+            for k in m.get('signerAssignments'):
+                temp_model = CreateTemplateSignFlowRequestSignerAssignments()
+                self.signer_assignments.append(temp_model.from_map(k))
+        if m.get('templateId') is not None:
+            self.template_id = m.get('templateId')
+        if m.get('userId') is not None:
+            self.user_id = m.get('userId')
+        if m.get('versionId') is not None:
+            self.version_id = m.get('versionId')
+        return self
+
+
+class CreateTemplateSignFlowResponseBodyResultData(TeaModel):
+    def __init__(
+        self,
+        biz_flow_id: str = None,
+        company_id: str = None,
+        create_time: int = None,
+        sign_flow_id: str = None,
+        sign_flow_status: str = None,
+        template_id: str = None,
+        version_id: str = None,
+    ):
+        # 调用方业务流程 ID。
+        self.biz_flow_id = biz_flow_id
+        # 模板所属主体 ID。
+        self.company_id = company_id
+        # 流程创建时间，毫秒。
+        self.create_time = create_time
+        # 签署流程 ID。
+        self.sign_flow_id = sign_flow_id
+        # 首次创建固定返回 filling；相同 bizFlowId 重试时返回已有流程的当前状态。
+        self.sign_flow_status = sign_flow_status
+        # 模板 ID。
+        self.template_id = template_id
+        # 实际使用版本 ID。
+        self.version_id = version_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.biz_flow_id is not None:
+            result['bizFlowId'] = self.biz_flow_id
+        if self.company_id is not None:
+            result['companyId'] = self.company_id
+        if self.create_time is not None:
+            result['createTime'] = self.create_time
+        if self.sign_flow_id is not None:
+            result['signFlowId'] = self.sign_flow_id
+        if self.sign_flow_status is not None:
+            result['signFlowStatus'] = self.sign_flow_status
+        if self.template_id is not None:
+            result['templateId'] = self.template_id
+        if self.version_id is not None:
+            result['versionId'] = self.version_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('bizFlowId') is not None:
+            self.biz_flow_id = m.get('bizFlowId')
+        if m.get('companyId') is not None:
+            self.company_id = m.get('companyId')
+        if m.get('createTime') is not None:
+            self.create_time = m.get('createTime')
+        if m.get('signFlowId') is not None:
+            self.sign_flow_id = m.get('signFlowId')
+        if m.get('signFlowStatus') is not None:
+            self.sign_flow_status = m.get('signFlowStatus')
+        if m.get('templateId') is not None:
+            self.template_id = m.get('templateId')
+        if m.get('versionId') is not None:
+            self.version_id = m.get('versionId')
+        return self
+
+
+class CreateTemplateSignFlowResponseBodyResult(TeaModel):
+    def __init__(
+        self,
+        data: CreateTemplateSignFlowResponseBodyResultData = None,
+        request_id: str = None,
+    ):
+        self.data = data
+        self.request_id = request_id
+
+    def validate(self):
+        if self.data:
+            self.data.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.data is not None:
+            result['data'] = self.data.to_map()
+        if self.request_id is not None:
+            result['requestId'] = self.request_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('data') is not None:
+            temp_model = CreateTemplateSignFlowResponseBodyResultData()
+            self.data = temp_model.from_map(m['data'])
+        if m.get('requestId') is not None:
+            self.request_id = m.get('requestId')
+        return self
+
+
+class CreateTemplateSignFlowResponseBody(TeaModel):
+    def __init__(
+        self,
+        result: CreateTemplateSignFlowResponseBodyResult = None,
+        success: bool = None,
+    ):
+        self.result = result
+        self.success = success
+
+    def validate(self):
+        if self.result:
+            self.result.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.result is not None:
+            result['result'] = self.result.to_map()
+        if self.success is not None:
+            result['success'] = self.success
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('result') is not None:
+            temp_model = CreateTemplateSignFlowResponseBodyResult()
+            self.result = temp_model.from_map(m['result'])
+        if m.get('success') is not None:
+            self.success = m.get('success')
+        return self
+
+
+class CreateTemplateSignFlowResponse(TeaModel):
+    def __init__(
+        self,
+        headers: Dict[str, str] = None,
+        status_code: int = None,
+        body: CreateTemplateSignFlowResponseBody = None,
+    ):
+        self.headers = headers
+        self.status_code = status_code
+        self.body = body
+
+    def validate(self):
+        if self.body:
+            self.body.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.headers is not None:
+            result['headers'] = self.headers
+        if self.status_code is not None:
+            result['statusCode'] = self.status_code
+        if self.body is not None:
+            result['body'] = self.body.to_map()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('headers') is not None:
+            self.headers = m.get('headers')
+        if m.get('statusCode') is not None:
+            self.status_code = m.get('statusCode')
+        if m.get('body') is not None:
+            temp_model = CreateTemplateSignFlowResponseBody()
+            self.body = temp_model.from_map(m['body'])
+        return self
+
+
 class DeleteChecklistRuleHeaders(TeaModel):
     def __init__(
         self,
@@ -7005,6 +7738,26 @@ class DeleteChecklistRuleHeaders(TeaModel):
             self.common_headers = m.get('commonHeaders')
         if m.get('x-acs-dingtalk-access-token') is not None:
             self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class DeleteChecklistRuleRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 
@@ -7106,6 +7859,26 @@ class DeleteReviewChecklistHeaders(TeaModel):
             self.common_headers = m.get('commonHeaders')
         if m.get('x-acs-dingtalk-access-token') is not None:
             self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class DeleteReviewChecklistRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 
@@ -11277,6 +12050,26 @@ class GetReviewChecklistHeaders(TeaModel):
         return self
 
 
+class GetReviewChecklistRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class GetReviewChecklistResponseBodyDataChecklistRulesItems(TeaModel):
     def __init__(
         self,
@@ -11593,6 +12386,26 @@ class ListReviewChecklistsHeaders(TeaModel):
             self.common_headers = m.get('commonHeaders')
         if m.get('x-acs-dingtalk-access-token') is not None:
             self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class ListReviewChecklistsRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 
@@ -15957,6 +16770,155 @@ class QuerySignFlowDetailRequest(TeaModel):
         return self
 
 
+class QuerySignFlowDetailResponseBodyResultDataFillTasksFillerInfo(TeaModel):
+    def __init__(
+        self,
+        psn_mobile: str = None,
+        psn_name: str = None,
+        user_id: str = None,
+    ):
+        # 脱敏手机号，可为空。
+        self.psn_mobile = psn_mobile
+        # 填写人姓名，可为空。
+        self.psn_name = psn_name
+        # OA 员工 userId，可为空。
+        self.user_id = user_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.psn_mobile is not None:
+            result['psnMobile'] = self.psn_mobile
+        if self.psn_name is not None:
+            result['psnName'] = self.psn_name
+        if self.user_id is not None:
+            result['userId'] = self.user_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('psnMobile') is not None:
+            self.psn_mobile = m.get('psnMobile')
+        if m.get('psnName') is not None:
+            self.psn_name = m.get('psnName')
+        if m.get('userId') is not None:
+            self.user_id = m.get('userId')
+        return self
+
+
+class QuerySignFlowDetailResponseBodyResultDataFillTasks(TeaModel):
+    def __init__(
+        self,
+        activate_time: int = None,
+        biz_fill_task_id: str = None,
+        create_time: int = None,
+        fill_order: int = None,
+        fill_task_id: str = None,
+        filler_id: str = None,
+        filler_info: QuerySignFlowDetailResponseBodyResultDataFillTasksFillerInfo = None,
+        filler_name: str = None,
+        finish_time: int = None,
+        prefilled_component_count: int = None,
+        task_status: str = None,
+        total_component_count: int = None,
+    ):
+        # 激活时间，毫秒；跳过或未激活时为空。
+        self.activate_time = activate_time
+        # 调用方填写任务业务 ID。
+        self.biz_fill_task_id = biz_fill_task_id
+        # 创建时间，毫秒。
+        self.create_time = create_time
+        # 填写顺序。
+        self.fill_order = fill_order
+        # 填写任务 ID。
+        self.fill_task_id = fill_task_id
+        # 模板填写方 ID。
+        self.filler_id = filler_id
+        # 填写人信息，手机号脱敏。
+        self.filler_info = filler_info
+        # 填写方名称快照。
+        self.filler_name = filler_name
+        # 完成或跳过时间，毫秒。
+        self.finish_time = finish_time
+        # 发起时预填控件数。
+        self.prefilled_component_count = prefilled_component_count
+        # WAITING / RUNNING / FINISHED / SKIPPED / CANCELED。
+        self.task_status = task_status
+        # 负责控件总数。
+        self.total_component_count = total_component_count
+
+    def validate(self):
+        if self.filler_info:
+            self.filler_info.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.activate_time is not None:
+            result['activateTime'] = self.activate_time
+        if self.biz_fill_task_id is not None:
+            result['bizFillTaskId'] = self.biz_fill_task_id
+        if self.create_time is not None:
+            result['createTime'] = self.create_time
+        if self.fill_order is not None:
+            result['fillOrder'] = self.fill_order
+        if self.fill_task_id is not None:
+            result['fillTaskId'] = self.fill_task_id
+        if self.filler_id is not None:
+            result['fillerId'] = self.filler_id
+        if self.filler_info is not None:
+            result['fillerInfo'] = self.filler_info.to_map()
+        if self.filler_name is not None:
+            result['fillerName'] = self.filler_name
+        if self.finish_time is not None:
+            result['finishTime'] = self.finish_time
+        if self.prefilled_component_count is not None:
+            result['prefilledComponentCount'] = self.prefilled_component_count
+        if self.task_status is not None:
+            result['taskStatus'] = self.task_status
+        if self.total_component_count is not None:
+            result['totalComponentCount'] = self.total_component_count
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('activateTime') is not None:
+            self.activate_time = m.get('activateTime')
+        if m.get('bizFillTaskId') is not None:
+            self.biz_fill_task_id = m.get('bizFillTaskId')
+        if m.get('createTime') is not None:
+            self.create_time = m.get('createTime')
+        if m.get('fillOrder') is not None:
+            self.fill_order = m.get('fillOrder')
+        if m.get('fillTaskId') is not None:
+            self.fill_task_id = m.get('fillTaskId')
+        if m.get('fillerId') is not None:
+            self.filler_id = m.get('fillerId')
+        if m.get('fillerInfo') is not None:
+            temp_model = QuerySignFlowDetailResponseBodyResultDataFillTasksFillerInfo()
+            self.filler_info = temp_model.from_map(m['fillerInfo'])
+        if m.get('fillerName') is not None:
+            self.filler_name = m.get('fillerName')
+        if m.get('finishTime') is not None:
+            self.finish_time = m.get('finishTime')
+        if m.get('prefilledComponentCount') is not None:
+            self.prefilled_component_count = m.get('prefilledComponentCount')
+        if m.get('taskStatus') is not None:
+            self.task_status = m.get('taskStatus')
+        if m.get('totalComponentCount') is not None:
+            self.total_component_count = m.get('totalComponentCount')
+        return self
+
+
 class QuerySignFlowDetailResponseBodyResultDataSignDocs(TeaModel):
     def __init__(
         self,
@@ -16598,12 +17560,70 @@ class QuerySignFlowDetailResponseBodyResultDataSigners(TeaModel):
         return self
 
 
+class QuerySignFlowDetailResponseBodyResultDataTemplateInfo(TeaModel):
+    def __init__(
+        self,
+        company_id: str = None,
+        company_name: str = None,
+        template_id: str = None,
+        template_name: str = None,
+        version_id: str = None,
+    ):
+        # 模板所属主体 ID。
+        self.company_id = company_id
+        # 发起时主体名称快照。
+        self.company_name = company_name
+        # 模板 ID。
+        self.template_id = template_id
+        # 发起时模板名称快照。
+        self.template_name = template_name
+        # 本次锁定版本 ID。
+        self.version_id = version_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.company_id is not None:
+            result['companyId'] = self.company_id
+        if self.company_name is not None:
+            result['companyName'] = self.company_name
+        if self.template_id is not None:
+            result['templateId'] = self.template_id
+        if self.template_name is not None:
+            result['templateName'] = self.template_name
+        if self.version_id is not None:
+            result['versionId'] = self.version_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('companyId') is not None:
+            self.company_id = m.get('companyId')
+        if m.get('companyName') is not None:
+            self.company_name = m.get('companyName')
+        if m.get('templateId') is not None:
+            self.template_id = m.get('templateId')
+        if m.get('templateName') is not None:
+            self.template_name = m.get('templateName')
+        if m.get('versionId') is not None:
+            self.version_id = m.get('versionId')
+        return self
+
+
 class QuerySignFlowDetailResponseBodyResultData(TeaModel):
     def __init__(
         self,
         biz_flow_id: str = None,
         create_time: int = None,
+        fill_tasks: List[QuerySignFlowDetailResponseBodyResultDataFillTasks] = None,
         finish_time: int = None,
+        flow_type: str = None,
         initiate_url: str = None,
         sign_docs: List[QuerySignFlowDetailResponseBodyResultDataSignDocs] = None,
         sign_flow_config: QuerySignFlowDetailResponseBodyResultDataSignFlowConfig = None,
@@ -16613,10 +17633,14 @@ class QuerySignFlowDetailResponseBodyResultData(TeaModel):
         sign_tasks: List[QuerySignFlowDetailResponseBodyResultDataSignTasks] = None,
         signers: List[QuerySignFlowDetailResponseBodyResultDataSigners] = None,
         start_time: int = None,
+        template_info: QuerySignFlowDetailResponseBodyResultDataTemplateInfo = None,
     ):
         self.biz_flow_id = biz_flow_id
         self.create_time = create_time
+        self.fill_tasks = fill_tasks
         self.finish_time = finish_time
+        # 流程类型：TEMPLATE / NORMAL。
+        self.flow_type = flow_type
         self.initiate_url = initiate_url
         self.sign_docs = sign_docs
         self.sign_flow_config = sign_flow_config
@@ -16626,8 +17650,13 @@ class QuerySignFlowDetailResponseBodyResultData(TeaModel):
         self.sign_tasks = sign_tasks
         self.signers = signers
         self.start_time = start_time
+        self.template_info = template_info
 
     def validate(self):
+        if self.fill_tasks:
+            for k in self.fill_tasks:
+                if k:
+                    k.validate()
         if self.sign_docs:
             for k in self.sign_docs:
                 if k:
@@ -16644,6 +17673,8 @@ class QuerySignFlowDetailResponseBodyResultData(TeaModel):
             for k in self.signers:
                 if k:
                     k.validate()
+        if self.template_info:
+            self.template_info.validate()
 
     def to_map(self):
         _map = super().to_map()
@@ -16655,8 +17686,14 @@ class QuerySignFlowDetailResponseBodyResultData(TeaModel):
             result['bizFlowId'] = self.biz_flow_id
         if self.create_time is not None:
             result['createTime'] = self.create_time
+        result['fillTasks'] = []
+        if self.fill_tasks is not None:
+            for k in self.fill_tasks:
+                result['fillTasks'].append(k.to_map() if k else None)
         if self.finish_time is not None:
             result['finishTime'] = self.finish_time
+        if self.flow_type is not None:
+            result['flowType'] = self.flow_type
         if self.initiate_url is not None:
             result['initiateUrl'] = self.initiate_url
         result['signDocs'] = []
@@ -16681,6 +17718,8 @@ class QuerySignFlowDetailResponseBodyResultData(TeaModel):
                 result['signers'].append(k.to_map() if k else None)
         if self.start_time is not None:
             result['startTime'] = self.start_time
+        if self.template_info is not None:
+            result['templateInfo'] = self.template_info.to_map()
         return result
 
     def from_map(self, m: dict = None):
@@ -16689,8 +17728,15 @@ class QuerySignFlowDetailResponseBodyResultData(TeaModel):
             self.biz_flow_id = m.get('bizFlowId')
         if m.get('createTime') is not None:
             self.create_time = m.get('createTime')
+        self.fill_tasks = []
+        if m.get('fillTasks') is not None:
+            for k in m.get('fillTasks'):
+                temp_model = QuerySignFlowDetailResponseBodyResultDataFillTasks()
+                self.fill_tasks.append(temp_model.from_map(k))
         if m.get('finishTime') is not None:
             self.finish_time = m.get('finishTime')
+        if m.get('flowType') is not None:
+            self.flow_type = m.get('flowType')
         if m.get('initiateUrl') is not None:
             self.initiate_url = m.get('initiateUrl')
         self.sign_docs = []
@@ -16720,6 +17766,9 @@ class QuerySignFlowDetailResponseBodyResultData(TeaModel):
                 self.signers.append(temp_model.from_map(k))
         if m.get('startTime') is not None:
             self.start_time = m.get('startTime')
+        if m.get('templateInfo') is not None:
+            temp_model = QuerySignFlowDetailResponseBodyResultDataTemplateInfo()
+            self.template_info = temp_model.from_map(m['templateInfo'])
         return self
 
 
@@ -18104,6 +19153,1046 @@ class QuerySubjectPublicRiskResponse(TeaModel):
             self.status_code = m.get('statusCode')
         if m.get('body') is not None:
             temp_model = QuerySubjectPublicRiskResponseBody()
+            self.body = temp_model.from_map(m['body'])
+        return self
+
+
+class QueryTemplateDetailHeaders(TeaModel):
+    def __init__(
+        self,
+        common_headers: Dict[str, str] = None,
+        x_acs_dingtalk_access_token: str = None,
+    ):
+        self.common_headers = common_headers
+        self.x_acs_dingtalk_access_token = x_acs_dingtalk_access_token
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.common_headers is not None:
+            result['commonHeaders'] = self.common_headers
+        if self.x_acs_dingtalk_access_token is not None:
+            result['x-acs-dingtalk-access-token'] = self.x_acs_dingtalk_access_token
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('commonHeaders') is not None:
+            self.common_headers = m.get('commonHeaders')
+        if m.get('x-acs-dingtalk-access-token') is not None:
+            self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class QueryTemplateDetailRequest(TeaModel):
+    def __init__(
+        self,
+        corp_id: str = None,
+        request_id: str = None,
+        template_id: str = None,
+        user_id: str = None,
+    ):
+        # 企业ID（非必填，未传时从系统参数 orgId 转换获取）
+        self.corp_id = corp_id
+        # 请求ID（非必填，用于链路追踪。未传时由服务端自动生成）
+        self.request_id = request_id
+        # 模板 ID。
+        # 
+        # This parameter is required.
+        self.template_id = template_id
+        # 操作人userId（非必填，用于日志追踪）
+        self.user_id = user_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.corp_id is not None:
+            result['corpId'] = self.corp_id
+        if self.request_id is not None:
+            result['requestId'] = self.request_id
+        if self.template_id is not None:
+            result['templateId'] = self.template_id
+        if self.user_id is not None:
+            result['userId'] = self.user_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('corpId') is not None:
+            self.corp_id = m.get('corpId')
+        if m.get('requestId') is not None:
+            self.request_id = m.get('requestId')
+        if m.get('templateId') is not None:
+            self.template_id = m.get('templateId')
+        if m.get('userId') is not None:
+            self.user_id = m.get('userId')
+        return self
+
+
+class QueryTemplateDetailResponseBodyResultDataContractNameRule(TeaModel):
+    def __init__(
+        self,
+        pattern: str = None,
+        type: str = None,
+    ):
+        # 可选规则说明；当前实现不返回内部表达式，该字段通常为空。
+        self.pattern = pattern
+        # SPECIFIED_AT_USE / PRESET_PATTERN。
+        self.type = type
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.pattern is not None:
+            result['pattern'] = self.pattern
+        if self.type is not None:
+            result['type'] = self.type
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('pattern') is not None:
+            self.pattern = m.get('pattern')
+        if m.get('type') is not None:
+            self.type = m.get('type')
+        return self
+
+
+class QueryTemplateDetailResponseBodyResultDataFilesComponents(TeaModel):
+    def __init__(
+        self,
+        component_id: str = None,
+        component_name: str = None,
+        component_type: str = None,
+        default_value: str = None,
+        filler_id: str = None,
+        required: bool = None,
+    ):
+        # 模板控件 ID。
+        self.component_id = component_id
+        # 控件名称。
+        self.component_name = component_name
+        # 模板实际控件类型。
+        self.component_type = component_type
+        # 模板默认值。
+        self.default_value = default_value
+        # 负责该控件的填写方。
+        self.filler_id = filler_id
+        # 是否必填。
+        self.required = required
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.component_id is not None:
+            result['componentId'] = self.component_id
+        if self.component_name is not None:
+            result['componentName'] = self.component_name
+        if self.component_type is not None:
+            result['componentType'] = self.component_type
+        if self.default_value is not None:
+            result['defaultValue'] = self.default_value
+        if self.filler_id is not None:
+            result['fillerId'] = self.filler_id
+        if self.required is not None:
+            result['required'] = self.required
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('componentId') is not None:
+            self.component_id = m.get('componentId')
+        if m.get('componentName') is not None:
+            self.component_name = m.get('componentName')
+        if m.get('componentType') is not None:
+            self.component_type = m.get('componentType')
+        if m.get('defaultValue') is not None:
+            self.default_value = m.get('defaultValue')
+        if m.get('fillerId') is not None:
+            self.filler_id = m.get('fillerId')
+        if m.get('required') is not None:
+            self.required = m.get('required')
+        return self
+
+
+class QueryTemplateDetailResponseBodyResultDataFiles(TeaModel):
+    def __init__(
+        self,
+        components: List[QueryTemplateDetailResponseBodyResultDataFilesComponents] = None,
+        file_name: str = None,
+        file_template_id: str = None,
+    ):
+        # 可通过接口预填的普通控件。
+        self.components = components
+        # 不含扩展名的文件名称。
+        self.file_name = file_name
+        # 文件模板 ID。
+        self.file_template_id = file_template_id
+
+    def validate(self):
+        if self.components:
+            for k in self.components:
+                if k:
+                    k.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        result['components'] = []
+        if self.components is not None:
+            for k in self.components:
+                result['components'].append(k.to_map() if k else None)
+        if self.file_name is not None:
+            result['fileName'] = self.file_name
+        if self.file_template_id is not None:
+            result['fileTemplateId'] = self.file_template_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        self.components = []
+        if m.get('components') is not None:
+            for k in m.get('components'):
+                temp_model = QueryTemplateDetailResponseBodyResultDataFilesComponents()
+                self.components.append(temp_model.from_map(k))
+        if m.get('fileName') is not None:
+            self.file_name = m.get('fileName')
+        if m.get('fileTemplateId') is not None:
+            self.file_template_id = m.get('fileTemplateId')
+        return self
+
+
+class QueryTemplateDetailResponseBodyResultDataFillers(TeaModel):
+    def __init__(
+        self,
+        component_count: int = None,
+        fill_order: int = None,
+        filler_id: str = None,
+        filler_type: str = None,
+    ):
+        # 负责的普通控件总数。
+        self.component_count = component_count
+        # 填写顺序。
+        self.fill_order = fill_order
+        # 填写方 ID。
+        self.filler_id = filler_id
+        # 填写方类型；历史固定类型统一返回 FIXED_FILLER。
+        self.filler_type = filler_type
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.component_count is not None:
+            result['componentCount'] = self.component_count
+        if self.fill_order is not None:
+            result['fillOrder'] = self.fill_order
+        if self.filler_id is not None:
+            result['fillerId'] = self.filler_id
+        if self.filler_type is not None:
+            result['fillerType'] = self.filler_type
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('componentCount') is not None:
+            self.component_count = m.get('componentCount')
+        if m.get('fillOrder') is not None:
+            self.fill_order = m.get('fillOrder')
+        if m.get('fillerId') is not None:
+            self.filler_id = m.get('fillerId')
+        if m.get('fillerType') is not None:
+            self.filler_type = m.get('fillerType')
+        return self
+
+
+class QueryTemplateDetailResponseBodyResultDataSignersOrgInfo(TeaModel):
+    def __init__(
+        self,
+        company_id: str = None,
+        org_name: str = None,
+    ):
+        # 固定企业签署方主体 ID，可为空。
+        self.company_id = company_id
+        # 固定企业签署方名称。
+        self.org_name = org_name
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.company_id is not None:
+            result['companyId'] = self.company_id
+        if self.org_name is not None:
+            result['orgName'] = self.org_name
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('companyId') is not None:
+            self.company_id = m.get('companyId')
+        if m.get('orgName') is not None:
+            self.org_name = m.get('orgName')
+        return self
+
+
+class QueryTemplateDetailResponseBodyResultDataSignersSignerInfo(TeaModel):
+    def __init__(
+        self,
+        psn_mobile: str = None,
+        psn_name: str = None,
+        user_id: str = None,
+    ):
+        # 固定签署人或经办人的脱敏手机号。
+        self.psn_mobile = psn_mobile
+        # 固定签署人或经办人的姓名。
+        self.psn_name = psn_name
+        # OA 员工 userId，未提供时为空。
+        self.user_id = user_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.psn_mobile is not None:
+            result['psnMobile'] = self.psn_mobile
+        if self.psn_name is not None:
+            result['psnName'] = self.psn_name
+        if self.user_id is not None:
+            result['userId'] = self.user_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('psnMobile') is not None:
+            self.psn_mobile = m.get('psnMobile')
+        if m.get('psnName') is not None:
+            self.psn_name = m.get('psnName')
+        if m.get('userId') is not None:
+            self.user_id = m.get('userId')
+        return self
+
+
+class QueryTemplateDetailResponseBodyResultDataSigners(TeaModel):
+    def __init__(
+        self,
+        available_org_seal_types: List[str] = None,
+        available_psn_seal_types: List[str] = None,
+        org_info: QueryTemplateDetailResponseBodyResultDataSignersOrgInfo = None,
+        sign_order: int = None,
+        signer_config_type: str = None,
+        signer_id: str = None,
+        signer_info: QueryTemplateDetailResponseBodyResultDataSignersSignerInfo = None,
+        signer_type: str = None,
+    ):
+        # 模板允许的企业印章类型。
+        self.available_org_seal_types = available_org_seal_types
+        # 模板允许的个人签名类型。
+        self.available_psn_seal_types = available_psn_seal_types
+        # 固定企业信息。
+        self.org_info = org_info
+        # 签署顺序。
+        self.sign_order = sign_order
+        # FIXED_SIGNER / SPECIFIED_AT_USE。
+        self.signer_config_type = signer_config_type
+        # 签署方 ID。
+        self.signer_id = signer_id
+        # 固定个人或经办人信息，手机号脱敏。
+        self.signer_info = signer_info
+        # PERSONAL / ORGANIZATION。
+        self.signer_type = signer_type
+
+    def validate(self):
+        if self.org_info:
+            self.org_info.validate()
+        if self.signer_info:
+            self.signer_info.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.available_org_seal_types is not None:
+            result['availableOrgSealTypes'] = self.available_org_seal_types
+        if self.available_psn_seal_types is not None:
+            result['availablePsnSealTypes'] = self.available_psn_seal_types
+        if self.org_info is not None:
+            result['orgInfo'] = self.org_info.to_map()
+        if self.sign_order is not None:
+            result['signOrder'] = self.sign_order
+        if self.signer_config_type is not None:
+            result['signerConfigType'] = self.signer_config_type
+        if self.signer_id is not None:
+            result['signerId'] = self.signer_id
+        if self.signer_info is not None:
+            result['signerInfo'] = self.signer_info.to_map()
+        if self.signer_type is not None:
+            result['signerType'] = self.signer_type
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('availableOrgSealTypes') is not None:
+            self.available_org_seal_types = m.get('availableOrgSealTypes')
+        if m.get('availablePsnSealTypes') is not None:
+            self.available_psn_seal_types = m.get('availablePsnSealTypes')
+        if m.get('orgInfo') is not None:
+            temp_model = QueryTemplateDetailResponseBodyResultDataSignersOrgInfo()
+            self.org_info = temp_model.from_map(m['orgInfo'])
+        if m.get('signOrder') is not None:
+            self.sign_order = m.get('signOrder')
+        if m.get('signerConfigType') is not None:
+            self.signer_config_type = m.get('signerConfigType')
+        if m.get('signerId') is not None:
+            self.signer_id = m.get('signerId')
+        if m.get('signerInfo') is not None:
+            temp_model = QueryTemplateDetailResponseBodyResultDataSignersSignerInfo()
+            self.signer_info = temp_model.from_map(m['signerInfo'])
+        if m.get('signerType') is not None:
+            self.signer_type = m.get('signerType')
+        return self
+
+
+class QueryTemplateDetailResponseBodyResultData(TeaModel):
+    def __init__(
+        self,
+        company_id: str = None,
+        company_name: str = None,
+        contract_name_rule: QueryTemplateDetailResponseBodyResultDataContractNameRule = None,
+        external_data_source_type: str = None,
+        file_source_type: str = None,
+        files: List[QueryTemplateDetailResponseBodyResultDataFiles] = None,
+        fillers: List[QueryTemplateDetailResponseBodyResultDataFillers] = None,
+        published_time: int = None,
+        signers: List[QueryTemplateDetailResponseBodyResultDataSigners] = None,
+        template_id: str = None,
+        template_name: str = None,
+        template_status: str = None,
+        version_id: str = None,
+    ):
+        # 模板所属主体 ID。
+        self.company_id = company_id
+        # 模板所属主体名称。
+        self.company_name = company_name
+        # 合同名称规则。
+        self.contract_name_rule = contract_name_rule
+        # 专属外部数据源类型，无时为空。
+        self.external_data_source_type = external_data_source_type
+        # 实际文件来源类型。
+        self.file_source_type = file_source_type
+        # 文件和普通控件。
+        self.files = files
+        # 填写方定义。
+        self.fillers = fillers
+        # 当前发布版本发布时间，毫秒。
+        self.published_time = published_time
+        # 签署方定义。
+        self.signers = signers
+        # 模板 ID。
+        self.template_id = template_id
+        # 模板名称。
+        self.template_name = template_name
+        # 模板实际状态。
+        self.template_status = template_status
+        # 当前发布版本 ID，无发布版本时为空。
+        self.version_id = version_id
+
+    def validate(self):
+        if self.contract_name_rule:
+            self.contract_name_rule.validate()
+        if self.files:
+            for k in self.files:
+                if k:
+                    k.validate()
+        if self.fillers:
+            for k in self.fillers:
+                if k:
+                    k.validate()
+        if self.signers:
+            for k in self.signers:
+                if k:
+                    k.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.company_id is not None:
+            result['companyId'] = self.company_id
+        if self.company_name is not None:
+            result['companyName'] = self.company_name
+        if self.contract_name_rule is not None:
+            result['contractNameRule'] = self.contract_name_rule.to_map()
+        if self.external_data_source_type is not None:
+            result['externalDataSourceType'] = self.external_data_source_type
+        if self.file_source_type is not None:
+            result['fileSourceType'] = self.file_source_type
+        result['files'] = []
+        if self.files is not None:
+            for k in self.files:
+                result['files'].append(k.to_map() if k else None)
+        result['fillers'] = []
+        if self.fillers is not None:
+            for k in self.fillers:
+                result['fillers'].append(k.to_map() if k else None)
+        if self.published_time is not None:
+            result['publishedTime'] = self.published_time
+        result['signers'] = []
+        if self.signers is not None:
+            for k in self.signers:
+                result['signers'].append(k.to_map() if k else None)
+        if self.template_id is not None:
+            result['templateId'] = self.template_id
+        if self.template_name is not None:
+            result['templateName'] = self.template_name
+        if self.template_status is not None:
+            result['templateStatus'] = self.template_status
+        if self.version_id is not None:
+            result['versionId'] = self.version_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('companyId') is not None:
+            self.company_id = m.get('companyId')
+        if m.get('companyName') is not None:
+            self.company_name = m.get('companyName')
+        if m.get('contractNameRule') is not None:
+            temp_model = QueryTemplateDetailResponseBodyResultDataContractNameRule()
+            self.contract_name_rule = temp_model.from_map(m['contractNameRule'])
+        if m.get('externalDataSourceType') is not None:
+            self.external_data_source_type = m.get('externalDataSourceType')
+        if m.get('fileSourceType') is not None:
+            self.file_source_type = m.get('fileSourceType')
+        self.files = []
+        if m.get('files') is not None:
+            for k in m.get('files'):
+                temp_model = QueryTemplateDetailResponseBodyResultDataFiles()
+                self.files.append(temp_model.from_map(k))
+        self.fillers = []
+        if m.get('fillers') is not None:
+            for k in m.get('fillers'):
+                temp_model = QueryTemplateDetailResponseBodyResultDataFillers()
+                self.fillers.append(temp_model.from_map(k))
+        if m.get('publishedTime') is not None:
+            self.published_time = m.get('publishedTime')
+        self.signers = []
+        if m.get('signers') is not None:
+            for k in m.get('signers'):
+                temp_model = QueryTemplateDetailResponseBodyResultDataSigners()
+                self.signers.append(temp_model.from_map(k))
+        if m.get('templateId') is not None:
+            self.template_id = m.get('templateId')
+        if m.get('templateName') is not None:
+            self.template_name = m.get('templateName')
+        if m.get('templateStatus') is not None:
+            self.template_status = m.get('templateStatus')
+        if m.get('versionId') is not None:
+            self.version_id = m.get('versionId')
+        return self
+
+
+class QueryTemplateDetailResponseBodyResult(TeaModel):
+    def __init__(
+        self,
+        data: QueryTemplateDetailResponseBodyResultData = None,
+        request_id: str = None,
+    ):
+        self.data = data
+        self.request_id = request_id
+
+    def validate(self):
+        if self.data:
+            self.data.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.data is not None:
+            result['data'] = self.data.to_map()
+        if self.request_id is not None:
+            result['requestId'] = self.request_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('data') is not None:
+            temp_model = QueryTemplateDetailResponseBodyResultData()
+            self.data = temp_model.from_map(m['data'])
+        if m.get('requestId') is not None:
+            self.request_id = m.get('requestId')
+        return self
+
+
+class QueryTemplateDetailResponseBody(TeaModel):
+    def __init__(
+        self,
+        result: QueryTemplateDetailResponseBodyResult = None,
+        success: bool = None,
+    ):
+        self.result = result
+        self.success = success
+
+    def validate(self):
+        if self.result:
+            self.result.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.result is not None:
+            result['result'] = self.result.to_map()
+        if self.success is not None:
+            result['success'] = self.success
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('result') is not None:
+            temp_model = QueryTemplateDetailResponseBodyResult()
+            self.result = temp_model.from_map(m['result'])
+        if m.get('success') is not None:
+            self.success = m.get('success')
+        return self
+
+
+class QueryTemplateDetailResponse(TeaModel):
+    def __init__(
+        self,
+        headers: Dict[str, str] = None,
+        status_code: int = None,
+        body: QueryTemplateDetailResponseBody = None,
+    ):
+        self.headers = headers
+        self.status_code = status_code
+        self.body = body
+
+    def validate(self):
+        if self.body:
+            self.body.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.headers is not None:
+            result['headers'] = self.headers
+        if self.status_code is not None:
+            result['statusCode'] = self.status_code
+        if self.body is not None:
+            result['body'] = self.body.to_map()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('headers') is not None:
+            self.headers = m.get('headers')
+        if m.get('statusCode') is not None:
+            self.status_code = m.get('statusCode')
+        if m.get('body') is not None:
+            temp_model = QueryTemplateDetailResponseBody()
+            self.body = temp_model.from_map(m['body'])
+        return self
+
+
+class QueryTemplatesHeaders(TeaModel):
+    def __init__(
+        self,
+        common_headers: Dict[str, str] = None,
+        x_acs_dingtalk_access_token: str = None,
+    ):
+        self.common_headers = common_headers
+        self.x_acs_dingtalk_access_token = x_acs_dingtalk_access_token
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.common_headers is not None:
+            result['commonHeaders'] = self.common_headers
+        if self.x_acs_dingtalk_access_token is not None:
+            result['x-acs-dingtalk-access-token'] = self.x_acs_dingtalk_access_token
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('commonHeaders') is not None:
+            self.common_headers = m.get('commonHeaders')
+        if m.get('x-acs-dingtalk-access-token') is not None:
+            self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class QueryTemplatesRequest(TeaModel):
+    def __init__(
+        self,
+        company_id: str = None,
+        company_name: str = None,
+        corp_id: str = None,
+        page_number: int = None,
+        page_size: int = None,
+        request_id: str = None,
+        user_id: str = None,
+    ):
+        # 按模板主体 ID 筛选。
+        self.company_id = company_id
+        # 按模板主体名称精确筛选。
+        self.company_name = company_name
+        # 企业ID（非必填，未传时从系统参数 orgId 转换获取）
+        self.corp_id = corp_id
+        # 页码，默认 1。
+        self.page_number = page_number
+        # 每页数量，默认 20，范围 1 至 100。
+        self.page_size = page_size
+        # 请求ID（非必填，用于链路追踪。未传时由服务端自动生成）
+        self.request_id = request_id
+        # 可选，按该 OA 员工 userId 对应人员的模板可见范围筛选；不传时不按人员筛选。
+        self.user_id = user_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.company_id is not None:
+            result['companyId'] = self.company_id
+        if self.company_name is not None:
+            result['companyName'] = self.company_name
+        if self.corp_id is not None:
+            result['corpId'] = self.corp_id
+        if self.page_number is not None:
+            result['pageNumber'] = self.page_number
+        if self.page_size is not None:
+            result['pageSize'] = self.page_size
+        if self.request_id is not None:
+            result['requestId'] = self.request_id
+        if self.user_id is not None:
+            result['userId'] = self.user_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('companyId') is not None:
+            self.company_id = m.get('companyId')
+        if m.get('companyName') is not None:
+            self.company_name = m.get('companyName')
+        if m.get('corpId') is not None:
+            self.corp_id = m.get('corpId')
+        if m.get('pageNumber') is not None:
+            self.page_number = m.get('pageNumber')
+        if m.get('pageSize') is not None:
+            self.page_size = m.get('pageSize')
+        if m.get('requestId') is not None:
+            self.request_id = m.get('requestId')
+        if m.get('userId') is not None:
+            self.user_id = m.get('userId')
+        return self
+
+
+class QueryTemplatesResponseBodyResultDataList(TeaModel):
+    def __init__(
+        self,
+        company_id: str = None,
+        company_name: str = None,
+        external_data_source_type: str = None,
+        file_source_type: str = None,
+        template_id: str = None,
+        template_name: str = None,
+        template_status: str = None,
+        version_id: str = None,
+    ):
+        # 模板所属主体 ID。
+        self.company_id = company_id
+        # 模板所属主体名称。
+        self.company_name = company_name
+        # 专属外部数据源类型，无时为空。
+        self.external_data_source_type = external_data_source_type
+        # 实际文件来源类型。
+        self.file_source_type = file_source_type
+        # 模板 ID。
+        self.template_id = template_id
+        # 模板名称。
+        self.template_name = template_name
+        # 模板实际状态。
+        self.template_status = template_status
+        # 当前发布版本 ID，无发布版本时为空。
+        self.version_id = version_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.company_id is not None:
+            result['companyId'] = self.company_id
+        if self.company_name is not None:
+            result['companyName'] = self.company_name
+        if self.external_data_source_type is not None:
+            result['externalDataSourceType'] = self.external_data_source_type
+        if self.file_source_type is not None:
+            result['fileSourceType'] = self.file_source_type
+        if self.template_id is not None:
+            result['templateId'] = self.template_id
+        if self.template_name is not None:
+            result['templateName'] = self.template_name
+        if self.template_status is not None:
+            result['templateStatus'] = self.template_status
+        if self.version_id is not None:
+            result['versionId'] = self.version_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('companyId') is not None:
+            self.company_id = m.get('companyId')
+        if m.get('companyName') is not None:
+            self.company_name = m.get('companyName')
+        if m.get('externalDataSourceType') is not None:
+            self.external_data_source_type = m.get('externalDataSourceType')
+        if m.get('fileSourceType') is not None:
+            self.file_source_type = m.get('fileSourceType')
+        if m.get('templateId') is not None:
+            self.template_id = m.get('templateId')
+        if m.get('templateName') is not None:
+            self.template_name = m.get('templateName')
+        if m.get('templateStatus') is not None:
+            self.template_status = m.get('templateStatus')
+        if m.get('versionId') is not None:
+            self.version_id = m.get('versionId')
+        return self
+
+
+class QueryTemplatesResponseBodyResultData(TeaModel):
+    def __init__(
+        self,
+        list: List[QueryTemplatesResponseBodyResultDataList] = None,
+        page_number: int = None,
+        page_size: int = None,
+        total: int = None,
+    ):
+        # 模板列表。
+        self.list = list
+        # 当前页码。
+        self.page_number = page_number
+        # 每页数量。
+        self.page_size = page_size
+        # 满足查询条件的总数。
+        self.total = total
+
+    def validate(self):
+        if self.list:
+            for k in self.list:
+                if k:
+                    k.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        result['list'] = []
+        if self.list is not None:
+            for k in self.list:
+                result['list'].append(k.to_map() if k else None)
+        if self.page_number is not None:
+            result['pageNumber'] = self.page_number
+        if self.page_size is not None:
+            result['pageSize'] = self.page_size
+        if self.total is not None:
+            result['total'] = self.total
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        self.list = []
+        if m.get('list') is not None:
+            for k in m.get('list'):
+                temp_model = QueryTemplatesResponseBodyResultDataList()
+                self.list.append(temp_model.from_map(k))
+        if m.get('pageNumber') is not None:
+            self.page_number = m.get('pageNumber')
+        if m.get('pageSize') is not None:
+            self.page_size = m.get('pageSize')
+        if m.get('total') is not None:
+            self.total = m.get('total')
+        return self
+
+
+class QueryTemplatesResponseBodyResult(TeaModel):
+    def __init__(
+        self,
+        data: QueryTemplatesResponseBodyResultData = None,
+        request_id: str = None,
+    ):
+        self.data = data
+        self.request_id = request_id
+
+    def validate(self):
+        if self.data:
+            self.data.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.data is not None:
+            result['data'] = self.data.to_map()
+        if self.request_id is not None:
+            result['requestId'] = self.request_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('data') is not None:
+            temp_model = QueryTemplatesResponseBodyResultData()
+            self.data = temp_model.from_map(m['data'])
+        if m.get('requestId') is not None:
+            self.request_id = m.get('requestId')
+        return self
+
+
+class QueryTemplatesResponseBody(TeaModel):
+    def __init__(
+        self,
+        result: QueryTemplatesResponseBodyResult = None,
+        success: bool = None,
+    ):
+        self.result = result
+        self.success = success
+
+    def validate(self):
+        if self.result:
+            self.result.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.result is not None:
+            result['result'] = self.result.to_map()
+        if self.success is not None:
+            result['success'] = self.success
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('result') is not None:
+            temp_model = QueryTemplatesResponseBodyResult()
+            self.result = temp_model.from_map(m['result'])
+        if m.get('success') is not None:
+            self.success = m.get('success')
+        return self
+
+
+class QueryTemplatesResponse(TeaModel):
+    def __init__(
+        self,
+        headers: Dict[str, str] = None,
+        status_code: int = None,
+        body: QueryTemplatesResponseBody = None,
+    ):
+        self.headers = headers
+        self.status_code = status_code
+        self.body = body
+
+    def validate(self):
+        if self.body:
+            self.body.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.headers is not None:
+            result['headers'] = self.headers
+        if self.status_code is not None:
+            result['statusCode'] = self.status_code
+        if self.body is not None:
+            result['body'] = self.body.to_map()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('headers') is not None:
+            self.headers = m.get('headers')
+        if m.get('statusCode') is not None:
+            self.status_code = m.get('statusCode')
+        if m.get('body') is not None:
+            temp_model = QueryTemplatesResponseBody()
             self.body = temp_model.from_map(m['body'])
         return self
 

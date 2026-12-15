@@ -21,9 +21,9 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
-        self._signature_algorithm = 'v2'
         self._endpoint_rule = ''
         if UtilClient.empty(self._endpoint):
             self._endpoint = 'api.dingtalk.com'
@@ -156,16 +156,19 @@ class Client(OpenApiClient):
 
     def project_setup_with_options(
         self,
+        request: dingtalkcustomer__1__0_models.ProjectSetupRequest,
         headers: Dict[str, str],
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcustomer__1__0_models.ProjectSetupResponse:
         """
         @summary 直签立项审批
         
+        @param request: ProjectSetupRequest
         @param headers: map
         @param runtime: runtime options for this request RuntimeOptions
         @return: ProjectSetupResponse
         """
+        UtilClient.validate_model(request)
         req = open_api_models.OpenApiRequest(
             headers=headers
         )
@@ -187,16 +190,19 @@ class Client(OpenApiClient):
 
     async def project_setup_with_options_async(
         self,
+        request: dingtalkcustomer__1__0_models.ProjectSetupRequest,
         headers: Dict[str, str],
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcustomer__1__0_models.ProjectSetupResponse:
         """
         @summary 直签立项审批
         
+        @param request: ProjectSetupRequest
         @param headers: map
         @param runtime: runtime options for this request RuntimeOptions
         @return: ProjectSetupResponse
         """
+        UtilClient.validate_model(request)
         req = open_api_models.OpenApiRequest(
             headers=headers
         )
@@ -216,22 +222,30 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def project_setup(self) -> dingtalkcustomer__1__0_models.ProjectSetupResponse:
+    def project_setup(
+        self,
+        request: dingtalkcustomer__1__0_models.ProjectSetupRequest,
+    ) -> dingtalkcustomer__1__0_models.ProjectSetupResponse:
         """
         @summary 直签立项审批
         
+        @param request: ProjectSetupRequest
         @return: ProjectSetupResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = {}
-        return self.project_setup_with_options(headers, runtime)
+        return self.project_setup_with_options(request, headers, runtime)
 
-    async def project_setup_async(self) -> dingtalkcustomer__1__0_models.ProjectSetupResponse:
+    async def project_setup_async(
+        self,
+        request: dingtalkcustomer__1__0_models.ProjectSetupRequest,
+    ) -> dingtalkcustomer__1__0_models.ProjectSetupResponse:
         """
         @summary 直签立项审批
         
+        @param request: ProjectSetupRequest
         @return: ProjectSetupResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = {}
-        return await self.project_setup_with_options_async(headers, runtime)
+        return await self.project_setup_with_options_async(request, headers, runtime)

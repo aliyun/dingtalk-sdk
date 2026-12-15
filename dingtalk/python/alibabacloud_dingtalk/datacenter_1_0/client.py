@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -3814,16 +3815,19 @@ class Client(OpenApiClient):
 
     def post_corp_auth_info_with_options(
         self,
+        request: dingtalkdatacenter__1__0_models.PostCorpAuthInfoRequest,
         headers: dingtalkdatacenter__1__0_models.PostCorpAuthInfoHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkdatacenter__1__0_models.PostCorpAuthInfoResponse:
         """
         @summary 企业授权信息
         
+        @param request: PostCorpAuthInfoRequest
         @param headers: PostCorpAuthInfoHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: PostCorpAuthInfoResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -3850,16 +3854,19 @@ class Client(OpenApiClient):
 
     async def post_corp_auth_info_with_options_async(
         self,
+        request: dingtalkdatacenter__1__0_models.PostCorpAuthInfoRequest,
         headers: dingtalkdatacenter__1__0_models.PostCorpAuthInfoHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkdatacenter__1__0_models.PostCorpAuthInfoResponse:
         """
         @summary 企业授权信息
         
+        @param request: PostCorpAuthInfoRequest
         @param headers: PostCorpAuthInfoHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: PostCorpAuthInfoResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -3884,25 +3891,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def post_corp_auth_info(self) -> dingtalkdatacenter__1__0_models.PostCorpAuthInfoResponse:
+    def post_corp_auth_info(
+        self,
+        request: dingtalkdatacenter__1__0_models.PostCorpAuthInfoRequest,
+    ) -> dingtalkdatacenter__1__0_models.PostCorpAuthInfoResponse:
         """
         @summary 企业授权信息
         
+        @param request: PostCorpAuthInfoRequest
         @return: PostCorpAuthInfoResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkdatacenter__1__0_models.PostCorpAuthInfoHeaders()
-        return self.post_corp_auth_info_with_options(headers, runtime)
+        return self.post_corp_auth_info_with_options(request, headers, runtime)
 
-    async def post_corp_auth_info_async(self) -> dingtalkdatacenter__1__0_models.PostCorpAuthInfoResponse:
+    async def post_corp_auth_info_async(
+        self,
+        request: dingtalkdatacenter__1__0_models.PostCorpAuthInfoRequest,
+    ) -> dingtalkdatacenter__1__0_models.PostCorpAuthInfoResponse:
         """
         @summary 企业授权信息
         
+        @param request: PostCorpAuthInfoRequest
         @return: PostCorpAuthInfoResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkdatacenter__1__0_models.PostCorpAuthInfoHeaders()
-        return await self.post_corp_auth_info_with_options_async(headers, runtime)
+        return await self.post_corp_auth_info_with_options_async(request, headers, runtime)
 
     def query_active_user_statistical_data_with_options(
         self,
@@ -5526,16 +5541,19 @@ class Client(OpenApiClient):
 
     def query_dpaas_data_package_with_options(
         self,
+        request: dingtalkdatacenter__1__0_models.QueryDpaasDataPackageRequest,
         headers: dingtalkdatacenter__1__0_models.QueryDpaasDataPackageHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkdatacenter__1__0_models.QueryDpaasDataPackageResponse:
         """
         @summary 查询数据资产平台增购包购买信息
         
+        @param request: QueryDpaasDataPackageRequest
         @param headers: QueryDpaasDataPackageHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryDpaasDataPackageResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -5562,16 +5580,19 @@ class Client(OpenApiClient):
 
     async def query_dpaas_data_package_with_options_async(
         self,
+        request: dingtalkdatacenter__1__0_models.QueryDpaasDataPackageRequest,
         headers: dingtalkdatacenter__1__0_models.QueryDpaasDataPackageHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkdatacenter__1__0_models.QueryDpaasDataPackageResponse:
         """
         @summary 查询数据资产平台增购包购买信息
         
+        @param request: QueryDpaasDataPackageRequest
         @param headers: QueryDpaasDataPackageHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryDpaasDataPackageResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -5596,25 +5617,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def query_dpaas_data_package(self) -> dingtalkdatacenter__1__0_models.QueryDpaasDataPackageResponse:
+    def query_dpaas_data_package(
+        self,
+        request: dingtalkdatacenter__1__0_models.QueryDpaasDataPackageRequest,
+    ) -> dingtalkdatacenter__1__0_models.QueryDpaasDataPackageResponse:
         """
         @summary 查询数据资产平台增购包购买信息
         
+        @param request: QueryDpaasDataPackageRequest
         @return: QueryDpaasDataPackageResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkdatacenter__1__0_models.QueryDpaasDataPackageHeaders()
-        return self.query_dpaas_data_package_with_options(headers, runtime)
+        return self.query_dpaas_data_package_with_options(request, headers, runtime)
 
-    async def query_dpaas_data_package_async(self) -> dingtalkdatacenter__1__0_models.QueryDpaasDataPackageResponse:
+    async def query_dpaas_data_package_async(
+        self,
+        request: dingtalkdatacenter__1__0_models.QueryDpaasDataPackageRequest,
+    ) -> dingtalkdatacenter__1__0_models.QueryDpaasDataPackageResponse:
         """
         @summary 查询数据资产平台增购包购买信息
         
+        @param request: QueryDpaasDataPackageRequest
         @return: QueryDpaasDataPackageResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkdatacenter__1__0_models.QueryDpaasDataPackageHeaders()
-        return await self.query_dpaas_data_package_with_options_async(headers, runtime)
+        return await self.query_dpaas_data_package_with_options_async(request, headers, runtime)
 
     def query_drive_statistical_data_with_options(
         self,

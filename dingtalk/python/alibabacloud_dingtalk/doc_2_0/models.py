@@ -4065,6 +4065,228 @@ class CreateShortcutResponse(TeaModel):
         return self
 
 
+class CreateShortcutAPIHeaders(TeaModel):
+    def __init__(
+        self,
+        common_headers: Dict[str, str] = None,
+        x_acs_dingtalk_access_token: str = None,
+    ):
+        self.common_headers = common_headers
+        self.x_acs_dingtalk_access_token = x_acs_dingtalk_access_token
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.common_headers is not None:
+            result['commonHeaders'] = self.common_headers
+        if self.x_acs_dingtalk_access_token is not None:
+            result['x-acs-dingtalk-access-token'] = self.x_acs_dingtalk_access_token
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('commonHeaders') is not None:
+            self.common_headers = m.get('commonHeaders')
+        if m.get('x-acs-dingtalk-access-token') is not None:
+            self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class CreateShortcutAPIRequest(TeaModel):
+    def __init__(
+        self,
+        operator_id: str = None,
+        source_resource_id: str = None,
+        source_resource_type: str = None,
+        target_resource_id: str = None,
+        target_resource_name: str = None,
+        target_resource_type: str = None,
+    ):
+        # This parameter is required.
+        self.operator_id = operator_id
+        # This parameter is required.
+        self.source_resource_id = source_resource_id
+        # This parameter is required.
+        self.source_resource_type = source_resource_type
+        # This parameter is required.
+        self.target_resource_id = target_resource_id
+        self.target_resource_name = target_resource_name
+        # This parameter is required.
+        self.target_resource_type = target_resource_type
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.operator_id is not None:
+            result['operatorId'] = self.operator_id
+        if self.source_resource_id is not None:
+            result['sourceResourceId'] = self.source_resource_id
+        if self.source_resource_type is not None:
+            result['sourceResourceType'] = self.source_resource_type
+        if self.target_resource_id is not None:
+            result['targetResourceId'] = self.target_resource_id
+        if self.target_resource_name is not None:
+            result['targetResourceName'] = self.target_resource_name
+        if self.target_resource_type is not None:
+            result['targetResourceType'] = self.target_resource_type
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('operatorId') is not None:
+            self.operator_id = m.get('operatorId')
+        if m.get('sourceResourceId') is not None:
+            self.source_resource_id = m.get('sourceResourceId')
+        if m.get('sourceResourceType') is not None:
+            self.source_resource_type = m.get('sourceResourceType')
+        if m.get('targetResourceId') is not None:
+            self.target_resource_id = m.get('targetResourceId')
+        if m.get('targetResourceName') is not None:
+            self.target_resource_name = m.get('targetResourceName')
+        if m.get('targetResourceType') is not None:
+            self.target_resource_type = m.get('targetResourceType')
+        return self
+
+
+class CreateShortcutAPIResponseBodyOpenDentryInfo(TeaModel):
+    def __init__(
+        self,
+        dentry_uuid: str = None,
+        drive_dentry_id: str = None,
+        drive_space_id: str = None,
+        extension: str = None,
+        name: str = None,
+        url: str = None,
+    ):
+        self.dentry_uuid = dentry_uuid
+        self.drive_dentry_id = drive_dentry_id
+        self.drive_space_id = drive_space_id
+        self.extension = extension
+        self.name = name
+        self.url = url
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.dentry_uuid is not None:
+            result['dentryUuid'] = self.dentry_uuid
+        if self.drive_dentry_id is not None:
+            result['driveDentryId'] = self.drive_dentry_id
+        if self.drive_space_id is not None:
+            result['driveSpaceId'] = self.drive_space_id
+        if self.extension is not None:
+            result['extension'] = self.extension
+        if self.name is not None:
+            result['name'] = self.name
+        if self.url is not None:
+            result['url'] = self.url
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('dentryUuid') is not None:
+            self.dentry_uuid = m.get('dentryUuid')
+        if m.get('driveDentryId') is not None:
+            self.drive_dentry_id = m.get('driveDentryId')
+        if m.get('driveSpaceId') is not None:
+            self.drive_space_id = m.get('driveSpaceId')
+        if m.get('extension') is not None:
+            self.extension = m.get('extension')
+        if m.get('name') is not None:
+            self.name = m.get('name')
+        if m.get('url') is not None:
+            self.url = m.get('url')
+        return self
+
+
+class CreateShortcutAPIResponseBody(TeaModel):
+    def __init__(
+        self,
+        open_dentry_info: CreateShortcutAPIResponseBodyOpenDentryInfo = None,
+    ):
+        self.open_dentry_info = open_dentry_info
+
+    def validate(self):
+        if self.open_dentry_info:
+            self.open_dentry_info.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.open_dentry_info is not None:
+            result['openDentryInfo'] = self.open_dentry_info.to_map()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('openDentryInfo') is not None:
+            temp_model = CreateShortcutAPIResponseBodyOpenDentryInfo()
+            self.open_dentry_info = temp_model.from_map(m['openDentryInfo'])
+        return self
+
+
+class CreateShortcutAPIResponse(TeaModel):
+    def __init__(
+        self,
+        headers: Dict[str, str] = None,
+        status_code: int = None,
+        body: CreateShortcutAPIResponseBody = None,
+    ):
+        self.headers = headers
+        self.status_code = status_code
+        self.body = body
+
+    def validate(self):
+        if self.body:
+            self.body.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.headers is not None:
+            result['headers'] = self.headers
+        if self.status_code is not None:
+            result['statusCode'] = self.status_code
+        if self.body is not None:
+            result['body'] = self.body.to_map()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('headers') is not None:
+            self.headers = m.get('headers')
+        if m.get('statusCode') is not None:
+            self.status_code = m.get('statusCode')
+        if m.get('body') is not None:
+            temp_model = CreateShortcutAPIResponseBody()
+            self.body = temp_model.from_map(m['body'])
+        return self
+
+
 class CreateShortcutForMigrateHeaders(TeaModel):
     def __init__(
         self,
@@ -6770,6 +6992,26 @@ class GetTaskInfoHeaders(TeaModel):
         return self
 
 
+class GetTaskInfoRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class GetTaskInfoResponseBody(TeaModel):
     def __init__(
         self,
@@ -8526,6 +8768,306 @@ class ListHotDocsResponse(TeaModel):
             self.status_code = m.get('statusCode')
         if m.get('body') is not None:
             temp_model = ListHotDocsResponseBody()
+            self.body = temp_model.from_map(m['body'])
+        return self
+
+
+class ListOrgOuterMembersHeaders(TeaModel):
+    def __init__(
+        self,
+        common_headers: Dict[str, str] = None,
+        x_acs_dingtalk_access_token: str = None,
+    ):
+        self.common_headers = common_headers
+        self.x_acs_dingtalk_access_token = x_acs_dingtalk_access_token
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.common_headers is not None:
+            result['commonHeaders'] = self.common_headers
+        if self.x_acs_dingtalk_access_token is not None:
+            result['x-acs-dingtalk-access-token'] = self.x_acs_dingtalk_access_token
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('commonHeaders') is not None:
+            self.common_headers = m.get('commonHeaders')
+        if m.get('x-acs-dingtalk-access-token') is not None:
+            self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class ListOrgOuterMembersRequest(TeaModel):
+    def __init__(
+        self,
+        dentry_uuids: List[str] = None,
+        max_results: int = None,
+        member_types: List[str] = None,
+        next_token: str = None,
+        operator_id: str = None,
+    ):
+        self.dentry_uuids = dentry_uuids
+        self.max_results = max_results
+        self.member_types = member_types
+        self.next_token = next_token
+        # This parameter is required.
+        self.operator_id = operator_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.dentry_uuids is not None:
+            result['dentryUuids'] = self.dentry_uuids
+        if self.max_results is not None:
+            result['maxResults'] = self.max_results
+        if self.member_types is not None:
+            result['memberTypes'] = self.member_types
+        if self.next_token is not None:
+            result['nextToken'] = self.next_token
+        if self.operator_id is not None:
+            result['operatorId'] = self.operator_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('dentryUuids') is not None:
+            self.dentry_uuids = m.get('dentryUuids')
+        if m.get('maxResults') is not None:
+            self.max_results = m.get('maxResults')
+        if m.get('memberTypes') is not None:
+            self.member_types = m.get('memberTypes')
+        if m.get('nextToken') is not None:
+            self.next_token = m.get('nextToken')
+        if m.get('operatorId') is not None:
+            self.operator_id = m.get('operatorId')
+        return self
+
+
+class ListOrgOuterMembersShrinkRequest(TeaModel):
+    def __init__(
+        self,
+        dentry_uuids_shrink: str = None,
+        max_results: int = None,
+        member_types_shrink: str = None,
+        next_token: str = None,
+        operator_id: str = None,
+    ):
+        self.dentry_uuids_shrink = dentry_uuids_shrink
+        self.max_results = max_results
+        self.member_types_shrink = member_types_shrink
+        self.next_token = next_token
+        # This parameter is required.
+        self.operator_id = operator_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.dentry_uuids_shrink is not None:
+            result['dentryUuids'] = self.dentry_uuids_shrink
+        if self.max_results is not None:
+            result['maxResults'] = self.max_results
+        if self.member_types_shrink is not None:
+            result['memberTypes'] = self.member_types_shrink
+        if self.next_token is not None:
+            result['nextToken'] = self.next_token
+        if self.operator_id is not None:
+            result['operatorId'] = self.operator_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('dentryUuids') is not None:
+            self.dentry_uuids_shrink = m.get('dentryUuids')
+        if m.get('maxResults') is not None:
+            self.max_results = m.get('maxResults')
+        if m.get('memberTypes') is not None:
+            self.member_types_shrink = m.get('memberTypes')
+        if m.get('nextToken') is not None:
+            self.next_token = m.get('nextToken')
+        if m.get('operatorId') is not None:
+            self.operator_id = m.get('operatorId')
+        return self
+
+
+class ListOrgOuterMembersResponseBodyItems(TeaModel):
+    def __init__(
+        self,
+        created_time: str = None,
+        dentry_uuid: str = None,
+        member_id: str = None,
+        member_name: str = None,
+        member_role_id: str = None,
+        member_type: str = None,
+        node_name: str = None,
+        outside_corp_id: str = None,
+        updated_time: str = None,
+    ):
+        self.created_time = created_time
+        self.dentry_uuid = dentry_uuid
+        self.member_id = member_id
+        self.member_name = member_name
+        self.member_role_id = member_role_id
+        self.member_type = member_type
+        self.node_name = node_name
+        self.outside_corp_id = outside_corp_id
+        self.updated_time = updated_time
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.created_time is not None:
+            result['createdTime'] = self.created_time
+        if self.dentry_uuid is not None:
+            result['dentryUuid'] = self.dentry_uuid
+        if self.member_id is not None:
+            result['memberId'] = self.member_id
+        if self.member_name is not None:
+            result['memberName'] = self.member_name
+        if self.member_role_id is not None:
+            result['memberRoleId'] = self.member_role_id
+        if self.member_type is not None:
+            result['memberType'] = self.member_type
+        if self.node_name is not None:
+            result['nodeName'] = self.node_name
+        if self.outside_corp_id is not None:
+            result['outsideCorpId'] = self.outside_corp_id
+        if self.updated_time is not None:
+            result['updatedTime'] = self.updated_time
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('createdTime') is not None:
+            self.created_time = m.get('createdTime')
+        if m.get('dentryUuid') is not None:
+            self.dentry_uuid = m.get('dentryUuid')
+        if m.get('memberId') is not None:
+            self.member_id = m.get('memberId')
+        if m.get('memberName') is not None:
+            self.member_name = m.get('memberName')
+        if m.get('memberRoleId') is not None:
+            self.member_role_id = m.get('memberRoleId')
+        if m.get('memberType') is not None:
+            self.member_type = m.get('memberType')
+        if m.get('nodeName') is not None:
+            self.node_name = m.get('nodeName')
+        if m.get('outsideCorpId') is not None:
+            self.outside_corp_id = m.get('outsideCorpId')
+        if m.get('updatedTime') is not None:
+            self.updated_time = m.get('updatedTime')
+        return self
+
+
+class ListOrgOuterMembersResponseBody(TeaModel):
+    def __init__(
+        self,
+        has_more: bool = None,
+        items: List[ListOrgOuterMembersResponseBodyItems] = None,
+        next_token: str = None,
+    ):
+        self.has_more = has_more
+        self.items = items
+        self.next_token = next_token
+
+    def validate(self):
+        if self.items:
+            for k in self.items:
+                if k:
+                    k.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.has_more is not None:
+            result['hasMore'] = self.has_more
+        result['items'] = []
+        if self.items is not None:
+            for k in self.items:
+                result['items'].append(k.to_map() if k else None)
+        if self.next_token is not None:
+            result['nextToken'] = self.next_token
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('hasMore') is not None:
+            self.has_more = m.get('hasMore')
+        self.items = []
+        if m.get('items') is not None:
+            for k in m.get('items'):
+                temp_model = ListOrgOuterMembersResponseBodyItems()
+                self.items.append(temp_model.from_map(k))
+        if m.get('nextToken') is not None:
+            self.next_token = m.get('nextToken')
+        return self
+
+
+class ListOrgOuterMembersResponse(TeaModel):
+    def __init__(
+        self,
+        headers: Dict[str, str] = None,
+        status_code: int = None,
+        body: ListOrgOuterMembersResponseBody = None,
+    ):
+        self.headers = headers
+        self.status_code = status_code
+        self.body = body
+
+    def validate(self):
+        if self.body:
+            self.body.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.headers is not None:
+            result['headers'] = self.headers
+        if self.status_code is not None:
+            result['statusCode'] = self.status_code
+        if self.body is not None:
+            result['body'] = self.body.to_map()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('headers') is not None:
+            self.headers = m.get('headers')
+        if m.get('statusCode') is not None:
+            self.status_code = m.get('statusCode')
+        if m.get('body') is not None:
+            temp_model = ListOrgOuterMembersResponseBody()
             self.body = temp_model.from_map(m['body'])
         return self
 
@@ -12165,6 +12707,26 @@ class QueryMineSpaceHeaders(TeaModel):
             self.common_headers = m.get('commonHeaders')
         if m.get('x-acs-dingtalk-access-token') is not None:
             self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class QueryMineSpaceRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 

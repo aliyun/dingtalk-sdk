@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -13736,16 +13737,19 @@ class Client(OpenApiClient):
 
     def get_children_with_options(
         self,
+        request: dingtalkedu__1__0_models.GetChildrenRequest,
         headers: dingtalkedu__1__0_models.GetChildrenHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkedu__1__0_models.GetChildrenResponse:
         """
         @summary 查询用户的孩子列表
         
+        @param request: GetChildrenRequest
         @param headers: GetChildrenHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetChildrenResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -13772,16 +13776,19 @@ class Client(OpenApiClient):
 
     async def get_children_with_options_async(
         self,
+        request: dingtalkedu__1__0_models.GetChildrenRequest,
         headers: dingtalkedu__1__0_models.GetChildrenHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkedu__1__0_models.GetChildrenResponse:
         """
         @summary 查询用户的孩子列表
         
+        @param request: GetChildrenRequest
         @param headers: GetChildrenHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetChildrenResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -13806,25 +13813,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def get_children(self) -> dingtalkedu__1__0_models.GetChildrenResponse:
+    def get_children(
+        self,
+        request: dingtalkedu__1__0_models.GetChildrenRequest,
+    ) -> dingtalkedu__1__0_models.GetChildrenResponse:
         """
         @summary 查询用户的孩子列表
         
+        @param request: GetChildrenRequest
         @return: GetChildrenResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkedu__1__0_models.GetChildrenHeaders()
-        return self.get_children_with_options(headers, runtime)
+        return self.get_children_with_options(request, headers, runtime)
 
-    async def get_children_async(self) -> dingtalkedu__1__0_models.GetChildrenResponse:
+    async def get_children_async(
+        self,
+        request: dingtalkedu__1__0_models.GetChildrenRequest,
+    ) -> dingtalkedu__1__0_models.GetChildrenResponse:
         """
         @summary 查询用户的孩子列表
         
+        @param request: GetChildrenRequest
         @return: GetChildrenResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkedu__1__0_models.GetChildrenHeaders()
-        return await self.get_children_with_options_async(headers, runtime)
+        return await self.get_children_with_options_async(request, headers, runtime)
 
     def get_college_alumni_depts_with_options(
         self,
@@ -14414,16 +14429,19 @@ class Client(OpenApiClient):
 
     def get_default_child_with_options(
         self,
+        request: dingtalkedu__1__0_models.GetDefaultChildRequest,
         headers: dingtalkedu__1__0_models.GetDefaultChildHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkedu__1__0_models.GetDefaultChildResponse:
         """
         @summary 获取默认孩子信息
         
+        @param request: GetDefaultChildRequest
         @param headers: GetDefaultChildHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetDefaultChildResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -14450,16 +14468,19 @@ class Client(OpenApiClient):
 
     async def get_default_child_with_options_async(
         self,
+        request: dingtalkedu__1__0_models.GetDefaultChildRequest,
         headers: dingtalkedu__1__0_models.GetDefaultChildHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkedu__1__0_models.GetDefaultChildResponse:
         """
         @summary 获取默认孩子信息
         
+        @param request: GetDefaultChildRequest
         @param headers: GetDefaultChildHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetDefaultChildResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -14484,25 +14505,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def get_default_child(self) -> dingtalkedu__1__0_models.GetDefaultChildResponse:
+    def get_default_child(
+        self,
+        request: dingtalkedu__1__0_models.GetDefaultChildRequest,
+    ) -> dingtalkedu__1__0_models.GetDefaultChildResponse:
         """
         @summary 获取默认孩子信息
         
+        @param request: GetDefaultChildRequest
         @return: GetDefaultChildResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkedu__1__0_models.GetDefaultChildHeaders()
-        return self.get_default_child_with_options(headers, runtime)
+        return self.get_default_child_with_options(request, headers, runtime)
 
-    async def get_default_child_async(self) -> dingtalkedu__1__0_models.GetDefaultChildResponse:
+    async def get_default_child_async(
+        self,
+        request: dingtalkedu__1__0_models.GetDefaultChildRequest,
+    ) -> dingtalkedu__1__0_models.GetDefaultChildResponse:
         """
         @summary 获取默认孩子信息
         
+        @param request: GetDefaultChildRequest
         @return: GetDefaultChildResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkedu__1__0_models.GetDefaultChildHeaders()
-        return await self.get_default_child_with_options_async(headers, runtime)
+        return await self.get_default_child_with_options_async(request, headers, runtime)
 
     def get_edu_user_identity_with_options(
         self,
@@ -14971,16 +15000,19 @@ class Client(OpenApiClient):
     def get_open_course_detail_with_options(
         self,
         course_id: str,
+        request: dingtalkedu__1__0_models.GetOpenCourseDetailRequest,
         headers: dingtalkedu__1__0_models.GetOpenCourseDetailHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkedu__1__0_models.GetOpenCourseDetailResponse:
         """
         @summary 获取公开课的课程详情
         
+        @param request: GetOpenCourseDetailRequest
         @param headers: GetOpenCourseDetailHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetOpenCourseDetailResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -15008,16 +15040,19 @@ class Client(OpenApiClient):
     async def get_open_course_detail_with_options_async(
         self,
         course_id: str,
+        request: dingtalkedu__1__0_models.GetOpenCourseDetailRequest,
         headers: dingtalkedu__1__0_models.GetOpenCourseDetailHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkedu__1__0_models.GetOpenCourseDetailResponse:
         """
         @summary 获取公开课的课程详情
         
+        @param request: GetOpenCourseDetailRequest
         @param headers: GetOpenCourseDetailHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetOpenCourseDetailResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -15045,28 +15080,32 @@ class Client(OpenApiClient):
     def get_open_course_detail(
         self,
         course_id: str,
+        request: dingtalkedu__1__0_models.GetOpenCourseDetailRequest,
     ) -> dingtalkedu__1__0_models.GetOpenCourseDetailResponse:
         """
         @summary 获取公开课的课程详情
         
+        @param request: GetOpenCourseDetailRequest
         @return: GetOpenCourseDetailResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkedu__1__0_models.GetOpenCourseDetailHeaders()
-        return self.get_open_course_detail_with_options(course_id, headers, runtime)
+        return self.get_open_course_detail_with_options(course_id, request, headers, runtime)
 
     async def get_open_course_detail_async(
         self,
         course_id: str,
+        request: dingtalkedu__1__0_models.GetOpenCourseDetailRequest,
     ) -> dingtalkedu__1__0_models.GetOpenCourseDetailResponse:
         """
         @summary 获取公开课的课程详情
         
+        @param request: GetOpenCourseDetailRequest
         @return: GetOpenCourseDetailResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkedu__1__0_models.GetOpenCourseDetailHeaders()
-        return await self.get_open_course_detail_with_options_async(course_id, headers, runtime)
+        return await self.get_open_course_detail_with_options_async(course_id, request, headers, runtime)
 
     def get_open_courses_with_options(
         self,
@@ -15543,16 +15582,19 @@ class Client(OpenApiClient):
     def get_share_role_members_with_options(
         self,
         share_role_code: str,
+        request: dingtalkedu__1__0_models.GetShareRoleMembersRequest,
         headers: dingtalkedu__1__0_models.GetShareRoleMembersHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkedu__1__0_models.GetShareRoleMembersResponse:
         """
         @summary 获取共享角色成员
         
+        @param request: GetShareRoleMembersRequest
         @param headers: GetShareRoleMembersHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetShareRoleMembersResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -15580,16 +15622,19 @@ class Client(OpenApiClient):
     async def get_share_role_members_with_options_async(
         self,
         share_role_code: str,
+        request: dingtalkedu__1__0_models.GetShareRoleMembersRequest,
         headers: dingtalkedu__1__0_models.GetShareRoleMembersHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkedu__1__0_models.GetShareRoleMembersResponse:
         """
         @summary 获取共享角色成员
         
+        @param request: GetShareRoleMembersRequest
         @param headers: GetShareRoleMembersHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetShareRoleMembersResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -15617,41 +15662,48 @@ class Client(OpenApiClient):
     def get_share_role_members(
         self,
         share_role_code: str,
+        request: dingtalkedu__1__0_models.GetShareRoleMembersRequest,
     ) -> dingtalkedu__1__0_models.GetShareRoleMembersResponse:
         """
         @summary 获取共享角色成员
         
+        @param request: GetShareRoleMembersRequest
         @return: GetShareRoleMembersResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkedu__1__0_models.GetShareRoleMembersHeaders()
-        return self.get_share_role_members_with_options(share_role_code, headers, runtime)
+        return self.get_share_role_members_with_options(share_role_code, request, headers, runtime)
 
     async def get_share_role_members_async(
         self,
         share_role_code: str,
+        request: dingtalkedu__1__0_models.GetShareRoleMembersRequest,
     ) -> dingtalkedu__1__0_models.GetShareRoleMembersResponse:
         """
         @summary 获取共享角色成员
         
+        @param request: GetShareRoleMembersRequest
         @return: GetShareRoleMembersResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkedu__1__0_models.GetShareRoleMembersHeaders()
-        return await self.get_share_role_members_with_options_async(share_role_code, headers, runtime)
+        return await self.get_share_role_members_with_options_async(share_role_code, request, headers, runtime)
 
     def get_share_roles_with_options(
         self,
+        request: dingtalkedu__1__0_models.GetShareRolesRequest,
         headers: dingtalkedu__1__0_models.GetShareRolesHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkedu__1__0_models.GetShareRolesResponse:
         """
         @summary 获取教育局的共享角色列表
         
+        @param request: GetShareRolesRequest
         @param headers: GetShareRolesHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetShareRolesResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -15678,16 +15730,19 @@ class Client(OpenApiClient):
 
     async def get_share_roles_with_options_async(
         self,
+        request: dingtalkedu__1__0_models.GetShareRolesRequest,
         headers: dingtalkedu__1__0_models.GetShareRolesHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkedu__1__0_models.GetShareRolesResponse:
         """
         @summary 获取教育局的共享角色列表
         
+        @param request: GetShareRolesRequest
         @param headers: GetShareRolesHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetShareRolesResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -15712,25 +15767,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def get_share_roles(self) -> dingtalkedu__1__0_models.GetShareRolesResponse:
+    def get_share_roles(
+        self,
+        request: dingtalkedu__1__0_models.GetShareRolesRequest,
+    ) -> dingtalkedu__1__0_models.GetShareRolesResponse:
         """
         @summary 获取教育局的共享角色列表
         
+        @param request: GetShareRolesRequest
         @return: GetShareRolesResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkedu__1__0_models.GetShareRolesHeaders()
-        return self.get_share_roles_with_options(headers, runtime)
+        return self.get_share_roles_with_options(request, headers, runtime)
 
-    async def get_share_roles_async(self) -> dingtalkedu__1__0_models.GetShareRolesResponse:
+    async def get_share_roles_async(
+        self,
+        request: dingtalkedu__1__0_models.GetShareRolesRequest,
+    ) -> dingtalkedu__1__0_models.GetShareRolesResponse:
         """
         @summary 获取教育局的共享角色列表
         
+        @param request: GetShareRolesRequest
         @return: GetShareRolesResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkedu__1__0_models.GetShareRolesHeaders()
-        return await self.get_share_roles_with_options_async(headers, runtime)
+        return await self.get_share_roles_with_options_async(request, headers, runtime)
 
     def get_task_list_with_options(
         self,
@@ -19440,16 +19503,19 @@ class Client(OpenApiClient):
 
     def query_with_options(
         self,
+        request: dingtalkedu__1__0_models.QueryRequest,
         headers: dingtalkedu__1__0_models.QueryHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkedu__1__0_models.QueryResponse:
         """
         @summary 错题本-查询错题本
         
+        @param request: QueryRequest
         @param headers: QueryHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -19476,16 +19542,19 @@ class Client(OpenApiClient):
 
     async def query_with_options_async(
         self,
+        request: dingtalkedu__1__0_models.QueryRequest,
         headers: dingtalkedu__1__0_models.QueryHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkedu__1__0_models.QueryResponse:
         """
         @summary 错题本-查询错题本
         
+        @param request: QueryRequest
         @param headers: QueryHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -19510,25 +19579,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def query(self) -> dingtalkedu__1__0_models.QueryResponse:
+    def query(
+        self,
+        request: dingtalkedu__1__0_models.QueryRequest,
+    ) -> dingtalkedu__1__0_models.QueryResponse:
         """
         @summary 错题本-查询错题本
         
+        @param request: QueryRequest
         @return: QueryResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkedu__1__0_models.QueryHeaders()
-        return self.query_with_options(headers, runtime)
+        return self.query_with_options(request, headers, runtime)
 
-    async def query_async(self) -> dingtalkedu__1__0_models.QueryResponse:
+    async def query_async(
+        self,
+        request: dingtalkedu__1__0_models.QueryRequest,
+    ) -> dingtalkedu__1__0_models.QueryResponse:
         """
         @summary 错题本-查询错题本
         
+        @param request: QueryRequest
         @return: QueryResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkedu__1__0_models.QueryHeaders()
-        return await self.query_with_options_async(headers, runtime)
+        return await self.query_with_options_async(request, headers, runtime)
 
     def query_all_subjects_from_class_schedule_with_options(
         self,
@@ -21622,16 +21699,19 @@ class Client(OpenApiClient):
 
     def query_org_type_with_options(
         self,
+        request: dingtalkedu__1__0_models.QueryOrgTypeRequest,
         headers: dingtalkedu__1__0_models.QueryOrgTypeHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkedu__1__0_models.QueryOrgTypeResponse:
         """
         @summary 查询教育组织类型
         
+        @param request: QueryOrgTypeRequest
         @param headers: QueryOrgTypeHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryOrgTypeResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -21658,16 +21738,19 @@ class Client(OpenApiClient):
 
     async def query_org_type_with_options_async(
         self,
+        request: dingtalkedu__1__0_models.QueryOrgTypeRequest,
         headers: dingtalkedu__1__0_models.QueryOrgTypeHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkedu__1__0_models.QueryOrgTypeResponse:
         """
         @summary 查询教育组织类型
         
+        @param request: QueryOrgTypeRequest
         @param headers: QueryOrgTypeHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryOrgTypeResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -21692,25 +21775,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def query_org_type(self) -> dingtalkedu__1__0_models.QueryOrgTypeResponse:
+    def query_org_type(
+        self,
+        request: dingtalkedu__1__0_models.QueryOrgTypeRequest,
+    ) -> dingtalkedu__1__0_models.QueryOrgTypeResponse:
         """
         @summary 查询教育组织类型
         
+        @param request: QueryOrgTypeRequest
         @return: QueryOrgTypeResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkedu__1__0_models.QueryOrgTypeHeaders()
-        return self.query_org_type_with_options(headers, runtime)
+        return self.query_org_type_with_options(request, headers, runtime)
 
-    async def query_org_type_async(self) -> dingtalkedu__1__0_models.QueryOrgTypeResponse:
+    async def query_org_type_async(
+        self,
+        request: dingtalkedu__1__0_models.QueryOrgTypeRequest,
+    ) -> dingtalkedu__1__0_models.QueryOrgTypeResponse:
         """
         @summary 查询教育组织类型
         
+        @param request: QueryOrgTypeRequest
         @return: QueryOrgTypeResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkedu__1__0_models.QueryOrgTypeHeaders()
-        return await self.query_org_type_with_options_async(headers, runtime)
+        return await self.query_org_type_with_options_async(request, headers, runtime)
 
     def query_pay_result_with_options(
         self,

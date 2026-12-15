@@ -21,9 +21,9 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
-        self._signature_algorithm = 'v2'
         self._endpoint_rule = ''
         if UtilClient.empty(self._endpoint):
             self._endpoint = 'api.dingtalk.com'
@@ -606,16 +606,19 @@ class Client(OpenApiClient):
 
     def group_manager_device_market_with_options(
         self,
+        request: dingtalkim__2__0_models.GroupManagerDeviceMarketRequest,
         headers: Dict[str, str],
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkim__2__0_models.GroupManagerDeviceMarketResponse:
         """
         @summary 群设备市场管理
         
+        @param request: GroupManagerDeviceMarketRequest
         @param headers: map
         @param runtime: runtime options for this request RuntimeOptions
         @return: GroupManagerDeviceMarketResponse
         """
+        UtilClient.validate_model(request)
         req = open_api_models.OpenApiRequest(
             headers=headers
         )
@@ -637,16 +640,19 @@ class Client(OpenApiClient):
 
     async def group_manager_device_market_with_options_async(
         self,
+        request: dingtalkim__2__0_models.GroupManagerDeviceMarketRequest,
         headers: Dict[str, str],
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkim__2__0_models.GroupManagerDeviceMarketResponse:
         """
         @summary 群设备市场管理
         
+        @param request: GroupManagerDeviceMarketRequest
         @param headers: map
         @param runtime: runtime options for this request RuntimeOptions
         @return: GroupManagerDeviceMarketResponse
         """
+        UtilClient.validate_model(request)
         req = open_api_models.OpenApiRequest(
             headers=headers
         )
@@ -666,22 +672,30 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def group_manager_device_market(self) -> dingtalkim__2__0_models.GroupManagerDeviceMarketResponse:
+    def group_manager_device_market(
+        self,
+        request: dingtalkim__2__0_models.GroupManagerDeviceMarketRequest,
+    ) -> dingtalkim__2__0_models.GroupManagerDeviceMarketResponse:
         """
         @summary 群设备市场管理
         
+        @param request: GroupManagerDeviceMarketRequest
         @return: GroupManagerDeviceMarketResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = {}
-        return self.group_manager_device_market_with_options(headers, runtime)
+        return self.group_manager_device_market_with_options(request, headers, runtime)
 
-    async def group_manager_device_market_async(self) -> dingtalkim__2__0_models.GroupManagerDeviceMarketResponse:
+    async def group_manager_device_market_async(
+        self,
+        request: dingtalkim__2__0_models.GroupManagerDeviceMarketRequest,
+    ) -> dingtalkim__2__0_models.GroupManagerDeviceMarketResponse:
         """
         @summary 群设备市场管理
         
+        @param request: GroupManagerDeviceMarketRequest
         @return: GroupManagerDeviceMarketResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = {}
-        return await self.group_manager_device_market_with_options_async(headers, runtime)
+        return await self.group_manager_device_market_with_options_async(request, headers, runtime)

@@ -21,9 +21,9 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
-        self._signature_algorithm = 'v2'
         self._endpoint_rule = ''
         if UtilClient.empty(self._endpoint):
             self._endpoint = 'api.dingtalk.com'
@@ -420,16 +420,19 @@ class Client(OpenApiClient):
 
     def anhei_pwith_options(
         self,
+        request: dingtalkmicro_app__1__0_models.AnheiPRequest,
         headers: Dict[str, str],
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkmicro_app__1__0_models.AnheiPResponse:
         """
         @summary AnheiP
         
+        @param request: AnheiPRequest
         @param headers: map
         @param runtime: runtime options for this request RuntimeOptions
         @return: AnheiPResponse
         """
+        UtilClient.validate_model(request)
         req = open_api_models.OpenApiRequest(
             headers=headers
         )
@@ -451,16 +454,19 @@ class Client(OpenApiClient):
 
     async def anhei_pwith_options_async(
         self,
+        request: dingtalkmicro_app__1__0_models.AnheiPRequest,
         headers: Dict[str, str],
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkmicro_app__1__0_models.AnheiPResponse:
         """
         @summary AnheiP
         
+        @param request: AnheiPRequest
         @param headers: map
         @param runtime: runtime options for this request RuntimeOptions
         @return: AnheiPResponse
         """
+        UtilClient.validate_model(request)
         req = open_api_models.OpenApiRequest(
             headers=headers
         )
@@ -480,38 +486,49 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def anhei_p(self) -> dingtalkmicro_app__1__0_models.AnheiPResponse:
+    def anhei_p(
+        self,
+        request: dingtalkmicro_app__1__0_models.AnheiPRequest,
+    ) -> dingtalkmicro_app__1__0_models.AnheiPResponse:
         """
         @summary AnheiP
         
+        @param request: AnheiPRequest
         @return: AnheiPResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = {}
-        return self.anhei_pwith_options(headers, runtime)
+        return self.anhei_pwith_options(request, headers, runtime)
 
-    async def anhei_p_async(self) -> dingtalkmicro_app__1__0_models.AnheiPResponse:
+    async def anhei_p_async(
+        self,
+        request: dingtalkmicro_app__1__0_models.AnheiPRequest,
+    ) -> dingtalkmicro_app__1__0_models.AnheiPResponse:
         """
         @summary AnheiP
         
+        @param request: AnheiPRequest
         @return: AnheiPResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = {}
-        return await self.anhei_pwith_options_async(headers, runtime)
+        return await self.anhei_pwith_options_async(request, headers, runtime)
 
     def anhei_test_888with_options(
         self,
+        request: dingtalkmicro_app__1__0_models.AnheiTest888Request,
         headers: Dict[str, str],
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkmicro_app__1__0_models.AnheiTest888Response:
         """
         @summary AnheiTest888
         
+        @param request: AnheiTest888Request
         @param headers: map
         @param runtime: runtime options for this request RuntimeOptions
         @return: AnheiTest888Response
         """
+        UtilClient.validate_model(request)
         req = open_api_models.OpenApiRequest(
             headers=headers
         )
@@ -533,16 +550,19 @@ class Client(OpenApiClient):
 
     async def anhei_test_888with_options_async(
         self,
+        request: dingtalkmicro_app__1__0_models.AnheiTest888Request,
         headers: Dict[str, str],
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkmicro_app__1__0_models.AnheiTest888Response:
         """
         @summary AnheiTest888
         
+        @param request: AnheiTest888Request
         @param headers: map
         @param runtime: runtime options for this request RuntimeOptions
         @return: AnheiTest888Response
         """
+        UtilClient.validate_model(request)
         req = open_api_models.OpenApiRequest(
             headers=headers
         )
@@ -562,38 +582,49 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def anhei_test_888(self) -> dingtalkmicro_app__1__0_models.AnheiTest888Response:
+    def anhei_test_888(
+        self,
+        request: dingtalkmicro_app__1__0_models.AnheiTest888Request,
+    ) -> dingtalkmicro_app__1__0_models.AnheiTest888Response:
         """
         @summary AnheiTest888
         
+        @param request: AnheiTest888Request
         @return: AnheiTest888Response
         """
         runtime = util_models.RuntimeOptions()
         headers = {}
-        return self.anhei_test_888with_options(headers, runtime)
+        return self.anhei_test_888with_options(request, headers, runtime)
 
-    async def anhei_test_888_async(self) -> dingtalkmicro_app__1__0_models.AnheiTest888Response:
+    async def anhei_test_888_async(
+        self,
+        request: dingtalkmicro_app__1__0_models.AnheiTest888Request,
+    ) -> dingtalkmicro_app__1__0_models.AnheiTest888Response:
         """
         @summary AnheiTest888
         
+        @param request: AnheiTest888Request
         @return: AnheiTest888Response
         """
         runtime = util_models.RuntimeOptions()
         headers = {}
-        return await self.anhei_test_888with_options_async(headers, runtime)
+        return await self.anhei_test_888with_options_async(request, headers, runtime)
 
     def anhei_test_bwith_options(
         self,
+        request: dingtalkmicro_app__1__0_models.AnheiTestBRequest,
         headers: Dict[str, str],
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkmicro_app__1__0_models.AnheiTestBResponse:
         """
         @summary AnheiTestB
         
+        @param request: AnheiTestBRequest
         @param headers: map
         @param runtime: runtime options for this request RuntimeOptions
         @return: AnheiTestBResponse
         """
+        UtilClient.validate_model(request)
         req = open_api_models.OpenApiRequest(
             headers=headers
         )
@@ -615,16 +646,19 @@ class Client(OpenApiClient):
 
     async def anhei_test_bwith_options_async(
         self,
+        request: dingtalkmicro_app__1__0_models.AnheiTestBRequest,
         headers: Dict[str, str],
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkmicro_app__1__0_models.AnheiTestBResponse:
         """
         @summary AnheiTestB
         
+        @param request: AnheiTestBRequest
         @param headers: map
         @param runtime: runtime options for this request RuntimeOptions
         @return: AnheiTestBResponse
         """
+        UtilClient.validate_model(request)
         req = open_api_models.OpenApiRequest(
             headers=headers
         )
@@ -644,38 +678,49 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def anhei_test_b(self) -> dingtalkmicro_app__1__0_models.AnheiTestBResponse:
+    def anhei_test_b(
+        self,
+        request: dingtalkmicro_app__1__0_models.AnheiTestBRequest,
+    ) -> dingtalkmicro_app__1__0_models.AnheiTestBResponse:
         """
         @summary AnheiTestB
         
+        @param request: AnheiTestBRequest
         @return: AnheiTestBResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = {}
-        return self.anhei_test_bwith_options(headers, runtime)
+        return self.anhei_test_bwith_options(request, headers, runtime)
 
-    async def anhei_test_b_async(self) -> dingtalkmicro_app__1__0_models.AnheiTestBResponse:
+    async def anhei_test_b_async(
+        self,
+        request: dingtalkmicro_app__1__0_models.AnheiTestBRequest,
+    ) -> dingtalkmicro_app__1__0_models.AnheiTestBResponse:
         """
         @summary AnheiTestB
         
+        @param request: AnheiTestBRequest
         @return: AnheiTestBResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = {}
-        return await self.anhei_test_bwith_options_async(headers, runtime)
+        return await self.anhei_test_bwith_options_async(request, headers, runtime)
 
     def anhei_test_nine_with_options(
         self,
+        request: dingtalkmicro_app__1__0_models.AnheiTestNineRequest,
         headers: Dict[str, str],
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkmicro_app__1__0_models.AnheiTestNineResponse:
         """
         @summary 暗黑测试
         
+        @param request: AnheiTestNineRequest
         @param headers: map
         @param runtime: runtime options for this request RuntimeOptions
         @return: AnheiTestNineResponse
         """
+        UtilClient.validate_model(request)
         req = open_api_models.OpenApiRequest(
             headers=headers
         )
@@ -697,16 +742,19 @@ class Client(OpenApiClient):
 
     async def anhei_test_nine_with_options_async(
         self,
+        request: dingtalkmicro_app__1__0_models.AnheiTestNineRequest,
         headers: Dict[str, str],
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkmicro_app__1__0_models.AnheiTestNineResponse:
         """
         @summary 暗黑测试
         
+        @param request: AnheiTestNineRequest
         @param headers: map
         @param runtime: runtime options for this request RuntimeOptions
         @return: AnheiTestNineResponse
         """
+        UtilClient.validate_model(request)
         req = open_api_models.OpenApiRequest(
             headers=headers
         )
@@ -726,25 +774,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def anhei_test_nine(self) -> dingtalkmicro_app__1__0_models.AnheiTestNineResponse:
+    def anhei_test_nine(
+        self,
+        request: dingtalkmicro_app__1__0_models.AnheiTestNineRequest,
+    ) -> dingtalkmicro_app__1__0_models.AnheiTestNineResponse:
         """
         @summary 暗黑测试
         
+        @param request: AnheiTestNineRequest
         @return: AnheiTestNineResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = {}
-        return self.anhei_test_nine_with_options(headers, runtime)
+        return self.anhei_test_nine_with_options(request, headers, runtime)
 
-    async def anhei_test_nine_async(self) -> dingtalkmicro_app__1__0_models.AnheiTestNineResponse:
+    async def anhei_test_nine_async(
+        self,
+        request: dingtalkmicro_app__1__0_models.AnheiTestNineRequest,
+    ) -> dingtalkmicro_app__1__0_models.AnheiTestNineResponse:
         """
         @summary 暗黑测试
         
+        @param request: AnheiTestNineRequest
         @return: AnheiTestNineResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = {}
-        return await self.anhei_test_nine_with_options_async(headers, runtime)
+        return await self.anhei_test_nine_with_options_async(request, headers, runtime)
 
     def app_status_manager_test_with_options(
         self,
@@ -852,16 +908,19 @@ class Client(OpenApiClient):
 
     def ayun_test_with_options(
         self,
+        request: dingtalkmicro_app__1__0_models.AyunTestRequest,
         headers: Dict[str, str],
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkmicro_app__1__0_models.AyunTestResponse:
         """
         @summary 能力开放中心录入测试数据
         
+        @param request: AyunTestRequest
         @param headers: map
         @param runtime: runtime options for this request RuntimeOptions
         @return: AyunTestResponse
         """
+        UtilClient.validate_model(request)
         req = open_api_models.OpenApiRequest(
             headers=headers
         )
@@ -883,16 +942,19 @@ class Client(OpenApiClient):
 
     async def ayun_test_with_options_async(
         self,
+        request: dingtalkmicro_app__1__0_models.AyunTestRequest,
         headers: Dict[str, str],
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkmicro_app__1__0_models.AyunTestResponse:
         """
         @summary 能力开放中心录入测试数据
         
+        @param request: AyunTestRequest
         @param headers: map
         @param runtime: runtime options for this request RuntimeOptions
         @return: AyunTestResponse
         """
+        UtilClient.validate_model(request)
         req = open_api_models.OpenApiRequest(
             headers=headers
         )
@@ -912,38 +974,49 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def ayun_test(self) -> dingtalkmicro_app__1__0_models.AyunTestResponse:
+    def ayun_test(
+        self,
+        request: dingtalkmicro_app__1__0_models.AyunTestRequest,
+    ) -> dingtalkmicro_app__1__0_models.AyunTestResponse:
         """
         @summary 能力开放中心录入测试数据
         
+        @param request: AyunTestRequest
         @return: AyunTestResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = {}
-        return self.ayun_test_with_options(headers, runtime)
+        return self.ayun_test_with_options(request, headers, runtime)
 
-    async def ayun_test_async(self) -> dingtalkmicro_app__1__0_models.AyunTestResponse:
+    async def ayun_test_async(
+        self,
+        request: dingtalkmicro_app__1__0_models.AyunTestRequest,
+    ) -> dingtalkmicro_app__1__0_models.AyunTestResponse:
         """
         @summary 能力开放中心录入测试数据
         
+        @param request: AyunTestRequest
         @return: AyunTestResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = {}
-        return await self.ayun_test_with_options_async(headers, runtime)
+        return await self.ayun_test_with_options_async(request, headers, runtime)
 
     def ayun_test_online_with_options(
         self,
+        request: dingtalkmicro_app__1__0_models.AyunTestOnlineRequest,
         headers: Dict[str, str],
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkmicro_app__1__0_models.AyunTestOnlineResponse:
         """
         @summary openAPI录入上线后的测试
         
+        @param request: AyunTestOnlineRequest
         @param headers: map
         @param runtime: runtime options for this request RuntimeOptions
         @return: AyunTestOnlineResponse
         """
+        UtilClient.validate_model(request)
         req = open_api_models.OpenApiRequest(
             headers=headers
         )
@@ -965,16 +1038,19 @@ class Client(OpenApiClient):
 
     async def ayun_test_online_with_options_async(
         self,
+        request: dingtalkmicro_app__1__0_models.AyunTestOnlineRequest,
         headers: Dict[str, str],
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkmicro_app__1__0_models.AyunTestOnlineResponse:
         """
         @summary openAPI录入上线后的测试
         
+        @param request: AyunTestOnlineRequest
         @param headers: map
         @param runtime: runtime options for this request RuntimeOptions
         @return: AyunTestOnlineResponse
         """
+        UtilClient.validate_model(request)
         req = open_api_models.OpenApiRequest(
             headers=headers
         )
@@ -994,25 +1070,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def ayun_test_online(self) -> dingtalkmicro_app__1__0_models.AyunTestOnlineResponse:
+    def ayun_test_online(
+        self,
+        request: dingtalkmicro_app__1__0_models.AyunTestOnlineRequest,
+    ) -> dingtalkmicro_app__1__0_models.AyunTestOnlineResponse:
         """
         @summary openAPI录入上线后的测试
         
+        @param request: AyunTestOnlineRequest
         @return: AyunTestOnlineResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = {}
-        return self.ayun_test_online_with_options(headers, runtime)
+        return self.ayun_test_online_with_options(request, headers, runtime)
 
-    async def ayun_test_online_async(self) -> dingtalkmicro_app__1__0_models.AyunTestOnlineResponse:
+    async def ayun_test_online_async(
+        self,
+        request: dingtalkmicro_app__1__0_models.AyunTestOnlineRequest,
+    ) -> dingtalkmicro_app__1__0_models.AyunTestOnlineResponse:
         """
         @summary openAPI录入上线后的测试
         
+        @param request: AyunTestOnlineRequest
         @return: AyunTestOnlineResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = {}
-        return await self.ayun_test_online_with_options_async(headers, runtime)
+        return await self.ayun_test_online_with_options_async(request, headers, runtime)
 
     def create_agent_with_options(
         self,
@@ -1935,16 +2019,19 @@ class Client(OpenApiClient):
     def get_apaas_app_with_options(
         self,
         biz_app_id: str,
+        request: dingtalkmicro_app__1__0_models.GetApaasAppRequest,
         headers: dingtalkmicro_app__1__0_models.GetApaasAppHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkmicro_app__1__0_models.GetApaasAppResponse:
         """
         @summary 查询Apaas应用
         
+        @param request: GetApaasAppRequest
         @param headers: GetApaasAppHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetApaasAppResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1972,16 +2059,19 @@ class Client(OpenApiClient):
     async def get_apaas_app_with_options_async(
         self,
         biz_app_id: str,
+        request: dingtalkmicro_app__1__0_models.GetApaasAppRequest,
         headers: dingtalkmicro_app__1__0_models.GetApaasAppHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkmicro_app__1__0_models.GetApaasAppResponse:
         """
         @summary 查询Apaas应用
         
+        @param request: GetApaasAppRequest
         @param headers: GetApaasAppHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetApaasAppResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2009,28 +2099,32 @@ class Client(OpenApiClient):
     def get_apaas_app(
         self,
         biz_app_id: str,
+        request: dingtalkmicro_app__1__0_models.GetApaasAppRequest,
     ) -> dingtalkmicro_app__1__0_models.GetApaasAppResponse:
         """
         @summary 查询Apaas应用
         
+        @param request: GetApaasAppRequest
         @return: GetApaasAppResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkmicro_app__1__0_models.GetApaasAppHeaders()
-        return self.get_apaas_app_with_options(biz_app_id, headers, runtime)
+        return self.get_apaas_app_with_options(biz_app_id, request, headers, runtime)
 
     async def get_apaas_app_async(
         self,
         biz_app_id: str,
+        request: dingtalkmicro_app__1__0_models.GetApaasAppRequest,
     ) -> dingtalkmicro_app__1__0_models.GetApaasAppResponse:
         """
         @summary 查询Apaas应用
         
+        @param request: GetApaasAppRequest
         @return: GetApaasAppResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkmicro_app__1__0_models.GetApaasAppHeaders()
-        return await self.get_apaas_app_with_options_async(biz_app_id, headers, runtime)
+        return await self.get_apaas_app_with_options_async(biz_app_id, request, headers, runtime)
 
     def get_app_resource_use_info_with_options(
         self,
@@ -2162,16 +2256,19 @@ class Client(OpenApiClient):
         self,
         agent_id: str,
         role_id: str,
+        request: dingtalkmicro_app__1__0_models.GetAppRoleScopeByRoleIdRequest,
         headers: dingtalkmicro_app__1__0_models.GetAppRoleScopeByRoleIdHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkmicro_app__1__0_models.GetAppRoleScopeByRoleIdResponse:
         """
         @summary 查询指定角色的角色范围
         
+        @param request: GetAppRoleScopeByRoleIdRequest
         @param headers: GetAppRoleScopeByRoleIdHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetAppRoleScopeByRoleIdResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2200,16 +2297,19 @@ class Client(OpenApiClient):
         self,
         agent_id: str,
         role_id: str,
+        request: dingtalkmicro_app__1__0_models.GetAppRoleScopeByRoleIdRequest,
         headers: dingtalkmicro_app__1__0_models.GetAppRoleScopeByRoleIdHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkmicro_app__1__0_models.GetAppRoleScopeByRoleIdResponse:
         """
         @summary 查询指定角色的角色范围
         
+        @param request: GetAppRoleScopeByRoleIdRequest
         @param headers: GetAppRoleScopeByRoleIdHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetAppRoleScopeByRoleIdResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2238,43 +2338,50 @@ class Client(OpenApiClient):
         self,
         agent_id: str,
         role_id: str,
+        request: dingtalkmicro_app__1__0_models.GetAppRoleScopeByRoleIdRequest,
     ) -> dingtalkmicro_app__1__0_models.GetAppRoleScopeByRoleIdResponse:
         """
         @summary 查询指定角色的角色范围
         
+        @param request: GetAppRoleScopeByRoleIdRequest
         @return: GetAppRoleScopeByRoleIdResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkmicro_app__1__0_models.GetAppRoleScopeByRoleIdHeaders()
-        return self.get_app_role_scope_by_role_id_with_options(agent_id, role_id, headers, runtime)
+        return self.get_app_role_scope_by_role_id_with_options(agent_id, role_id, request, headers, runtime)
 
     async def get_app_role_scope_by_role_id_async(
         self,
         agent_id: str,
         role_id: str,
+        request: dingtalkmicro_app__1__0_models.GetAppRoleScopeByRoleIdRequest,
     ) -> dingtalkmicro_app__1__0_models.GetAppRoleScopeByRoleIdResponse:
         """
         @summary 查询指定角色的角色范围
         
+        @param request: GetAppRoleScopeByRoleIdRequest
         @return: GetAppRoleScopeByRoleIdResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkmicro_app__1__0_models.GetAppRoleScopeByRoleIdHeaders()
-        return await self.get_app_role_scope_by_role_id_with_options_async(agent_id, role_id, headers, runtime)
+        return await self.get_app_role_scope_by_role_id_with_options_async(agent_id, role_id, request, headers, runtime)
 
     def get_inner_app_with_options(
         self,
         agent_id: str,
+        request: dingtalkmicro_app__1__0_models.GetInnerAppRequest,
         headers: dingtalkmicro_app__1__0_models.GetInnerAppHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkmicro_app__1__0_models.GetInnerAppResponse:
         """
         @summary 获取企业内部应用
         
+        @param request: GetInnerAppRequest
         @param headers: GetInnerAppHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetInnerAppResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2302,16 +2409,19 @@ class Client(OpenApiClient):
     async def get_inner_app_with_options_async(
         self,
         agent_id: str,
+        request: dingtalkmicro_app__1__0_models.GetInnerAppRequest,
         headers: dingtalkmicro_app__1__0_models.GetInnerAppHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkmicro_app__1__0_models.GetInnerAppResponse:
         """
         @summary 获取企业内部应用
         
+        @param request: GetInnerAppRequest
         @param headers: GetInnerAppHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetInnerAppResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2339,42 +2449,49 @@ class Client(OpenApiClient):
     def get_inner_app(
         self,
         agent_id: str,
+        request: dingtalkmicro_app__1__0_models.GetInnerAppRequest,
     ) -> dingtalkmicro_app__1__0_models.GetInnerAppResponse:
         """
         @summary 获取企业内部应用
         
+        @param request: GetInnerAppRequest
         @return: GetInnerAppResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkmicro_app__1__0_models.GetInnerAppHeaders()
-        return self.get_inner_app_with_options(agent_id, headers, runtime)
+        return self.get_inner_app_with_options(agent_id, request, headers, runtime)
 
     async def get_inner_app_async(
         self,
         agent_id: str,
+        request: dingtalkmicro_app__1__0_models.GetInnerAppRequest,
     ) -> dingtalkmicro_app__1__0_models.GetInnerAppResponse:
         """
         @summary 获取企业内部应用
         
+        @param request: GetInnerAppRequest
         @return: GetInnerAppResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkmicro_app__1__0_models.GetInnerAppHeaders()
-        return await self.get_inner_app_with_options_async(agent_id, headers, runtime)
+        return await self.get_inner_app_with_options_async(agent_id, request, headers, runtime)
 
     def get_inner_app_info_with_options(
         self,
         agent_id: str,
+        request: dingtalkmicro_app__1__0_models.GetInnerAppInfoRequest,
         headers: dingtalkmicro_app__1__0_models.GetInnerAppInfoHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkmicro_app__1__0_models.GetInnerAppInfoResponse:
         """
         @summary 获取企业内部应用信息
         
+        @param request: GetInnerAppInfoRequest
         @param headers: GetInnerAppInfoHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetInnerAppInfoResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2402,16 +2519,19 @@ class Client(OpenApiClient):
     async def get_inner_app_info_with_options_async(
         self,
         agent_id: str,
+        request: dingtalkmicro_app__1__0_models.GetInnerAppInfoRequest,
         headers: dingtalkmicro_app__1__0_models.GetInnerAppInfoHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkmicro_app__1__0_models.GetInnerAppInfoResponse:
         """
         @summary 获取企业内部应用信息
         
+        @param request: GetInnerAppInfoRequest
         @param headers: GetInnerAppInfoHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetInnerAppInfoResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2439,42 +2559,49 @@ class Client(OpenApiClient):
     def get_inner_app_info(
         self,
         agent_id: str,
+        request: dingtalkmicro_app__1__0_models.GetInnerAppInfoRequest,
     ) -> dingtalkmicro_app__1__0_models.GetInnerAppInfoResponse:
         """
         @summary 获取企业内部应用信息
         
+        @param request: GetInnerAppInfoRequest
         @return: GetInnerAppInfoResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkmicro_app__1__0_models.GetInnerAppInfoHeaders()
-        return self.get_inner_app_info_with_options(agent_id, headers, runtime)
+        return self.get_inner_app_info_with_options(agent_id, request, headers, runtime)
 
     async def get_inner_app_info_async(
         self,
         agent_id: str,
+        request: dingtalkmicro_app__1__0_models.GetInnerAppInfoRequest,
     ) -> dingtalkmicro_app__1__0_models.GetInnerAppInfoResponse:
         """
         @summary 获取企业内部应用信息
         
+        @param request: GetInnerAppInfoRequest
         @return: GetInnerAppInfoResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkmicro_app__1__0_models.GetInnerAppInfoHeaders()
-        return await self.get_inner_app_info_with_options_async(agent_id, headers, runtime)
+        return await self.get_inner_app_info_with_options_async(agent_id, request, headers, runtime)
 
     def get_micro_app_scope_with_options(
         self,
         agent_id: str,
+        request: dingtalkmicro_app__1__0_models.GetMicroAppScopeRequest,
         headers: dingtalkmicro_app__1__0_models.GetMicroAppScopeHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkmicro_app__1__0_models.GetMicroAppScopeResponse:
         """
         @summary 获取企业应用的可使用范围
         
+        @param request: GetMicroAppScopeRequest
         @param headers: GetMicroAppScopeHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetMicroAppScopeResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2502,16 +2629,19 @@ class Client(OpenApiClient):
     async def get_micro_app_scope_with_options_async(
         self,
         agent_id: str,
+        request: dingtalkmicro_app__1__0_models.GetMicroAppScopeRequest,
         headers: dingtalkmicro_app__1__0_models.GetMicroAppScopeHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkmicro_app__1__0_models.GetMicroAppScopeResponse:
         """
         @summary 获取企业应用的可使用范围
         
+        @param request: GetMicroAppScopeRequest
         @param headers: GetMicroAppScopeHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetMicroAppScopeResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2539,43 +2669,50 @@ class Client(OpenApiClient):
     def get_micro_app_scope(
         self,
         agent_id: str,
+        request: dingtalkmicro_app__1__0_models.GetMicroAppScopeRequest,
     ) -> dingtalkmicro_app__1__0_models.GetMicroAppScopeResponse:
         """
         @summary 获取企业应用的可使用范围
         
+        @param request: GetMicroAppScopeRequest
         @return: GetMicroAppScopeResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkmicro_app__1__0_models.GetMicroAppScopeHeaders()
-        return self.get_micro_app_scope_with_options(agent_id, headers, runtime)
+        return self.get_micro_app_scope_with_options(agent_id, request, headers, runtime)
 
     async def get_micro_app_scope_async(
         self,
         agent_id: str,
+        request: dingtalkmicro_app__1__0_models.GetMicroAppScopeRequest,
     ) -> dingtalkmicro_app__1__0_models.GetMicroAppScopeResponse:
         """
         @summary 获取企业应用的可使用范围
         
+        @param request: GetMicroAppScopeRequest
         @return: GetMicroAppScopeResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkmicro_app__1__0_models.GetMicroAppScopeHeaders()
-        return await self.get_micro_app_scope_with_options_async(agent_id, headers, runtime)
+        return await self.get_micro_app_scope_with_options_async(agent_id, request, headers, runtime)
 
     def get_micro_app_user_access_with_options(
         self,
         agent_id: str,
         user_id: str,
+        request: dingtalkmicro_app__1__0_models.GetMicroAppUserAccessRequest,
         headers: dingtalkmicro_app__1__0_models.GetMicroAppUserAccessHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkmicro_app__1__0_models.GetMicroAppUserAccessResponse:
         """
         @summary 获取用户对应用的管理权限
         
+        @param request: GetMicroAppUserAccessRequest
         @param headers: GetMicroAppUserAccessHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetMicroAppUserAccessResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2604,16 +2741,19 @@ class Client(OpenApiClient):
         self,
         agent_id: str,
         user_id: str,
+        request: dingtalkmicro_app__1__0_models.GetMicroAppUserAccessRequest,
         headers: dingtalkmicro_app__1__0_models.GetMicroAppUserAccessHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkmicro_app__1__0_models.GetMicroAppUserAccessResponse:
         """
         @summary 获取用户对应用的管理权限
         
+        @param request: GetMicroAppUserAccessRequest
         @param headers: GetMicroAppUserAccessHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetMicroAppUserAccessResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2642,29 +2782,33 @@ class Client(OpenApiClient):
         self,
         agent_id: str,
         user_id: str,
+        request: dingtalkmicro_app__1__0_models.GetMicroAppUserAccessRequest,
     ) -> dingtalkmicro_app__1__0_models.GetMicroAppUserAccessResponse:
         """
         @summary 获取用户对应用的管理权限
         
+        @param request: GetMicroAppUserAccessRequest
         @return: GetMicroAppUserAccessResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkmicro_app__1__0_models.GetMicroAppUserAccessHeaders()
-        return self.get_micro_app_user_access_with_options(agent_id, user_id, headers, runtime)
+        return self.get_micro_app_user_access_with_options(agent_id, user_id, request, headers, runtime)
 
     async def get_micro_app_user_access_async(
         self,
         agent_id: str,
         user_id: str,
+        request: dingtalkmicro_app__1__0_models.GetMicroAppUserAccessRequest,
     ) -> dingtalkmicro_app__1__0_models.GetMicroAppUserAccessResponse:
         """
         @summary 获取用户对应用的管理权限
         
+        @param request: GetMicroAppUserAccessRequest
         @return: GetMicroAppUserAccessResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkmicro_app__1__0_models.GetMicroAppUserAccessHeaders()
-        return await self.get_micro_app_user_access_with_options_async(agent_id, user_id, headers, runtime)
+        return await self.get_micro_app_user_access_with_options_async(agent_id, user_id, request, headers, runtime)
 
     def get_publish_audit_with_options(
         self,
@@ -2783,16 +2927,19 @@ class Client(OpenApiClient):
     def get_user_app_dev_access_with_options(
         self,
         user_id: str,
+        request: dingtalkmicro_app__1__0_models.GetUserAppDevAccessRequest,
         headers: dingtalkmicro_app__1__0_models.GetUserAppDevAccessHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkmicro_app__1__0_models.GetUserAppDevAccessResponse:
         """
         @summary 用户是否拥有开发者权限
         
+        @param request: GetUserAppDevAccessRequest
         @param headers: GetUserAppDevAccessHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetUserAppDevAccessResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2820,16 +2967,19 @@ class Client(OpenApiClient):
     async def get_user_app_dev_access_with_options_async(
         self,
         user_id: str,
+        request: dingtalkmicro_app__1__0_models.GetUserAppDevAccessRequest,
         headers: dingtalkmicro_app__1__0_models.GetUserAppDevAccessHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkmicro_app__1__0_models.GetUserAppDevAccessResponse:
         """
         @summary 用户是否拥有开发者权限
         
+        @param request: GetUserAppDevAccessRequest
         @param headers: GetUserAppDevAccessHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetUserAppDevAccessResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2857,28 +3007,32 @@ class Client(OpenApiClient):
     def get_user_app_dev_access(
         self,
         user_id: str,
+        request: dingtalkmicro_app__1__0_models.GetUserAppDevAccessRequest,
     ) -> dingtalkmicro_app__1__0_models.GetUserAppDevAccessResponse:
         """
         @summary 用户是否拥有开发者权限
         
+        @param request: GetUserAppDevAccessRequest
         @return: GetUserAppDevAccessResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkmicro_app__1__0_models.GetUserAppDevAccessHeaders()
-        return self.get_user_app_dev_access_with_options(user_id, headers, runtime)
+        return self.get_user_app_dev_access_with_options(user_id, request, headers, runtime)
 
     async def get_user_app_dev_access_async(
         self,
         user_id: str,
+        request: dingtalkmicro_app__1__0_models.GetUserAppDevAccessRequest,
     ) -> dingtalkmicro_app__1__0_models.GetUserAppDevAccessResponse:
         """
         @summary 用户是否拥有开发者权限
         
+        @param request: GetUserAppDevAccessRequest
         @return: GetUserAppDevAccessResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkmicro_app__1__0_models.GetUserAppDevAccessHeaders()
-        return await self.get_user_app_dev_access_with_options_async(user_id, headers, runtime)
+        return await self.get_user_app_dev_access_with_options_async(user_id, request, headers, runtime)
 
     def get_version_info_with_options(
         self,
@@ -3230,16 +3384,19 @@ class Client(OpenApiClient):
 
     def list_all_app_with_options(
         self,
+        request: dingtalkmicro_app__1__0_models.ListAllAppRequest,
         headers: dingtalkmicro_app__1__0_models.ListAllAppHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkmicro_app__1__0_models.ListAllAppResponse:
         """
         @summary 获取企业所有应用列表
         
+        @param request: ListAllAppRequest
         @param headers: ListAllAppHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ListAllAppResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -3266,16 +3423,19 @@ class Client(OpenApiClient):
 
     async def list_all_app_with_options_async(
         self,
+        request: dingtalkmicro_app__1__0_models.ListAllAppRequest,
         headers: dingtalkmicro_app__1__0_models.ListAllAppHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkmicro_app__1__0_models.ListAllAppResponse:
         """
         @summary 获取企业所有应用列表
         
+        @param request: ListAllAppRequest
         @param headers: ListAllAppHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ListAllAppResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -3300,38 +3460,49 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def list_all_app(self) -> dingtalkmicro_app__1__0_models.ListAllAppResponse:
+    def list_all_app(
+        self,
+        request: dingtalkmicro_app__1__0_models.ListAllAppRequest,
+    ) -> dingtalkmicro_app__1__0_models.ListAllAppResponse:
         """
         @summary 获取企业所有应用列表
         
+        @param request: ListAllAppRequest
         @return: ListAllAppResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkmicro_app__1__0_models.ListAllAppHeaders()
-        return self.list_all_app_with_options(headers, runtime)
+        return self.list_all_app_with_options(request, headers, runtime)
 
-    async def list_all_app_async(self) -> dingtalkmicro_app__1__0_models.ListAllAppResponse:
+    async def list_all_app_async(
+        self,
+        request: dingtalkmicro_app__1__0_models.ListAllAppRequest,
+    ) -> dingtalkmicro_app__1__0_models.ListAllAppResponse:
         """
         @summary 获取企业所有应用列表
         
+        @param request: ListAllAppRequest
         @return: ListAllAppResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkmicro_app__1__0_models.ListAllAppHeaders()
-        return await self.list_all_app_with_options_async(headers, runtime)
+        return await self.list_all_app_with_options_async(request, headers, runtime)
 
     def list_all_inner_apps_with_options(
         self,
+        request: dingtalkmicro_app__1__0_models.ListAllInnerAppsRequest,
         headers: dingtalkmicro_app__1__0_models.ListAllInnerAppsHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkmicro_app__1__0_models.ListAllInnerAppsResponse:
         """
         @summary 获取企业所有内部应用列表
         
+        @param request: ListAllInnerAppsRequest
         @param headers: ListAllInnerAppsHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ListAllInnerAppsResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -3358,16 +3529,19 @@ class Client(OpenApiClient):
 
     async def list_all_inner_apps_with_options_async(
         self,
+        request: dingtalkmicro_app__1__0_models.ListAllInnerAppsRequest,
         headers: dingtalkmicro_app__1__0_models.ListAllInnerAppsHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkmicro_app__1__0_models.ListAllInnerAppsResponse:
         """
         @summary 获取企业所有内部应用列表
         
+        @param request: ListAllInnerAppsRequest
         @param headers: ListAllInnerAppsHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ListAllInnerAppsResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -3392,38 +3566,49 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def list_all_inner_apps(self) -> dingtalkmicro_app__1__0_models.ListAllInnerAppsResponse:
+    def list_all_inner_apps(
+        self,
+        request: dingtalkmicro_app__1__0_models.ListAllInnerAppsRequest,
+    ) -> dingtalkmicro_app__1__0_models.ListAllInnerAppsResponse:
         """
         @summary 获取企业所有内部应用列表
         
+        @param request: ListAllInnerAppsRequest
         @return: ListAllInnerAppsResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkmicro_app__1__0_models.ListAllInnerAppsHeaders()
-        return self.list_all_inner_apps_with_options(headers, runtime)
+        return self.list_all_inner_apps_with_options(request, headers, runtime)
 
-    async def list_all_inner_apps_async(self) -> dingtalkmicro_app__1__0_models.ListAllInnerAppsResponse:
+    async def list_all_inner_apps_async(
+        self,
+        request: dingtalkmicro_app__1__0_models.ListAllInnerAppsRequest,
+    ) -> dingtalkmicro_app__1__0_models.ListAllInnerAppsResponse:
         """
         @summary 获取企业所有内部应用列表
         
+        @param request: ListAllInnerAppsRequest
         @return: ListAllInnerAppsResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkmicro_app__1__0_models.ListAllInnerAppsHeaders()
-        return await self.list_all_inner_apps_with_options_async(headers, runtime)
+        return await self.list_all_inner_apps_with_options_async(request, headers, runtime)
 
     def list_app_by_client_id_with_options(
         self,
+        request: dingtalkmicro_app__1__0_models.ListAppByClientIdRequest,
         headers: dingtalkmicro_app__1__0_models.ListAppByClientIdHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkmicro_app__1__0_models.ListAppByClientIdResponse:
         """
         @summary 获取单个企业应用信息
         
+        @param request: ListAppByClientIdRequest
         @param headers: ListAppByClientIdHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ListAppByClientIdResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -3450,16 +3635,19 @@ class Client(OpenApiClient):
 
     async def list_app_by_client_id_with_options_async(
         self,
+        request: dingtalkmicro_app__1__0_models.ListAppByClientIdRequest,
         headers: dingtalkmicro_app__1__0_models.ListAppByClientIdHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkmicro_app__1__0_models.ListAppByClientIdResponse:
         """
         @summary 获取单个企业应用信息
         
+        @param request: ListAppByClientIdRequest
         @param headers: ListAppByClientIdHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ListAppByClientIdResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -3484,25 +3672,139 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def list_app_by_client_id(self) -> dingtalkmicro_app__1__0_models.ListAppByClientIdResponse:
+    def list_app_by_client_id(
+        self,
+        request: dingtalkmicro_app__1__0_models.ListAppByClientIdRequest,
+    ) -> dingtalkmicro_app__1__0_models.ListAppByClientIdResponse:
         """
         @summary 获取单个企业应用信息
         
+        @param request: ListAppByClientIdRequest
         @return: ListAppByClientIdResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkmicro_app__1__0_models.ListAppByClientIdHeaders()
-        return self.list_app_by_client_id_with_options(headers, runtime)
+        return self.list_app_by_client_id_with_options(request, headers, runtime)
 
-    async def list_app_by_client_id_async(self) -> dingtalkmicro_app__1__0_models.ListAppByClientIdResponse:
+    async def list_app_by_client_id_async(
+        self,
+        request: dingtalkmicro_app__1__0_models.ListAppByClientIdRequest,
+    ) -> dingtalkmicro_app__1__0_models.ListAppByClientIdResponse:
         """
         @summary 获取单个企业应用信息
         
+        @param request: ListAppByClientIdRequest
         @return: ListAppByClientIdResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkmicro_app__1__0_models.ListAppByClientIdHeaders()
-        return await self.list_app_by_client_id_with_options_async(headers, runtime)
+        return await self.list_app_by_client_id_with_options_async(request, headers, runtime)
+
+    def list_app_permissions_with_options(
+        self,
+        request: dingtalkmicro_app__1__0_models.ListAppPermissionsRequest,
+        headers: dingtalkmicro_app__1__0_models.ListAppPermissionsHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkmicro_app__1__0_models.ListAppPermissionsResponse:
+        """
+        @summary 查询应用已开通的权限
+        
+        @param request: ListAppPermissionsRequest
+        @param headers: ListAppPermissionsHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: ListAppPermissionsResponse
+        """
+        UtilClient.validate_model(request)
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers
+        )
+        params = open_api_models.Params(
+            action='ListAppPermissions',
+            version='microApp_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/microApp/selfPermissions',
+            method='GET',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkmicro_app__1__0_models.ListAppPermissionsResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def list_app_permissions_with_options_async(
+        self,
+        request: dingtalkmicro_app__1__0_models.ListAppPermissionsRequest,
+        headers: dingtalkmicro_app__1__0_models.ListAppPermissionsHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkmicro_app__1__0_models.ListAppPermissionsResponse:
+        """
+        @summary 查询应用已开通的权限
+        
+        @param request: ListAppPermissionsRequest
+        @param headers: ListAppPermissionsHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: ListAppPermissionsResponse
+        """
+        UtilClient.validate_model(request)
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers
+        )
+        params = open_api_models.Params(
+            action='ListAppPermissions',
+            version='microApp_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/microApp/selfPermissions',
+            method='GET',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkmicro_app__1__0_models.ListAppPermissionsResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def list_app_permissions(
+        self,
+        request: dingtalkmicro_app__1__0_models.ListAppPermissionsRequest,
+    ) -> dingtalkmicro_app__1__0_models.ListAppPermissionsResponse:
+        """
+        @summary 查询应用已开通的权限
+        
+        @param request: ListAppPermissionsRequest
+        @return: ListAppPermissionsResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkmicro_app__1__0_models.ListAppPermissionsHeaders()
+        return self.list_app_permissions_with_options(request, headers, runtime)
+
+    async def list_app_permissions_async(
+        self,
+        request: dingtalkmicro_app__1__0_models.ListAppPermissionsRequest,
+    ) -> dingtalkmicro_app__1__0_models.ListAppPermissionsResponse:
+        """
+        @summary 查询应用已开通的权限
+        
+        @param request: ListAppPermissionsRequest
+        @return: ListAppPermissionsResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkmicro_app__1__0_models.ListAppPermissionsHeaders()
+        return await self.list_app_permissions_with_options_async(request, headers, runtime)
 
     def list_app_role_scopes_with_options(
         self,
@@ -3743,16 +4045,19 @@ class Client(OpenApiClient):
     def list_inner_app_version_with_options(
         self,
         agent_id: str,
+        request: dingtalkmicro_app__1__0_models.ListInnerAppVersionRequest,
         headers: dingtalkmicro_app__1__0_models.ListInnerAppVersionHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkmicro_app__1__0_models.ListInnerAppVersionResponse:
         """
         @summary 获取企业内部小程序的版本列表
         
+        @param request: ListInnerAppVersionRequest
         @param headers: ListInnerAppVersionHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ListInnerAppVersionResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -3780,16 +4085,19 @@ class Client(OpenApiClient):
     async def list_inner_app_version_with_options_async(
         self,
         agent_id: str,
+        request: dingtalkmicro_app__1__0_models.ListInnerAppVersionRequest,
         headers: dingtalkmicro_app__1__0_models.ListInnerAppVersionHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkmicro_app__1__0_models.ListInnerAppVersionResponse:
         """
         @summary 获取企业内部小程序的版本列表
         
+        @param request: ListInnerAppVersionRequest
         @param headers: ListInnerAppVersionHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ListInnerAppVersionResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -3817,28 +4125,32 @@ class Client(OpenApiClient):
     def list_inner_app_version(
         self,
         agent_id: str,
+        request: dingtalkmicro_app__1__0_models.ListInnerAppVersionRequest,
     ) -> dingtalkmicro_app__1__0_models.ListInnerAppVersionResponse:
         """
         @summary 获取企业内部小程序的版本列表
         
+        @param request: ListInnerAppVersionRequest
         @return: ListInnerAppVersionResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkmicro_app__1__0_models.ListInnerAppVersionHeaders()
-        return self.list_inner_app_version_with_options(agent_id, headers, runtime)
+        return self.list_inner_app_version_with_options(agent_id, request, headers, runtime)
 
     async def list_inner_app_version_async(
         self,
         agent_id: str,
+        request: dingtalkmicro_app__1__0_models.ListInnerAppVersionRequest,
     ) -> dingtalkmicro_app__1__0_models.ListInnerAppVersionResponse:
         """
         @summary 获取企业内部小程序的版本列表
         
+        @param request: ListInnerAppVersionRequest
         @return: ListInnerAppVersionResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkmicro_app__1__0_models.ListInnerAppVersionHeaders()
-        return await self.list_inner_app_version_with_options_async(agent_id, headers, runtime)
+        return await self.list_inner_app_version_with_options_async(agent_id, request, headers, runtime)
 
     def list_inner_web_apps_with_options(
         self,
@@ -4084,16 +4396,19 @@ class Client(OpenApiClient):
         self,
         agent_id: str,
         user_id: str,
+        request: dingtalkmicro_app__1__0_models.ListRoleInfoByUserRequest,
         headers: dingtalkmicro_app__1__0_models.ListRoleInfoByUserHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkmicro_app__1__0_models.ListRoleInfoByUserResponse:
         """
         @summary 获取用户在应用中的角色信息列表
         
+        @param request: ListRoleInfoByUserRequest
         @param headers: ListRoleInfoByUserHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ListRoleInfoByUserResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -4122,16 +4437,19 @@ class Client(OpenApiClient):
         self,
         agent_id: str,
         user_id: str,
+        request: dingtalkmicro_app__1__0_models.ListRoleInfoByUserRequest,
         headers: dingtalkmicro_app__1__0_models.ListRoleInfoByUserHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkmicro_app__1__0_models.ListRoleInfoByUserResponse:
         """
         @summary 获取用户在应用中的角色信息列表
         
+        @param request: ListRoleInfoByUserRequest
         @param headers: ListRoleInfoByUserHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ListRoleInfoByUserResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -4160,43 +4478,50 @@ class Client(OpenApiClient):
         self,
         agent_id: str,
         user_id: str,
+        request: dingtalkmicro_app__1__0_models.ListRoleInfoByUserRequest,
     ) -> dingtalkmicro_app__1__0_models.ListRoleInfoByUserResponse:
         """
         @summary 获取用户在应用中的角色信息列表
         
+        @param request: ListRoleInfoByUserRequest
         @return: ListRoleInfoByUserResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkmicro_app__1__0_models.ListRoleInfoByUserHeaders()
-        return self.list_role_info_by_user_with_options(agent_id, user_id, headers, runtime)
+        return self.list_role_info_by_user_with_options(agent_id, user_id, request, headers, runtime)
 
     async def list_role_info_by_user_async(
         self,
         agent_id: str,
         user_id: str,
+        request: dingtalkmicro_app__1__0_models.ListRoleInfoByUserRequest,
     ) -> dingtalkmicro_app__1__0_models.ListRoleInfoByUserResponse:
         """
         @summary 获取用户在应用中的角色信息列表
         
+        @param request: ListRoleInfoByUserRequest
         @return: ListRoleInfoByUserResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkmicro_app__1__0_models.ListRoleInfoByUserHeaders()
-        return await self.list_role_info_by_user_with_options_async(agent_id, user_id, headers, runtime)
+        return await self.list_role_info_by_user_with_options_async(agent_id, user_id, request, headers, runtime)
 
     def list_user_vileble_app_with_options(
         self,
         user_id: str,
+        request: dingtalkmicro_app__1__0_models.ListUserVilebleAppRequest,
         headers: dingtalkmicro_app__1__0_models.ListUserVilebleAppHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkmicro_app__1__0_models.ListUserVilebleAppResponse:
         """
         @summary 列出用户可见的企业应用
         
+        @param request: ListUserVilebleAppRequest
         @param headers: ListUserVilebleAppHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ListUserVilebleAppResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -4224,16 +4549,19 @@ class Client(OpenApiClient):
     async def list_user_vileble_app_with_options_async(
         self,
         user_id: str,
+        request: dingtalkmicro_app__1__0_models.ListUserVilebleAppRequest,
         headers: dingtalkmicro_app__1__0_models.ListUserVilebleAppHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkmicro_app__1__0_models.ListUserVilebleAppResponse:
         """
         @summary 列出用户可见的企业应用
         
+        @param request: ListUserVilebleAppRequest
         @param headers: ListUserVilebleAppHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ListUserVilebleAppResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -4261,28 +4589,32 @@ class Client(OpenApiClient):
     def list_user_vileble_app(
         self,
         user_id: str,
+        request: dingtalkmicro_app__1__0_models.ListUserVilebleAppRequest,
     ) -> dingtalkmicro_app__1__0_models.ListUserVilebleAppResponse:
         """
         @summary 列出用户可见的企业应用
         
+        @param request: ListUserVilebleAppRequest
         @return: ListUserVilebleAppResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkmicro_app__1__0_models.ListUserVilebleAppHeaders()
-        return self.list_user_vileble_app_with_options(user_id, headers, runtime)
+        return self.list_user_vileble_app_with_options(user_id, request, headers, runtime)
 
     async def list_user_vileble_app_async(
         self,
         user_id: str,
+        request: dingtalkmicro_app__1__0_models.ListUserVilebleAppRequest,
     ) -> dingtalkmicro_app__1__0_models.ListUserVilebleAppResponse:
         """
         @summary 列出用户可见的企业应用
         
+        @param request: ListUserVilebleAppRequest
         @return: ListUserVilebleAppResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkmicro_app__1__0_models.ListUserVilebleAppHeaders()
-        return await self.list_user_vileble_app_with_options_async(user_id, headers, runtime)
+        return await self.list_user_vileble_app_with_options_async(user_id, request, headers, runtime)
 
     def offline_robot_with_options(
         self,
@@ -6260,6 +6592,8 @@ class Client(OpenApiClient):
             body['name'] = request.name
         if not UtilClient.is_unset(request.outgoing_url):
             body['outgoingUrl'] = request.outgoing_url
+        if not UtilClient.is_unset(request.preview_media_id):
+            body['previewMediaId'] = request.preview_media_id
         if not UtilClient.is_unset(request.unified_app_id):
             body['unifiedAppId'] = request.unified_app_id
         if not UtilClient.is_unset(request.user_id):
@@ -6319,6 +6653,8 @@ class Client(OpenApiClient):
             body['name'] = request.name
         if not UtilClient.is_unset(request.outgoing_url):
             body['outgoingUrl'] = request.outgoing_url
+        if not UtilClient.is_unset(request.preview_media_id):
+            body['previewMediaId'] = request.preview_media_id
         if not UtilClient.is_unset(request.unified_app_id):
             body['unifiedAppId'] = request.unified_app_id
         if not UtilClient.is_unset(request.user_id):

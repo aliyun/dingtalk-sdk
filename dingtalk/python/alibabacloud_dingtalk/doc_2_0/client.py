@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -1379,6 +1380,140 @@ class Client(OpenApiClient):
         runtime = util_models.RuntimeOptions()
         headers = dingtalkdoc__2__0_models.CreateShortcutHeaders()
         return await self.create_shortcut_with_options_async(request, headers, runtime)
+
+    def create_shortcut_apiwith_options(
+        self,
+        request: dingtalkdoc__2__0_models.CreateShortcutAPIRequest,
+        headers: dingtalkdoc__2__0_models.CreateShortcutAPIHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkdoc__2__0_models.CreateShortcutAPIResponse:
+        """
+        @summary 创建快捷方式（企业应用授权）
+        
+        @param request: CreateShortcutAPIRequest
+        @param headers: CreateShortcutAPIHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: CreateShortcutAPIResponse
+        """
+        UtilClient.validate_model(request)
+        body = {}
+        if not UtilClient.is_unset(request.operator_id):
+            body['operatorId'] = request.operator_id
+        if not UtilClient.is_unset(request.source_resource_id):
+            body['sourceResourceId'] = request.source_resource_id
+        if not UtilClient.is_unset(request.source_resource_type):
+            body['sourceResourceType'] = request.source_resource_type
+        if not UtilClient.is_unset(request.target_resource_id):
+            body['targetResourceId'] = request.target_resource_id
+        if not UtilClient.is_unset(request.target_resource_name):
+            body['targetResourceName'] = request.target_resource_name
+        if not UtilClient.is_unset(request.target_resource_type):
+            body['targetResourceType'] = request.target_resource_type
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            body=OpenApiUtilClient.parse_to_map(body)
+        )
+        params = open_api_models.Params(
+            action='CreateShortcutAPI',
+            version='doc_2.0',
+            protocol='HTTP',
+            pathname=f'/v2.0/doc/app/resource/shortcut/createV3',
+            method='POST',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkdoc__2__0_models.CreateShortcutAPIResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def create_shortcut_apiwith_options_async(
+        self,
+        request: dingtalkdoc__2__0_models.CreateShortcutAPIRequest,
+        headers: dingtalkdoc__2__0_models.CreateShortcutAPIHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkdoc__2__0_models.CreateShortcutAPIResponse:
+        """
+        @summary 创建快捷方式（企业应用授权）
+        
+        @param request: CreateShortcutAPIRequest
+        @param headers: CreateShortcutAPIHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: CreateShortcutAPIResponse
+        """
+        UtilClient.validate_model(request)
+        body = {}
+        if not UtilClient.is_unset(request.operator_id):
+            body['operatorId'] = request.operator_id
+        if not UtilClient.is_unset(request.source_resource_id):
+            body['sourceResourceId'] = request.source_resource_id
+        if not UtilClient.is_unset(request.source_resource_type):
+            body['sourceResourceType'] = request.source_resource_type
+        if not UtilClient.is_unset(request.target_resource_id):
+            body['targetResourceId'] = request.target_resource_id
+        if not UtilClient.is_unset(request.target_resource_name):
+            body['targetResourceName'] = request.target_resource_name
+        if not UtilClient.is_unset(request.target_resource_type):
+            body['targetResourceType'] = request.target_resource_type
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            body=OpenApiUtilClient.parse_to_map(body)
+        )
+        params = open_api_models.Params(
+            action='CreateShortcutAPI',
+            version='doc_2.0',
+            protocol='HTTP',
+            pathname=f'/v2.0/doc/app/resource/shortcut/createV3',
+            method='POST',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkdoc__2__0_models.CreateShortcutAPIResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def create_shortcut_api(
+        self,
+        request: dingtalkdoc__2__0_models.CreateShortcutAPIRequest,
+    ) -> dingtalkdoc__2__0_models.CreateShortcutAPIResponse:
+        """
+        @summary 创建快捷方式（企业应用授权）
+        
+        @param request: CreateShortcutAPIRequest
+        @return: CreateShortcutAPIResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkdoc__2__0_models.CreateShortcutAPIHeaders()
+        return self.create_shortcut_apiwith_options(request, headers, runtime)
+
+    async def create_shortcut_api_async(
+        self,
+        request: dingtalkdoc__2__0_models.CreateShortcutAPIRequest,
+    ) -> dingtalkdoc__2__0_models.CreateShortcutAPIResponse:
+        """
+        @summary 创建快捷方式（企业应用授权）
+        
+        @param request: CreateShortcutAPIRequest
+        @return: CreateShortcutAPIResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkdoc__2__0_models.CreateShortcutAPIHeaders()
+        return await self.create_shortcut_apiwith_options_async(request, headers, runtime)
 
     def create_shortcut_for_migrate_with_options(
         self,
@@ -3485,16 +3620,19 @@ class Client(OpenApiClient):
     def get_task_info_with_options(
         self,
         task_id: str,
+        request: dingtalkdoc__2__0_models.GetTaskInfoRequest,
         headers: dingtalkdoc__2__0_models.GetTaskInfoHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkdoc__2__0_models.GetTaskInfoResponse:
         """
         @summary 获取任务信息
         
+        @param request: GetTaskInfoRequest
         @param headers: GetTaskInfoHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetTaskInfoResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -3522,16 +3660,19 @@ class Client(OpenApiClient):
     async def get_task_info_with_options_async(
         self,
         task_id: str,
+        request: dingtalkdoc__2__0_models.GetTaskInfoRequest,
         headers: dingtalkdoc__2__0_models.GetTaskInfoHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkdoc__2__0_models.GetTaskInfoResponse:
         """
         @summary 获取任务信息
         
+        @param request: GetTaskInfoRequest
         @param headers: GetTaskInfoHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetTaskInfoResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -3559,28 +3700,32 @@ class Client(OpenApiClient):
     def get_task_info(
         self,
         task_id: str,
+        request: dingtalkdoc__2__0_models.GetTaskInfoRequest,
     ) -> dingtalkdoc__2__0_models.GetTaskInfoResponse:
         """
         @summary 获取任务信息
         
+        @param request: GetTaskInfoRequest
         @return: GetTaskInfoResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkdoc__2__0_models.GetTaskInfoHeaders()
-        return self.get_task_info_with_options(task_id, headers, runtime)
+        return self.get_task_info_with_options(task_id, request, headers, runtime)
 
     async def get_task_info_async(
         self,
         task_id: str,
+        request: dingtalkdoc__2__0_models.GetTaskInfoRequest,
     ) -> dingtalkdoc__2__0_models.GetTaskInfoResponse:
         """
         @summary 获取任务信息
         
+        @param request: GetTaskInfoRequest
         @return: GetTaskInfoResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkdoc__2__0_models.GetTaskInfoHeaders()
-        return await self.get_task_info_with_options_async(task_id, headers, runtime)
+        return await self.get_task_info_with_options_async(task_id, request, headers, runtime)
 
     def get_team_with_options(
         self,
@@ -4887,6 +5032,148 @@ class Client(OpenApiClient):
         runtime = util_models.RuntimeOptions()
         headers = dingtalkdoc__2__0_models.ListHotDocsHeaders()
         return await self.list_hot_docs_with_options_async(team_id, request, headers, runtime)
+
+    def list_org_outer_members_with_options(
+        self,
+        tmp_req: dingtalkdoc__2__0_models.ListOrgOuterMembersRequest,
+        headers: dingtalkdoc__2__0_models.ListOrgOuterMembersHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkdoc__2__0_models.ListOrgOuterMembersResponse:
+        """
+        @summary 查询企业外部成员列表
+        
+        @param tmp_req: ListOrgOuterMembersRequest
+        @param headers: ListOrgOuterMembersHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: ListOrgOuterMembersResponse
+        """
+        UtilClient.validate_model(tmp_req)
+        request = dingtalkdoc__2__0_models.ListOrgOuterMembersShrinkRequest()
+        OpenApiUtilClient.convert(tmp_req, request)
+        if not UtilClient.is_unset(tmp_req.dentry_uuids):
+            request.dentry_uuids_shrink = OpenApiUtilClient.array_to_string_with_specified_style(tmp_req.dentry_uuids, 'dentryUuids', 'json')
+        if not UtilClient.is_unset(tmp_req.member_types):
+            request.member_types_shrink = OpenApiUtilClient.array_to_string_with_specified_style(tmp_req.member_types, 'memberTypes', 'json')
+        body = {}
+        if not UtilClient.is_unset(request.dentry_uuids_shrink):
+            body['dentryUuids'] = request.dentry_uuids_shrink
+        if not UtilClient.is_unset(request.max_results):
+            body['maxResults'] = request.max_results
+        if not UtilClient.is_unset(request.member_types_shrink):
+            body['memberTypes'] = request.member_types_shrink
+        if not UtilClient.is_unset(request.next_token):
+            body['nextToken'] = request.next_token
+        if not UtilClient.is_unset(request.operator_id):
+            body['operatorId'] = request.operator_id
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            body=OpenApiUtilClient.parse_to_map(body)
+        )
+        params = open_api_models.Params(
+            action='ListOrgOuterMembers',
+            version='doc_2.0',
+            protocol='HTTP',
+            pathname=f'/v2.0/doc/org/outerMembers',
+            method='POST',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkdoc__2__0_models.ListOrgOuterMembersResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def list_org_outer_members_with_options_async(
+        self,
+        tmp_req: dingtalkdoc__2__0_models.ListOrgOuterMembersRequest,
+        headers: dingtalkdoc__2__0_models.ListOrgOuterMembersHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkdoc__2__0_models.ListOrgOuterMembersResponse:
+        """
+        @summary 查询企业外部成员列表
+        
+        @param tmp_req: ListOrgOuterMembersRequest
+        @param headers: ListOrgOuterMembersHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: ListOrgOuterMembersResponse
+        """
+        UtilClient.validate_model(tmp_req)
+        request = dingtalkdoc__2__0_models.ListOrgOuterMembersShrinkRequest()
+        OpenApiUtilClient.convert(tmp_req, request)
+        if not UtilClient.is_unset(tmp_req.dentry_uuids):
+            request.dentry_uuids_shrink = OpenApiUtilClient.array_to_string_with_specified_style(tmp_req.dentry_uuids, 'dentryUuids', 'json')
+        if not UtilClient.is_unset(tmp_req.member_types):
+            request.member_types_shrink = OpenApiUtilClient.array_to_string_with_specified_style(tmp_req.member_types, 'memberTypes', 'json')
+        body = {}
+        if not UtilClient.is_unset(request.dentry_uuids_shrink):
+            body['dentryUuids'] = request.dentry_uuids_shrink
+        if not UtilClient.is_unset(request.max_results):
+            body['maxResults'] = request.max_results
+        if not UtilClient.is_unset(request.member_types_shrink):
+            body['memberTypes'] = request.member_types_shrink
+        if not UtilClient.is_unset(request.next_token):
+            body['nextToken'] = request.next_token
+        if not UtilClient.is_unset(request.operator_id):
+            body['operatorId'] = request.operator_id
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            body=OpenApiUtilClient.parse_to_map(body)
+        )
+        params = open_api_models.Params(
+            action='ListOrgOuterMembers',
+            version='doc_2.0',
+            protocol='HTTP',
+            pathname=f'/v2.0/doc/org/outerMembers',
+            method='POST',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkdoc__2__0_models.ListOrgOuterMembersResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def list_org_outer_members(
+        self,
+        request: dingtalkdoc__2__0_models.ListOrgOuterMembersRequest,
+    ) -> dingtalkdoc__2__0_models.ListOrgOuterMembersResponse:
+        """
+        @summary 查询企业外部成员列表
+        
+        @param request: ListOrgOuterMembersRequest
+        @return: ListOrgOuterMembersResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkdoc__2__0_models.ListOrgOuterMembersHeaders()
+        return self.list_org_outer_members_with_options(request, headers, runtime)
+
+    async def list_org_outer_members_async(
+        self,
+        request: dingtalkdoc__2__0_models.ListOrgOuterMembersRequest,
+    ) -> dingtalkdoc__2__0_models.ListOrgOuterMembersResponse:
+        """
+        @summary 查询企业外部成员列表
+        
+        @param request: ListOrgOuterMembersRequest
+        @return: ListOrgOuterMembersResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkdoc__2__0_models.ListOrgOuterMembersHeaders()
+        return await self.list_org_outer_members_with_options_async(request, headers, runtime)
 
     def list_pin_spaces_with_options(
         self,
@@ -6941,16 +7228,19 @@ class Client(OpenApiClient):
     def query_mine_space_with_options(
         self,
         union_id: str,
+        request: dingtalkdoc__2__0_models.QueryMineSpaceRequest,
         headers: dingtalkdoc__2__0_models.QueryMineSpaceHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkdoc__2__0_models.QueryMineSpaceResponse:
         """
         @summary 查询用户的「我的文档」
         
+        @param request: QueryMineSpaceRequest
         @param headers: QueryMineSpaceHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryMineSpaceResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -6978,16 +7268,19 @@ class Client(OpenApiClient):
     async def query_mine_space_with_options_async(
         self,
         union_id: str,
+        request: dingtalkdoc__2__0_models.QueryMineSpaceRequest,
         headers: dingtalkdoc__2__0_models.QueryMineSpaceHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkdoc__2__0_models.QueryMineSpaceResponse:
         """
         @summary 查询用户的「我的文档」
         
+        @param request: QueryMineSpaceRequest
         @param headers: QueryMineSpaceHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryMineSpaceResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -7015,28 +7308,32 @@ class Client(OpenApiClient):
     def query_mine_space(
         self,
         union_id: str,
+        request: dingtalkdoc__2__0_models.QueryMineSpaceRequest,
     ) -> dingtalkdoc__2__0_models.QueryMineSpaceResponse:
         """
         @summary 查询用户的「我的文档」
         
+        @param request: QueryMineSpaceRequest
         @return: QueryMineSpaceResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkdoc__2__0_models.QueryMineSpaceHeaders()
-        return self.query_mine_space_with_options(union_id, headers, runtime)
+        return self.query_mine_space_with_options(union_id, request, headers, runtime)
 
     async def query_mine_space_async(
         self,
         union_id: str,
+        request: dingtalkdoc__2__0_models.QueryMineSpaceRequest,
     ) -> dingtalkdoc__2__0_models.QueryMineSpaceResponse:
         """
         @summary 查询用户的「我的文档」
         
+        @param request: QueryMineSpaceRequest
         @return: QueryMineSpaceResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkdoc__2__0_models.QueryMineSpaceHeaders()
-        return await self.query_mine_space_with_options_async(union_id, headers, runtime)
+        return await self.query_mine_space_with_options_async(union_id, request, headers, runtime)
 
     def query_recent_list_with_options(
         self,

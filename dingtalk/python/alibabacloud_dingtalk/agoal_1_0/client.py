@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -622,16 +623,19 @@ class Client(OpenApiClient):
 
     def agoal_fiscal_yearscheme_list_with_options(
         self,
+        request: dingtalkagoal__1__0_models.AgoalFiscalYearschemeListRequest,
         headers: dingtalkagoal__1__0_models.AgoalFiscalYearschemeListHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkagoal__1__0_models.AgoalFiscalYearschemeListResponse:
         """
         @summary agoal财年方案列表
         
+        @param request: AgoalFiscalYearschemeListRequest
         @param headers: AgoalFiscalYearschemeListHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: AgoalFiscalYearschemeListResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -658,16 +662,19 @@ class Client(OpenApiClient):
 
     async def agoal_fiscal_yearscheme_list_with_options_async(
         self,
+        request: dingtalkagoal__1__0_models.AgoalFiscalYearschemeListRequest,
         headers: dingtalkagoal__1__0_models.AgoalFiscalYearschemeListHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkagoal__1__0_models.AgoalFiscalYearschemeListResponse:
         """
         @summary agoal财年方案列表
         
+        @param request: AgoalFiscalYearschemeListRequest
         @param headers: AgoalFiscalYearschemeListHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: AgoalFiscalYearschemeListResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -692,25 +699,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def agoal_fiscal_yearscheme_list(self) -> dingtalkagoal__1__0_models.AgoalFiscalYearschemeListResponse:
+    def agoal_fiscal_yearscheme_list(
+        self,
+        request: dingtalkagoal__1__0_models.AgoalFiscalYearschemeListRequest,
+    ) -> dingtalkagoal__1__0_models.AgoalFiscalYearschemeListResponse:
         """
         @summary agoal财年方案列表
         
+        @param request: AgoalFiscalYearschemeListRequest
         @return: AgoalFiscalYearschemeListResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkagoal__1__0_models.AgoalFiscalYearschemeListHeaders()
-        return self.agoal_fiscal_yearscheme_list_with_options(headers, runtime)
+        return self.agoal_fiscal_yearscheme_list_with_options(request, headers, runtime)
 
-    async def agoal_fiscal_yearscheme_list_async(self) -> dingtalkagoal__1__0_models.AgoalFiscalYearschemeListResponse:
+    async def agoal_fiscal_yearscheme_list_async(
+        self,
+        request: dingtalkagoal__1__0_models.AgoalFiscalYearschemeListRequest,
+    ) -> dingtalkagoal__1__0_models.AgoalFiscalYearschemeListResponse:
         """
         @summary agoal财年方案列表
         
+        @param request: AgoalFiscalYearschemeListRequest
         @return: AgoalFiscalYearschemeListResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkagoal__1__0_models.AgoalFiscalYearschemeListHeaders()
-        return await self.agoal_fiscal_yearscheme_list_with_options_async(headers, runtime)
+        return await self.agoal_fiscal_yearscheme_list_with_options_async(request, headers, runtime)
 
     def agoal_indicator_batch_query_with_options(
         self,
@@ -1670,16 +1685,19 @@ class Client(OpenApiClient):
 
     def agoal_org_objective_rule_list_with_options(
         self,
+        request: dingtalkagoal__1__0_models.AgoalOrgObjectiveRuleListRequest,
         headers: dingtalkagoal__1__0_models.AgoalOrgObjectiveRuleListHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkagoal__1__0_models.AgoalOrgObjectiveRuleListResponse:
         """
         @summary 获取Agoal目标规则列表
         
+        @param request: AgoalOrgObjectiveRuleListRequest
         @param headers: AgoalOrgObjectiveRuleListHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: AgoalOrgObjectiveRuleListResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1706,16 +1724,19 @@ class Client(OpenApiClient):
 
     async def agoal_org_objective_rule_list_with_options_async(
         self,
+        request: dingtalkagoal__1__0_models.AgoalOrgObjectiveRuleListRequest,
         headers: dingtalkagoal__1__0_models.AgoalOrgObjectiveRuleListHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkagoal__1__0_models.AgoalOrgObjectiveRuleListResponse:
         """
         @summary 获取Agoal目标规则列表
         
+        @param request: AgoalOrgObjectiveRuleListRequest
         @param headers: AgoalOrgObjectiveRuleListHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: AgoalOrgObjectiveRuleListResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1740,25 +1761,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def agoal_org_objective_rule_list(self) -> dingtalkagoal__1__0_models.AgoalOrgObjectiveRuleListResponse:
+    def agoal_org_objective_rule_list(
+        self,
+        request: dingtalkagoal__1__0_models.AgoalOrgObjectiveRuleListRequest,
+    ) -> dingtalkagoal__1__0_models.AgoalOrgObjectiveRuleListResponse:
         """
         @summary 获取Agoal目标规则列表
         
+        @param request: AgoalOrgObjectiveRuleListRequest
         @return: AgoalOrgObjectiveRuleListResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkagoal__1__0_models.AgoalOrgObjectiveRuleListHeaders()
-        return self.agoal_org_objective_rule_list_with_options(headers, runtime)
+        return self.agoal_org_objective_rule_list_with_options(request, headers, runtime)
 
-    async def agoal_org_objective_rule_list_async(self) -> dingtalkagoal__1__0_models.AgoalOrgObjectiveRuleListResponse:
+    async def agoal_org_objective_rule_list_async(
+        self,
+        request: dingtalkagoal__1__0_models.AgoalOrgObjectiveRuleListRequest,
+    ) -> dingtalkagoal__1__0_models.AgoalOrgObjectiveRuleListResponse:
         """
         @summary 获取Agoal目标规则列表
         
+        @param request: AgoalOrgObjectiveRuleListRequest
         @return: AgoalOrgObjectiveRuleListResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkagoal__1__0_models.AgoalOrgObjectiveRuleListHeaders()
-        return await self.agoal_org_objective_rule_list_with_options_async(headers, runtime)
+        return await self.agoal_org_objective_rule_list_with_options_async(request, headers, runtime)
 
     def agoal_org_perf_doc_query_with_options(
         self,
@@ -2474,16 +2503,19 @@ class Client(OpenApiClient):
 
     def agoal_user_admin_list_with_options(
         self,
+        request: dingtalkagoal__1__0_models.AgoalUserAdminListRequest,
         headers: dingtalkagoal__1__0_models.AgoalUserAdminListHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkagoal__1__0_models.AgoalUserAdminListResponse:
         """
         @summary 获取Agoal管理员列表
         
+        @param request: AgoalUserAdminListRequest
         @param headers: AgoalUserAdminListHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: AgoalUserAdminListResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2510,16 +2542,19 @@ class Client(OpenApiClient):
 
     async def agoal_user_admin_list_with_options_async(
         self,
+        request: dingtalkagoal__1__0_models.AgoalUserAdminListRequest,
         headers: dingtalkagoal__1__0_models.AgoalUserAdminListHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkagoal__1__0_models.AgoalUserAdminListResponse:
         """
         @summary 获取Agoal管理员列表
         
+        @param request: AgoalUserAdminListRequest
         @param headers: AgoalUserAdminListHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: AgoalUserAdminListResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2544,25 +2579,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def agoal_user_admin_list(self) -> dingtalkagoal__1__0_models.AgoalUserAdminListResponse:
+    def agoal_user_admin_list(
+        self,
+        request: dingtalkagoal__1__0_models.AgoalUserAdminListRequest,
+    ) -> dingtalkagoal__1__0_models.AgoalUserAdminListResponse:
         """
         @summary 获取Agoal管理员列表
         
+        @param request: AgoalUserAdminListRequest
         @return: AgoalUserAdminListResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkagoal__1__0_models.AgoalUserAdminListHeaders()
-        return self.agoal_user_admin_list_with_options(headers, runtime)
+        return self.agoal_user_admin_list_with_options(request, headers, runtime)
 
-    async def agoal_user_admin_list_async(self) -> dingtalkagoal__1__0_models.AgoalUserAdminListResponse:
+    async def agoal_user_admin_list_async(
+        self,
+        request: dingtalkagoal__1__0_models.AgoalUserAdminListRequest,
+    ) -> dingtalkagoal__1__0_models.AgoalUserAdminListResponse:
         """
         @summary 获取Agoal管理员列表
         
+        @param request: AgoalUserAdminListRequest
         @return: AgoalUserAdminListResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkagoal__1__0_models.AgoalUserAdminListHeaders()
-        return await self.agoal_user_admin_list_with_options_async(headers, runtime)
+        return await self.agoal_user_admin_list_with_options_async(request, headers, runtime)
 
     def agoal_user_objective_list_with_options(
         self,

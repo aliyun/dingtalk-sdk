@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -142,16 +143,19 @@ class Client(OpenApiClient):
 
     def cancel_corp_auth_with_options(
         self,
+        request: dingtalkesign__1__0_models.CancelCorpAuthRequest,
         headers: dingtalkesign__1__0_models.CancelCorpAuthHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkesign__1__0_models.CancelCorpAuthResponse:
         """
         @summary 取消企业的授权
         
+        @param request: CancelCorpAuthRequest
         @param headers: CancelCorpAuthHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: CancelCorpAuthResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -178,16 +182,19 @@ class Client(OpenApiClient):
 
     async def cancel_corp_auth_with_options_async(
         self,
+        request: dingtalkesign__1__0_models.CancelCorpAuthRequest,
         headers: dingtalkesign__1__0_models.CancelCorpAuthHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkesign__1__0_models.CancelCorpAuthResponse:
         """
         @summary 取消企业的授权
         
+        @param request: CancelCorpAuthRequest
         @param headers: CancelCorpAuthHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: CancelCorpAuthResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -212,25 +219,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def cancel_corp_auth(self) -> dingtalkesign__1__0_models.CancelCorpAuthResponse:
+    def cancel_corp_auth(
+        self,
+        request: dingtalkesign__1__0_models.CancelCorpAuthRequest,
+    ) -> dingtalkesign__1__0_models.CancelCorpAuthResponse:
         """
         @summary 取消企业的授权
         
+        @param request: CancelCorpAuthRequest
         @return: CancelCorpAuthResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkesign__1__0_models.CancelCorpAuthHeaders()
-        return self.cancel_corp_auth_with_options(headers, runtime)
+        return self.cancel_corp_auth_with_options(request, headers, runtime)
 
-    async def cancel_corp_auth_async(self) -> dingtalkesign__1__0_models.CancelCorpAuthResponse:
+    async def cancel_corp_auth_async(
+        self,
+        request: dingtalkesign__1__0_models.CancelCorpAuthRequest,
+    ) -> dingtalkesign__1__0_models.CancelCorpAuthResponse:
         """
         @summary 取消企业的授权
         
+        @param request: CancelCorpAuthRequest
         @return: CancelCorpAuthResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkesign__1__0_models.CancelCorpAuthHeaders()
-        return await self.cancel_corp_auth_with_options_async(headers, runtime)
+        return await self.cancel_corp_auth_with_options_async(request, headers, runtime)
 
     def channel_order_with_options(
         self,
@@ -368,16 +383,19 @@ class Client(OpenApiClient):
 
     def contract_margin_with_options(
         self,
+        request: dingtalkesign__1__0_models.ContractMarginRequest,
         headers: dingtalkesign__1__0_models.ContractMarginHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkesign__1__0_models.ContractMarginResponse:
         """
         @summary 查询套餐余量
         
+        @param request: ContractMarginRequest
         @param headers: ContractMarginHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ContractMarginResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -404,16 +422,19 @@ class Client(OpenApiClient):
 
     async def contract_margin_with_options_async(
         self,
+        request: dingtalkesign__1__0_models.ContractMarginRequest,
         headers: dingtalkesign__1__0_models.ContractMarginHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkesign__1__0_models.ContractMarginResponse:
         """
         @summary 查询套餐余量
         
+        @param request: ContractMarginRequest
         @param headers: ContractMarginHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ContractMarginResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -438,38 +459,49 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def contract_margin(self) -> dingtalkesign__1__0_models.ContractMarginResponse:
+    def contract_margin(
+        self,
+        request: dingtalkesign__1__0_models.ContractMarginRequest,
+    ) -> dingtalkesign__1__0_models.ContractMarginResponse:
         """
         @summary 查询套餐余量
         
+        @param request: ContractMarginRequest
         @return: ContractMarginResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkesign__1__0_models.ContractMarginHeaders()
-        return self.contract_margin_with_options(headers, runtime)
+        return self.contract_margin_with_options(request, headers, runtime)
 
-    async def contract_margin_async(self) -> dingtalkesign__1__0_models.ContractMarginResponse:
+    async def contract_margin_async(
+        self,
+        request: dingtalkesign__1__0_models.ContractMarginRequest,
+    ) -> dingtalkesign__1__0_models.ContractMarginResponse:
         """
         @summary 查询套餐余量
         
+        @param request: ContractMarginRequest
         @return: ContractMarginResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkesign__1__0_models.ContractMarginHeaders()
-        return await self.contract_margin_with_options_async(headers, runtime)
+        return await self.contract_margin_with_options_async(request, headers, runtime)
 
     def corp_console_with_options(
         self,
+        request: dingtalkesign__1__0_models.CorpConsoleRequest,
         headers: dingtalkesign__1__0_models.CorpConsoleHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkesign__1__0_models.CorpConsoleResponse:
         """
         @summary 查询个人信息
         
+        @param request: CorpConsoleRequest
         @param headers: CorpConsoleHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: CorpConsoleResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -496,16 +528,19 @@ class Client(OpenApiClient):
 
     async def corp_console_with_options_async(
         self,
+        request: dingtalkesign__1__0_models.CorpConsoleRequest,
         headers: dingtalkesign__1__0_models.CorpConsoleHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkesign__1__0_models.CorpConsoleResponse:
         """
         @summary 查询个人信息
         
+        @param request: CorpConsoleRequest
         @param headers: CorpConsoleHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: CorpConsoleResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -530,38 +565,49 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def corp_console(self) -> dingtalkesign__1__0_models.CorpConsoleResponse:
+    def corp_console(
+        self,
+        request: dingtalkesign__1__0_models.CorpConsoleRequest,
+    ) -> dingtalkesign__1__0_models.CorpConsoleResponse:
         """
         @summary 查询个人信息
         
+        @param request: CorpConsoleRequest
         @return: CorpConsoleResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkesign__1__0_models.CorpConsoleHeaders()
-        return self.corp_console_with_options(headers, runtime)
+        return self.corp_console_with_options(request, headers, runtime)
 
-    async def corp_console_async(self) -> dingtalkesign__1__0_models.CorpConsoleResponse:
+    async def corp_console_async(
+        self,
+        request: dingtalkesign__1__0_models.CorpConsoleRequest,
+    ) -> dingtalkesign__1__0_models.CorpConsoleResponse:
         """
         @summary 查询个人信息
         
+        @param request: CorpConsoleRequest
         @return: CorpConsoleResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkesign__1__0_models.CorpConsoleHeaders()
-        return await self.corp_console_with_options_async(headers, runtime)
+        return await self.corp_console_with_options_async(request, headers, runtime)
 
     def corp_info_with_options(
         self,
+        request: dingtalkesign__1__0_models.CorpInfoRequest,
         headers: dingtalkesign__1__0_models.CorpInfoHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkesign__1__0_models.CorpInfoResponse:
         """
         @summary 查询企业信息
         
+        @param request: CorpInfoRequest
         @param headers: CorpInfoHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: CorpInfoResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -588,16 +634,19 @@ class Client(OpenApiClient):
 
     async def corp_info_with_options_async(
         self,
+        request: dingtalkesign__1__0_models.CorpInfoRequest,
         headers: dingtalkesign__1__0_models.CorpInfoHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkesign__1__0_models.CorpInfoResponse:
         """
         @summary 查询企业信息
         
+        @param request: CorpInfoRequest
         @param headers: CorpInfoHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: CorpInfoResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -622,25 +671,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def corp_info(self) -> dingtalkesign__1__0_models.CorpInfoResponse:
+    def corp_info(
+        self,
+        request: dingtalkesign__1__0_models.CorpInfoRequest,
+    ) -> dingtalkesign__1__0_models.CorpInfoResponse:
         """
         @summary 查询企业信息
         
+        @param request: CorpInfoRequest
         @return: CorpInfoResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkesign__1__0_models.CorpInfoHeaders()
-        return self.corp_info_with_options(headers, runtime)
+        return self.corp_info_with_options(request, headers, runtime)
 
-    async def corp_info_async(self) -> dingtalkesign__1__0_models.CorpInfoResponse:
+    async def corp_info_async(
+        self,
+        request: dingtalkesign__1__0_models.CorpInfoRequest,
+    ) -> dingtalkesign__1__0_models.CorpInfoResponse:
         """
         @summary 查询企业信息
         
+        @param request: CorpInfoRequest
         @return: CorpInfoResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkesign__1__0_models.CorpInfoHeaders()
-        return await self.corp_info_with_options_async(headers, runtime)
+        return await self.corp_info_with_options_async(request, headers, runtime)
 
     def create_developer_with_options(
         self,
@@ -872,16 +929,19 @@ class Client(OpenApiClient):
 
     def get_crop_status_with_options(
         self,
+        request: dingtalkesign__1__0_models.GetCropStatusRequest,
         headers: dingtalkesign__1__0_models.GetCropStatusHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkesign__1__0_models.GetCropStatusResponse:
         """
         @summary 获取企业e签宝微应用状态
         
+        @param request: GetCropStatusRequest
         @param headers: GetCropStatusHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetCropStatusResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -908,16 +968,19 @@ class Client(OpenApiClient):
 
     async def get_crop_status_with_options_async(
         self,
+        request: dingtalkesign__1__0_models.GetCropStatusRequest,
         headers: dingtalkesign__1__0_models.GetCropStatusHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkesign__1__0_models.GetCropStatusResponse:
         """
         @summary 获取企业e签宝微应用状态
         
+        @param request: GetCropStatusRequest
         @param headers: GetCropStatusHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetCropStatusResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -942,39 +1005,50 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def get_crop_status(self) -> dingtalkesign__1__0_models.GetCropStatusResponse:
+    def get_crop_status(
+        self,
+        request: dingtalkesign__1__0_models.GetCropStatusRequest,
+    ) -> dingtalkesign__1__0_models.GetCropStatusResponse:
         """
         @summary 获取企业e签宝微应用状态
         
+        @param request: GetCropStatusRequest
         @return: GetCropStatusResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkesign__1__0_models.GetCropStatusHeaders()
-        return self.get_crop_status_with_options(headers, runtime)
+        return self.get_crop_status_with_options(request, headers, runtime)
 
-    async def get_crop_status_async(self) -> dingtalkesign__1__0_models.GetCropStatusResponse:
+    async def get_crop_status_async(
+        self,
+        request: dingtalkesign__1__0_models.GetCropStatusRequest,
+    ) -> dingtalkesign__1__0_models.GetCropStatusResponse:
         """
         @summary 获取企业e签宝微应用状态
         
+        @param request: GetCropStatusRequest
         @return: GetCropStatusResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkesign__1__0_models.GetCropStatusHeaders()
-        return await self.get_crop_status_with_options_async(headers, runtime)
+        return await self.get_crop_status_with_options_async(request, headers, runtime)
 
     def get_file_with_options(
         self,
         file_id: str,
+        request: dingtalkesign__1__0_models.GetFileRequest,
         headers: dingtalkesign__1__0_models.GetFileHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkesign__1__0_models.GetFileResponse:
         """
         @summary 查询文件详情/下载文件
         
+        @param request: GetFileRequest
         @param headers: GetFileHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetFileResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1002,16 +1076,19 @@ class Client(OpenApiClient):
     async def get_file_with_options_async(
         self,
         file_id: str,
+        request: dingtalkesign__1__0_models.GetFileRequest,
         headers: dingtalkesign__1__0_models.GetFileHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkesign__1__0_models.GetFileResponse:
         """
         @summary 查询文件详情/下载文件
         
+        @param request: GetFileRequest
         @param headers: GetFileHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetFileResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1039,28 +1116,32 @@ class Client(OpenApiClient):
     def get_file(
         self,
         file_id: str,
+        request: dingtalkesign__1__0_models.GetFileRequest,
     ) -> dingtalkesign__1__0_models.GetFileResponse:
         """
         @summary 查询文件详情/下载文件
         
+        @param request: GetFileRequest
         @return: GetFileResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkesign__1__0_models.GetFileHeaders()
-        return self.get_file_with_options(file_id, headers, runtime)
+        return self.get_file_with_options(file_id, request, headers, runtime)
 
     async def get_file_async(
         self,
         file_id: str,
+        request: dingtalkesign__1__0_models.GetFileRequest,
     ) -> dingtalkesign__1__0_models.GetFileResponse:
         """
         @summary 查询文件详情/下载文件
         
+        @param request: GetFileRequest
         @return: GetFileResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkesign__1__0_models.GetFileHeaders()
-        return await self.get_file_with_options_async(file_id, headers, runtime)
+        return await self.get_file_with_options_async(file_id, request, headers, runtime)
 
     def get_flow_detail_with_options(
         self,
@@ -1675,16 +1756,19 @@ class Client(OpenApiClient):
     def get_user_info_with_options(
         self,
         user_id: str,
+        request: dingtalkesign__1__0_models.GetUserInfoRequest,
         headers: dingtalkesign__1__0_models.GetUserInfoHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkesign__1__0_models.GetUserInfoResponse:
         """
         @summary 查询个人信息
         
+        @param request: GetUserInfoRequest
         @param headers: GetUserInfoHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetUserInfoResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1712,16 +1796,19 @@ class Client(OpenApiClient):
     async def get_user_info_with_options_async(
         self,
         user_id: str,
+        request: dingtalkesign__1__0_models.GetUserInfoRequest,
         headers: dingtalkesign__1__0_models.GetUserInfoHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkesign__1__0_models.GetUserInfoResponse:
         """
         @summary 查询个人信息
         
+        @param request: GetUserInfoRequest
         @param headers: GetUserInfoHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetUserInfoResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1749,28 +1836,32 @@ class Client(OpenApiClient):
     def get_user_info(
         self,
         user_id: str,
+        request: dingtalkesign__1__0_models.GetUserInfoRequest,
     ) -> dingtalkesign__1__0_models.GetUserInfoResponse:
         """
         @summary 查询个人信息
         
+        @param request: GetUserInfoRequest
         @return: GetUserInfoResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkesign__1__0_models.GetUserInfoHeaders()
-        return self.get_user_info_with_options(user_id, headers, runtime)
+        return self.get_user_info_with_options(user_id, request, headers, runtime)
 
     async def get_user_info_async(
         self,
         user_id: str,
+        request: dingtalkesign__1__0_models.GetUserInfoRequest,
     ) -> dingtalkesign__1__0_models.GetUserInfoResponse:
         """
         @summary 查询个人信息
         
+        @param request: GetUserInfoRequest
         @return: GetUserInfoResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkesign__1__0_models.GetUserInfoHeaders()
-        return await self.get_user_info_with_options_async(user_id, headers, runtime)
+        return await self.get_user_info_with_options_async(user_id, request, headers, runtime)
 
     def get_user_realname_url_with_options(
         self,

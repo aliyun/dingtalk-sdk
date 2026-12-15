@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -283,16 +284,19 @@ class Client(OpenApiClient):
         base_id: str,
         sheet_id_or_name: str,
         field_id_or_name: str,
+        request: dingtalknotable__2__0_models.DeleteFieldRequest,
         headers: dingtalknotable__2__0_models.DeleteFieldHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalknotable__2__0_models.DeleteFieldResponse:
         """
         @summary 删除数据表字段
         
+        @param request: DeleteFieldRequest
         @param headers: DeleteFieldHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DeleteFieldResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -322,16 +326,19 @@ class Client(OpenApiClient):
         base_id: str,
         sheet_id_or_name: str,
         field_id_or_name: str,
+        request: dingtalknotable__2__0_models.DeleteFieldRequest,
         headers: dingtalknotable__2__0_models.DeleteFieldHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalknotable__2__0_models.DeleteFieldResponse:
         """
         @summary 删除数据表字段
         
+        @param request: DeleteFieldRequest
         @param headers: DeleteFieldHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DeleteFieldResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -361,30 +368,34 @@ class Client(OpenApiClient):
         base_id: str,
         sheet_id_or_name: str,
         field_id_or_name: str,
+        request: dingtalknotable__2__0_models.DeleteFieldRequest,
     ) -> dingtalknotable__2__0_models.DeleteFieldResponse:
         """
         @summary 删除数据表字段
         
+        @param request: DeleteFieldRequest
         @return: DeleteFieldResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalknotable__2__0_models.DeleteFieldHeaders()
-        return self.delete_field_with_options(base_id, sheet_id_or_name, field_id_or_name, headers, runtime)
+        return self.delete_field_with_options(base_id, sheet_id_or_name, field_id_or_name, request, headers, runtime)
 
     async def delete_field_async(
         self,
         base_id: str,
         sheet_id_or_name: str,
         field_id_or_name: str,
+        request: dingtalknotable__2__0_models.DeleteFieldRequest,
     ) -> dingtalknotable__2__0_models.DeleteFieldResponse:
         """
         @summary 删除数据表字段
         
+        @param request: DeleteFieldRequest
         @return: DeleteFieldResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalknotable__2__0_models.DeleteFieldHeaders()
-        return await self.delete_field_with_options_async(base_id, sheet_id_or_name, field_id_or_name, headers, runtime)
+        return await self.delete_field_with_options_async(base_id, sheet_id_or_name, field_id_or_name, request, headers, runtime)
 
     def delete_records_with_options(
         self,
@@ -512,16 +523,19 @@ class Client(OpenApiClient):
         self,
         base_id: str,
         sheet_id_or_name: str,
+        request: dingtalknotable__2__0_models.DeleteSheetRequest,
         headers: dingtalknotable__2__0_models.DeleteSheetHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalknotable__2__0_models.DeleteSheetResponse:
         """
         @summary 删除数据表
         
+        @param request: DeleteSheetRequest
         @param headers: DeleteSheetHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DeleteSheetResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -550,16 +564,19 @@ class Client(OpenApiClient):
         self,
         base_id: str,
         sheet_id_or_name: str,
+        request: dingtalknotable__2__0_models.DeleteSheetRequest,
         headers: dingtalknotable__2__0_models.DeleteSheetHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalknotable__2__0_models.DeleteSheetResponse:
         """
         @summary 删除数据表
         
+        @param request: DeleteSheetRequest
         @param headers: DeleteSheetHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DeleteSheetResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -588,44 +605,51 @@ class Client(OpenApiClient):
         self,
         base_id: str,
         sheet_id_or_name: str,
+        request: dingtalknotable__2__0_models.DeleteSheetRequest,
     ) -> dingtalknotable__2__0_models.DeleteSheetResponse:
         """
         @summary 删除数据表
         
+        @param request: DeleteSheetRequest
         @return: DeleteSheetResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalknotable__2__0_models.DeleteSheetHeaders()
-        return self.delete_sheet_with_options(base_id, sheet_id_or_name, headers, runtime)
+        return self.delete_sheet_with_options(base_id, sheet_id_or_name, request, headers, runtime)
 
     async def delete_sheet_async(
         self,
         base_id: str,
         sheet_id_or_name: str,
+        request: dingtalknotable__2__0_models.DeleteSheetRequest,
     ) -> dingtalknotable__2__0_models.DeleteSheetResponse:
         """
         @summary 删除数据表
         
+        @param request: DeleteSheetRequest
         @return: DeleteSheetResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalknotable__2__0_models.DeleteSheetHeaders()
-        return await self.delete_sheet_with_options_async(base_id, sheet_id_or_name, headers, runtime)
+        return await self.delete_sheet_with_options_async(base_id, sheet_id_or_name, request, headers, runtime)
 
     def get_all_fields_with_options(
         self,
         base_id: str,
         sheet_id_or_name: str,
+        request: dingtalknotable__2__0_models.GetAllFieldsRequest,
         headers: dingtalknotable__2__0_models.GetAllFieldsHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalknotable__2__0_models.GetAllFieldsResponse:
         """
         @summary 获取所有字段
         
+        @param request: GetAllFieldsRequest
         @param headers: GetAllFieldsHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetAllFieldsResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -654,16 +678,19 @@ class Client(OpenApiClient):
         self,
         base_id: str,
         sheet_id_or_name: str,
+        request: dingtalknotable__2__0_models.GetAllFieldsRequest,
         headers: dingtalknotable__2__0_models.GetAllFieldsHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalknotable__2__0_models.GetAllFieldsResponse:
         """
         @summary 获取所有字段
         
+        @param request: GetAllFieldsRequest
         @param headers: GetAllFieldsHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetAllFieldsResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -692,43 +719,50 @@ class Client(OpenApiClient):
         self,
         base_id: str,
         sheet_id_or_name: str,
+        request: dingtalknotable__2__0_models.GetAllFieldsRequest,
     ) -> dingtalknotable__2__0_models.GetAllFieldsResponse:
         """
         @summary 获取所有字段
         
+        @param request: GetAllFieldsRequest
         @return: GetAllFieldsResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalknotable__2__0_models.GetAllFieldsHeaders()
-        return self.get_all_fields_with_options(base_id, sheet_id_or_name, headers, runtime)
+        return self.get_all_fields_with_options(base_id, sheet_id_or_name, request, headers, runtime)
 
     async def get_all_fields_async(
         self,
         base_id: str,
         sheet_id_or_name: str,
+        request: dingtalknotable__2__0_models.GetAllFieldsRequest,
     ) -> dingtalknotable__2__0_models.GetAllFieldsResponse:
         """
         @summary 获取所有字段
         
+        @param request: GetAllFieldsRequest
         @return: GetAllFieldsResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalknotable__2__0_models.GetAllFieldsHeaders()
-        return await self.get_all_fields_with_options_async(base_id, sheet_id_or_name, headers, runtime)
+        return await self.get_all_fields_with_options_async(base_id, sheet_id_or_name, request, headers, runtime)
 
     def get_all_sheets_with_options(
         self,
         base_id: str,
+        request: dingtalknotable__2__0_models.GetAllSheetsRequest,
         headers: dingtalknotable__2__0_models.GetAllSheetsHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalknotable__2__0_models.GetAllSheetsResponse:
         """
         @summary 获取所有数据表
         
+        @param request: GetAllSheetsRequest
         @param headers: GetAllSheetsHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetAllSheetsResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -756,16 +790,19 @@ class Client(OpenApiClient):
     async def get_all_sheets_with_options_async(
         self,
         base_id: str,
+        request: dingtalknotable__2__0_models.GetAllSheetsRequest,
         headers: dingtalknotable__2__0_models.GetAllSheetsHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalknotable__2__0_models.GetAllSheetsResponse:
         """
         @summary 获取所有数据表
         
+        @param request: GetAllSheetsRequest
         @param headers: GetAllSheetsHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetAllSheetsResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -793,44 +830,51 @@ class Client(OpenApiClient):
     def get_all_sheets(
         self,
         base_id: str,
+        request: dingtalknotable__2__0_models.GetAllSheetsRequest,
     ) -> dingtalknotable__2__0_models.GetAllSheetsResponse:
         """
         @summary 获取所有数据表
         
+        @param request: GetAllSheetsRequest
         @return: GetAllSheetsResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalknotable__2__0_models.GetAllSheetsHeaders()
-        return self.get_all_sheets_with_options(base_id, headers, runtime)
+        return self.get_all_sheets_with_options(base_id, request, headers, runtime)
 
     async def get_all_sheets_async(
         self,
         base_id: str,
+        request: dingtalknotable__2__0_models.GetAllSheetsRequest,
     ) -> dingtalknotable__2__0_models.GetAllSheetsResponse:
         """
         @summary 获取所有数据表
         
+        @param request: GetAllSheetsRequest
         @return: GetAllSheetsResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalknotable__2__0_models.GetAllSheetsHeaders()
-        return await self.get_all_sheets_with_options_async(base_id, headers, runtime)
+        return await self.get_all_sheets_with_options_async(base_id, request, headers, runtime)
 
     def get_record_with_options(
         self,
         base_id: str,
         sheet_id_or_name: str,
         record_id: str,
+        request: dingtalknotable__2__0_models.GetRecordRequest,
         headers: dingtalknotable__2__0_models.GetRecordHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalknotable__2__0_models.GetRecordResponse:
         """
         @summary 获取记录
         
+        @param request: GetRecordRequest
         @param headers: GetRecordHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetRecordResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -860,16 +904,19 @@ class Client(OpenApiClient):
         base_id: str,
         sheet_id_or_name: str,
         record_id: str,
+        request: dingtalknotable__2__0_models.GetRecordRequest,
         headers: dingtalknotable__2__0_models.GetRecordHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalknotable__2__0_models.GetRecordResponse:
         """
         @summary 获取记录
         
+        @param request: GetRecordRequest
         @param headers: GetRecordHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetRecordResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -899,30 +946,34 @@ class Client(OpenApiClient):
         base_id: str,
         sheet_id_or_name: str,
         record_id: str,
+        request: dingtalknotable__2__0_models.GetRecordRequest,
     ) -> dingtalknotable__2__0_models.GetRecordResponse:
         """
         @summary 获取记录
         
+        @param request: GetRecordRequest
         @return: GetRecordResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalknotable__2__0_models.GetRecordHeaders()
-        return self.get_record_with_options(base_id, sheet_id_or_name, record_id, headers, runtime)
+        return self.get_record_with_options(base_id, sheet_id_or_name, record_id, request, headers, runtime)
 
     async def get_record_async(
         self,
         base_id: str,
         sheet_id_or_name: str,
         record_id: str,
+        request: dingtalknotable__2__0_models.GetRecordRequest,
     ) -> dingtalknotable__2__0_models.GetRecordResponse:
         """
         @summary 获取记录
         
+        @param request: GetRecordRequest
         @return: GetRecordResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalknotable__2__0_models.GetRecordHeaders()
-        return await self.get_record_with_options_async(base_id, sheet_id_or_name, record_id, headers, runtime)
+        return await self.get_record_with_options_async(base_id, sheet_id_or_name, record_id, request, headers, runtime)
 
     def get_records_with_options(
         self,
@@ -1054,16 +1105,19 @@ class Client(OpenApiClient):
         self,
         base_id: str,
         sheet_id_or_name: str,
+        request: dingtalknotable__2__0_models.GetSheetRequest,
         headers: dingtalknotable__2__0_models.GetSheetHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalknotable__2__0_models.GetSheetResponse:
         """
         @summary 获取数据表
         
+        @param request: GetSheetRequest
         @param headers: GetSheetHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetSheetResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1092,16 +1146,19 @@ class Client(OpenApiClient):
         self,
         base_id: str,
         sheet_id_or_name: str,
+        request: dingtalknotable__2__0_models.GetSheetRequest,
         headers: dingtalknotable__2__0_models.GetSheetHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalknotable__2__0_models.GetSheetResponse:
         """
         @summary 获取数据表
         
+        @param request: GetSheetRequest
         @param headers: GetSheetHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetSheetResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1130,29 +1187,33 @@ class Client(OpenApiClient):
         self,
         base_id: str,
         sheet_id_or_name: str,
+        request: dingtalknotable__2__0_models.GetSheetRequest,
     ) -> dingtalknotable__2__0_models.GetSheetResponse:
         """
         @summary 获取数据表
         
+        @param request: GetSheetRequest
         @return: GetSheetResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalknotable__2__0_models.GetSheetHeaders()
-        return self.get_sheet_with_options(base_id, sheet_id_or_name, headers, runtime)
+        return self.get_sheet_with_options(base_id, sheet_id_or_name, request, headers, runtime)
 
     async def get_sheet_async(
         self,
         base_id: str,
         sheet_id_or_name: str,
+        request: dingtalknotable__2__0_models.GetSheetRequest,
     ) -> dingtalknotable__2__0_models.GetSheetResponse:
         """
         @summary 获取数据表
         
+        @param request: GetSheetRequest
         @return: GetSheetResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalknotable__2__0_models.GetSheetHeaders()
-        return await self.get_sheet_with_options_async(base_id, sheet_id_or_name, headers, runtime)
+        return await self.get_sheet_with_options_async(base_id, sheet_id_or_name, request, headers, runtime)
 
     def insert_records_with_options(
         self,

@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -1150,16 +1151,19 @@ class Client(OpenApiClient):
 
     def get_whole_device_group_with_options(
         self,
+        request: dingtalkdevicemng__1__0_models.GetWholeDeviceGroupRequest,
         headers: dingtalkdevicemng__1__0_models.GetWholeDeviceGroupHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkdevicemng__1__0_models.GetWholeDeviceGroupResponse:
         """
         @summary 获取设备全员群标识
         
+        @param request: GetWholeDeviceGroupRequest
         @param headers: GetWholeDeviceGroupHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetWholeDeviceGroupResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1186,16 +1190,19 @@ class Client(OpenApiClient):
 
     async def get_whole_device_group_with_options_async(
         self,
+        request: dingtalkdevicemng__1__0_models.GetWholeDeviceGroupRequest,
         headers: dingtalkdevicemng__1__0_models.GetWholeDeviceGroupHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkdevicemng__1__0_models.GetWholeDeviceGroupResponse:
         """
         @summary 获取设备全员群标识
         
+        @param request: GetWholeDeviceGroupRequest
         @param headers: GetWholeDeviceGroupHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetWholeDeviceGroupResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1220,25 +1227,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def get_whole_device_group(self) -> dingtalkdevicemng__1__0_models.GetWholeDeviceGroupResponse:
+    def get_whole_device_group(
+        self,
+        request: dingtalkdevicemng__1__0_models.GetWholeDeviceGroupRequest,
+    ) -> dingtalkdevicemng__1__0_models.GetWholeDeviceGroupResponse:
         """
         @summary 获取设备全员群标识
         
+        @param request: GetWholeDeviceGroupRequest
         @return: GetWholeDeviceGroupResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkdevicemng__1__0_models.GetWholeDeviceGroupHeaders()
-        return self.get_whole_device_group_with_options(headers, runtime)
+        return self.get_whole_device_group_with_options(request, headers, runtime)
 
-    async def get_whole_device_group_async(self) -> dingtalkdevicemng__1__0_models.GetWholeDeviceGroupResponse:
+    async def get_whole_device_group_async(
+        self,
+        request: dingtalkdevicemng__1__0_models.GetWholeDeviceGroupRequest,
+    ) -> dingtalkdevicemng__1__0_models.GetWholeDeviceGroupResponse:
         """
         @summary 获取设备全员群标识
         
+        @param request: GetWholeDeviceGroupRequest
         @return: GetWholeDeviceGroupResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkdevicemng__1__0_models.GetWholeDeviceGroupHeaders()
-        return await self.get_whole_device_group_with_options_async(headers, runtime)
+        return await self.get_whole_device_group_with_options_async(request, headers, runtime)
 
     def list_activate_devices_with_options(
         self,

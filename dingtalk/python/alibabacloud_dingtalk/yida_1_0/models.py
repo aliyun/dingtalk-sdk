@@ -9352,12 +9352,14 @@ class GetOpenUrlHeaders(TeaModel):
 class GetOpenUrlRequest(TeaModel):
     def __init__(
         self,
+        env: str = None,
         file_url: str = None,
         language: str = None,
         system_token: str = None,
         timeout: int = None,
         user_id: str = None,
     ):
+        self.env = env
         # This parameter is required.
         self.file_url = file_url
         self.language = language
@@ -9376,6 +9378,8 @@ class GetOpenUrlRequest(TeaModel):
             return _map
 
         result = dict()
+        if self.env is not None:
+            result['env'] = self.env
         if self.file_url is not None:
             result['fileUrl'] = self.file_url
         if self.language is not None:
@@ -9390,6 +9394,8 @@ class GetOpenUrlRequest(TeaModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('env') is not None:
+            self.env = m.get('env')
         if m.get('fileUrl') is not None:
             self.file_url = m.get('fileUrl')
         if m.get('language') is not None:

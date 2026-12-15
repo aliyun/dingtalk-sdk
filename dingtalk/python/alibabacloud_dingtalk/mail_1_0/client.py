@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -400,16 +401,19 @@ class Client(OpenApiClient):
         self,
         email: str,
         id: str,
+        request: dingtalkmail__1__0_models.DeleteMailFolderRequest,
         headers: dingtalkmail__1__0_models.DeleteMailFolderHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkmail__1__0_models.DeleteMailFolderResponse:
         """
         @summary 删除文件夹
         
+        @param request: DeleteMailFolderRequest
         @param headers: DeleteMailFolderHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DeleteMailFolderResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -438,16 +442,19 @@ class Client(OpenApiClient):
         self,
         email: str,
         id: str,
+        request: dingtalkmail__1__0_models.DeleteMailFolderRequest,
         headers: dingtalkmail__1__0_models.DeleteMailFolderHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkmail__1__0_models.DeleteMailFolderResponse:
         """
         @summary 删除文件夹
         
+        @param request: DeleteMailFolderRequest
         @param headers: DeleteMailFolderHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DeleteMailFolderResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -476,29 +483,33 @@ class Client(OpenApiClient):
         self,
         email: str,
         id: str,
+        request: dingtalkmail__1__0_models.DeleteMailFolderRequest,
     ) -> dingtalkmail__1__0_models.DeleteMailFolderResponse:
         """
         @summary 删除文件夹
         
+        @param request: DeleteMailFolderRequest
         @return: DeleteMailFolderResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkmail__1__0_models.DeleteMailFolderHeaders()
-        return self.delete_mail_folder_with_options(email, id, headers, runtime)
+        return self.delete_mail_folder_with_options(email, id, request, headers, runtime)
 
     async def delete_mail_folder_async(
         self,
         email: str,
         id: str,
+        request: dingtalkmail__1__0_models.DeleteMailFolderRequest,
     ) -> dingtalkmail__1__0_models.DeleteMailFolderResponse:
         """
         @summary 删除文件夹
         
+        @param request: DeleteMailFolderRequest
         @return: DeleteMailFolderResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkmail__1__0_models.DeleteMailFolderHeaders()
-        return await self.delete_mail_folder_with_options_async(email, id, headers, runtime)
+        return await self.delete_mail_folder_with_options_async(email, id, request, headers, runtime)
 
     def delete_messages_with_options(
         self,

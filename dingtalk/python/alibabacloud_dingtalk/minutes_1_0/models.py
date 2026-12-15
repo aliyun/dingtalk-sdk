@@ -1569,6 +1569,141 @@ class DeleteMinutesMediaResponse(TeaModel):
         return self
 
 
+class EndMinutesHeaders(TeaModel):
+    def __init__(
+        self,
+        common_headers: Dict[str, str] = None,
+        x_acs_dingtalk_access_token: str = None,
+    ):
+        self.common_headers = common_headers
+        self.x_acs_dingtalk_access_token = x_acs_dingtalk_access_token
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.common_headers is not None:
+            result['commonHeaders'] = self.common_headers
+        if self.x_acs_dingtalk_access_token is not None:
+            result['x-acs-dingtalk-access-token'] = self.x_acs_dingtalk_access_token
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('commonHeaders') is not None:
+            self.common_headers = m.get('commonHeaders')
+        if m.get('x-acs-dingtalk-access-token') is not None:
+            self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class EndMinutesRequest(TeaModel):
+    def __init__(
+        self,
+        union_id: str = None,
+    ):
+        # This parameter is required.
+        self.union_id = union_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.union_id is not None:
+            result['unionId'] = self.union_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('unionId') is not None:
+            self.union_id = m.get('unionId')
+        return self
+
+
+class EndMinutesResponseBody(TeaModel):
+    def __init__(
+        self,
+        status: int = None,
+        task_uuid: str = None,
+    ):
+        self.status = status
+        self.task_uuid = task_uuid
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.status is not None:
+            result['status'] = self.status
+        if self.task_uuid is not None:
+            result['taskUuid'] = self.task_uuid
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('status') is not None:
+            self.status = m.get('status')
+        if m.get('taskUuid') is not None:
+            self.task_uuid = m.get('taskUuid')
+        return self
+
+
+class EndMinutesResponse(TeaModel):
+    def __init__(
+        self,
+        headers: Dict[str, str] = None,
+        status_code: int = None,
+        body: EndMinutesResponseBody = None,
+    ):
+        self.headers = headers
+        self.status_code = status_code
+        self.body = body
+
+    def validate(self):
+        if self.body:
+            self.body.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.headers is not None:
+            result['headers'] = self.headers
+        if self.status_code is not None:
+            result['statusCode'] = self.status_code
+        if self.body is not None:
+            result['body'] = self.body.to_map()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('headers') is not None:
+            self.headers = m.get('headers')
+        if m.get('statusCode') is not None:
+            self.status_code = m.get('statusCode')
+        if m.get('body') is not None:
+            temp_model = EndMinutesResponseBody()
+            self.body = temp_model.from_map(m['body'])
+        return self
+
+
 class ExportMinutesTaskResultHeaders(TeaModel):
     def __init__(
         self,
@@ -2170,6 +2305,295 @@ class ListMinutesAttachmentsResponse(TeaModel):
             self.status_code = m.get('statusCode')
         if m.get('body') is not None:
             temp_model = ListMinutesAttachmentsResponseBody()
+            self.body = temp_model.from_map(m['body'])
+        return self
+
+
+class ListMinutesCollaboratorsHeaders(TeaModel):
+    def __init__(
+        self,
+        common_headers: Dict[str, str] = None,
+        x_acs_dingtalk_access_token: str = None,
+    ):
+        self.common_headers = common_headers
+        self.x_acs_dingtalk_access_token = x_acs_dingtalk_access_token
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.common_headers is not None:
+            result['commonHeaders'] = self.common_headers
+        if self.x_acs_dingtalk_access_token is not None:
+            result['x-acs-dingtalk-access-token'] = self.x_acs_dingtalk_access_token
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('commonHeaders') is not None:
+            self.common_headers = m.get('commonHeaders')
+        if m.get('x-acs-dingtalk-access-token') is not None:
+            self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class ListMinutesCollaboratorsRequest(TeaModel):
+    def __init__(
+        self,
+        union_id: str = None,
+    ):
+        # This parameter is required.
+        self.union_id = union_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.union_id is not None:
+            result['unionId'] = self.union_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('unionId') is not None:
+            self.union_id = m.get('unionId')
+        return self
+
+
+class ListMinutesCollaboratorsResponseBodyGroupsMembers(TeaModel):
+    def __init__(
+        self,
+        member_type: str = None,
+        name: str = None,
+        open_conversation_id: str = None,
+        role_sub_resource_ids: List[str] = None,
+        role_type: str = None,
+        union_id: str = None,
+    ):
+        self.member_type = member_type
+        self.name = name
+        self.open_conversation_id = open_conversation_id
+        self.role_sub_resource_ids = role_sub_resource_ids
+        self.role_type = role_type
+        self.union_id = union_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.member_type is not None:
+            result['memberType'] = self.member_type
+        if self.name is not None:
+            result['name'] = self.name
+        if self.open_conversation_id is not None:
+            result['openConversationId'] = self.open_conversation_id
+        if self.role_sub_resource_ids is not None:
+            result['roleSubResourceIds'] = self.role_sub_resource_ids
+        if self.role_type is not None:
+            result['roleType'] = self.role_type
+        if self.union_id is not None:
+            result['unionId'] = self.union_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('memberType') is not None:
+            self.member_type = m.get('memberType')
+        if m.get('name') is not None:
+            self.name = m.get('name')
+        if m.get('openConversationId') is not None:
+            self.open_conversation_id = m.get('openConversationId')
+        if m.get('roleSubResourceIds') is not None:
+            self.role_sub_resource_ids = m.get('roleSubResourceIds')
+        if m.get('roleType') is not None:
+            self.role_type = m.get('roleType')
+        if m.get('unionId') is not None:
+            self.union_id = m.get('unionId')
+        return self
+
+
+class ListMinutesCollaboratorsResponseBodyGroups(TeaModel):
+    def __init__(
+        self,
+        members: List[ListMinutesCollaboratorsResponseBodyGroupsMembers] = None,
+        title: str = None,
+    ):
+        self.members = members
+        self.title = title
+
+    def validate(self):
+        if self.members:
+            for k in self.members:
+                if k:
+                    k.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        result['members'] = []
+        if self.members is not None:
+            for k in self.members:
+                result['members'].append(k.to_map() if k else None)
+        if self.title is not None:
+            result['title'] = self.title
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        self.members = []
+        if m.get('members') is not None:
+            for k in m.get('members'):
+                temp_model = ListMinutesCollaboratorsResponseBodyGroupsMembers()
+                self.members.append(temp_model.from_map(k))
+        if m.get('title') is not None:
+            self.title = m.get('title')
+        return self
+
+
+class ListMinutesCollaboratorsResponseBodyShareScopeConfig(TeaModel):
+    def __init__(
+        self,
+        role_code: str = None,
+        role_sub_resource_ids: List[str] = None,
+        share_scope: int = None,
+    ):
+        self.role_code = role_code
+        self.role_sub_resource_ids = role_sub_resource_ids
+        self.share_scope = share_scope
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.role_code is not None:
+            result['roleCode'] = self.role_code
+        if self.role_sub_resource_ids is not None:
+            result['roleSubResourceIds'] = self.role_sub_resource_ids
+        if self.share_scope is not None:
+            result['shareScope'] = self.share_scope
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('roleCode') is not None:
+            self.role_code = m.get('roleCode')
+        if m.get('roleSubResourceIds') is not None:
+            self.role_sub_resource_ids = m.get('roleSubResourceIds')
+        if m.get('shareScope') is not None:
+            self.share_scope = m.get('shareScope')
+        return self
+
+
+class ListMinutesCollaboratorsResponseBody(TeaModel):
+    def __init__(
+        self,
+        groups: List[ListMinutesCollaboratorsResponseBodyGroups] = None,
+        share_scope_config: ListMinutesCollaboratorsResponseBodyShareScopeConfig = None,
+        share_scope_version: int = None,
+    ):
+        self.groups = groups
+        self.share_scope_config = share_scope_config
+        self.share_scope_version = share_scope_version
+
+    def validate(self):
+        if self.groups:
+            for k in self.groups:
+                if k:
+                    k.validate()
+        if self.share_scope_config:
+            self.share_scope_config.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        result['groups'] = []
+        if self.groups is not None:
+            for k in self.groups:
+                result['groups'].append(k.to_map() if k else None)
+        if self.share_scope_config is not None:
+            result['shareScopeConfig'] = self.share_scope_config.to_map()
+        if self.share_scope_version is not None:
+            result['shareScopeVersion'] = self.share_scope_version
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        self.groups = []
+        if m.get('groups') is not None:
+            for k in m.get('groups'):
+                temp_model = ListMinutesCollaboratorsResponseBodyGroups()
+                self.groups.append(temp_model.from_map(k))
+        if m.get('shareScopeConfig') is not None:
+            temp_model = ListMinutesCollaboratorsResponseBodyShareScopeConfig()
+            self.share_scope_config = temp_model.from_map(m['shareScopeConfig'])
+        if m.get('shareScopeVersion') is not None:
+            self.share_scope_version = m.get('shareScopeVersion')
+        return self
+
+
+class ListMinutesCollaboratorsResponse(TeaModel):
+    def __init__(
+        self,
+        headers: Dict[str, str] = None,
+        status_code: int = None,
+        body: ListMinutesCollaboratorsResponseBody = None,
+    ):
+        self.headers = headers
+        self.status_code = status_code
+        self.body = body
+
+    def validate(self):
+        if self.body:
+            self.body.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.headers is not None:
+            result['headers'] = self.headers
+        if self.status_code is not None:
+            result['statusCode'] = self.status_code
+        if self.body is not None:
+            result['body'] = self.body.to_map()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('headers') is not None:
+            self.headers = m.get('headers')
+        if m.get('statusCode') is not None:
+            self.status_code = m.get('statusCode')
+        if m.get('body') is not None:
+            temp_model = ListMinutesCollaboratorsResponseBody()
             self.body = temp_model.from_map(m['body'])
         return self
 
@@ -3088,6 +3512,135 @@ class QueryCreateMinutesListResponse(TeaModel):
         return self
 
 
+class QueryDingTalkAoneDeviceStatusHeaders(TeaModel):
+    def __init__(
+        self,
+        common_headers: Dict[str, str] = None,
+        x_acs_dingtalk_access_token: str = None,
+    ):
+        self.common_headers = common_headers
+        self.x_acs_dingtalk_access_token = x_acs_dingtalk_access_token
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.common_headers is not None:
+            result['commonHeaders'] = self.common_headers
+        if self.x_acs_dingtalk_access_token is not None:
+            result['x-acs-dingtalk-access-token'] = self.x_acs_dingtalk_access_token
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('commonHeaders') is not None:
+            self.common_headers = m.get('commonHeaders')
+        if m.get('x-acs-dingtalk-access-token') is not None:
+            self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class QueryDingTalkAoneDeviceStatusRequest(TeaModel):
+    def __init__(
+        self,
+        sn: str = None,
+    ):
+        # This parameter is required.
+        self.sn = sn
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.sn is not None:
+            result['sn'] = self.sn
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('sn') is not None:
+            self.sn = m.get('sn')
+        return self
+
+
+class QueryDingTalkAoneDeviceStatusResponseBody(TeaModel):
+    def __init__(
+        self,
+        status: int = None,
+    ):
+        self.status = status
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.status is not None:
+            result['status'] = self.status
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('status') is not None:
+            self.status = m.get('status')
+        return self
+
+
+class QueryDingTalkAoneDeviceStatusResponse(TeaModel):
+    def __init__(
+        self,
+        headers: Dict[str, str] = None,
+        status_code: int = None,
+        body: QueryDingTalkAoneDeviceStatusResponseBody = None,
+    ):
+        self.headers = headers
+        self.status_code = status_code
+        self.body = body
+
+    def validate(self):
+        if self.body:
+            self.body.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.headers is not None:
+            result['headers'] = self.headers
+        if self.status_code is not None:
+            result['statusCode'] = self.status_code
+        if self.body is not None:
+            result['body'] = self.body.to_map()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('headers') is not None:
+            self.headers = m.get('headers')
+        if m.get('statusCode') is not None:
+            self.status_code = m.get('statusCode')
+        if m.get('body') is not None:
+            temp_model = QueryDingTalkAoneDeviceStatusResponseBody()
+            self.body = temp_model.from_map(m['body'])
+        return self
+
+
 class QueryMinutesBasicInfoHeaders(TeaModel):
     def __init__(
         self,
@@ -3807,11 +4360,15 @@ class QueryMinutesShareListHeaders(TeaModel):
 class QueryMinutesShareListRequest(TeaModel):
     def __init__(
         self,
+        gmt_create_end: int = None,
+        gmt_create_start: int = None,
         max_results: int = None,
         next_token: str = None,
         scene: str = None,
         union_id: str = None,
     ):
+        self.gmt_create_end = gmt_create_end
+        self.gmt_create_start = gmt_create_start
         # This parameter is required.
         self.max_results = max_results
         self.next_token = next_token
@@ -3828,6 +4385,10 @@ class QueryMinutesShareListRequest(TeaModel):
             return _map
 
         result = dict()
+        if self.gmt_create_end is not None:
+            result['gmtCreateEnd'] = self.gmt_create_end
+        if self.gmt_create_start is not None:
+            result['gmtCreateStart'] = self.gmt_create_start
         if self.max_results is not None:
             result['maxResults'] = self.max_results
         if self.next_token is not None:
@@ -3840,6 +4401,10 @@ class QueryMinutesShareListRequest(TeaModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('gmtCreateEnd') is not None:
+            self.gmt_create_end = m.get('gmtCreateEnd')
+        if m.get('gmtCreateStart') is not None:
+            self.gmt_create_start = m.get('gmtCreateStart')
         if m.get('maxResults') is not None:
             self.max_results = m.get('maxResults')
         if m.get('nextToken') is not None:
@@ -7289,6 +7854,26 @@ class QueryUserMinutesPermissionHeaders(TeaModel):
         return self
 
 
+class QueryUserMinutesPermissionRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class QueryUserMinutesPermissionResponseBody(TeaModel):
     def __init__(
         self,
@@ -7514,6 +8099,161 @@ class RegenerateChaptersResponse(TeaModel):
             self.status_code = m.get('statusCode')
         if m.get('body') is not None:
             temp_model = RegenerateChaptersResponseBody()
+            self.body = temp_model.from_map(m['body'])
+        return self
+
+
+class SendSmartDeviceRecordCommandHeaders(TeaModel):
+    def __init__(
+        self,
+        common_headers: Dict[str, str] = None,
+        x_acs_dingtalk_access_token: str = None,
+    ):
+        self.common_headers = common_headers
+        self.x_acs_dingtalk_access_token = x_acs_dingtalk_access_token
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.common_headers is not None:
+            result['commonHeaders'] = self.common_headers
+        if self.x_acs_dingtalk_access_token is not None:
+            result['x-acs-dingtalk-access-token'] = self.x_acs_dingtalk_access_token
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('commonHeaders') is not None:
+            self.common_headers = m.get('commonHeaders')
+        if m.get('x-acs-dingtalk-access-token') is not None:
+            self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class SendSmartDeviceRecordCommandRequest(TeaModel):
+    def __init__(
+        self,
+        action: str = None,
+        attributes: Dict[str, str] = None,
+        expire_time: int = None,
+        sn: str = None,
+        task_type: int = None,
+    ):
+        # This parameter is required.
+        self.action = action
+        self.attributes = attributes
+        self.expire_time = expire_time
+        # This parameter is required.
+        self.sn = sn
+        # This parameter is required.
+        self.task_type = task_type
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.action is not None:
+            result['action'] = self.action
+        if self.attributes is not None:
+            result['attributes'] = self.attributes
+        if self.expire_time is not None:
+            result['expireTime'] = self.expire_time
+        if self.sn is not None:
+            result['sn'] = self.sn
+        if self.task_type is not None:
+            result['taskType'] = self.task_type
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('action') is not None:
+            self.action = m.get('action')
+        if m.get('attributes') is not None:
+            self.attributes = m.get('attributes')
+        if m.get('expireTime') is not None:
+            self.expire_time = m.get('expireTime')
+        if m.get('sn') is not None:
+            self.sn = m.get('sn')
+        if m.get('taskType') is not None:
+            self.task_type = m.get('taskType')
+        return self
+
+
+class SendSmartDeviceRecordCommandResponseBody(TeaModel):
+    def __init__(
+        self,
+        result: Any = None,
+    ):
+        self.result = result
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.result is not None:
+            result['result'] = self.result
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('result') is not None:
+            self.result = m.get('result')
+        return self
+
+
+class SendSmartDeviceRecordCommandResponse(TeaModel):
+    def __init__(
+        self,
+        headers: Dict[str, str] = None,
+        status_code: int = None,
+        body: SendSmartDeviceRecordCommandResponseBody = None,
+    ):
+        self.headers = headers
+        self.status_code = status_code
+        self.body = body
+
+    def validate(self):
+        if self.body:
+            self.body.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.headers is not None:
+            result['headers'] = self.headers
+        if self.status_code is not None:
+            result['statusCode'] = self.status_code
+        if self.body is not None:
+            result['body'] = self.body.to_map()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('headers') is not None:
+            self.headers = m.get('headers')
+        if m.get('statusCode') is not None:
+            self.status_code = m.get('statusCode')
+        if m.get('body') is not None:
+            temp_model = SendSmartDeviceRecordCommandResponseBody()
             self.body = temp_model.from_map(m['body'])
         return self
 
@@ -8401,6 +9141,141 @@ class UpdateMinutesTitleResponse(TeaModel):
             self.status_code = m.get('statusCode')
         if m.get('body') is not None:
             temp_model = UpdateMinutesTitleResponseBody()
+            self.body = temp_model.from_map(m['body'])
+        return self
+
+
+class UpdateNextDeviceRecordTaskAttributesHeaders(TeaModel):
+    def __init__(
+        self,
+        common_headers: Dict[str, str] = None,
+        x_acs_dingtalk_access_token: str = None,
+    ):
+        self.common_headers = common_headers
+        self.x_acs_dingtalk_access_token = x_acs_dingtalk_access_token
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.common_headers is not None:
+            result['commonHeaders'] = self.common_headers
+        if self.x_acs_dingtalk_access_token is not None:
+            result['x-acs-dingtalk-access-token'] = self.x_acs_dingtalk_access_token
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('commonHeaders') is not None:
+            self.common_headers = m.get('commonHeaders')
+        if m.get('x-acs-dingtalk-access-token') is not None:
+            self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class UpdateNextDeviceRecordTaskAttributesRequest(TeaModel):
+    def __init__(
+        self,
+        attributes: Dict[str, str] = None,
+        sn: str = None,
+    ):
+        self.attributes = attributes
+        # This parameter is required.
+        self.sn = sn
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.attributes is not None:
+            result['attributes'] = self.attributes
+        if self.sn is not None:
+            result['sn'] = self.sn
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('attributes') is not None:
+            self.attributes = m.get('attributes')
+        if m.get('sn') is not None:
+            self.sn = m.get('sn')
+        return self
+
+
+class UpdateNextDeviceRecordTaskAttributesResponseBody(TeaModel):
+    def __init__(
+        self,
+        success: bool = None,
+    ):
+        self.success = success
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.success is not None:
+            result['success'] = self.success
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('success') is not None:
+            self.success = m.get('success')
+        return self
+
+
+class UpdateNextDeviceRecordTaskAttributesResponse(TeaModel):
+    def __init__(
+        self,
+        headers: Dict[str, str] = None,
+        status_code: int = None,
+        body: UpdateNextDeviceRecordTaskAttributesResponseBody = None,
+    ):
+        self.headers = headers
+        self.status_code = status_code
+        self.body = body
+
+    def validate(self):
+        if self.body:
+            self.body.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.headers is not None:
+            result['headers'] = self.headers
+        if self.status_code is not None:
+            result['statusCode'] = self.status_code
+        if self.body is not None:
+            result['body'] = self.body.to_map()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('headers') is not None:
+            self.headers = m.get('headers')
+        if m.get('statusCode') is not None:
+            self.status_code = m.get('statusCode')
+        if m.get('body') is not None:
+            temp_model = UpdateNextDeviceRecordTaskAttributesResponseBody()
             self.body = temp_model.from_map(m['body'])
         return self
 

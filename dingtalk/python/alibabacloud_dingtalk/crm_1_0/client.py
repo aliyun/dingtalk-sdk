@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -4049,16 +4050,19 @@ class Client(OpenApiClient):
     def get_crm_group_chat_with_options(
         self,
         open_conversation_id: str,
+        request: dingtalkcrm__1__0_models.GetCrmGroupChatRequest,
         headers: dingtalkcrm__1__0_models.GetCrmGroupChatHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcrm__1__0_models.GetCrmGroupChatResponse:
         """
         @summary 获取单个客户群
         
+        @param request: GetCrmGroupChatRequest
         @param headers: GetCrmGroupChatHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetCrmGroupChatResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -4086,16 +4090,19 @@ class Client(OpenApiClient):
     async def get_crm_group_chat_with_options_async(
         self,
         open_conversation_id: str,
+        request: dingtalkcrm__1__0_models.GetCrmGroupChatRequest,
         headers: dingtalkcrm__1__0_models.GetCrmGroupChatHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcrm__1__0_models.GetCrmGroupChatResponse:
         """
         @summary 获取单个客户群
         
+        @param request: GetCrmGroupChatRequest
         @param headers: GetCrmGroupChatHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetCrmGroupChatResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -4123,28 +4130,32 @@ class Client(OpenApiClient):
     def get_crm_group_chat(
         self,
         open_conversation_id: str,
+        request: dingtalkcrm__1__0_models.GetCrmGroupChatRequest,
     ) -> dingtalkcrm__1__0_models.GetCrmGroupChatResponse:
         """
         @summary 获取单个客户群
         
+        @param request: GetCrmGroupChatRequest
         @return: GetCrmGroupChatResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcrm__1__0_models.GetCrmGroupChatHeaders()
-        return self.get_crm_group_chat_with_options(open_conversation_id, headers, runtime)
+        return self.get_crm_group_chat_with_options(open_conversation_id, request, headers, runtime)
 
     async def get_crm_group_chat_async(
         self,
         open_conversation_id: str,
+        request: dingtalkcrm__1__0_models.GetCrmGroupChatRequest,
     ) -> dingtalkcrm__1__0_models.GetCrmGroupChatResponse:
         """
         @summary 获取单个客户群
         
+        @param request: GetCrmGroupChatRequest
         @return: GetCrmGroupChatResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcrm__1__0_models.GetCrmGroupChatHeaders()
-        return await self.get_crm_group_chat_with_options_async(open_conversation_id, headers, runtime)
+        return await self.get_crm_group_chat_with_options_async(open_conversation_id, request, headers, runtime)
 
     def get_crm_group_chat_multi_with_options(
         self,
@@ -5101,16 +5112,19 @@ class Client(OpenApiClient):
     def get_official_account_contact_info_with_options(
         self,
         user_id: str,
+        request: dingtalkcrm__1__0_models.GetOfficialAccountContactInfoRequest,
         headers: dingtalkcrm__1__0_models.GetOfficialAccountContactInfoHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcrm__1__0_models.GetOfficialAccountContactInfoResponse:
         """
         @summary 获取关注服务窗的联系人信息，包括手机号、主企业等字段，调用前先进行用户授权
         
+        @param request: GetOfficialAccountContactInfoRequest
         @param headers: GetOfficialAccountContactInfoHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetOfficialAccountContactInfoResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -5138,16 +5152,19 @@ class Client(OpenApiClient):
     async def get_official_account_contact_info_with_options_async(
         self,
         user_id: str,
+        request: dingtalkcrm__1__0_models.GetOfficialAccountContactInfoRequest,
         headers: dingtalkcrm__1__0_models.GetOfficialAccountContactInfoHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcrm__1__0_models.GetOfficialAccountContactInfoResponse:
         """
         @summary 获取关注服务窗的联系人信息，包括手机号、主企业等字段，调用前先进行用户授权
         
+        @param request: GetOfficialAccountContactInfoRequest
         @param headers: GetOfficialAccountContactInfoHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetOfficialAccountContactInfoResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -5175,28 +5192,32 @@ class Client(OpenApiClient):
     def get_official_account_contact_info(
         self,
         user_id: str,
+        request: dingtalkcrm__1__0_models.GetOfficialAccountContactInfoRequest,
     ) -> dingtalkcrm__1__0_models.GetOfficialAccountContactInfoResponse:
         """
         @summary 获取关注服务窗的联系人信息，包括手机号、主企业等字段，调用前先进行用户授权
         
+        @param request: GetOfficialAccountContactInfoRequest
         @return: GetOfficialAccountContactInfoResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcrm__1__0_models.GetOfficialAccountContactInfoHeaders()
-        return self.get_official_account_contact_info_with_options(user_id, headers, runtime)
+        return self.get_official_account_contact_info_with_options(user_id, request, headers, runtime)
 
     async def get_official_account_contact_info_async(
         self,
         user_id: str,
+        request: dingtalkcrm__1__0_models.GetOfficialAccountContactInfoRequest,
     ) -> dingtalkcrm__1__0_models.GetOfficialAccountContactInfoResponse:
         """
         @summary 获取关注服务窗的联系人信息，包括手机号、主企业等字段，调用前先进行用户授权
         
+        @param request: GetOfficialAccountContactInfoRequest
         @return: GetOfficialAccountContactInfoResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcrm__1__0_models.GetOfficialAccountContactInfoHeaders()
-        return await self.get_official_account_contact_info_with_options_async(user_id, headers, runtime)
+        return await self.get_official_account_contact_info_with_options_async(user_id, request, headers, runtime)
 
     def get_official_account_contacts_with_options(
         self,
@@ -6156,16 +6177,19 @@ class Client(OpenApiClient):
 
     def list_clue_tag_with_options(
         self,
+        request: dingtalkcrm__1__0_models.ListClueTagRequest,
         headers: dingtalkcrm__1__0_models.ListClueTagHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcrm__1__0_models.ListClueTagResponse:
         """
         @summary 获取线索标签列表
         
+        @param request: ListClueTagRequest
         @param headers: ListClueTagHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ListClueTagResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -6192,16 +6216,19 @@ class Client(OpenApiClient):
 
     async def list_clue_tag_with_options_async(
         self,
+        request: dingtalkcrm__1__0_models.ListClueTagRequest,
         headers: dingtalkcrm__1__0_models.ListClueTagHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcrm__1__0_models.ListClueTagResponse:
         """
         @summary 获取线索标签列表
         
+        @param request: ListClueTagRequest
         @param headers: ListClueTagHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ListClueTagResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -6226,25 +6253,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def list_clue_tag(self) -> dingtalkcrm__1__0_models.ListClueTagResponse:
+    def list_clue_tag(
+        self,
+        request: dingtalkcrm__1__0_models.ListClueTagRequest,
+    ) -> dingtalkcrm__1__0_models.ListClueTagResponse:
         """
         @summary 获取线索标签列表
         
+        @param request: ListClueTagRequest
         @return: ListClueTagResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcrm__1__0_models.ListClueTagHeaders()
-        return self.list_clue_tag_with_options(headers, runtime)
+        return self.list_clue_tag_with_options(request, headers, runtime)
 
-    async def list_clue_tag_async(self) -> dingtalkcrm__1__0_models.ListClueTagResponse:
+    async def list_clue_tag_async(
+        self,
+        request: dingtalkcrm__1__0_models.ListClueTagRequest,
+    ) -> dingtalkcrm__1__0_models.ListClueTagResponse:
         """
         @summary 获取线索标签列表
         
+        @param request: ListClueTagRequest
         @return: ListClueTagResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcrm__1__0_models.ListClueTagHeaders()
-        return await self.list_clue_tag_with_options_async(headers, runtime)
+        return await self.list_clue_tag_with_options_async(request, headers, runtime)
 
     def list_crm_personal_customers_with_options(
         self,

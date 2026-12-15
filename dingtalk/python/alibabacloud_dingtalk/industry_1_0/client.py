@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -2808,16 +2809,19 @@ class Client(OpenApiClient):
 
     def campus_list_campus_group_with_options(
         self,
+        request: dingtalkindustry__1__0_models.CampusListCampusGroupRequest,
         headers: dingtalkindustry__1__0_models.CampusListCampusGroupHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkindustry__1__0_models.CampusListCampusGroupResponse:
         """
         @summary 查询园区项目组列表
         
+        @param request: CampusListCampusGroupRequest
         @param headers: CampusListCampusGroupHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: CampusListCampusGroupResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2844,16 +2848,19 @@ class Client(OpenApiClient):
 
     async def campus_list_campus_group_with_options_async(
         self,
+        request: dingtalkindustry__1__0_models.CampusListCampusGroupRequest,
         headers: dingtalkindustry__1__0_models.CampusListCampusGroupHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkindustry__1__0_models.CampusListCampusGroupResponse:
         """
         @summary 查询园区项目组列表
         
+        @param request: CampusListCampusGroupRequest
         @param headers: CampusListCampusGroupHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: CampusListCampusGroupResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2878,38 +2885,49 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def campus_list_campus_group(self) -> dingtalkindustry__1__0_models.CampusListCampusGroupResponse:
+    def campus_list_campus_group(
+        self,
+        request: dingtalkindustry__1__0_models.CampusListCampusGroupRequest,
+    ) -> dingtalkindustry__1__0_models.CampusListCampusGroupResponse:
         """
         @summary 查询园区项目组列表
         
+        @param request: CampusListCampusGroupRequest
         @return: CampusListCampusGroupResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkindustry__1__0_models.CampusListCampusGroupHeaders()
-        return self.campus_list_campus_group_with_options(headers, runtime)
+        return self.campus_list_campus_group_with_options(request, headers, runtime)
 
-    async def campus_list_campus_group_async(self) -> dingtalkindustry__1__0_models.CampusListCampusGroupResponse:
+    async def campus_list_campus_group_async(
+        self,
+        request: dingtalkindustry__1__0_models.CampusListCampusGroupRequest,
+    ) -> dingtalkindustry__1__0_models.CampusListCampusGroupResponse:
         """
         @summary 查询园区项目组列表
         
+        @param request: CampusListCampusGroupRequest
         @return: CampusListCampusGroupResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkindustry__1__0_models.CampusListCampusGroupHeaders()
-        return await self.campus_list_campus_group_with_options_async(headers, runtime)
+        return await self.campus_list_campus_group_with_options_async(request, headers, runtime)
 
     def campus_list_renter_with_options(
         self,
+        request: dingtalkindustry__1__0_models.CampusListRenterRequest,
         headers: dingtalkindustry__1__0_models.CampusListRenterHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkindustry__1__0_models.CampusListRenterResponse:
         """
         @summary 获取租客列表
         
+        @param request: CampusListRenterRequest
         @param headers: CampusListRenterHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: CampusListRenterResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2936,16 +2954,19 @@ class Client(OpenApiClient):
 
     async def campus_list_renter_with_options_async(
         self,
+        request: dingtalkindustry__1__0_models.CampusListRenterRequest,
         headers: dingtalkindustry__1__0_models.CampusListRenterHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkindustry__1__0_models.CampusListRenterResponse:
         """
         @summary 获取租客列表
         
+        @param request: CampusListRenterRequest
         @param headers: CampusListRenterHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: CampusListRenterResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2970,25 +2991,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def campus_list_renter(self) -> dingtalkindustry__1__0_models.CampusListRenterResponse:
+    def campus_list_renter(
+        self,
+        request: dingtalkindustry__1__0_models.CampusListRenterRequest,
+    ) -> dingtalkindustry__1__0_models.CampusListRenterResponse:
         """
         @summary 获取租客列表
         
+        @param request: CampusListRenterRequest
         @return: CampusListRenterResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkindustry__1__0_models.CampusListRenterHeaders()
-        return self.campus_list_renter_with_options(headers, runtime)
+        return self.campus_list_renter_with_options(request, headers, runtime)
 
-    async def campus_list_renter_async(self) -> dingtalkindustry__1__0_models.CampusListRenterResponse:
+    async def campus_list_renter_async(
+        self,
+        request: dingtalkindustry__1__0_models.CampusListRenterRequest,
+    ) -> dingtalkindustry__1__0_models.CampusListRenterResponse:
         """
         @summary 获取租客列表
         
+        @param request: CampusListRenterRequest
         @return: CampusListRenterResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkindustry__1__0_models.CampusListRenterHeaders()
-        return await self.campus_list_renter_with_options_async(headers, runtime)
+        return await self.campus_list_renter_with_options_async(request, headers, runtime)
 
     def campus_list_renter_members_with_options(
         self,
@@ -10596,16 +10625,19 @@ class Client(OpenApiClient):
 
     def customize_contact_list_with_options(
         self,
+        request: dingtalkindustry__1__0_models.CustomizeContactListRequest,
         headers: dingtalkindustry__1__0_models.CustomizeContactListHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkindustry__1__0_models.CustomizeContactListResponse:
         """
         @summary 获取自定义通讯录列表
         
+        @param request: CustomizeContactListRequest
         @param headers: CustomizeContactListHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: CustomizeContactListResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -10632,16 +10664,19 @@ class Client(OpenApiClient):
 
     async def customize_contact_list_with_options_async(
         self,
+        request: dingtalkindustry__1__0_models.CustomizeContactListRequest,
         headers: dingtalkindustry__1__0_models.CustomizeContactListHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkindustry__1__0_models.CustomizeContactListResponse:
         """
         @summary 获取自定义通讯录列表
         
+        @param request: CustomizeContactListRequest
         @param headers: CustomizeContactListHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: CustomizeContactListResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -10666,25 +10701,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def customize_contact_list(self) -> dingtalkindustry__1__0_models.CustomizeContactListResponse:
+    def customize_contact_list(
+        self,
+        request: dingtalkindustry__1__0_models.CustomizeContactListRequest,
+    ) -> dingtalkindustry__1__0_models.CustomizeContactListResponse:
         """
         @summary 获取自定义通讯录列表
         
+        @param request: CustomizeContactListRequest
         @return: CustomizeContactListResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkindustry__1__0_models.CustomizeContactListHeaders()
-        return self.customize_contact_list_with_options(headers, runtime)
+        return self.customize_contact_list_with_options(request, headers, runtime)
 
-    async def customize_contact_list_async(self) -> dingtalkindustry__1__0_models.CustomizeContactListResponse:
+    async def customize_contact_list_async(
+        self,
+        request: dingtalkindustry__1__0_models.CustomizeContactListRequest,
+    ) -> dingtalkindustry__1__0_models.CustomizeContactListResponse:
         """
         @summary 获取自定义通讯录列表
         
+        @param request: CustomizeContactListRequest
         @return: CustomizeContactListResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkindustry__1__0_models.CustomizeContactListHeaders()
-        return await self.customize_contact_list_with_options_async(headers, runtime)
+        return await self.customize_contact_list_with_options_async(request, headers, runtime)
 
     def customize_contact_update_with_options(
         self,
@@ -11070,16 +11113,19 @@ class Client(OpenApiClient):
 
     def digital_store_contact_info_with_options(
         self,
+        request: dingtalkindustry__1__0_models.DigitalStoreContactInfoRequest,
         headers: dingtalkindustry__1__0_models.DigitalStoreContactInfoHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkindustry__1__0_models.DigitalStoreContactInfoResponse:
         """
         @summary 查询组织中门店通通讯录基础信息
         
+        @param request: DigitalStoreContactInfoRequest
         @param headers: DigitalStoreContactInfoHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DigitalStoreContactInfoResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -11106,16 +11152,19 @@ class Client(OpenApiClient):
 
     async def digital_store_contact_info_with_options_async(
         self,
+        request: dingtalkindustry__1__0_models.DigitalStoreContactInfoRequest,
         headers: dingtalkindustry__1__0_models.DigitalStoreContactInfoHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkindustry__1__0_models.DigitalStoreContactInfoResponse:
         """
         @summary 查询组织中门店通通讯录基础信息
         
+        @param request: DigitalStoreContactInfoRequest
         @param headers: DigitalStoreContactInfoHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DigitalStoreContactInfoResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -11140,25 +11189,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def digital_store_contact_info(self) -> dingtalkindustry__1__0_models.DigitalStoreContactInfoResponse:
+    def digital_store_contact_info(
+        self,
+        request: dingtalkindustry__1__0_models.DigitalStoreContactInfoRequest,
+    ) -> dingtalkindustry__1__0_models.DigitalStoreContactInfoResponse:
         """
         @summary 查询组织中门店通通讯录基础信息
         
+        @param request: DigitalStoreContactInfoRequest
         @return: DigitalStoreContactInfoResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkindustry__1__0_models.DigitalStoreContactInfoHeaders()
-        return self.digital_store_contact_info_with_options(headers, runtime)
+        return self.digital_store_contact_info_with_options(request, headers, runtime)
 
-    async def digital_store_contact_info_async(self) -> dingtalkindustry__1__0_models.DigitalStoreContactInfoResponse:
+    async def digital_store_contact_info_async(
+        self,
+        request: dingtalkindustry__1__0_models.DigitalStoreContactInfoRequest,
+    ) -> dingtalkindustry__1__0_models.DigitalStoreContactInfoResponse:
         """
         @summary 查询组织中门店通通讯录基础信息
         
+        @param request: DigitalStoreContactInfoRequest
         @return: DigitalStoreContactInfoResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkindustry__1__0_models.DigitalStoreContactInfoHeaders()
-        return await self.digital_store_contact_info_with_options_async(headers, runtime)
+        return await self.digital_store_contact_info_with_options_async(request, headers, runtime)
 
     def digital_store_conversations_with_options(
         self,
@@ -11646,16 +11703,19 @@ class Client(OpenApiClient):
 
     def digital_store_groups_with_options(
         self,
+        request: dingtalkindustry__1__0_models.DigitalStoreGroupsRequest,
         headers: dingtalkindustry__1__0_models.DigitalStoreGroupsHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkindustry__1__0_models.DigitalStoreGroupsResponse:
         """
         @summary 查询门店通中的分组列表
         
+        @param request: DigitalStoreGroupsRequest
         @param headers: DigitalStoreGroupsHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DigitalStoreGroupsResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -11682,16 +11742,19 @@ class Client(OpenApiClient):
 
     async def digital_store_groups_with_options_async(
         self,
+        request: dingtalkindustry__1__0_models.DigitalStoreGroupsRequest,
         headers: dingtalkindustry__1__0_models.DigitalStoreGroupsHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkindustry__1__0_models.DigitalStoreGroupsResponse:
         """
         @summary 查询门店通中的分组列表
         
+        @param request: DigitalStoreGroupsRequest
         @param headers: DigitalStoreGroupsHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DigitalStoreGroupsResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -11716,25 +11779,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def digital_store_groups(self) -> dingtalkindustry__1__0_models.DigitalStoreGroupsResponse:
+    def digital_store_groups(
+        self,
+        request: dingtalkindustry__1__0_models.DigitalStoreGroupsRequest,
+    ) -> dingtalkindustry__1__0_models.DigitalStoreGroupsResponse:
         """
         @summary 查询门店通中的分组列表
         
+        @param request: DigitalStoreGroupsRequest
         @return: DigitalStoreGroupsResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkindustry__1__0_models.DigitalStoreGroupsHeaders()
-        return self.digital_store_groups_with_options(headers, runtime)
+        return self.digital_store_groups_with_options(request, headers, runtime)
 
-    async def digital_store_groups_async(self) -> dingtalkindustry__1__0_models.DigitalStoreGroupsResponse:
+    async def digital_store_groups_async(
+        self,
+        request: dingtalkindustry__1__0_models.DigitalStoreGroupsRequest,
+    ) -> dingtalkindustry__1__0_models.DigitalStoreGroupsResponse:
         """
         @summary 查询门店通中的分组列表
         
+        @param request: DigitalStoreGroupsRequest
         @return: DigitalStoreGroupsResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkindustry__1__0_models.DigitalStoreGroupsHeaders()
-        return await self.digital_store_groups_with_options_async(headers, runtime)
+        return await self.digital_store_groups_with_options_async(request, headers, runtime)
 
     def digital_store_node_info_with_options(
         self,
@@ -11970,16 +12041,19 @@ class Client(OpenApiClient):
 
     def digital_store_rights_info_with_options(
         self,
+        request: dingtalkindustry__1__0_models.DigitalStoreRightsInfoRequest,
         headers: dingtalkindustry__1__0_models.DigitalStoreRightsInfoHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkindustry__1__0_models.DigitalStoreRightsInfoResponse:
         """
         @summary 门店通权益信息查询
         
+        @param request: DigitalStoreRightsInfoRequest
         @param headers: DigitalStoreRightsInfoHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DigitalStoreRightsInfoResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -12006,16 +12080,19 @@ class Client(OpenApiClient):
 
     async def digital_store_rights_info_with_options_async(
         self,
+        request: dingtalkindustry__1__0_models.DigitalStoreRightsInfoRequest,
         headers: dingtalkindustry__1__0_models.DigitalStoreRightsInfoHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkindustry__1__0_models.DigitalStoreRightsInfoResponse:
         """
         @summary 门店通权益信息查询
         
+        @param request: DigitalStoreRightsInfoRequest
         @param headers: DigitalStoreRightsInfoHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DigitalStoreRightsInfoResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -12040,38 +12117,49 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def digital_store_rights_info(self) -> dingtalkindustry__1__0_models.DigitalStoreRightsInfoResponse:
+    def digital_store_rights_info(
+        self,
+        request: dingtalkindustry__1__0_models.DigitalStoreRightsInfoRequest,
+    ) -> dingtalkindustry__1__0_models.DigitalStoreRightsInfoResponse:
         """
         @summary 门店通权益信息查询
         
+        @param request: DigitalStoreRightsInfoRequest
         @return: DigitalStoreRightsInfoResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkindustry__1__0_models.DigitalStoreRightsInfoHeaders()
-        return self.digital_store_rights_info_with_options(headers, runtime)
+        return self.digital_store_rights_info_with_options(request, headers, runtime)
 
-    async def digital_store_rights_info_async(self) -> dingtalkindustry__1__0_models.DigitalStoreRightsInfoResponse:
+    async def digital_store_rights_info_async(
+        self,
+        request: dingtalkindustry__1__0_models.DigitalStoreRightsInfoRequest,
+    ) -> dingtalkindustry__1__0_models.DigitalStoreRightsInfoResponse:
         """
         @summary 门店通权益信息查询
         
+        @param request: DigitalStoreRightsInfoRequest
         @return: DigitalStoreRightsInfoResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkindustry__1__0_models.DigitalStoreRightsInfoHeaders()
-        return await self.digital_store_rights_info_with_options_async(headers, runtime)
+        return await self.digital_store_rights_info_with_options_async(request, headers, runtime)
 
     def digital_store_roles_with_options(
         self,
+        request: dingtalkindustry__1__0_models.DigitalStoreRolesRequest,
         headers: dingtalkindustry__1__0_models.DigitalStoreRolesHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkindustry__1__0_models.DigitalStoreRolesResponse:
         """
         @summary 查询门店通中的角色列表
         
+        @param request: DigitalStoreRolesRequest
         @param headers: DigitalStoreRolesHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DigitalStoreRolesResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -12098,16 +12186,19 @@ class Client(OpenApiClient):
 
     async def digital_store_roles_with_options_async(
         self,
+        request: dingtalkindustry__1__0_models.DigitalStoreRolesRequest,
         headers: dingtalkindustry__1__0_models.DigitalStoreRolesHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkindustry__1__0_models.DigitalStoreRolesResponse:
         """
         @summary 查询门店通中的角色列表
         
+        @param request: DigitalStoreRolesRequest
         @param headers: DigitalStoreRolesHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DigitalStoreRolesResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -12132,25 +12223,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def digital_store_roles(self) -> dingtalkindustry__1__0_models.DigitalStoreRolesResponse:
+    def digital_store_roles(
+        self,
+        request: dingtalkindustry__1__0_models.DigitalStoreRolesRequest,
+    ) -> dingtalkindustry__1__0_models.DigitalStoreRolesResponse:
         """
         @summary 查询门店通中的角色列表
         
+        @param request: DigitalStoreRolesRequest
         @return: DigitalStoreRolesResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkindustry__1__0_models.DigitalStoreRolesHeaders()
-        return self.digital_store_roles_with_options(headers, runtime)
+        return self.digital_store_roles_with_options(request, headers, runtime)
 
-    async def digital_store_roles_async(self) -> dingtalkindustry__1__0_models.DigitalStoreRolesResponse:
+    async def digital_store_roles_async(
+        self,
+        request: dingtalkindustry__1__0_models.DigitalStoreRolesRequest,
+    ) -> dingtalkindustry__1__0_models.DigitalStoreRolesResponse:
         """
         @summary 查询门店通中的角色列表
         
+        @param request: DigitalStoreRolesRequest
         @return: DigitalStoreRolesResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkindustry__1__0_models.DigitalStoreRolesHeaders()
-        return await self.digital_store_roles_with_options_async(headers, runtime)
+        return await self.digital_store_roles_with_options_async(request, headers, runtime)
 
     def digital_store_scene_scope_with_options(
         self,
@@ -17889,16 +17988,19 @@ class Client(OpenApiClient):
     def query_department_info_with_options(
         self,
         dept_id: str,
+        request: dingtalkindustry__1__0_models.QueryDepartmentInfoRequest,
         headers: dingtalkindustry__1__0_models.QueryDepartmentInfoHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkindustry__1__0_models.QueryDepartmentInfoResponse:
         """
         @summary 查询部门详情
         
+        @param request: QueryDepartmentInfoRequest
         @param headers: QueryDepartmentInfoHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryDepartmentInfoResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -17926,16 +18028,19 @@ class Client(OpenApiClient):
     async def query_department_info_with_options_async(
         self,
         dept_id: str,
+        request: dingtalkindustry__1__0_models.QueryDepartmentInfoRequest,
         headers: dingtalkindustry__1__0_models.QueryDepartmentInfoHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkindustry__1__0_models.QueryDepartmentInfoResponse:
         """
         @summary 查询部门详情
         
+        @param request: QueryDepartmentInfoRequest
         @param headers: QueryDepartmentInfoHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryDepartmentInfoResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -17963,28 +18068,32 @@ class Client(OpenApiClient):
     def query_department_info(
         self,
         dept_id: str,
+        request: dingtalkindustry__1__0_models.QueryDepartmentInfoRequest,
     ) -> dingtalkindustry__1__0_models.QueryDepartmentInfoResponse:
         """
         @summary 查询部门详情
         
+        @param request: QueryDepartmentInfoRequest
         @return: QueryDepartmentInfoResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkindustry__1__0_models.QueryDepartmentInfoHeaders()
-        return self.query_department_info_with_options(dept_id, headers, runtime)
+        return self.query_department_info_with_options(dept_id, request, headers, runtime)
 
     async def query_department_info_async(
         self,
         dept_id: str,
+        request: dingtalkindustry__1__0_models.QueryDepartmentInfoRequest,
     ) -> dingtalkindustry__1__0_models.QueryDepartmentInfoResponse:
         """
         @summary 查询部门详情
         
+        @param request: QueryDepartmentInfoRequest
         @return: QueryDepartmentInfoResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkindustry__1__0_models.QueryDepartmentInfoHeaders()
-        return await self.query_department_info_with_options_async(dept_id, headers, runtime)
+        return await self.query_department_info_with_options_async(dept_id, request, headers, runtime)
 
     def query_doctor_details_by_job_number_with_options(
         self,
@@ -18107,16 +18216,19 @@ class Client(OpenApiClient):
     def query_group_info_with_options(
         self,
         group_id: str,
+        request: dingtalkindustry__1__0_models.QueryGroupInfoRequest,
         headers: dingtalkindustry__1__0_models.QueryGroupInfoHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkindustry__1__0_models.QueryGroupInfoResponse:
         """
         @summary 获取医疗组详情
         
+        @param request: QueryGroupInfoRequest
         @param headers: QueryGroupInfoHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryGroupInfoResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -18144,16 +18256,19 @@ class Client(OpenApiClient):
     async def query_group_info_with_options_async(
         self,
         group_id: str,
+        request: dingtalkindustry__1__0_models.QueryGroupInfoRequest,
         headers: dingtalkindustry__1__0_models.QueryGroupInfoHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkindustry__1__0_models.QueryGroupInfoResponse:
         """
         @summary 获取医疗组详情
         
+        @param request: QueryGroupInfoRequest
         @param headers: QueryGroupInfoHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryGroupInfoResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -18181,28 +18296,32 @@ class Client(OpenApiClient):
     def query_group_info(
         self,
         group_id: str,
+        request: dingtalkindustry__1__0_models.QueryGroupInfoRequest,
     ) -> dingtalkindustry__1__0_models.QueryGroupInfoResponse:
         """
         @summary 获取医疗组详情
         
+        @param request: QueryGroupInfoRequest
         @return: QueryGroupInfoResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkindustry__1__0_models.QueryGroupInfoHeaders()
-        return self.query_group_info_with_options(group_id, headers, runtime)
+        return self.query_group_info_with_options(group_id, request, headers, runtime)
 
     async def query_group_info_async(
         self,
         group_id: str,
+        request: dingtalkindustry__1__0_models.QueryGroupInfoRequest,
     ) -> dingtalkindustry__1__0_models.QueryGroupInfoResponse:
         """
         @summary 获取医疗组详情
         
+        @param request: QueryGroupInfoRequest
         @return: QueryGroupInfoResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkindustry__1__0_models.QueryGroupInfoHeaders()
-        return await self.query_group_info_with_options_async(group_id, headers, runtime)
+        return await self.query_group_info_with_options_async(group_id, request, headers, runtime)
 
     def query_hospital_district_info_with_options(
         self,
@@ -18442,16 +18561,19 @@ class Client(OpenApiClient):
 
     def query_hospital_roles_with_options(
         self,
+        request: dingtalkindustry__1__0_models.QueryHospitalRolesRequest,
         headers: dingtalkindustry__1__0_models.QueryHospitalRolesHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkindustry__1__0_models.QueryHospitalRolesResponse:
         """
         @summary 查询医院的角色
         
+        @param request: QueryHospitalRolesRequest
         @param headers: QueryHospitalRolesHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryHospitalRolesResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -18478,16 +18600,19 @@ class Client(OpenApiClient):
 
     async def query_hospital_roles_with_options_async(
         self,
+        request: dingtalkindustry__1__0_models.QueryHospitalRolesRequest,
         headers: dingtalkindustry__1__0_models.QueryHospitalRolesHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkindustry__1__0_models.QueryHospitalRolesResponse:
         """
         @summary 查询医院的角色
         
+        @param request: QueryHospitalRolesRequest
         @param headers: QueryHospitalRolesHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryHospitalRolesResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -18512,38 +18637,49 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def query_hospital_roles(self) -> dingtalkindustry__1__0_models.QueryHospitalRolesResponse:
+    def query_hospital_roles(
+        self,
+        request: dingtalkindustry__1__0_models.QueryHospitalRolesRequest,
+    ) -> dingtalkindustry__1__0_models.QueryHospitalRolesResponse:
         """
         @summary 查询医院的角色
         
+        @param request: QueryHospitalRolesRequest
         @return: QueryHospitalRolesResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkindustry__1__0_models.QueryHospitalRolesHeaders()
-        return self.query_hospital_roles_with_options(headers, runtime)
+        return self.query_hospital_roles_with_options(request, headers, runtime)
 
-    async def query_hospital_roles_async(self) -> dingtalkindustry__1__0_models.QueryHospitalRolesResponse:
+    async def query_hospital_roles_async(
+        self,
+        request: dingtalkindustry__1__0_models.QueryHospitalRolesRequest,
+    ) -> dingtalkindustry__1__0_models.QueryHospitalRolesResponse:
         """
         @summary 查询医院的角色
         
+        @param request: QueryHospitalRolesRequest
         @return: QueryHospitalRolesResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkindustry__1__0_models.QueryHospitalRolesHeaders()
-        return await self.query_hospital_roles_with_options_async(headers, runtime)
+        return await self.query_hospital_roles_with_options_async(request, headers, runtime)
 
     def query_job_code_dictionary_with_options(
         self,
+        request: dingtalkindustry__1__0_models.QueryJobCodeDictionaryRequest,
         headers: dingtalkindustry__1__0_models.QueryJobCodeDictionaryHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkindustry__1__0_models.QueryJobCodeDictionaryResponse:
         """
         @summary 查询职称字典表
         
+        @param request: QueryJobCodeDictionaryRequest
         @param headers: QueryJobCodeDictionaryHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryJobCodeDictionaryResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -18570,16 +18706,19 @@ class Client(OpenApiClient):
 
     async def query_job_code_dictionary_with_options_async(
         self,
+        request: dingtalkindustry__1__0_models.QueryJobCodeDictionaryRequest,
         headers: dingtalkindustry__1__0_models.QueryJobCodeDictionaryHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkindustry__1__0_models.QueryJobCodeDictionaryResponse:
         """
         @summary 查询职称字典表
         
+        @param request: QueryJobCodeDictionaryRequest
         @param headers: QueryJobCodeDictionaryHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryJobCodeDictionaryResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -18604,38 +18743,49 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def query_job_code_dictionary(self) -> dingtalkindustry__1__0_models.QueryJobCodeDictionaryResponse:
+    def query_job_code_dictionary(
+        self,
+        request: dingtalkindustry__1__0_models.QueryJobCodeDictionaryRequest,
+    ) -> dingtalkindustry__1__0_models.QueryJobCodeDictionaryResponse:
         """
         @summary 查询职称字典表
         
+        @param request: QueryJobCodeDictionaryRequest
         @return: QueryJobCodeDictionaryResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkindustry__1__0_models.QueryJobCodeDictionaryHeaders()
-        return self.query_job_code_dictionary_with_options(headers, runtime)
+        return self.query_job_code_dictionary_with_options(request, headers, runtime)
 
-    async def query_job_code_dictionary_async(self) -> dingtalkindustry__1__0_models.QueryJobCodeDictionaryResponse:
+    async def query_job_code_dictionary_async(
+        self,
+        request: dingtalkindustry__1__0_models.QueryJobCodeDictionaryRequest,
+    ) -> dingtalkindustry__1__0_models.QueryJobCodeDictionaryResponse:
         """
         @summary 查询职称字典表
         
+        @param request: QueryJobCodeDictionaryRequest
         @return: QueryJobCodeDictionaryResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkindustry__1__0_models.QueryJobCodeDictionaryHeaders()
-        return await self.query_job_code_dictionary_with_options_async(headers, runtime)
+        return await self.query_job_code_dictionary_with_options_async(request, headers, runtime)
 
     def query_job_status_code_dictionary_with_options(
         self,
+        request: dingtalkindustry__1__0_models.QueryJobStatusCodeDictionaryRequest,
         headers: dingtalkindustry__1__0_models.QueryJobStatusCodeDictionaryHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkindustry__1__0_models.QueryJobStatusCodeDictionaryResponse:
         """
         @summary 查询工作状态字典表
         
+        @param request: QueryJobStatusCodeDictionaryRequest
         @param headers: QueryJobStatusCodeDictionaryHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryJobStatusCodeDictionaryResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -18662,16 +18812,19 @@ class Client(OpenApiClient):
 
     async def query_job_status_code_dictionary_with_options_async(
         self,
+        request: dingtalkindustry__1__0_models.QueryJobStatusCodeDictionaryRequest,
         headers: dingtalkindustry__1__0_models.QueryJobStatusCodeDictionaryHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkindustry__1__0_models.QueryJobStatusCodeDictionaryResponse:
         """
         @summary 查询工作状态字典表
         
+        @param request: QueryJobStatusCodeDictionaryRequest
         @param headers: QueryJobStatusCodeDictionaryHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryJobStatusCodeDictionaryResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -18696,38 +18849,49 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def query_job_status_code_dictionary(self) -> dingtalkindustry__1__0_models.QueryJobStatusCodeDictionaryResponse:
+    def query_job_status_code_dictionary(
+        self,
+        request: dingtalkindustry__1__0_models.QueryJobStatusCodeDictionaryRequest,
+    ) -> dingtalkindustry__1__0_models.QueryJobStatusCodeDictionaryResponse:
         """
         @summary 查询工作状态字典表
         
+        @param request: QueryJobStatusCodeDictionaryRequest
         @return: QueryJobStatusCodeDictionaryResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkindustry__1__0_models.QueryJobStatusCodeDictionaryHeaders()
-        return self.query_job_status_code_dictionary_with_options(headers, runtime)
+        return self.query_job_status_code_dictionary_with_options(request, headers, runtime)
 
-    async def query_job_status_code_dictionary_async(self) -> dingtalkindustry__1__0_models.QueryJobStatusCodeDictionaryResponse:
+    async def query_job_status_code_dictionary_async(
+        self,
+        request: dingtalkindustry__1__0_models.QueryJobStatusCodeDictionaryRequest,
+    ) -> dingtalkindustry__1__0_models.QueryJobStatusCodeDictionaryResponse:
         """
         @summary 查询工作状态字典表
         
+        @param request: QueryJobStatusCodeDictionaryRequest
         @return: QueryJobStatusCodeDictionaryResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkindustry__1__0_models.QueryJobStatusCodeDictionaryHeaders()
-        return await self.query_job_status_code_dictionary_with_options_async(headers, runtime)
+        return await self.query_job_status_code_dictionary_with_options_async(request, headers, runtime)
 
     def query_medical_events_with_options(
         self,
+        request: dingtalkindustry__1__0_models.QueryMedicalEventsRequest,
         headers: dingtalkindustry__1__0_models.QueryMedicalEventsHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkindustry__1__0_models.QueryMedicalEventsResponse:
         """
         @summary 查询医疗行业事件
         
+        @param request: QueryMedicalEventsRequest
         @param headers: QueryMedicalEventsHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryMedicalEventsResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -18754,16 +18918,19 @@ class Client(OpenApiClient):
 
     async def query_medical_events_with_options_async(
         self,
+        request: dingtalkindustry__1__0_models.QueryMedicalEventsRequest,
         headers: dingtalkindustry__1__0_models.QueryMedicalEventsHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkindustry__1__0_models.QueryMedicalEventsResponse:
         """
         @summary 查询医疗行业事件
         
+        @param request: QueryMedicalEventsRequest
         @param headers: QueryMedicalEventsHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryMedicalEventsResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -18788,25 +18955,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def query_medical_events(self) -> dingtalkindustry__1__0_models.QueryMedicalEventsResponse:
+    def query_medical_events(
+        self,
+        request: dingtalkindustry__1__0_models.QueryMedicalEventsRequest,
+    ) -> dingtalkindustry__1__0_models.QueryMedicalEventsResponse:
         """
         @summary 查询医疗行业事件
         
+        @param request: QueryMedicalEventsRequest
         @return: QueryMedicalEventsResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkindustry__1__0_models.QueryMedicalEventsHeaders()
-        return self.query_medical_events_with_options(headers, runtime)
+        return self.query_medical_events_with_options(request, headers, runtime)
 
-    async def query_medical_events_async(self) -> dingtalkindustry__1__0_models.QueryMedicalEventsResponse:
+    async def query_medical_events_async(
+        self,
+        request: dingtalkindustry__1__0_models.QueryMedicalEventsRequest,
+    ) -> dingtalkindustry__1__0_models.QueryMedicalEventsResponse:
         """
         @summary 查询医疗行业事件
         
+        @param request: QueryMedicalEventsRequest
         @return: QueryMedicalEventsResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkindustry__1__0_models.QueryMedicalEventsHeaders()
-        return await self.query_medical_events_with_options_async(headers, runtime)
+        return await self.query_medical_events_with_options_async(request, headers, runtime)
 
     def query_order_convert_result_with_options(
         self,
@@ -19067,16 +19242,19 @@ class Client(OpenApiClient):
     def query_user_ext_info_with_options(
         self,
         user_id: str,
+        request: dingtalkindustry__1__0_models.QueryUserExtInfoRequest,
         headers: dingtalkindustry__1__0_models.QueryUserExtInfoHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkindustry__1__0_models.QueryUserExtInfoResponse:
         """
         @summary 查询人员的扩展信息
         
+        @param request: QueryUserExtInfoRequest
         @param headers: QueryUserExtInfoHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryUserExtInfoResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -19104,16 +19282,19 @@ class Client(OpenApiClient):
     async def query_user_ext_info_with_options_async(
         self,
         user_id: str,
+        request: dingtalkindustry__1__0_models.QueryUserExtInfoRequest,
         headers: dingtalkindustry__1__0_models.QueryUserExtInfoHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkindustry__1__0_models.QueryUserExtInfoResponse:
         """
         @summary 查询人员的扩展信息
         
+        @param request: QueryUserExtInfoRequest
         @param headers: QueryUserExtInfoHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryUserExtInfoResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -19141,28 +19322,32 @@ class Client(OpenApiClient):
     def query_user_ext_info(
         self,
         user_id: str,
+        request: dingtalkindustry__1__0_models.QueryUserExtInfoRequest,
     ) -> dingtalkindustry__1__0_models.QueryUserExtInfoResponse:
         """
         @summary 查询人员的扩展信息
         
+        @param request: QueryUserExtInfoRequest
         @return: QueryUserExtInfoResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkindustry__1__0_models.QueryUserExtInfoHeaders()
-        return self.query_user_ext_info_with_options(user_id, headers, runtime)
+        return self.query_user_ext_info_with_options(user_id, request, headers, runtime)
 
     async def query_user_ext_info_async(
         self,
         user_id: str,
+        request: dingtalkindustry__1__0_models.QueryUserExtInfoRequest,
     ) -> dingtalkindustry__1__0_models.QueryUserExtInfoResponse:
         """
         @summary 查询人员的扩展信息
         
+        @param request: QueryUserExtInfoRequest
         @return: QueryUserExtInfoResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkindustry__1__0_models.QueryUserExtInfoHeaders()
-        return await self.query_user_ext_info_with_options_async(user_id, headers, runtime)
+        return await self.query_user_ext_info_with_options_async(user_id, request, headers, runtime)
 
     def query_user_extend_values_with_options(
         self,
@@ -19402,16 +19587,19 @@ class Client(OpenApiClient):
 
     def query_user_prob_code_dictionary_with_options(
         self,
+        request: dingtalkindustry__1__0_models.QueryUserProbCodeDictionaryRequest,
         headers: dingtalkindustry__1__0_models.QueryUserProbCodeDictionaryHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkindustry__1__0_models.QueryUserProbCodeDictionaryResponse:
         """
         @summary 查询人员属性字典表
         
+        @param request: QueryUserProbCodeDictionaryRequest
         @param headers: QueryUserProbCodeDictionaryHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryUserProbCodeDictionaryResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -19438,16 +19626,19 @@ class Client(OpenApiClient):
 
     async def query_user_prob_code_dictionary_with_options_async(
         self,
+        request: dingtalkindustry__1__0_models.QueryUserProbCodeDictionaryRequest,
         headers: dingtalkindustry__1__0_models.QueryUserProbCodeDictionaryHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkindustry__1__0_models.QueryUserProbCodeDictionaryResponse:
         """
         @summary 查询人员属性字典表
         
+        @param request: QueryUserProbCodeDictionaryRequest
         @param headers: QueryUserProbCodeDictionaryHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryUserProbCodeDictionaryResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -19472,39 +19663,50 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def query_user_prob_code_dictionary(self) -> dingtalkindustry__1__0_models.QueryUserProbCodeDictionaryResponse:
+    def query_user_prob_code_dictionary(
+        self,
+        request: dingtalkindustry__1__0_models.QueryUserProbCodeDictionaryRequest,
+    ) -> dingtalkindustry__1__0_models.QueryUserProbCodeDictionaryResponse:
         """
         @summary 查询人员属性字典表
         
+        @param request: QueryUserProbCodeDictionaryRequest
         @return: QueryUserProbCodeDictionaryResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkindustry__1__0_models.QueryUserProbCodeDictionaryHeaders()
-        return self.query_user_prob_code_dictionary_with_options(headers, runtime)
+        return self.query_user_prob_code_dictionary_with_options(request, headers, runtime)
 
-    async def query_user_prob_code_dictionary_async(self) -> dingtalkindustry__1__0_models.QueryUserProbCodeDictionaryResponse:
+    async def query_user_prob_code_dictionary_async(
+        self,
+        request: dingtalkindustry__1__0_models.QueryUserProbCodeDictionaryRequest,
+    ) -> dingtalkindustry__1__0_models.QueryUserProbCodeDictionaryResponse:
         """
         @summary 查询人员属性字典表
         
+        @param request: QueryUserProbCodeDictionaryRequest
         @return: QueryUserProbCodeDictionaryResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkindustry__1__0_models.QueryUserProbCodeDictionaryHeaders()
-        return await self.query_user_prob_code_dictionary_with_options_async(headers, runtime)
+        return await self.query_user_prob_code_dictionary_with_options_async(request, headers, runtime)
 
     def query_user_roles_with_options(
         self,
         user_id: str,
+        request: dingtalkindustry__1__0_models.QueryUserRolesRequest,
         headers: dingtalkindustry__1__0_models.QueryUserRolesHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkindustry__1__0_models.QueryUserRolesResponse:
         """
         @summary 查询人员权限
         
+        @param request: QueryUserRolesRequest
         @param headers: QueryUserRolesHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryUserRolesResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -19532,16 +19734,19 @@ class Client(OpenApiClient):
     async def query_user_roles_with_options_async(
         self,
         user_id: str,
+        request: dingtalkindustry__1__0_models.QueryUserRolesRequest,
         headers: dingtalkindustry__1__0_models.QueryUserRolesHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkindustry__1__0_models.QueryUserRolesResponse:
         """
         @summary 查询人员权限
         
+        @param request: QueryUserRolesRequest
         @param headers: QueryUserRolesHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryUserRolesResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -19569,28 +19774,32 @@ class Client(OpenApiClient):
     def query_user_roles(
         self,
         user_id: str,
+        request: dingtalkindustry__1__0_models.QueryUserRolesRequest,
     ) -> dingtalkindustry__1__0_models.QueryUserRolesResponse:
         """
         @summary 查询人员权限
         
+        @param request: QueryUserRolesRequest
         @return: QueryUserRolesResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkindustry__1__0_models.QueryUserRolesHeaders()
-        return self.query_user_roles_with_options(user_id, headers, runtime)
+        return self.query_user_roles_with_options(user_id, request, headers, runtime)
 
     async def query_user_roles_async(
         self,
         user_id: str,
+        request: dingtalkindustry__1__0_models.QueryUserRolesRequest,
     ) -> dingtalkindustry__1__0_models.QueryUserRolesResponse:
         """
         @summary 查询人员权限
         
+        @param request: QueryUserRolesRequest
         @return: QueryUserRolesResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkindustry__1__0_models.QueryUserRolesHeaders()
-        return await self.query_user_roles_with_options_async(user_id, headers, runtime)
+        return await self.query_user_roles_with_options_async(user_id, request, headers, runtime)
 
     def save_user_extend_values_with_options(
         self,

@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -1304,16 +1305,19 @@ class Client(OpenApiClient):
 
     def query_point_action_auto_assign_rule_with_options(
         self,
+        request: dingtalkorg_culture__1__0_models.QueryPointActionAutoAssignRuleRequest,
         headers: dingtalkorg_culture__1__0_models.QueryPointActionAutoAssignRuleHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkorg_culture__1__0_models.QueryPointActionAutoAssignRuleResponse:
         """
         @summary 查询积分自动发放行为规则
         
+        @param request: QueryPointActionAutoAssignRuleRequest
         @param headers: QueryPointActionAutoAssignRuleHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryPointActionAutoAssignRuleResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1340,16 +1344,19 @@ class Client(OpenApiClient):
 
     async def query_point_action_auto_assign_rule_with_options_async(
         self,
+        request: dingtalkorg_culture__1__0_models.QueryPointActionAutoAssignRuleRequest,
         headers: dingtalkorg_culture__1__0_models.QueryPointActionAutoAssignRuleHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkorg_culture__1__0_models.QueryPointActionAutoAssignRuleResponse:
         """
         @summary 查询积分自动发放行为规则
         
+        @param request: QueryPointActionAutoAssignRuleRequest
         @param headers: QueryPointActionAutoAssignRuleHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryPointActionAutoAssignRuleResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1374,38 +1381,49 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def query_point_action_auto_assign_rule(self) -> dingtalkorg_culture__1__0_models.QueryPointActionAutoAssignRuleResponse:
+    def query_point_action_auto_assign_rule(
+        self,
+        request: dingtalkorg_culture__1__0_models.QueryPointActionAutoAssignRuleRequest,
+    ) -> dingtalkorg_culture__1__0_models.QueryPointActionAutoAssignRuleResponse:
         """
         @summary 查询积分自动发放行为规则
         
+        @param request: QueryPointActionAutoAssignRuleRequest
         @return: QueryPointActionAutoAssignRuleResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkorg_culture__1__0_models.QueryPointActionAutoAssignRuleHeaders()
-        return self.query_point_action_auto_assign_rule_with_options(headers, runtime)
+        return self.query_point_action_auto_assign_rule_with_options(request, headers, runtime)
 
-    async def query_point_action_auto_assign_rule_async(self) -> dingtalkorg_culture__1__0_models.QueryPointActionAutoAssignRuleResponse:
+    async def query_point_action_auto_assign_rule_async(
+        self,
+        request: dingtalkorg_culture__1__0_models.QueryPointActionAutoAssignRuleRequest,
+    ) -> dingtalkorg_culture__1__0_models.QueryPointActionAutoAssignRuleResponse:
         """
         @summary 查询积分自动发放行为规则
         
+        @param request: QueryPointActionAutoAssignRuleRequest
         @return: QueryPointActionAutoAssignRuleResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkorg_culture__1__0_models.QueryPointActionAutoAssignRuleHeaders()
-        return await self.query_point_action_auto_assign_rule_with_options_async(headers, runtime)
+        return await self.query_point_action_auto_assign_rule_with_options_async(request, headers, runtime)
 
     def query_point_auto_issue_setting_with_options(
         self,
+        request: dingtalkorg_culture__1__0_models.QueryPointAutoIssueSettingRequest,
         headers: dingtalkorg_culture__1__0_models.QueryPointAutoIssueSettingHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkorg_culture__1__0_models.QueryPointAutoIssueSettingResponse:
         """
         @summary 每月自动发放额度查询
         
+        @param request: QueryPointAutoIssueSettingRequest
         @param headers: QueryPointAutoIssueSettingHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryPointAutoIssueSettingResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1432,16 +1450,19 @@ class Client(OpenApiClient):
 
     async def query_point_auto_issue_setting_with_options_async(
         self,
+        request: dingtalkorg_culture__1__0_models.QueryPointAutoIssueSettingRequest,
         headers: dingtalkorg_culture__1__0_models.QueryPointAutoIssueSettingHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkorg_culture__1__0_models.QueryPointAutoIssueSettingResponse:
         """
         @summary 每月自动发放额度查询
         
+        @param request: QueryPointAutoIssueSettingRequest
         @param headers: QueryPointAutoIssueSettingHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryPointAutoIssueSettingResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1466,25 +1487,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def query_point_auto_issue_setting(self) -> dingtalkorg_culture__1__0_models.QueryPointAutoIssueSettingResponse:
+    def query_point_auto_issue_setting(
+        self,
+        request: dingtalkorg_culture__1__0_models.QueryPointAutoIssueSettingRequest,
+    ) -> dingtalkorg_culture__1__0_models.QueryPointAutoIssueSettingResponse:
         """
         @summary 每月自动发放额度查询
         
+        @param request: QueryPointAutoIssueSettingRequest
         @return: QueryPointAutoIssueSettingResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkorg_culture__1__0_models.QueryPointAutoIssueSettingHeaders()
-        return self.query_point_auto_issue_setting_with_options(headers, runtime)
+        return self.query_point_auto_issue_setting_with_options(request, headers, runtime)
 
-    async def query_point_auto_issue_setting_async(self) -> dingtalkorg_culture__1__0_models.QueryPointAutoIssueSettingResponse:
+    async def query_point_auto_issue_setting_async(
+        self,
+        request: dingtalkorg_culture__1__0_models.QueryPointAutoIssueSettingRequest,
+    ) -> dingtalkorg_culture__1__0_models.QueryPointAutoIssueSettingResponse:
         """
         @summary 每月自动发放额度查询
         
+        @param request: QueryPointAutoIssueSettingRequest
         @return: QueryPointAutoIssueSettingResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkorg_culture__1__0_models.QueryPointAutoIssueSettingHeaders()
-        return await self.query_point_auto_issue_setting_with_options_async(headers, runtime)
+        return await self.query_point_auto_issue_setting_with_options_async(request, headers, runtime)
 
     def query_user_honors_with_options(
         self,
@@ -1611,16 +1640,19 @@ class Client(OpenApiClient):
     def query_user_points_with_options(
         self,
         user_id: str,
+        request: dingtalkorg_culture__1__0_models.QueryUserPointsRequest,
         headers: dingtalkorg_culture__1__0_models.QueryUserPointsHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkorg_culture__1__0_models.QueryUserPointsResponse:
         """
         @summary 查询员工已获得的积分
         
+        @param request: QueryUserPointsRequest
         @param headers: QueryUserPointsHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryUserPointsResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1648,16 +1680,19 @@ class Client(OpenApiClient):
     async def query_user_points_with_options_async(
         self,
         user_id: str,
+        request: dingtalkorg_culture__1__0_models.QueryUserPointsRequest,
         headers: dingtalkorg_culture__1__0_models.QueryUserPointsHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkorg_culture__1__0_models.QueryUserPointsResponse:
         """
         @summary 查询员工已获得的积分
         
+        @param request: QueryUserPointsRequest
         @param headers: QueryUserPointsHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryUserPointsResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1685,28 +1720,32 @@ class Client(OpenApiClient):
     def query_user_points(
         self,
         user_id: str,
+        request: dingtalkorg_culture__1__0_models.QueryUserPointsRequest,
     ) -> dingtalkorg_culture__1__0_models.QueryUserPointsResponse:
         """
         @summary 查询员工已获得的积分
         
+        @param request: QueryUserPointsRequest
         @return: QueryUserPointsResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkorg_culture__1__0_models.QueryUserPointsHeaders()
-        return self.query_user_points_with_options(user_id, headers, runtime)
+        return self.query_user_points_with_options(user_id, request, headers, runtime)
 
     async def query_user_points_async(
         self,
         user_id: str,
+        request: dingtalkorg_culture__1__0_models.QueryUserPointsRequest,
     ) -> dingtalkorg_culture__1__0_models.QueryUserPointsResponse:
         """
         @summary 查询员工已获得的积分
         
+        @param request: QueryUserPointsRequest
         @return: QueryUserPointsResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkorg_culture__1__0_models.QueryUserPointsHeaders()
-        return await self.query_user_points_with_options_async(user_id, headers, runtime)
+        return await self.query_user_points_with_options_async(user_id, request, headers, runtime)
 
     def recall_honor_with_options(
         self,

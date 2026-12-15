@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -2676,16 +2677,19 @@ class Client(OpenApiClient):
 
     def query_pay_account_list_with_options(
         self,
+        request: dingtalkfinance__1__0_models.QueryPayAccountListRequest,
         headers: dingtalkfinance__1__0_models.QueryPayAccountListHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkfinance__1__0_models.QueryPayAccountListResponse:
         """
         @summary 查询付款账号列表
         
+        @param request: QueryPayAccountListRequest
         @param headers: QueryPayAccountListHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryPayAccountListResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2712,16 +2716,19 @@ class Client(OpenApiClient):
 
     async def query_pay_account_list_with_options_async(
         self,
+        request: dingtalkfinance__1__0_models.QueryPayAccountListRequest,
         headers: dingtalkfinance__1__0_models.QueryPayAccountListHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkfinance__1__0_models.QueryPayAccountListResponse:
         """
         @summary 查询付款账号列表
         
+        @param request: QueryPayAccountListRequest
         @param headers: QueryPayAccountListHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryPayAccountListResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2746,25 +2753,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def query_pay_account_list(self) -> dingtalkfinance__1__0_models.QueryPayAccountListResponse:
+    def query_pay_account_list(
+        self,
+        request: dingtalkfinance__1__0_models.QueryPayAccountListRequest,
+    ) -> dingtalkfinance__1__0_models.QueryPayAccountListResponse:
         """
         @summary 查询付款账号列表
         
+        @param request: QueryPayAccountListRequest
         @return: QueryPayAccountListResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkfinance__1__0_models.QueryPayAccountListHeaders()
-        return self.query_pay_account_list_with_options(headers, runtime)
+        return self.query_pay_account_list_with_options(request, headers, runtime)
 
-    async def query_pay_account_list_async(self) -> dingtalkfinance__1__0_models.QueryPayAccountListResponse:
+    async def query_pay_account_list_async(
+        self,
+        request: dingtalkfinance__1__0_models.QueryPayAccountListRequest,
+    ) -> dingtalkfinance__1__0_models.QueryPayAccountListResponse:
         """
         @summary 查询付款账号列表
         
+        @param request: QueryPayAccountListRequest
         @return: QueryPayAccountListResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkfinance__1__0_models.QueryPayAccountListHeaders()
-        return await self.query_pay_account_list_with_options_async(headers, runtime)
+        return await self.query_pay_account_list_with_options_async(request, headers, runtime)
 
     def query_register_order_with_options(
         self,
@@ -3024,16 +3039,19 @@ class Client(OpenApiClient):
 
     def query_user_alipay_account_with_options(
         self,
+        request: dingtalkfinance__1__0_models.QueryUserAlipayAccountRequest,
         headers: dingtalkfinance__1__0_models.QueryUserAlipayAccountHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkfinance__1__0_models.QueryUserAlipayAccountResponse:
         """
         @summary 获取用户绑定支付宝信息
         
+        @param request: QueryUserAlipayAccountRequest
         @param headers: QueryUserAlipayAccountHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryUserAlipayAccountResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -3060,16 +3078,19 @@ class Client(OpenApiClient):
 
     async def query_user_alipay_account_with_options_async(
         self,
+        request: dingtalkfinance__1__0_models.QueryUserAlipayAccountRequest,
         headers: dingtalkfinance__1__0_models.QueryUserAlipayAccountHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkfinance__1__0_models.QueryUserAlipayAccountResponse:
         """
         @summary 获取用户绑定支付宝信息
         
+        @param request: QueryUserAlipayAccountRequest
         @param headers: QueryUserAlipayAccountHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryUserAlipayAccountResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -3094,25 +3115,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def query_user_alipay_account(self) -> dingtalkfinance__1__0_models.QueryUserAlipayAccountResponse:
+    def query_user_alipay_account(
+        self,
+        request: dingtalkfinance__1__0_models.QueryUserAlipayAccountRequest,
+    ) -> dingtalkfinance__1__0_models.QueryUserAlipayAccountResponse:
         """
         @summary 获取用户绑定支付宝信息
         
+        @param request: QueryUserAlipayAccountRequest
         @return: QueryUserAlipayAccountResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkfinance__1__0_models.QueryUserAlipayAccountHeaders()
-        return self.query_user_alipay_account_with_options(headers, runtime)
+        return self.query_user_alipay_account_with_options(request, headers, runtime)
 
-    async def query_user_alipay_account_async(self) -> dingtalkfinance__1__0_models.QueryUserAlipayAccountResponse:
+    async def query_user_alipay_account_async(
+        self,
+        request: dingtalkfinance__1__0_models.QueryUserAlipayAccountRequest,
+    ) -> dingtalkfinance__1__0_models.QueryUserAlipayAccountResponse:
         """
         @summary 获取用户绑定支付宝信息
         
+        @param request: QueryUserAlipayAccountRequest
         @return: QueryUserAlipayAccountResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkfinance__1__0_models.QueryUserAlipayAccountHeaders()
-        return await self.query_user_alipay_account_with_options_async(headers, runtime)
+        return await self.query_user_alipay_account_with_options_async(request, headers, runtime)
 
     def query_withholding_order_with_options(
         self,

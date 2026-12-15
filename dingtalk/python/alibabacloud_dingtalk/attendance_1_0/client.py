@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -2105,16 +2106,19 @@ class Client(OpenApiClient):
     def get_class_with_deleted_with_options(
         self,
         class_id: str,
+        request: dingtalkattendance__1__0_models.GetClassWithDeletedRequest,
         headers: dingtalkattendance__1__0_models.GetClassWithDeletedHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkattendance__1__0_models.GetClassWithDeletedResponse:
         """
         @summary 班次查询（包含已删除班次）
         
+        @param request: GetClassWithDeletedRequest
         @param headers: GetClassWithDeletedHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetClassWithDeletedResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2142,16 +2146,19 @@ class Client(OpenApiClient):
     async def get_class_with_deleted_with_options_async(
         self,
         class_id: str,
+        request: dingtalkattendance__1__0_models.GetClassWithDeletedRequest,
         headers: dingtalkattendance__1__0_models.GetClassWithDeletedHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkattendance__1__0_models.GetClassWithDeletedResponse:
         """
         @summary 班次查询（包含已删除班次）
         
+        @param request: GetClassWithDeletedRequest
         @param headers: GetClassWithDeletedHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetClassWithDeletedResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2179,28 +2186,32 @@ class Client(OpenApiClient):
     def get_class_with_deleted(
         self,
         class_id: str,
+        request: dingtalkattendance__1__0_models.GetClassWithDeletedRequest,
     ) -> dingtalkattendance__1__0_models.GetClassWithDeletedResponse:
         """
         @summary 班次查询（包含已删除班次）
         
+        @param request: GetClassWithDeletedRequest
         @return: GetClassWithDeletedResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkattendance__1__0_models.GetClassWithDeletedHeaders()
-        return self.get_class_with_deleted_with_options(class_id, headers, runtime)
+        return self.get_class_with_deleted_with_options(class_id, request, headers, runtime)
 
     async def get_class_with_deleted_async(
         self,
         class_id: str,
+        request: dingtalkattendance__1__0_models.GetClassWithDeletedRequest,
     ) -> dingtalkattendance__1__0_models.GetClassWithDeletedResponse:
         """
         @summary 班次查询（包含已删除班次）
         
+        @param request: GetClassWithDeletedRequest
         @return: GetClassWithDeletedResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkattendance__1__0_models.GetClassWithDeletedHeaders()
-        return await self.get_class_with_deleted_with_options_async(class_id, headers, runtime)
+        return await self.get_class_with_deleted_with_options_async(class_id, request, headers, runtime)
 
     def get_closing_accounts_with_options(
         self,
@@ -2693,16 +2704,19 @@ class Client(OpenApiClient):
     def get_machine_with_options(
         self,
         dev_id: str,
+        request: dingtalkattendance__1__0_models.GetMachineRequest,
         headers: dingtalkattendance__1__0_models.GetMachineHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkattendance__1__0_models.GetMachineResponse:
         """
         @summary 根据设备id获取考勤机信息
         
+        @param request: GetMachineRequest
         @param headers: GetMachineHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetMachineResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2730,16 +2744,19 @@ class Client(OpenApiClient):
     async def get_machine_with_options_async(
         self,
         dev_id: str,
+        request: dingtalkattendance__1__0_models.GetMachineRequest,
         headers: dingtalkattendance__1__0_models.GetMachineHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkattendance__1__0_models.GetMachineResponse:
         """
         @summary 根据设备id获取考勤机信息
         
+        @param request: GetMachineRequest
         @param headers: GetMachineHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetMachineResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2767,28 +2784,32 @@ class Client(OpenApiClient):
     def get_machine(
         self,
         dev_id: str,
+        request: dingtalkattendance__1__0_models.GetMachineRequest,
     ) -> dingtalkattendance__1__0_models.GetMachineResponse:
         """
         @summary 根据设备id获取考勤机信息
         
+        @param request: GetMachineRequest
         @return: GetMachineResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkattendance__1__0_models.GetMachineHeaders()
-        return self.get_machine_with_options(dev_id, headers, runtime)
+        return self.get_machine_with_options(dev_id, request, headers, runtime)
 
     async def get_machine_async(
         self,
         dev_id: str,
+        request: dingtalkattendance__1__0_models.GetMachineRequest,
     ) -> dingtalkattendance__1__0_models.GetMachineResponse:
         """
         @summary 根据设备id获取考勤机信息
         
+        @param request: GetMachineRequest
         @return: GetMachineResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkattendance__1__0_models.GetMachineHeaders()
-        return await self.get_machine_with_options_async(dev_id, headers, runtime)
+        return await self.get_machine_with_options_async(dev_id, request, headers, runtime)
 
     def get_machine_user_with_options(
         self,

@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -4038,16 +4039,19 @@ class Client(OpenApiClient):
 
     def page_query_corp_pay_accounts_with_options(
         self,
+        request: dingtalkbizfinance__2__0_models.PageQueryCorpPayAccountsRequest,
         headers: dingtalkbizfinance__2__0_models.PageQueryCorpPayAccountsHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkbizfinance__2__0_models.PageQueryCorpPayAccountsResponse:
         """
         @summary 查询企业支付绑定的付款账户列表
         
+        @param request: PageQueryCorpPayAccountsRequest
         @param headers: PageQueryCorpPayAccountsHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: PageQueryCorpPayAccountsResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -4074,16 +4078,19 @@ class Client(OpenApiClient):
 
     async def page_query_corp_pay_accounts_with_options_async(
         self,
+        request: dingtalkbizfinance__2__0_models.PageQueryCorpPayAccountsRequest,
         headers: dingtalkbizfinance__2__0_models.PageQueryCorpPayAccountsHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkbizfinance__2__0_models.PageQueryCorpPayAccountsResponse:
         """
         @summary 查询企业支付绑定的付款账户列表
         
+        @param request: PageQueryCorpPayAccountsRequest
         @param headers: PageQueryCorpPayAccountsHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: PageQueryCorpPayAccountsResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -4108,25 +4115,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def page_query_corp_pay_accounts(self) -> dingtalkbizfinance__2__0_models.PageQueryCorpPayAccountsResponse:
+    def page_query_corp_pay_accounts(
+        self,
+        request: dingtalkbizfinance__2__0_models.PageQueryCorpPayAccountsRequest,
+    ) -> dingtalkbizfinance__2__0_models.PageQueryCorpPayAccountsResponse:
         """
         @summary 查询企业支付绑定的付款账户列表
         
+        @param request: PageQueryCorpPayAccountsRequest
         @return: PageQueryCorpPayAccountsResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkbizfinance__2__0_models.PageQueryCorpPayAccountsHeaders()
-        return self.page_query_corp_pay_accounts_with_options(headers, runtime)
+        return self.page_query_corp_pay_accounts_with_options(request, headers, runtime)
 
-    async def page_query_corp_pay_accounts_async(self) -> dingtalkbizfinance__2__0_models.PageQueryCorpPayAccountsResponse:
+    async def page_query_corp_pay_accounts_async(
+        self,
+        request: dingtalkbizfinance__2__0_models.PageQueryCorpPayAccountsRequest,
+    ) -> dingtalkbizfinance__2__0_models.PageQueryCorpPayAccountsResponse:
         """
         @summary 查询企业支付绑定的付款账户列表
         
+        @param request: PageQueryCorpPayAccountsRequest
         @return: PageQueryCorpPayAccountsResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkbizfinance__2__0_models.PageQueryCorpPayAccountsHeaders()
-        return await self.page_query_corp_pay_accounts_with_options_async(headers, runtime)
+        return await self.page_query_corp_pay_accounts_with_options_async(request, headers, runtime)
 
     def query_account_trade_by_page_with_options(
         self,
@@ -4504,16 +4519,19 @@ class Client(OpenApiClient):
 
     def query_bank_with_options(
         self,
+        request: dingtalkbizfinance__2__0_models.QueryBankRequest,
         headers: dingtalkbizfinance__2__0_models.QueryBankHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkbizfinance__2__0_models.QueryBankResponse:
         """
         @summary 查询银行列表
         
+        @param request: QueryBankRequest
         @param headers: QueryBankHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryBankResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -4540,16 +4558,19 @@ class Client(OpenApiClient):
 
     async def query_bank_with_options_async(
         self,
+        request: dingtalkbizfinance__2__0_models.QueryBankRequest,
         headers: dingtalkbizfinance__2__0_models.QueryBankHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkbizfinance__2__0_models.QueryBankResponse:
         """
         @summary 查询银行列表
         
+        @param request: QueryBankRequest
         @param headers: QueryBankHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryBankResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -4574,25 +4595,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def query_bank(self) -> dingtalkbizfinance__2__0_models.QueryBankResponse:
+    def query_bank(
+        self,
+        request: dingtalkbizfinance__2__0_models.QueryBankRequest,
+    ) -> dingtalkbizfinance__2__0_models.QueryBankResponse:
         """
         @summary 查询银行列表
         
+        @param request: QueryBankRequest
         @return: QueryBankResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkbizfinance__2__0_models.QueryBankHeaders()
-        return self.query_bank_with_options(headers, runtime)
+        return self.query_bank_with_options(request, headers, runtime)
 
-    async def query_bank_async(self) -> dingtalkbizfinance__2__0_models.QueryBankResponse:
+    async def query_bank_async(
+        self,
+        request: dingtalkbizfinance__2__0_models.QueryBankRequest,
+    ) -> dingtalkbizfinance__2__0_models.QueryBankResponse:
         """
         @summary 查询银行列表
         
+        @param request: QueryBankRequest
         @return: QueryBankResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkbizfinance__2__0_models.QueryBankHeaders()
-        return await self.query_bank_with_options_async(headers, runtime)
+        return await self.query_bank_with_options_async(request, headers, runtime)
 
     def query_branch_with_options(
         self,
@@ -5662,16 +5691,19 @@ class Client(OpenApiClient):
 
     def query_enterprise_code_open_detail_with_options(
         self,
+        request: dingtalkbizfinance__2__0_models.QueryEnterpriseCodeOpenDetailRequest,
         headers: dingtalkbizfinance__2__0_models.QueryEnterpriseCodeOpenDetailHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkbizfinance__2__0_models.QueryEnterpriseCodeOpenDetailResponse:
         """
         @summary 查询组织的企业码开通情况
         
+        @param request: QueryEnterpriseCodeOpenDetailRequest
         @param headers: QueryEnterpriseCodeOpenDetailHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryEnterpriseCodeOpenDetailResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -5698,16 +5730,19 @@ class Client(OpenApiClient):
 
     async def query_enterprise_code_open_detail_with_options_async(
         self,
+        request: dingtalkbizfinance__2__0_models.QueryEnterpriseCodeOpenDetailRequest,
         headers: dingtalkbizfinance__2__0_models.QueryEnterpriseCodeOpenDetailHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkbizfinance__2__0_models.QueryEnterpriseCodeOpenDetailResponse:
         """
         @summary 查询组织的企业码开通情况
         
+        @param request: QueryEnterpriseCodeOpenDetailRequest
         @param headers: QueryEnterpriseCodeOpenDetailHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryEnterpriseCodeOpenDetailResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -5732,25 +5767,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def query_enterprise_code_open_detail(self) -> dingtalkbizfinance__2__0_models.QueryEnterpriseCodeOpenDetailResponse:
+    def query_enterprise_code_open_detail(
+        self,
+        request: dingtalkbizfinance__2__0_models.QueryEnterpriseCodeOpenDetailRequest,
+    ) -> dingtalkbizfinance__2__0_models.QueryEnterpriseCodeOpenDetailResponse:
         """
         @summary 查询组织的企业码开通情况
         
+        @param request: QueryEnterpriseCodeOpenDetailRequest
         @return: QueryEnterpriseCodeOpenDetailResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkbizfinance__2__0_models.QueryEnterpriseCodeOpenDetailHeaders()
-        return self.query_enterprise_code_open_detail_with_options(headers, runtime)
+        return self.query_enterprise_code_open_detail_with_options(request, headers, runtime)
 
-    async def query_enterprise_code_open_detail_async(self) -> dingtalkbizfinance__2__0_models.QueryEnterpriseCodeOpenDetailResponse:
+    async def query_enterprise_code_open_detail_async(
+        self,
+        request: dingtalkbizfinance__2__0_models.QueryEnterpriseCodeOpenDetailRequest,
+    ) -> dingtalkbizfinance__2__0_models.QueryEnterpriseCodeOpenDetailResponse:
         """
         @summary 查询组织的企业码开通情况
         
+        @param request: QueryEnterpriseCodeOpenDetailRequest
         @return: QueryEnterpriseCodeOpenDetailResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkbizfinance__2__0_models.QueryEnterpriseCodeOpenDetailHeaders()
-        return await self.query_enterprise_code_open_detail_with_options_async(headers, runtime)
+        return await self.query_enterprise_code_open_detail_with_options_async(request, headers, runtime)
 
     def query_instance_payment_order_detail_with_options(
         self,
@@ -6108,26 +6151,26 @@ class Client(OpenApiClient):
 
     def query_payment_benefit_client_id_with_options(
         self,
-        tmp_req: dingtalkbizfinance__2__0_models.QueryPaymentBenefitClientIdRequest,
+        request: dingtalkbizfinance__2__0_models.QueryPaymentBenefitClientIdRequest,
         headers: dingtalkbizfinance__2__0_models.QueryPaymentBenefitClientIdHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkbizfinance__2__0_models.QueryPaymentBenefitClientIdResponse:
         """
         @summary 支付笔数/主体权益查询
         
-        @param tmp_req: QueryPaymentBenefitClientIdRequest
+        @param request: QueryPaymentBenefitClientIdRequest
         @param headers: QueryPaymentBenefitClientIdHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryPaymentBenefitClientIdResponse
         """
-        UtilClient.validate_model(tmp_req)
-        request = dingtalkbizfinance__2__0_models.QueryPaymentBenefitClientIdShrinkRequest()
-        OpenApiUtilClient.convert(tmp_req, request)
-        if not UtilClient.is_unset(tmp_req.query_payment_benefit_request):
-            request.query_payment_benefit_request_shrink = OpenApiUtilClient.array_to_string_with_specified_style(tmp_req.query_payment_benefit_request, 'queryPaymentBenefitRequest', 'json')
+        UtilClient.validate_model(request)
         query = {}
-        if not UtilClient.is_unset(request.query_payment_benefit_request_shrink):
-            query['queryPaymentBenefitRequest'] = request.query_payment_benefit_request_shrink
+        if not UtilClient.is_unset(request.client_id):
+            query['clientId'] = request.client_id
+        if not UtilClient.is_unset(request.corp_id):
+            query['corpId'] = request.corp_id
+        if not UtilClient.is_unset(request.user_id):
+            query['userId'] = request.user_id
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -6155,26 +6198,26 @@ class Client(OpenApiClient):
 
     async def query_payment_benefit_client_id_with_options_async(
         self,
-        tmp_req: dingtalkbizfinance__2__0_models.QueryPaymentBenefitClientIdRequest,
+        request: dingtalkbizfinance__2__0_models.QueryPaymentBenefitClientIdRequest,
         headers: dingtalkbizfinance__2__0_models.QueryPaymentBenefitClientIdHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkbizfinance__2__0_models.QueryPaymentBenefitClientIdResponse:
         """
         @summary 支付笔数/主体权益查询
         
-        @param tmp_req: QueryPaymentBenefitClientIdRequest
+        @param request: QueryPaymentBenefitClientIdRequest
         @param headers: QueryPaymentBenefitClientIdHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryPaymentBenefitClientIdResponse
         """
-        UtilClient.validate_model(tmp_req)
-        request = dingtalkbizfinance__2__0_models.QueryPaymentBenefitClientIdShrinkRequest()
-        OpenApiUtilClient.convert(tmp_req, request)
-        if not UtilClient.is_unset(tmp_req.query_payment_benefit_request):
-            request.query_payment_benefit_request_shrink = OpenApiUtilClient.array_to_string_with_specified_style(tmp_req.query_payment_benefit_request, 'queryPaymentBenefitRequest', 'json')
+        UtilClient.validate_model(request)
         query = {}
-        if not UtilClient.is_unset(request.query_payment_benefit_request_shrink):
-            query['queryPaymentBenefitRequest'] = request.query_payment_benefit_request_shrink
+        if not UtilClient.is_unset(request.client_id):
+            query['clientId'] = request.client_id
+        if not UtilClient.is_unset(request.corp_id):
+            query['corpId'] = request.corp_id
+        if not UtilClient.is_unset(request.user_id):
+            query['userId'] = request.user_id
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -6714,16 +6757,19 @@ class Client(OpenApiClient):
 
     def query_permission_user_ids_with_options(
         self,
+        request: dingtalkbizfinance__2__0_models.QueryPermissionUserIdsRequest,
         headers: dingtalkbizfinance__2__0_models.QueryPermissionUserIdsHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkbizfinance__2__0_models.QueryPermissionUserIdsResponse:
         """
         @summary 查询对应权限点的人员staffId
         
+        @param request: QueryPermissionUserIdsRequest
         @param headers: QueryPermissionUserIdsHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryPermissionUserIdsResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -6750,16 +6796,19 @@ class Client(OpenApiClient):
 
     async def query_permission_user_ids_with_options_async(
         self,
+        request: dingtalkbizfinance__2__0_models.QueryPermissionUserIdsRequest,
         headers: dingtalkbizfinance__2__0_models.QueryPermissionUserIdsHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkbizfinance__2__0_models.QueryPermissionUserIdsResponse:
         """
         @summary 查询对应权限点的人员staffId
         
+        @param request: QueryPermissionUserIdsRequest
         @param headers: QueryPermissionUserIdsHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryPermissionUserIdsResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -6784,25 +6833,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def query_permission_user_ids(self) -> dingtalkbizfinance__2__0_models.QueryPermissionUserIdsResponse:
+    def query_permission_user_ids(
+        self,
+        request: dingtalkbizfinance__2__0_models.QueryPermissionUserIdsRequest,
+    ) -> dingtalkbizfinance__2__0_models.QueryPermissionUserIdsResponse:
         """
         @summary 查询对应权限点的人员staffId
         
+        @param request: QueryPermissionUserIdsRequest
         @return: QueryPermissionUserIdsResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkbizfinance__2__0_models.QueryPermissionUserIdsHeaders()
-        return self.query_permission_user_ids_with_options(headers, runtime)
+        return self.query_permission_user_ids_with_options(request, headers, runtime)
 
-    async def query_permission_user_ids_async(self) -> dingtalkbizfinance__2__0_models.QueryPermissionUserIdsResponse:
+    async def query_permission_user_ids_async(
+        self,
+        request: dingtalkbizfinance__2__0_models.QueryPermissionUserIdsRequest,
+    ) -> dingtalkbizfinance__2__0_models.QueryPermissionUserIdsResponse:
         """
         @summary 查询对应权限点的人员staffId
         
+        @param request: QueryPermissionUserIdsRequest
         @return: QueryPermissionUserIdsResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkbizfinance__2__0_models.QueryPermissionUserIdsHeaders()
-        return await self.query_permission_user_ids_with_options_async(headers, runtime)
+        return await self.query_permission_user_ids_with_options_async(request, headers, runtime)
 
     def query_product_by_page_with_options(
         self,
@@ -7042,16 +7099,19 @@ class Client(OpenApiClient):
 
     def query_province_with_options(
         self,
+        request: dingtalkbizfinance__2__0_models.QueryProvinceRequest,
         headers: dingtalkbizfinance__2__0_models.QueryProvinceHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkbizfinance__2__0_models.QueryProvinceResponse:
         """
         @summary 查询省份列表
         
+        @param request: QueryProvinceRequest
         @param headers: QueryProvinceHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryProvinceResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -7078,16 +7138,19 @@ class Client(OpenApiClient):
 
     async def query_province_with_options_async(
         self,
+        request: dingtalkbizfinance__2__0_models.QueryProvinceRequest,
         headers: dingtalkbizfinance__2__0_models.QueryProvinceHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkbizfinance__2__0_models.QueryProvinceResponse:
         """
         @summary 查询省份列表
         
+        @param request: QueryProvinceRequest
         @param headers: QueryProvinceHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryProvinceResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -7112,25 +7175,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def query_province(self) -> dingtalkbizfinance__2__0_models.QueryProvinceResponse:
+    def query_province(
+        self,
+        request: dingtalkbizfinance__2__0_models.QueryProvinceRequest,
+    ) -> dingtalkbizfinance__2__0_models.QueryProvinceResponse:
         """
         @summary 查询省份列表
         
+        @param request: QueryProvinceRequest
         @return: QueryProvinceResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkbizfinance__2__0_models.QueryProvinceHeaders()
-        return self.query_province_with_options(headers, runtime)
+        return self.query_province_with_options(request, headers, runtime)
 
-    async def query_province_async(self) -> dingtalkbizfinance__2__0_models.QueryProvinceResponse:
+    async def query_province_async(
+        self,
+        request: dingtalkbizfinance__2__0_models.QueryProvinceRequest,
+    ) -> dingtalkbizfinance__2__0_models.QueryProvinceResponse:
         """
         @summary 查询省份列表
         
+        @param request: QueryProvinceRequest
         @return: QueryProvinceResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkbizfinance__2__0_models.QueryProvinceHeaders()
-        return await self.query_province_with_options_async(headers, runtime)
+        return await self.query_province_with_options_async(request, headers, runtime)
 
     def query_receipt_for_invoice_with_options(
         self,
@@ -7548,16 +7619,19 @@ class Client(OpenApiClient):
 
     def query_use_new_invoice_app_with_options(
         self,
+        request: dingtalkbizfinance__2__0_models.QueryUseNewInvoiceAppRequest,
         headers: dingtalkbizfinance__2__0_models.QueryUseNewInvoiceAppHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkbizfinance__2__0_models.QueryUseNewInvoiceAppResponse:
         """
         @summary 查询组织是否命中走新发票应用
         
+        @param request: QueryUseNewInvoiceAppRequest
         @param headers: QueryUseNewInvoiceAppHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryUseNewInvoiceAppResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -7584,16 +7658,19 @@ class Client(OpenApiClient):
 
     async def query_use_new_invoice_app_with_options_async(
         self,
+        request: dingtalkbizfinance__2__0_models.QueryUseNewInvoiceAppRequest,
         headers: dingtalkbizfinance__2__0_models.QueryUseNewInvoiceAppHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkbizfinance__2__0_models.QueryUseNewInvoiceAppResponse:
         """
         @summary 查询组织是否命中走新发票应用
         
+        @param request: QueryUseNewInvoiceAppRequest
         @param headers: QueryUseNewInvoiceAppHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryUseNewInvoiceAppResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -7618,25 +7695,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def query_use_new_invoice_app(self) -> dingtalkbizfinance__2__0_models.QueryUseNewInvoiceAppResponse:
+    def query_use_new_invoice_app(
+        self,
+        request: dingtalkbizfinance__2__0_models.QueryUseNewInvoiceAppRequest,
+    ) -> dingtalkbizfinance__2__0_models.QueryUseNewInvoiceAppResponse:
         """
         @summary 查询组织是否命中走新发票应用
         
+        @param request: QueryUseNewInvoiceAppRequest
         @return: QueryUseNewInvoiceAppResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkbizfinance__2__0_models.QueryUseNewInvoiceAppHeaders()
-        return self.query_use_new_invoice_app_with_options(headers, runtime)
+        return self.query_use_new_invoice_app_with_options(request, headers, runtime)
 
-    async def query_use_new_invoice_app_async(self) -> dingtalkbizfinance__2__0_models.QueryUseNewInvoiceAppResponse:
+    async def query_use_new_invoice_app_async(
+        self,
+        request: dingtalkbizfinance__2__0_models.QueryUseNewInvoiceAppRequest,
+    ) -> dingtalkbizfinance__2__0_models.QueryUseNewInvoiceAppResponse:
         """
         @summary 查询组织是否命中走新发票应用
         
+        @param request: QueryUseNewInvoiceAppRequest
         @return: QueryUseNewInvoiceAppResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkbizfinance__2__0_models.QueryUseNewInvoiceAppHeaders()
-        return await self.query_use_new_invoice_app_with_options_async(headers, runtime)
+        return await self.query_use_new_invoice_app_with_options_async(request, headers, runtime)
 
     def query_user_role_list_with_options(
         self,
@@ -8586,16 +8671,19 @@ class Client(OpenApiClient):
 
     def update_invoice_data_transfer_done_with_options(
         self,
+        request: dingtalkbizfinance__2__0_models.UpdateInvoiceDataTransferDoneRequest,
         headers: dingtalkbizfinance__2__0_models.UpdateInvoiceDataTransferDoneHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkbizfinance__2__0_models.UpdateInvoiceDataTransferDoneResponse:
         """
         @summary 发票数据迁移，新发票应用上报已成功搬移数据
         
+        @param request: UpdateInvoiceDataTransferDoneRequest
         @param headers: UpdateInvoiceDataTransferDoneHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: UpdateInvoiceDataTransferDoneResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -8622,16 +8710,19 @@ class Client(OpenApiClient):
 
     async def update_invoice_data_transfer_done_with_options_async(
         self,
+        request: dingtalkbizfinance__2__0_models.UpdateInvoiceDataTransferDoneRequest,
         headers: dingtalkbizfinance__2__0_models.UpdateInvoiceDataTransferDoneHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkbizfinance__2__0_models.UpdateInvoiceDataTransferDoneResponse:
         """
         @summary 发票数据迁移，新发票应用上报已成功搬移数据
         
+        @param request: UpdateInvoiceDataTransferDoneRequest
         @param headers: UpdateInvoiceDataTransferDoneHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: UpdateInvoiceDataTransferDoneResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -8656,25 +8747,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def update_invoice_data_transfer_done(self) -> dingtalkbizfinance__2__0_models.UpdateInvoiceDataTransferDoneResponse:
+    def update_invoice_data_transfer_done(
+        self,
+        request: dingtalkbizfinance__2__0_models.UpdateInvoiceDataTransferDoneRequest,
+    ) -> dingtalkbizfinance__2__0_models.UpdateInvoiceDataTransferDoneResponse:
         """
         @summary 发票数据迁移，新发票应用上报已成功搬移数据
         
+        @param request: UpdateInvoiceDataTransferDoneRequest
         @return: UpdateInvoiceDataTransferDoneResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkbizfinance__2__0_models.UpdateInvoiceDataTransferDoneHeaders()
-        return self.update_invoice_data_transfer_done_with_options(headers, runtime)
+        return self.update_invoice_data_transfer_done_with_options(request, headers, runtime)
 
-    async def update_invoice_data_transfer_done_async(self) -> dingtalkbizfinance__2__0_models.UpdateInvoiceDataTransferDoneResponse:
+    async def update_invoice_data_transfer_done_async(
+        self,
+        request: dingtalkbizfinance__2__0_models.UpdateInvoiceDataTransferDoneRequest,
+    ) -> dingtalkbizfinance__2__0_models.UpdateInvoiceDataTransferDoneResponse:
         """
         @summary 发票数据迁移，新发票应用上报已成功搬移数据
         
+        @param request: UpdateInvoiceDataTransferDoneRequest
         @return: UpdateInvoiceDataTransferDoneResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkbizfinance__2__0_models.UpdateInvoiceDataTransferDoneHeaders()
-        return await self.update_invoice_data_transfer_done_with_options_async(headers, runtime)
+        return await self.update_invoice_data_transfer_done_with_options_async(request, headers, runtime)
 
     def update_invoice_url_with_options(
         self,

@@ -21,9 +21,9 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
-        self._signature_algorithm = 'v2'
         self._endpoint_rule = ''
         if UtilClient.empty(self._endpoint):
             self._endpoint = 'api.dingtalk.com'
@@ -425,6 +425,140 @@ class Client(OpenApiClient):
         runtime = util_models.RuntimeOptions()
         headers = dingtalkevent__1__0_models.InstallCoolAppHeaders()
         return await self.install_cool_app_with_options_async(request, headers, runtime)
+
+    def push_app_user_event_with_options(
+        self,
+        request: dingtalkevent__1__0_models.PushAppUserEventRequest,
+        headers: dingtalkevent__1__0_models.PushAppUserEventHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkevent__1__0_models.PushAppUserEventResponse:
+        """
+        @summary 推送应用用户事件
+        
+        @param request: PushAppUserEventRequest
+        @param headers: PushAppUserEventHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: PushAppUserEventResponse
+        """
+        UtilClient.validate_model(request)
+        body = {}
+        if not UtilClient.is_unset(request.event_id):
+            body['eventId'] = request.event_id
+        if not UtilClient.is_unset(request.event_key):
+            body['eventKey'] = request.event_key
+        if not UtilClient.is_unset(request.occurred_at):
+            body['occurredAt'] = request.occurred_at
+        if not UtilClient.is_unset(request.payload):
+            body['payload'] = request.payload
+        if not UtilClient.is_unset(request.payload_schema_version):
+            body['payloadSchemaVersion'] = request.payload_schema_version
+        if not UtilClient.is_unset(request.user_ids):
+            body['userIds'] = request.user_ids
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            body=OpenApiUtilClient.parse_to_map(body)
+        )
+        params = open_api_models.Params(
+            action='PushAppUserEvent',
+            version='event_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/event/user/push',
+            method='POST',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkevent__1__0_models.PushAppUserEventResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def push_app_user_event_with_options_async(
+        self,
+        request: dingtalkevent__1__0_models.PushAppUserEventRequest,
+        headers: dingtalkevent__1__0_models.PushAppUserEventHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkevent__1__0_models.PushAppUserEventResponse:
+        """
+        @summary 推送应用用户事件
+        
+        @param request: PushAppUserEventRequest
+        @param headers: PushAppUserEventHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: PushAppUserEventResponse
+        """
+        UtilClient.validate_model(request)
+        body = {}
+        if not UtilClient.is_unset(request.event_id):
+            body['eventId'] = request.event_id
+        if not UtilClient.is_unset(request.event_key):
+            body['eventKey'] = request.event_key
+        if not UtilClient.is_unset(request.occurred_at):
+            body['occurredAt'] = request.occurred_at
+        if not UtilClient.is_unset(request.payload):
+            body['payload'] = request.payload
+        if not UtilClient.is_unset(request.payload_schema_version):
+            body['payloadSchemaVersion'] = request.payload_schema_version
+        if not UtilClient.is_unset(request.user_ids):
+            body['userIds'] = request.user_ids
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            body=OpenApiUtilClient.parse_to_map(body)
+        )
+        params = open_api_models.Params(
+            action='PushAppUserEvent',
+            version='event_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/event/user/push',
+            method='POST',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkevent__1__0_models.PushAppUserEventResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def push_app_user_event(
+        self,
+        request: dingtalkevent__1__0_models.PushAppUserEventRequest,
+    ) -> dingtalkevent__1__0_models.PushAppUserEventResponse:
+        """
+        @summary 推送应用用户事件
+        
+        @param request: PushAppUserEventRequest
+        @return: PushAppUserEventResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkevent__1__0_models.PushAppUserEventHeaders()
+        return self.push_app_user_event_with_options(request, headers, runtime)
+
+    async def push_app_user_event_async(
+        self,
+        request: dingtalkevent__1__0_models.PushAppUserEventRequest,
+    ) -> dingtalkevent__1__0_models.PushAppUserEventResponse:
+        """
+        @summary 推送应用用户事件
+        
+        @param request: PushAppUserEventRequest
+        @return: PushAppUserEventResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkevent__1__0_models.PushAppUserEventHeaders()
+        return await self.push_app_user_event_with_options_async(request, headers, runtime)
 
     def re_push_suite_ticket_with_options(
         self,

@@ -21,9 +21,9 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
-        self._signature_algorithm = 'v2'
         self._endpoint_rule = ''
         if UtilClient.empty(self._endpoint):
             self._endpoint = 'api.dingtalk.com'
@@ -862,16 +862,19 @@ class Client(OpenApiClient):
 
     def diot_mama_with_options(
         self,
+        request: dingtalkdiot__1__0_models.DiotMamaRequest,
         headers: Dict[str, str],
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkdiot__1__0_models.DiotMamaResponse:
         """
         @summary 钉钉物联Mama接口
         
+        @param request: DiotMamaRequest
         @param headers: map
         @param runtime: runtime options for this request RuntimeOptions
         @return: DiotMamaResponse
         """
+        UtilClient.validate_model(request)
         req = open_api_models.OpenApiRequest(
             headers=headers
         )
@@ -893,16 +896,19 @@ class Client(OpenApiClient):
 
     async def diot_mama_with_options_async(
         self,
+        request: dingtalkdiot__1__0_models.DiotMamaRequest,
         headers: Dict[str, str],
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkdiot__1__0_models.DiotMamaResponse:
         """
         @summary 钉钉物联Mama接口
         
+        @param request: DiotMamaRequest
         @param headers: map
         @param runtime: runtime options for this request RuntimeOptions
         @return: DiotMamaResponse
         """
+        UtilClient.validate_model(request)
         req = open_api_models.OpenApiRequest(
             headers=headers
         )
@@ -922,38 +928,49 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def diot_mama(self) -> dingtalkdiot__1__0_models.DiotMamaResponse:
+    def diot_mama(
+        self,
+        request: dingtalkdiot__1__0_models.DiotMamaRequest,
+    ) -> dingtalkdiot__1__0_models.DiotMamaResponse:
         """
         @summary 钉钉物联Mama接口
         
+        @param request: DiotMamaRequest
         @return: DiotMamaResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = {}
-        return self.diot_mama_with_options(headers, runtime)
+        return self.diot_mama_with_options(request, headers, runtime)
 
-    async def diot_mama_async(self) -> dingtalkdiot__1__0_models.DiotMamaResponse:
+    async def diot_mama_async(
+        self,
+        request: dingtalkdiot__1__0_models.DiotMamaRequest,
+    ) -> dingtalkdiot__1__0_models.DiotMamaResponse:
         """
         @summary 钉钉物联Mama接口
         
+        @param request: DiotMamaRequest
         @return: DiotMamaResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = {}
-        return await self.diot_mama_with_options_async(headers, runtime)
+        return await self.diot_mama_with_options_async(request, headers, runtime)
 
     def diot_market_manager_test_with_options(
         self,
+        request: dingtalkdiot__1__0_models.DiotMarketManagerTestRequest,
         headers: Dict[str, str],
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkdiot__1__0_models.DiotMarketManagerTestResponse:
         """
         @summary diot官方市场处理
         
+        @param request: DiotMarketManagerTestRequest
         @param headers: map
         @param runtime: runtime options for this request RuntimeOptions
         @return: DiotMarketManagerTestResponse
         """
+        UtilClient.validate_model(request)
         req = open_api_models.OpenApiRequest(
             headers=headers
         )
@@ -975,16 +992,19 @@ class Client(OpenApiClient):
 
     async def diot_market_manager_test_with_options_async(
         self,
+        request: dingtalkdiot__1__0_models.DiotMarketManagerTestRequest,
         headers: Dict[str, str],
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkdiot__1__0_models.DiotMarketManagerTestResponse:
         """
         @summary diot官方市场处理
         
+        @param request: DiotMarketManagerTestRequest
         @param headers: map
         @param runtime: runtime options for this request RuntimeOptions
         @return: DiotMarketManagerTestResponse
         """
+        UtilClient.validate_model(request)
         req = open_api_models.OpenApiRequest(
             headers=headers
         )
@@ -1004,38 +1024,49 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def diot_market_manager_test(self) -> dingtalkdiot__1__0_models.DiotMarketManagerTestResponse:
+    def diot_market_manager_test(
+        self,
+        request: dingtalkdiot__1__0_models.DiotMarketManagerTestRequest,
+    ) -> dingtalkdiot__1__0_models.DiotMarketManagerTestResponse:
         """
         @summary diot官方市场处理
         
+        @param request: DiotMarketManagerTestRequest
         @return: DiotMarketManagerTestResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = {}
-        return self.diot_market_manager_test_with_options(headers, runtime)
+        return self.diot_market_manager_test_with_options(request, headers, runtime)
 
-    async def diot_market_manager_test_async(self) -> dingtalkdiot__1__0_models.DiotMarketManagerTestResponse:
+    async def diot_market_manager_test_async(
+        self,
+        request: dingtalkdiot__1__0_models.DiotMarketManagerTestRequest,
+    ) -> dingtalkdiot__1__0_models.DiotMarketManagerTestResponse:
         """
         @summary diot官方市场处理
         
+        @param request: DiotMarketManagerTestRequest
         @return: DiotMarketManagerTestResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = {}
-        return await self.diot_market_manager_test_with_options_async(headers, runtime)
+        return await self.diot_market_manager_test_with_options_async(request, headers, runtime)
 
     def diot_system_mark_test_with_options(
         self,
+        request: dingtalkdiot__1__0_models.DiotSystemMarkTestRequest,
         headers: Dict[str, str],
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkdiot__1__0_models.DiotSystemMarkTestResponse:
         """
         @summary 钉钉物联系统测试
         
+        @param request: DiotSystemMarkTestRequest
         @param headers: map
         @param runtime: runtime options for this request RuntimeOptions
         @return: DiotSystemMarkTestResponse
         """
+        UtilClient.validate_model(request)
         req = open_api_models.OpenApiRequest(
             headers=headers
         )
@@ -1057,16 +1088,19 @@ class Client(OpenApiClient):
 
     async def diot_system_mark_test_with_options_async(
         self,
+        request: dingtalkdiot__1__0_models.DiotSystemMarkTestRequest,
         headers: Dict[str, str],
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkdiot__1__0_models.DiotSystemMarkTestResponse:
         """
         @summary 钉钉物联系统测试
         
+        @param request: DiotSystemMarkTestRequest
         @param headers: map
         @param runtime: runtime options for this request RuntimeOptions
         @return: DiotSystemMarkTestResponse
         """
+        UtilClient.validate_model(request)
         req = open_api_models.OpenApiRequest(
             headers=headers
         )
@@ -1086,38 +1120,49 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def diot_system_mark_test(self) -> dingtalkdiot__1__0_models.DiotSystemMarkTestResponse:
+    def diot_system_mark_test(
+        self,
+        request: dingtalkdiot__1__0_models.DiotSystemMarkTestRequest,
+    ) -> dingtalkdiot__1__0_models.DiotSystemMarkTestResponse:
         """
         @summary 钉钉物联系统测试
         
+        @param request: DiotSystemMarkTestRequest
         @return: DiotSystemMarkTestResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = {}
-        return self.diot_system_mark_test_with_options(headers, runtime)
+        return self.diot_system_mark_test_with_options(request, headers, runtime)
 
-    async def diot_system_mark_test_async(self) -> dingtalkdiot__1__0_models.DiotSystemMarkTestResponse:
+    async def diot_system_mark_test_async(
+        self,
+        request: dingtalkdiot__1__0_models.DiotSystemMarkTestRequest,
+    ) -> dingtalkdiot__1__0_models.DiotSystemMarkTestResponse:
         """
         @summary 钉钉物联系统测试
         
+        @param request: DiotSystemMarkTestRequest
         @return: DiotSystemMarkTestResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = {}
-        return await self.diot_system_mark_test_with_options_async(headers, runtime)
+        return await self.diot_system_mark_test_with_options_async(request, headers, runtime)
 
     def diot__market__manager_with_options(
         self,
+        request: dingtalkdiot__1__0_models.DiotMarketManagerRequest,
         headers: Dict[str, str],
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkdiot__1__0_models.DiotMarketManagerResponse:
         """
         @summary 钉钉物联市场管理
         
+        @param request: DiotMarketManagerRequest
         @param headers: map
         @param runtime: runtime options for this request RuntimeOptions
         @return: DiotMarketManagerResponse
         """
+        UtilClient.validate_model(request)
         req = open_api_models.OpenApiRequest(
             headers=headers
         )
@@ -1139,16 +1184,19 @@ class Client(OpenApiClient):
 
     async def diot__market__manager_with_options_async(
         self,
+        request: dingtalkdiot__1__0_models.DiotMarketManagerRequest,
         headers: Dict[str, str],
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkdiot__1__0_models.DiotMarketManagerResponse:
         """
         @summary 钉钉物联市场管理
         
+        @param request: DiotMarketManagerRequest
         @param headers: map
         @param runtime: runtime options for this request RuntimeOptions
         @return: DiotMarketManagerResponse
         """
+        UtilClient.validate_model(request)
         req = open_api_models.OpenApiRequest(
             headers=headers
         )
@@ -1168,25 +1216,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def diot__market__manager(self) -> dingtalkdiot__1__0_models.DiotMarketManagerResponse:
+    def diot__market__manager(
+        self,
+        request: dingtalkdiot__1__0_models.DiotMarketManagerRequest,
+    ) -> dingtalkdiot__1__0_models.DiotMarketManagerResponse:
         """
         @summary 钉钉物联市场管理
         
+        @param request: DiotMarketManagerRequest
         @return: DiotMarketManagerResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = {}
-        return self.diot__market__manager_with_options(headers, runtime)
+        return self.diot__market__manager_with_options(request, headers, runtime)
 
-    async def diot__market__manager_async(self) -> dingtalkdiot__1__0_models.DiotMarketManagerResponse:
+    async def diot__market__manager_async(
+        self,
+        request: dingtalkdiot__1__0_models.DiotMarketManagerRequest,
+    ) -> dingtalkdiot__1__0_models.DiotMarketManagerResponse:
         """
         @summary 钉钉物联市场管理
         
+        @param request: DiotMarketManagerRequest
         @return: DiotMarketManagerResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = {}
-        return await self.diot__market__manager_with_options_async(headers, runtime)
+        return await self.diot__market__manager_with_options_async(request, headers, runtime)
 
     def push_event_with_options(
         self,
@@ -1876,16 +1932,19 @@ class Client(OpenApiClient):
 
     def upgrade_device_with_options(
         self,
+        request: dingtalkdiot__1__0_models.UpgradeDeviceRequest,
         headers: Dict[str, str],
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkdiot__1__0_models.UpgradeDeviceResponse:
         """
         @summary 升级设备
         
+        @param request: UpgradeDeviceRequest
         @param headers: map
         @param runtime: runtime options for this request RuntimeOptions
         @return: UpgradeDeviceResponse
         """
+        UtilClient.validate_model(request)
         req = open_api_models.OpenApiRequest(
             headers=headers
         )
@@ -1907,16 +1966,19 @@ class Client(OpenApiClient):
 
     async def upgrade_device_with_options_async(
         self,
+        request: dingtalkdiot__1__0_models.UpgradeDeviceRequest,
         headers: Dict[str, str],
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkdiot__1__0_models.UpgradeDeviceResponse:
         """
         @summary 升级设备
         
+        @param request: UpgradeDeviceRequest
         @param headers: map
         @param runtime: runtime options for this request RuntimeOptions
         @return: UpgradeDeviceResponse
         """
+        UtilClient.validate_model(request)
         req = open_api_models.OpenApiRequest(
             headers=headers
         )
@@ -1936,38 +1998,49 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def upgrade_device(self) -> dingtalkdiot__1__0_models.UpgradeDeviceResponse:
+    def upgrade_device(
+        self,
+        request: dingtalkdiot__1__0_models.UpgradeDeviceRequest,
+    ) -> dingtalkdiot__1__0_models.UpgradeDeviceResponse:
         """
         @summary 升级设备
         
+        @param request: UpgradeDeviceRequest
         @return: UpgradeDeviceResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = {}
-        return self.upgrade_device_with_options(headers, runtime)
+        return self.upgrade_device_with_options(request, headers, runtime)
 
-    async def upgrade_device_async(self) -> dingtalkdiot__1__0_models.UpgradeDeviceResponse:
+    async def upgrade_device_async(
+        self,
+        request: dingtalkdiot__1__0_models.UpgradeDeviceRequest,
+    ) -> dingtalkdiot__1__0_models.UpgradeDeviceResponse:
         """
         @summary 升级设备
         
+        @param request: UpgradeDeviceRequest
         @return: UpgradeDeviceResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = {}
-        return await self.upgrade_device_with_options_async(headers, runtime)
+        return await self.upgrade_device_with_options_async(request, headers, runtime)
 
     def workbench_transform_info_with_options(
         self,
+        request: dingtalkdiot__1__0_models.WorkbenchTransformInfoRequest,
         headers: Dict[str, str],
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkdiot__1__0_models.WorkbenchTransformInfoResponse:
         """
         @summary 获取工作台流转物联信息
         
+        @param request: WorkbenchTransformInfoRequest
         @param headers: map
         @param runtime: runtime options for this request RuntimeOptions
         @return: WorkbenchTransformInfoResponse
         """
+        UtilClient.validate_model(request)
         req = open_api_models.OpenApiRequest(
             headers=headers
         )
@@ -1989,16 +2062,19 @@ class Client(OpenApiClient):
 
     async def workbench_transform_info_with_options_async(
         self,
+        request: dingtalkdiot__1__0_models.WorkbenchTransformInfoRequest,
         headers: Dict[str, str],
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkdiot__1__0_models.WorkbenchTransformInfoResponse:
         """
         @summary 获取工作台流转物联信息
         
+        @param request: WorkbenchTransformInfoRequest
         @param headers: map
         @param runtime: runtime options for this request RuntimeOptions
         @return: WorkbenchTransformInfoResponse
         """
+        UtilClient.validate_model(request)
         req = open_api_models.OpenApiRequest(
             headers=headers
         )
@@ -2018,22 +2094,30 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def workbench_transform_info(self) -> dingtalkdiot__1__0_models.WorkbenchTransformInfoResponse:
+    def workbench_transform_info(
+        self,
+        request: dingtalkdiot__1__0_models.WorkbenchTransformInfoRequest,
+    ) -> dingtalkdiot__1__0_models.WorkbenchTransformInfoResponse:
         """
         @summary 获取工作台流转物联信息
         
+        @param request: WorkbenchTransformInfoRequest
         @return: WorkbenchTransformInfoResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = {}
-        return self.workbench_transform_info_with_options(headers, runtime)
+        return self.workbench_transform_info_with_options(request, headers, runtime)
 
-    async def workbench_transform_info_async(self) -> dingtalkdiot__1__0_models.WorkbenchTransformInfoResponse:
+    async def workbench_transform_info_async(
+        self,
+        request: dingtalkdiot__1__0_models.WorkbenchTransformInfoRequest,
+    ) -> dingtalkdiot__1__0_models.WorkbenchTransformInfoResponse:
         """
         @summary 获取工作台流转物联信息
         
+        @param request: WorkbenchTransformInfoRequest
         @return: WorkbenchTransformInfoResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = {}
-        return await self.workbench_transform_info_with_options_async(headers, runtime)
+        return await self.workbench_transform_info_with_options_async(request, headers, runtime)

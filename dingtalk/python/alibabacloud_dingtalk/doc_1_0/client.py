@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -7953,16 +7954,19 @@ class Client(OpenApiClient):
     def get_workspace_with_options(
         self,
         workspace_id: str,
+        request: dingtalkdoc__1__0_models.GetWorkspaceRequest,
         headers: dingtalkdoc__1__0_models.GetWorkspaceHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkdoc__1__0_models.GetWorkspaceResponse:
         """
         @summary 查询知识库信息
         
+        @param request: GetWorkspaceRequest
         @param headers: GetWorkspaceHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetWorkspaceResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -7990,16 +7994,19 @@ class Client(OpenApiClient):
     async def get_workspace_with_options_async(
         self,
         workspace_id: str,
+        request: dingtalkdoc__1__0_models.GetWorkspaceRequest,
         headers: dingtalkdoc__1__0_models.GetWorkspaceHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkdoc__1__0_models.GetWorkspaceResponse:
         """
         @summary 查询知识库信息
         
+        @param request: GetWorkspaceRequest
         @param headers: GetWorkspaceHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetWorkspaceResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -8027,28 +8034,32 @@ class Client(OpenApiClient):
     def get_workspace(
         self,
         workspace_id: str,
+        request: dingtalkdoc__1__0_models.GetWorkspaceRequest,
     ) -> dingtalkdoc__1__0_models.GetWorkspaceResponse:
         """
         @summary 查询知识库信息
         
+        @param request: GetWorkspaceRequest
         @return: GetWorkspaceResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkdoc__1__0_models.GetWorkspaceHeaders()
-        return self.get_workspace_with_options(workspace_id, headers, runtime)
+        return self.get_workspace_with_options(workspace_id, request, headers, runtime)
 
     async def get_workspace_async(
         self,
         workspace_id: str,
+        request: dingtalkdoc__1__0_models.GetWorkspaceRequest,
     ) -> dingtalkdoc__1__0_models.GetWorkspaceResponse:
         """
         @summary 查询知识库信息
         
+        @param request: GetWorkspaceRequest
         @return: GetWorkspaceResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkdoc__1__0_models.GetWorkspaceHeaders()
-        return await self.get_workspace_with_options_async(workspace_id, headers, runtime)
+        return await self.get_workspace_with_options_async(workspace_id, request, headers, runtime)
 
     def get_workspace_node_with_options(
         self,

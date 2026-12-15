@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -1118,16 +1119,19 @@ class Client(OpenApiClient):
 
     def talent_v2query_personality_tag_with_options(
         self,
+        request: dingtalktalent_tag__1__0_models.TalentV2QueryPersonalityTagRequest,
         headers: dingtalktalent_tag__1__0_models.TalentV2QueryPersonalityTagHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalktalent_tag__1__0_models.TalentV2QueryPersonalityTagResponse:
         """
         @summary 人才标签：查询企业个性标签
         
+        @param request: TalentV2QueryPersonalityTagRequest
         @param headers: TalentV2QueryPersonalityTagHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: TalentV2QueryPersonalityTagResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1154,16 +1158,19 @@ class Client(OpenApiClient):
 
     async def talent_v2query_personality_tag_with_options_async(
         self,
+        request: dingtalktalent_tag__1__0_models.TalentV2QueryPersonalityTagRequest,
         headers: dingtalktalent_tag__1__0_models.TalentV2QueryPersonalityTagHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalktalent_tag__1__0_models.TalentV2QueryPersonalityTagResponse:
         """
         @summary 人才标签：查询企业个性标签
         
+        @param request: TalentV2QueryPersonalityTagRequest
         @param headers: TalentV2QueryPersonalityTagHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: TalentV2QueryPersonalityTagResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1188,25 +1195,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def talent_v2query_personality_tag(self) -> dingtalktalent_tag__1__0_models.TalentV2QueryPersonalityTagResponse:
+    def talent_v2query_personality_tag(
+        self,
+        request: dingtalktalent_tag__1__0_models.TalentV2QueryPersonalityTagRequest,
+    ) -> dingtalktalent_tag__1__0_models.TalentV2QueryPersonalityTagResponse:
         """
         @summary 人才标签：查询企业个性标签
         
+        @param request: TalentV2QueryPersonalityTagRequest
         @return: TalentV2QueryPersonalityTagResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalktalent_tag__1__0_models.TalentV2QueryPersonalityTagHeaders()
-        return self.talent_v2query_personality_tag_with_options(headers, runtime)
+        return self.talent_v2query_personality_tag_with_options(request, headers, runtime)
 
-    async def talent_v2query_personality_tag_async(self) -> dingtalktalent_tag__1__0_models.TalentV2QueryPersonalityTagResponse:
+    async def talent_v2query_personality_tag_async(
+        self,
+        request: dingtalktalent_tag__1__0_models.TalentV2QueryPersonalityTagRequest,
+    ) -> dingtalktalent_tag__1__0_models.TalentV2QueryPersonalityTagResponse:
         """
         @summary 人才标签：查询企业个性标签
         
+        @param request: TalentV2QueryPersonalityTagRequest
         @return: TalentV2QueryPersonalityTagResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalktalent_tag__1__0_models.TalentV2QueryPersonalityTagHeaders()
-        return await self.talent_v2query_personality_tag_with_options_async(headers, runtime)
+        return await self.talent_v2query_personality_tag_with_options_async(request, headers, runtime)
 
     def talent_v2query_tag_like_detail_list_with_options(
         self,

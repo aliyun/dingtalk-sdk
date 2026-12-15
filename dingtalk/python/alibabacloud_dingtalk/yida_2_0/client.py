@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -877,6 +878,164 @@ class Client(OpenApiClient):
         runtime = util_models.RuntimeOptions()
         headers = dingtalkyida__2__0_models.DeleteMatrixDataByRowIdsHeaders()
         return await self.delete_matrix_data_by_row_ids_with_options_async(request, headers, runtime)
+
+    def file_upload_callback_with_options(
+        self,
+        app_type: str,
+        request: dingtalkyida__2__0_models.FileUploadCallbackRequest,
+        headers: dingtalkyida__2__0_models.FileUploadCallbackHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkyida__2__0_models.FileUploadCallbackResponse:
+        """
+        @summary 附件上传callback
+        
+        @param request: FileUploadCallbackRequest
+        @param headers: FileUploadCallbackHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: FileUploadCallbackResponse
+        """
+        UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.business_type):
+            query['businessType'] = request.business_type
+        if not UtilClient.is_unset(request.file_name):
+            query['fileName'] = request.file_name
+        if not UtilClient.is_unset(request.file_size):
+            query['fileSize'] = request.file_size
+        if not UtilClient.is_unset(request.file_source):
+            query['fileSource'] = request.file_source
+        if not UtilClient.is_unset(request.form_uuid):
+            query['formUuid'] = request.form_uuid
+        if not UtilClient.is_unset(request.language):
+            query['language'] = request.language
+        if not UtilClient.is_unset(request.object_name):
+            query['objectName'] = request.object_name
+        if not UtilClient.is_unset(request.proc_inst_id):
+            query['procInstId'] = request.proc_inst_id
+        if not UtilClient.is_unset(request.system_token):
+            query['systemToken'] = request.system_token
+        if not UtilClient.is_unset(request.upload_token):
+            query['uploadToken'] = request.upload_token
+        if not UtilClient.is_unset(request.user_id):
+            query['userId'] = request.user_id
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query)
+        )
+        params = open_api_models.Params(
+            action='FileUploadCallback',
+            version='yida_2.0',
+            protocol='HTTP',
+            pathname=f'/v2.0/yida/app/{app_type}/file/uploadCallback',
+            method='POST',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkyida__2__0_models.FileUploadCallbackResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def file_upload_callback_with_options_async(
+        self,
+        app_type: str,
+        request: dingtalkyida__2__0_models.FileUploadCallbackRequest,
+        headers: dingtalkyida__2__0_models.FileUploadCallbackHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkyida__2__0_models.FileUploadCallbackResponse:
+        """
+        @summary 附件上传callback
+        
+        @param request: FileUploadCallbackRequest
+        @param headers: FileUploadCallbackHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: FileUploadCallbackResponse
+        """
+        UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.business_type):
+            query['businessType'] = request.business_type
+        if not UtilClient.is_unset(request.file_name):
+            query['fileName'] = request.file_name
+        if not UtilClient.is_unset(request.file_size):
+            query['fileSize'] = request.file_size
+        if not UtilClient.is_unset(request.file_source):
+            query['fileSource'] = request.file_source
+        if not UtilClient.is_unset(request.form_uuid):
+            query['formUuid'] = request.form_uuid
+        if not UtilClient.is_unset(request.language):
+            query['language'] = request.language
+        if not UtilClient.is_unset(request.object_name):
+            query['objectName'] = request.object_name
+        if not UtilClient.is_unset(request.proc_inst_id):
+            query['procInstId'] = request.proc_inst_id
+        if not UtilClient.is_unset(request.system_token):
+            query['systemToken'] = request.system_token
+        if not UtilClient.is_unset(request.upload_token):
+            query['uploadToken'] = request.upload_token
+        if not UtilClient.is_unset(request.user_id):
+            query['userId'] = request.user_id
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query)
+        )
+        params = open_api_models.Params(
+            action='FileUploadCallback',
+            version='yida_2.0',
+            protocol='HTTP',
+            pathname=f'/v2.0/yida/app/{app_type}/file/uploadCallback',
+            method='POST',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkyida__2__0_models.FileUploadCallbackResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def file_upload_callback(
+        self,
+        app_type: str,
+        request: dingtalkyida__2__0_models.FileUploadCallbackRequest,
+    ) -> dingtalkyida__2__0_models.FileUploadCallbackResponse:
+        """
+        @summary 附件上传callback
+        
+        @param request: FileUploadCallbackRequest
+        @return: FileUploadCallbackResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkyida__2__0_models.FileUploadCallbackHeaders()
+        return self.file_upload_callback_with_options(app_type, request, headers, runtime)
+
+    async def file_upload_callback_async(
+        self,
+        app_type: str,
+        request: dingtalkyida__2__0_models.FileUploadCallbackRequest,
+    ) -> dingtalkyida__2__0_models.FileUploadCallbackResponse:
+        """
+        @summary 附件上传callback
+        
+        @param request: FileUploadCallbackRequest
+        @return: FileUploadCallbackResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkyida__2__0_models.FileUploadCallbackHeaders()
+        return await self.file_upload_callback_with_options_async(app_type, request, headers, runtime)
 
     def get_agent_tasks_with_options(
         self,
@@ -2085,6 +2244,148 @@ class Client(OpenApiClient):
         runtime = util_models.RuntimeOptions()
         headers = dingtalkyida__2__0_models.GetRoleDetailByIdHeaders()
         return await self.get_role_detail_by_id_with_options_async(request, headers, runtime)
+
+    def get_upload_credential_with_options(
+        self,
+        app_type: str,
+        request: dingtalkyida__2__0_models.GetUploadCredentialRequest,
+        headers: dingtalkyida__2__0_models.GetUploadCredentialHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkyida__2__0_models.GetUploadCredentialResponse:
+        """
+        @summary 获取文件上传的授权链接
+        
+        @param request: GetUploadCredentialRequest
+        @param headers: GetUploadCredentialHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: GetUploadCredentialResponse
+        """
+        UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.content_type):
+            query['contentType'] = request.content_type
+        if not UtilClient.is_unset(request.file_name):
+            query['fileName'] = request.file_name
+        if not UtilClient.is_unset(request.file_size):
+            query['fileSize'] = request.file_size
+        if not UtilClient.is_unset(request.form_uuid):
+            query['formUuid'] = request.form_uuid
+        if not UtilClient.is_unset(request.proc_inst_id):
+            query['procInstId'] = request.proc_inst_id
+        if not UtilClient.is_unset(request.system_token):
+            query['systemToken'] = request.system_token
+        if not UtilClient.is_unset(request.user_id):
+            query['userId'] = request.user_id
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query)
+        )
+        params = open_api_models.Params(
+            action='GetUploadCredential',
+            version='yida_2.0',
+            protocol='HTTP',
+            pathname=f'/v2.0/yida/app/{app_type}/file/credential',
+            method='POST',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkyida__2__0_models.GetUploadCredentialResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def get_upload_credential_with_options_async(
+        self,
+        app_type: str,
+        request: dingtalkyida__2__0_models.GetUploadCredentialRequest,
+        headers: dingtalkyida__2__0_models.GetUploadCredentialHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkyida__2__0_models.GetUploadCredentialResponse:
+        """
+        @summary 获取文件上传的授权链接
+        
+        @param request: GetUploadCredentialRequest
+        @param headers: GetUploadCredentialHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: GetUploadCredentialResponse
+        """
+        UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.content_type):
+            query['contentType'] = request.content_type
+        if not UtilClient.is_unset(request.file_name):
+            query['fileName'] = request.file_name
+        if not UtilClient.is_unset(request.file_size):
+            query['fileSize'] = request.file_size
+        if not UtilClient.is_unset(request.form_uuid):
+            query['formUuid'] = request.form_uuid
+        if not UtilClient.is_unset(request.proc_inst_id):
+            query['procInstId'] = request.proc_inst_id
+        if not UtilClient.is_unset(request.system_token):
+            query['systemToken'] = request.system_token
+        if not UtilClient.is_unset(request.user_id):
+            query['userId'] = request.user_id
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query)
+        )
+        params = open_api_models.Params(
+            action='GetUploadCredential',
+            version='yida_2.0',
+            protocol='HTTP',
+            pathname=f'/v2.0/yida/app/{app_type}/file/credential',
+            method='POST',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkyida__2__0_models.GetUploadCredentialResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def get_upload_credential(
+        self,
+        app_type: str,
+        request: dingtalkyida__2__0_models.GetUploadCredentialRequest,
+    ) -> dingtalkyida__2__0_models.GetUploadCredentialResponse:
+        """
+        @summary 获取文件上传的授权链接
+        
+        @param request: GetUploadCredentialRequest
+        @return: GetUploadCredentialResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkyida__2__0_models.GetUploadCredentialHeaders()
+        return self.get_upload_credential_with_options(app_type, request, headers, runtime)
+
+    async def get_upload_credential_async(
+        self,
+        app_type: str,
+        request: dingtalkyida__2__0_models.GetUploadCredentialRequest,
+    ) -> dingtalkyida__2__0_models.GetUploadCredentialResponse:
+        """
+        @summary 获取文件上传的授权链接
+        
+        @param request: GetUploadCredentialRequest
+        @return: GetUploadCredentialResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkyida__2__0_models.GetUploadCredentialHeaders()
+        return await self.get_upload_credential_with_options_async(app_type, request, headers, runtime)
 
     def restart_instance_with_options(
         self,

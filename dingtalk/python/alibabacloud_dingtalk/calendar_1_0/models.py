@@ -494,6 +494,26 @@ class CheckInHeaders(TeaModel):
         return self
 
 
+class CheckInRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class CheckInResponseBody(TeaModel):
     def __init__(
         self,
@@ -4024,6 +4044,26 @@ class DeleteAclHeaders(TeaModel):
         return self
 
 
+class DeleteAclRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class DeleteAclResponse(TeaModel):
     def __init__(
         self,
@@ -4186,6 +4226,26 @@ class DeleteSubscribedCalendarHeaders(TeaModel):
             self.common_headers = m.get('commonHeaders')
         if m.get('x-acs-dingtalk-access-token') is not None:
             self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class DeleteSubscribedCalendarRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 
@@ -6452,6 +6512,26 @@ class GetSignInLinkHeaders(TeaModel):
         return self
 
 
+class GetSignInLinkRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class GetSignInLinkResponseBody(TeaModel):
     def __init__(
         self,
@@ -6745,6 +6825,26 @@ class GetSignOutLinkHeaders(TeaModel):
             self.common_headers = m.get('commonHeaders')
         if m.get('x-acs-dingtalk-access-token') is not None:
             self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class GetSignOutLinkRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 
@@ -7044,6 +7144,26 @@ class GetSubscribedCalendarHeaders(TeaModel):
         return self
 
 
+class GetSubscribedCalendarRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class GetSubscribedCalendarResponseBodySubscribeScope(TeaModel):
     def __init__(
         self,
@@ -7213,6 +7333,26 @@ class ListAclsHeaders(TeaModel):
             self.common_headers = m.get('commonHeaders')
         if m.get('x-acs-dingtalk-access-token') is not None:
             self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class ListAclsRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 
@@ -7797,6 +7937,26 @@ class ListCalendarsHeaders(TeaModel):
         return self
 
 
+class ListCalendarsRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class ListCalendarsResponseBodyResponseCalendars(TeaModel):
     def __init__(
         self,
@@ -8007,6 +8167,26 @@ class ListCategoriesHeaders(TeaModel):
             self.x_client_token = m.get('x-client-token')
         if m.get('x-acs-dingtalk-access-token') is not None:
             self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class ListCategoriesRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 
@@ -12744,6 +12924,26 @@ class ListOrgPluginsHeaders(TeaModel):
         return self
 
 
+class ListOrgPluginsRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class ListOrgPluginsResponseBodyPluginsSubscribers(TeaModel):
     def __init__(
         self,
@@ -13124,72 +13324,6 @@ class PatchEventRequestAttendees(TeaModel):
         return self
 
 
-class PatchEventRequestCardInstances(TeaModel):
-    def __init__(
-        self,
-        out_track_id: str = None,
-        scenario: str = None,
-    ):
-        self.out_track_id = out_track_id
-        self.scenario = scenario
-
-    def validate(self):
-        pass
-
-    def to_map(self):
-        _map = super().to_map()
-        if _map is not None:
-            return _map
-
-        result = dict()
-        if self.out_track_id is not None:
-            result['outTrackId'] = self.out_track_id
-        if self.scenario is not None:
-            result['scenario'] = self.scenario
-        return result
-
-    def from_map(self, m: dict = None):
-        m = m or dict()
-        if m.get('outTrackId') is not None:
-            self.out_track_id = m.get('outTrackId')
-        if m.get('scenario') is not None:
-            self.scenario = m.get('scenario')
-        return self
-
-
-class PatchEventRequestCategories(TeaModel):
-    def __init__(
-        self,
-        category_id: str = None,
-        display_name: str = None,
-    ):
-        self.category_id = category_id
-        self.display_name = display_name
-
-    def validate(self):
-        pass
-
-    def to_map(self):
-        _map = super().to_map()
-        if _map is not None:
-            return _map
-
-        result = dict()
-        if self.category_id is not None:
-            result['categoryId'] = self.category_id
-        if self.display_name is not None:
-            result['displayName'] = self.display_name
-        return result
-
-    def from_map(self, m: dict = None):
-        m = m or dict()
-        if m.get('categoryId') is not None:
-            self.category_id = m.get('categoryId')
-        if m.get('displayName') is not None:
-            self.display_name = m.get('displayName')
-        return self
-
-
 class PatchEventRequestEnd(TeaModel):
     def __init__(
         self,
@@ -13556,8 +13690,6 @@ class PatchEventRequest(TeaModel):
     def __init__(
         self,
         attendees: List[PatchEventRequestAttendees] = None,
-        card_instances: List[PatchEventRequestCardInstances] = None,
-        categories: List[PatchEventRequestCategories] = None,
         description: str = None,
         end: PatchEventRequestEnd = None,
         extra: Dict[str, str] = None,
@@ -13574,8 +13706,6 @@ class PatchEventRequest(TeaModel):
         ui_configs: List[PatchEventRequestUiConfigs] = None,
     ):
         self.attendees = attendees
-        self.card_instances = card_instances
-        self.categories = categories
         self.description = description
         self.end = end
         self.extra = extra
@@ -13595,14 +13725,6 @@ class PatchEventRequest(TeaModel):
     def validate(self):
         if self.attendees:
             for k in self.attendees:
-                if k:
-                    k.validate()
-        if self.card_instances:
-            for k in self.card_instances:
-                if k:
-                    k.validate()
-        if self.categories:
-            for k in self.categories:
                 if k:
                     k.validate()
         if self.end:
@@ -13636,14 +13758,6 @@ class PatchEventRequest(TeaModel):
         if self.attendees is not None:
             for k in self.attendees:
                 result['attendees'].append(k.to_map() if k else None)
-        result['cardInstances'] = []
-        if self.card_instances is not None:
-            for k in self.card_instances:
-                result['cardInstances'].append(k.to_map() if k else None)
-        result['categories'] = []
-        if self.categories is not None:
-            for k in self.categories:
-                result['categories'].append(k.to_map() if k else None)
         if self.description is not None:
             result['description'] = self.description
         if self.end is not None:
@@ -13685,16 +13799,6 @@ class PatchEventRequest(TeaModel):
             for k in m.get('attendees'):
                 temp_model = PatchEventRequestAttendees()
                 self.attendees.append(temp_model.from_map(k))
-        self.card_instances = []
-        if m.get('cardInstances') is not None:
-            for k in m.get('cardInstances'):
-                temp_model = PatchEventRequestCardInstances()
-                self.card_instances.append(temp_model.from_map(k))
-        self.categories = []
-        if m.get('categories') is not None:
-            for k in m.get('categories'):
-                temp_model = PatchEventRequestCategories()
-                self.categories.append(temp_model.from_map(k))
         if m.get('description') is not None:
             self.description = m.get('description')
         if m.get('end') is not None:
@@ -13786,72 +13890,6 @@ class PatchEventResponseBodyAttendees(TeaModel):
             self.response_status = m.get('responseStatus')
         if m.get('self') is not None:
             self.self_ = m.get('self')
-        return self
-
-
-class PatchEventResponseBodyCardInstances(TeaModel):
-    def __init__(
-        self,
-        out_track_id: str = None,
-        scenario: str = None,
-    ):
-        self.out_track_id = out_track_id
-        self.scenario = scenario
-
-    def validate(self):
-        pass
-
-    def to_map(self):
-        _map = super().to_map()
-        if _map is not None:
-            return _map
-
-        result = dict()
-        if self.out_track_id is not None:
-            result['outTrackId'] = self.out_track_id
-        if self.scenario is not None:
-            result['scenario'] = self.scenario
-        return result
-
-    def from_map(self, m: dict = None):
-        m = m or dict()
-        if m.get('outTrackId') is not None:
-            self.out_track_id = m.get('outTrackId')
-        if m.get('scenario') is not None:
-            self.scenario = m.get('scenario')
-        return self
-
-
-class PatchEventResponseBodyCategories(TeaModel):
-    def __init__(
-        self,
-        category_id: str = None,
-        display_name: str = None,
-    ):
-        self.category_id = category_id
-        self.display_name = display_name
-
-    def validate(self):
-        pass
-
-    def to_map(self):
-        _map = super().to_map()
-        if _map is not None:
-            return _map
-
-        result = dict()
-        if self.category_id is not None:
-            result['categoryId'] = self.category_id
-        if self.display_name is not None:
-            result['displayName'] = self.display_name
-        return result
-
-    def from_map(self, m: dict = None):
-        m = m or dict()
-        if m.get('categoryId') is not None:
-            self.category_id = m.get('categoryId')
-        if m.get('displayName') is not None:
-            self.display_name = m.get('displayName')
         return self
 
 
@@ -13993,10 +14031,12 @@ class PatchEventResponseBodyOnlineMeetingInfo(TeaModel):
     def __init__(
         self,
         conference_id: str = None,
+        extra_info: Dict[str, Any] = None,
         type: str = None,
         url: str = None,
     ):
         self.conference_id = conference_id
+        self.extra_info = extra_info
         self.type = type
         self.url = url
 
@@ -14011,6 +14051,8 @@ class PatchEventResponseBodyOnlineMeetingInfo(TeaModel):
         result = dict()
         if self.conference_id is not None:
             result['conferenceId'] = self.conference_id
+        if self.extra_info is not None:
+            result['extraInfo'] = self.extra_info
         if self.type is not None:
             result['type'] = self.type
         if self.url is not None:
@@ -14021,6 +14063,8 @@ class PatchEventResponseBodyOnlineMeetingInfo(TeaModel):
         m = m or dict()
         if m.get('conferenceId') is not None:
             self.conference_id = m.get('conferenceId')
+        if m.get('extraInfo') is not None:
+            self.extra_info = m.get('extraInfo')
         if m.get('type') is not None:
             self.type = m.get('type')
         if m.get('url') is not None:
@@ -14346,12 +14390,11 @@ class PatchEventResponseBody(TeaModel):
     def __init__(
         self,
         attendees: List[PatchEventResponseBodyAttendees] = None,
-        card_instances: List[PatchEventResponseBodyCardInstances] = None,
-        categories: List[PatchEventResponseBodyCategories] = None,
         create_time: str = None,
         description: str = None,
         end: PatchEventResponseBodyEnd = None,
         extended_properties: PatchEventResponseBodyExtendedProperties = None,
+        free_busy_status: str = None,
         id: str = None,
         is_all_day: bool = None,
         location: PatchEventResponseBodyLocation = None,
@@ -14366,13 +14409,12 @@ class PatchEventResponseBody(TeaModel):
         update_time: str = None,
     ):
         self.attendees = attendees
-        self.card_instances = card_instances
-        self.categories = categories
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.create_time = create_time
         self.description = description
         self.end = end
         self.extended_properties = extended_properties
+        self.free_busy_status = free_busy_status
         self.id = id
         self.is_all_day = is_all_day
         self.location = location
@@ -14391,14 +14433,6 @@ class PatchEventResponseBody(TeaModel):
     def validate(self):
         if self.attendees:
             for k in self.attendees:
-                if k:
-                    k.validate()
-        if self.card_instances:
-            for k in self.card_instances:
-                if k:
-                    k.validate()
-        if self.categories:
-            for k in self.categories:
                 if k:
                     k.validate()
         if self.end:
@@ -14436,14 +14470,6 @@ class PatchEventResponseBody(TeaModel):
         if self.attendees is not None:
             for k in self.attendees:
                 result['attendees'].append(k.to_map() if k else None)
-        result['cardInstances'] = []
-        if self.card_instances is not None:
-            for k in self.card_instances:
-                result['cardInstances'].append(k.to_map() if k else None)
-        result['categories'] = []
-        if self.categories is not None:
-            for k in self.categories:
-                result['categories'].append(k.to_map() if k else None)
         if self.create_time is not None:
             result['createTime'] = self.create_time
         if self.description is not None:
@@ -14452,6 +14478,8 @@ class PatchEventResponseBody(TeaModel):
             result['end'] = self.end.to_map()
         if self.extended_properties is not None:
             result['extendedProperties'] = self.extended_properties.to_map()
+        if self.free_busy_status is not None:
+            result['freeBusyStatus'] = self.free_busy_status
         if self.id is not None:
             result['id'] = self.id
         if self.is_all_day is not None:
@@ -14489,16 +14517,6 @@ class PatchEventResponseBody(TeaModel):
             for k in m.get('attendees'):
                 temp_model = PatchEventResponseBodyAttendees()
                 self.attendees.append(temp_model.from_map(k))
-        self.card_instances = []
-        if m.get('cardInstances') is not None:
-            for k in m.get('cardInstances'):
-                temp_model = PatchEventResponseBodyCardInstances()
-                self.card_instances.append(temp_model.from_map(k))
-        self.categories = []
-        if m.get('categories') is not None:
-            for k in m.get('categories'):
-                temp_model = PatchEventResponseBodyCategories()
-                self.categories.append(temp_model.from_map(k))
         if m.get('createTime') is not None:
             self.create_time = m.get('createTime')
         if m.get('description') is not None:
@@ -14509,6 +14527,8 @@ class PatchEventResponseBody(TeaModel):
         if m.get('extendedProperties') is not None:
             temp_model = PatchEventResponseBodyExtendedProperties()
             self.extended_properties = temp_model.from_map(m['extendedProperties'])
+        if m.get('freeBusyStatus') is not None:
+            self.free_busy_status = m.get('freeBusyStatus')
         if m.get('id') is not None:
             self.id = m.get('id')
         if m.get('isAllDay') is not None:
@@ -15025,6 +15045,26 @@ class SignInHeaders(TeaModel):
         return self
 
 
+class SignInRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class SignInResponseBody(TeaModel):
     def __init__(
         self,
@@ -15126,6 +15166,26 @@ class SignOutHeaders(TeaModel):
         return self
 
 
+class SignOutRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class SignOutResponseBody(TeaModel):
     def __init__(
         self,
@@ -15224,6 +15284,26 @@ class SubscribeCalendarHeaders(TeaModel):
             self.common_headers = m.get('commonHeaders')
         if m.get('x-acs-dingtalk-access-token') is not None:
             self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class SubscribeCalendarRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 
@@ -15437,6 +15517,26 @@ class UnsubscribeCalendarHeaders(TeaModel):
             self.common_headers = m.get('commonHeaders')
         if m.get('x-acs-dingtalk-access-token') is not None:
             self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class UnsubscribeCalendarRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 

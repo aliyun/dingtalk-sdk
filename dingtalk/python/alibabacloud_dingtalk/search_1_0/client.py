@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -282,16 +283,19 @@ class Client(OpenApiClient):
         self,
         tab_id: str,
         item_id: str,
+        request: dingtalksearch__1__0_models.DeleteSearchItemRequest,
         headers: dingtalksearch__1__0_models.DeleteSearchItemHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalksearch__1__0_models.DeleteSearchItemResponse:
         """
         @summary 从指定的数据源中删除一条数据项
         
+        @param request: DeleteSearchItemRequest
         @param headers: DeleteSearchItemHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DeleteSearchItemResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -320,16 +324,19 @@ class Client(OpenApiClient):
         self,
         tab_id: str,
         item_id: str,
+        request: dingtalksearch__1__0_models.DeleteSearchItemRequest,
         headers: dingtalksearch__1__0_models.DeleteSearchItemHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalksearch__1__0_models.DeleteSearchItemResponse:
         """
         @summary 从指定的数据源中删除一条数据项
         
+        @param request: DeleteSearchItemRequest
         @param headers: DeleteSearchItemHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DeleteSearchItemResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -358,43 +365,50 @@ class Client(OpenApiClient):
         self,
         tab_id: str,
         item_id: str,
+        request: dingtalksearch__1__0_models.DeleteSearchItemRequest,
     ) -> dingtalksearch__1__0_models.DeleteSearchItemResponse:
         """
         @summary 从指定的数据源中删除一条数据项
         
+        @param request: DeleteSearchItemRequest
         @return: DeleteSearchItemResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalksearch__1__0_models.DeleteSearchItemHeaders()
-        return self.delete_search_item_with_options(tab_id, item_id, headers, runtime)
+        return self.delete_search_item_with_options(tab_id, item_id, request, headers, runtime)
 
     async def delete_search_item_async(
         self,
         tab_id: str,
         item_id: str,
+        request: dingtalksearch__1__0_models.DeleteSearchItemRequest,
     ) -> dingtalksearch__1__0_models.DeleteSearchItemResponse:
         """
         @summary 从指定的数据源中删除一条数据项
         
+        @param request: DeleteSearchItemRequest
         @return: DeleteSearchItemResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalksearch__1__0_models.DeleteSearchItemHeaders()
-        return await self.delete_search_item_with_options_async(tab_id, item_id, headers, runtime)
+        return await self.delete_search_item_with_options_async(tab_id, item_id, request, headers, runtime)
 
     def delete_search_tab_with_options(
         self,
         tab_id: str,
+        request: dingtalksearch__1__0_models.DeleteSearchTabRequest,
         headers: dingtalksearch__1__0_models.DeleteSearchTabHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalksearch__1__0_models.DeleteSearchTabResponse:
         """
         @summary 删除搜索数据源
         
+        @param request: DeleteSearchTabRequest
         @param headers: DeleteSearchTabHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DeleteSearchTabResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -422,16 +436,19 @@ class Client(OpenApiClient):
     async def delete_search_tab_with_options_async(
         self,
         tab_id: str,
+        request: dingtalksearch__1__0_models.DeleteSearchTabRequest,
         headers: dingtalksearch__1__0_models.DeleteSearchTabHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalksearch__1__0_models.DeleteSearchTabResponse:
         """
         @summary 删除搜索数据源
         
+        @param request: DeleteSearchTabRequest
         @param headers: DeleteSearchTabHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DeleteSearchTabResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -459,43 +476,50 @@ class Client(OpenApiClient):
     def delete_search_tab(
         self,
         tab_id: str,
+        request: dingtalksearch__1__0_models.DeleteSearchTabRequest,
     ) -> dingtalksearch__1__0_models.DeleteSearchTabResponse:
         """
         @summary 删除搜索数据源
         
+        @param request: DeleteSearchTabRequest
         @return: DeleteSearchTabResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalksearch__1__0_models.DeleteSearchTabHeaders()
-        return self.delete_search_tab_with_options(tab_id, headers, runtime)
+        return self.delete_search_tab_with_options(tab_id, request, headers, runtime)
 
     async def delete_search_tab_async(
         self,
         tab_id: str,
+        request: dingtalksearch__1__0_models.DeleteSearchTabRequest,
     ) -> dingtalksearch__1__0_models.DeleteSearchTabResponse:
         """
         @summary 删除搜索数据源
         
+        @param request: DeleteSearchTabRequest
         @return: DeleteSearchTabResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalksearch__1__0_models.DeleteSearchTabHeaders()
-        return await self.delete_search_tab_with_options_async(tab_id, headers, runtime)
+        return await self.delete_search_tab_with_options_async(tab_id, request, headers, runtime)
 
     def get_search_item_with_options(
         self,
         tab_id: str,
         item_id: str,
+        request: dingtalksearch__1__0_models.GetSearchItemRequest,
         headers: dingtalksearch__1__0_models.GetSearchItemHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalksearch__1__0_models.GetSearchItemResponse:
         """
         @summary 获取指定数据源中的一条数据项
         
+        @param request: GetSearchItemRequest
         @param headers: GetSearchItemHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetSearchItemResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -524,16 +548,19 @@ class Client(OpenApiClient):
         self,
         tab_id: str,
         item_id: str,
+        request: dingtalksearch__1__0_models.GetSearchItemRequest,
         headers: dingtalksearch__1__0_models.GetSearchItemHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalksearch__1__0_models.GetSearchItemResponse:
         """
         @summary 获取指定数据源中的一条数据项
         
+        @param request: GetSearchItemRequest
         @param headers: GetSearchItemHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetSearchItemResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -562,29 +589,33 @@ class Client(OpenApiClient):
         self,
         tab_id: str,
         item_id: str,
+        request: dingtalksearch__1__0_models.GetSearchItemRequest,
     ) -> dingtalksearch__1__0_models.GetSearchItemResponse:
         """
         @summary 获取指定数据源中的一条数据项
         
+        @param request: GetSearchItemRequest
         @return: GetSearchItemResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalksearch__1__0_models.GetSearchItemHeaders()
-        return self.get_search_item_with_options(tab_id, item_id, headers, runtime)
+        return self.get_search_item_with_options(tab_id, item_id, request, headers, runtime)
 
     async def get_search_item_async(
         self,
         tab_id: str,
         item_id: str,
+        request: dingtalksearch__1__0_models.GetSearchItemRequest,
     ) -> dingtalksearch__1__0_models.GetSearchItemResponse:
         """
         @summary 获取指定数据源中的一条数据项
         
+        @param request: GetSearchItemRequest
         @return: GetSearchItemResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalksearch__1__0_models.GetSearchItemHeaders()
-        return await self.get_search_item_with_options_async(tab_id, item_id, headers, runtime)
+        return await self.get_search_item_with_options_async(tab_id, item_id, request, headers, runtime)
 
     def get_search_items_by_key_word_with_options(
         self,
@@ -715,16 +746,19 @@ class Client(OpenApiClient):
     def get_search_tab_with_options(
         self,
         tab_id: str,
+        request: dingtalksearch__1__0_models.GetSearchTabRequest,
         headers: dingtalksearch__1__0_models.GetSearchTabHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalksearch__1__0_models.GetSearchTabResponse:
         """
         @summary 获取搜索数据源
         
+        @param request: GetSearchTabRequest
         @param headers: GetSearchTabHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetSearchTabResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -752,16 +786,19 @@ class Client(OpenApiClient):
     async def get_search_tab_with_options_async(
         self,
         tab_id: str,
+        request: dingtalksearch__1__0_models.GetSearchTabRequest,
         headers: dingtalksearch__1__0_models.GetSearchTabHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalksearch__1__0_models.GetSearchTabResponse:
         """
         @summary 获取搜索数据源
         
+        @param request: GetSearchTabRequest
         @param headers: GetSearchTabHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetSearchTabResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -789,28 +826,32 @@ class Client(OpenApiClient):
     def get_search_tab(
         self,
         tab_id: str,
+        request: dingtalksearch__1__0_models.GetSearchTabRequest,
     ) -> dingtalksearch__1__0_models.GetSearchTabResponse:
         """
         @summary 获取搜索数据源
         
+        @param request: GetSearchTabRequest
         @return: GetSearchTabResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalksearch__1__0_models.GetSearchTabHeaders()
-        return self.get_search_tab_with_options(tab_id, headers, runtime)
+        return self.get_search_tab_with_options(tab_id, request, headers, runtime)
 
     async def get_search_tab_async(
         self,
         tab_id: str,
+        request: dingtalksearch__1__0_models.GetSearchTabRequest,
     ) -> dingtalksearch__1__0_models.GetSearchTabResponse:
         """
         @summary 获取搜索数据源
         
+        @param request: GetSearchTabRequest
         @return: GetSearchTabResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalksearch__1__0_models.GetSearchTabHeaders()
-        return await self.get_search_tab_with_options_async(tab_id, headers, runtime)
+        return await self.get_search_tab_with_options_async(tab_id, request, headers, runtime)
 
     def insert_search_item_with_options(
         self,
@@ -960,16 +1001,19 @@ class Client(OpenApiClient):
 
     def list_search_tabs_by_org_id_with_options(
         self,
+        request: dingtalksearch__1__0_models.ListSearchTabsByOrgIdRequest,
         headers: dingtalksearch__1__0_models.ListSearchTabsByOrgIdHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalksearch__1__0_models.ListSearchTabsByOrgIdResponse:
         """
         @summary 列出企业所有的搜索数据源
         
+        @param request: ListSearchTabsByOrgIdRequest
         @param headers: ListSearchTabsByOrgIdHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ListSearchTabsByOrgIdResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -996,16 +1040,19 @@ class Client(OpenApiClient):
 
     async def list_search_tabs_by_org_id_with_options_async(
         self,
+        request: dingtalksearch__1__0_models.ListSearchTabsByOrgIdRequest,
         headers: dingtalksearch__1__0_models.ListSearchTabsByOrgIdHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalksearch__1__0_models.ListSearchTabsByOrgIdResponse:
         """
         @summary 列出企业所有的搜索数据源
         
+        @param request: ListSearchTabsByOrgIdRequest
         @param headers: ListSearchTabsByOrgIdHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ListSearchTabsByOrgIdResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1030,25 +1077,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def list_search_tabs_by_org_id(self) -> dingtalksearch__1__0_models.ListSearchTabsByOrgIdResponse:
+    def list_search_tabs_by_org_id(
+        self,
+        request: dingtalksearch__1__0_models.ListSearchTabsByOrgIdRequest,
+    ) -> dingtalksearch__1__0_models.ListSearchTabsByOrgIdResponse:
         """
         @summary 列出企业所有的搜索数据源
         
+        @param request: ListSearchTabsByOrgIdRequest
         @return: ListSearchTabsByOrgIdResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalksearch__1__0_models.ListSearchTabsByOrgIdHeaders()
-        return self.list_search_tabs_by_org_id_with_options(headers, runtime)
+        return self.list_search_tabs_by_org_id_with_options(request, headers, runtime)
 
-    async def list_search_tabs_by_org_id_async(self) -> dingtalksearch__1__0_models.ListSearchTabsByOrgIdResponse:
+    async def list_search_tabs_by_org_id_async(
+        self,
+        request: dingtalksearch__1__0_models.ListSearchTabsByOrgIdRequest,
+    ) -> dingtalksearch__1__0_models.ListSearchTabsByOrgIdResponse:
         """
         @summary 列出企业所有的搜索数据源
         
+        @param request: ListSearchTabsByOrgIdRequest
         @return: ListSearchTabsByOrgIdResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalksearch__1__0_models.ListSearchTabsByOrgIdHeaders()
-        return await self.list_search_tabs_by_org_id_with_options_async(headers, runtime)
+        return await self.list_search_tabs_by_org_id_with_options_async(request, headers, runtime)
 
     def update_search_tab_with_options(
         self,

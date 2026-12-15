@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -813,16 +814,19 @@ class Client(OpenApiClient):
     def get_footprint_project_with_options(
         self,
         user_id: str,
+        request: dingtalkteam_sphere__1__0_models.GetFootprintProjectRequest,
         headers: dingtalkteam_sphere__1__0_models.GetFootprintProjectHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkteam_sphere__1__0_models.GetFootprintProjectResponse:
         """
         @summary 获取最近访问的项目
         
+        @param request: GetFootprintProjectRequest
         @param headers: GetFootprintProjectHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetFootprintProjectResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -850,16 +854,19 @@ class Client(OpenApiClient):
     async def get_footprint_project_with_options_async(
         self,
         user_id: str,
+        request: dingtalkteam_sphere__1__0_models.GetFootprintProjectRequest,
         headers: dingtalkteam_sphere__1__0_models.GetFootprintProjectHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkteam_sphere__1__0_models.GetFootprintProjectResponse:
         """
         @summary 获取最近访问的项目
         
+        @param request: GetFootprintProjectRequest
         @param headers: GetFootprintProjectHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetFootprintProjectResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -887,42 +894,49 @@ class Client(OpenApiClient):
     def get_footprint_project(
         self,
         user_id: str,
+        request: dingtalkteam_sphere__1__0_models.GetFootprintProjectRequest,
     ) -> dingtalkteam_sphere__1__0_models.GetFootprintProjectResponse:
         """
         @summary 获取最近访问的项目
         
+        @param request: GetFootprintProjectRequest
         @return: GetFootprintProjectResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkteam_sphere__1__0_models.GetFootprintProjectHeaders()
-        return self.get_footprint_project_with_options(user_id, headers, runtime)
+        return self.get_footprint_project_with_options(user_id, request, headers, runtime)
 
     async def get_footprint_project_async(
         self,
         user_id: str,
+        request: dingtalkteam_sphere__1__0_models.GetFootprintProjectRequest,
     ) -> dingtalkteam_sphere__1__0_models.GetFootprintProjectResponse:
         """
         @summary 获取最近访问的项目
         
+        @param request: GetFootprintProjectRequest
         @return: GetFootprintProjectResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkteam_sphere__1__0_models.GetFootprintProjectHeaders()
-        return await self.get_footprint_project_with_options_async(user_id, headers, runtime)
+        return await self.get_footprint_project_with_options_async(user_id, request, headers, runtime)
 
     def get_footprint_task_with_options(
         self,
         user_id: str,
+        request: dingtalkteam_sphere__1__0_models.GetFootprintTaskRequest,
         headers: dingtalkteam_sphere__1__0_models.GetFootprintTaskHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkteam_sphere__1__0_models.GetFootprintTaskResponse:
         """
         @summary 获取最近访问的任务
         
+        @param request: GetFootprintTaskRequest
         @param headers: GetFootprintTaskHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetFootprintTaskResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -950,16 +964,19 @@ class Client(OpenApiClient):
     async def get_footprint_task_with_options_async(
         self,
         user_id: str,
+        request: dingtalkteam_sphere__1__0_models.GetFootprintTaskRequest,
         headers: dingtalkteam_sphere__1__0_models.GetFootprintTaskHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkteam_sphere__1__0_models.GetFootprintTaskResponse:
         """
         @summary 获取最近访问的任务
         
+        @param request: GetFootprintTaskRequest
         @param headers: GetFootprintTaskHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetFootprintTaskResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -987,28 +1004,32 @@ class Client(OpenApiClient):
     def get_footprint_task(
         self,
         user_id: str,
+        request: dingtalkteam_sphere__1__0_models.GetFootprintTaskRequest,
     ) -> dingtalkteam_sphere__1__0_models.GetFootprintTaskResponse:
         """
         @summary 获取最近访问的任务
         
+        @param request: GetFootprintTaskRequest
         @return: GetFootprintTaskResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkteam_sphere__1__0_models.GetFootprintTaskHeaders()
-        return self.get_footprint_task_with_options(user_id, headers, runtime)
+        return self.get_footprint_task_with_options(user_id, request, headers, runtime)
 
     async def get_footprint_task_async(
         self,
         user_id: str,
+        request: dingtalkteam_sphere__1__0_models.GetFootprintTaskRequest,
     ) -> dingtalkteam_sphere__1__0_models.GetFootprintTaskResponse:
         """
         @summary 获取最近访问的任务
         
+        @param request: GetFootprintTaskRequest
         @return: GetFootprintTaskResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkteam_sphere__1__0_models.GetFootprintTaskHeaders()
-        return await self.get_footprint_task_with_options_async(user_id, headers, runtime)
+        return await self.get_footprint_task_with_options_async(user_id, request, headers, runtime)
 
     def get_free_task_with_options(
         self,
@@ -1642,16 +1663,19 @@ class Client(OpenApiClient):
 
     def get_thing_org_id_by_ding_org_id_with_options(
         self,
+        request: dingtalkteam_sphere__1__0_models.GetThingOrgIdByDingOrgIdRequest,
         headers: dingtalkteam_sphere__1__0_models.GetThingOrgIdByDingOrgIdHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkteam_sphere__1__0_models.GetThingOrgIdByDingOrgIdResponse:
         """
         @summary 获取快办企业ID
         
+        @param request: GetThingOrgIdByDingOrgIdRequest
         @param headers: GetThingOrgIdByDingOrgIdHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetThingOrgIdByDingOrgIdResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1678,16 +1702,19 @@ class Client(OpenApiClient):
 
     async def get_thing_org_id_by_ding_org_id_with_options_async(
         self,
+        request: dingtalkteam_sphere__1__0_models.GetThingOrgIdByDingOrgIdRequest,
         headers: dingtalkteam_sphere__1__0_models.GetThingOrgIdByDingOrgIdHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkteam_sphere__1__0_models.GetThingOrgIdByDingOrgIdResponse:
         """
         @summary 获取快办企业ID
         
+        @param request: GetThingOrgIdByDingOrgIdRequest
         @param headers: GetThingOrgIdByDingOrgIdHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetThingOrgIdByDingOrgIdResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1712,25 +1739,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def get_thing_org_id_by_ding_org_id(self) -> dingtalkteam_sphere__1__0_models.GetThingOrgIdByDingOrgIdResponse:
+    def get_thing_org_id_by_ding_org_id(
+        self,
+        request: dingtalkteam_sphere__1__0_models.GetThingOrgIdByDingOrgIdRequest,
+    ) -> dingtalkteam_sphere__1__0_models.GetThingOrgIdByDingOrgIdResponse:
         """
         @summary 获取快办企业ID
         
+        @param request: GetThingOrgIdByDingOrgIdRequest
         @return: GetThingOrgIdByDingOrgIdResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkteam_sphere__1__0_models.GetThingOrgIdByDingOrgIdHeaders()
-        return self.get_thing_org_id_by_ding_org_id_with_options(headers, runtime)
+        return self.get_thing_org_id_by_ding_org_id_with_options(request, headers, runtime)
 
-    async def get_thing_org_id_by_ding_org_id_async(self) -> dingtalkteam_sphere__1__0_models.GetThingOrgIdByDingOrgIdResponse:
+    async def get_thing_org_id_by_ding_org_id_async(
+        self,
+        request: dingtalkteam_sphere__1__0_models.GetThingOrgIdByDingOrgIdRequest,
+    ) -> dingtalkteam_sphere__1__0_models.GetThingOrgIdByDingOrgIdResponse:
         """
         @summary 获取快办企业ID
         
+        @param request: GetThingOrgIdByDingOrgIdRequest
         @return: GetThingOrgIdByDingOrgIdResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkteam_sphere__1__0_models.GetThingOrgIdByDingOrgIdHeaders()
-        return await self.get_thing_org_id_by_ding_org_id_with_options_async(headers, runtime)
+        return await self.get_thing_org_id_by_ding_org_id_with_options_async(request, headers, runtime)
 
     def get_user_joined_projects_v3with_options(
         self,
@@ -1869,16 +1904,19 @@ class Client(OpenApiClient):
     def list_all_task_view_with_options(
         self,
         user_id: str,
+        request: dingtalkteam_sphere__1__0_models.ListAllTaskViewRequest,
         headers: dingtalkteam_sphere__1__0_models.ListAllTaskViewHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkteam_sphere__1__0_models.ListAllTaskViewResponse:
         """
         @summary 获取全部任务
         
+        @param request: ListAllTaskViewRequest
         @param headers: ListAllTaskViewHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ListAllTaskViewResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1906,16 +1944,19 @@ class Client(OpenApiClient):
     async def list_all_task_view_with_options_async(
         self,
         user_id: str,
+        request: dingtalkteam_sphere__1__0_models.ListAllTaskViewRequest,
         headers: dingtalkteam_sphere__1__0_models.ListAllTaskViewHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkteam_sphere__1__0_models.ListAllTaskViewResponse:
         """
         @summary 获取全部任务
         
+        @param request: ListAllTaskViewRequest
         @param headers: ListAllTaskViewHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ListAllTaskViewResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1943,28 +1984,32 @@ class Client(OpenApiClient):
     def list_all_task_view(
         self,
         user_id: str,
+        request: dingtalkteam_sphere__1__0_models.ListAllTaskViewRequest,
     ) -> dingtalkteam_sphere__1__0_models.ListAllTaskViewResponse:
         """
         @summary 获取全部任务
         
+        @param request: ListAllTaskViewRequest
         @return: ListAllTaskViewResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkteam_sphere__1__0_models.ListAllTaskViewHeaders()
-        return self.list_all_task_view_with_options(user_id, headers, runtime)
+        return self.list_all_task_view_with_options(user_id, request, headers, runtime)
 
     async def list_all_task_view_async(
         self,
         user_id: str,
+        request: dingtalkteam_sphere__1__0_models.ListAllTaskViewRequest,
     ) -> dingtalkteam_sphere__1__0_models.ListAllTaskViewResponse:
         """
         @summary 获取全部任务
         
+        @param request: ListAllTaskViewRequest
         @return: ListAllTaskViewResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkteam_sphere__1__0_models.ListAllTaskViewHeaders()
-        return await self.list_all_task_view_with_options_async(user_id, headers, runtime)
+        return await self.list_all_task_view_with_options_async(user_id, request, headers, runtime)
 
     def list_my_shortcut_views_with_options(
         self,

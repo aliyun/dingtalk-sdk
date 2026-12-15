@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -4674,16 +4675,19 @@ class Client(OpenApiClient):
 
     def hrbrain_label_category_tree_with_options(
         self,
+        request: dingtalkhrbrain__1__0_models.HrbrainLabelCategoryTreeRequest,
         headers: dingtalkhrbrain__1__0_models.HrbrainLabelCategoryTreeHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkhrbrain__1__0_models.HrbrainLabelCategoryTreeResponse:
         """
         @summary 标签分类树查询
         
+        @param request: HrbrainLabelCategoryTreeRequest
         @param headers: HrbrainLabelCategoryTreeHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: HrbrainLabelCategoryTreeResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -4710,16 +4714,19 @@ class Client(OpenApiClient):
 
     async def hrbrain_label_category_tree_with_options_async(
         self,
+        request: dingtalkhrbrain__1__0_models.HrbrainLabelCategoryTreeRequest,
         headers: dingtalkhrbrain__1__0_models.HrbrainLabelCategoryTreeHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkhrbrain__1__0_models.HrbrainLabelCategoryTreeResponse:
         """
         @summary 标签分类树查询
         
+        @param request: HrbrainLabelCategoryTreeRequest
         @param headers: HrbrainLabelCategoryTreeHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: HrbrainLabelCategoryTreeResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -4744,25 +4751,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def hrbrain_label_category_tree(self) -> dingtalkhrbrain__1__0_models.HrbrainLabelCategoryTreeResponse:
+    def hrbrain_label_category_tree(
+        self,
+        request: dingtalkhrbrain__1__0_models.HrbrainLabelCategoryTreeRequest,
+    ) -> dingtalkhrbrain__1__0_models.HrbrainLabelCategoryTreeResponse:
         """
         @summary 标签分类树查询
         
+        @param request: HrbrainLabelCategoryTreeRequest
         @return: HrbrainLabelCategoryTreeResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkhrbrain__1__0_models.HrbrainLabelCategoryTreeHeaders()
-        return self.hrbrain_label_category_tree_with_options(headers, runtime)
+        return self.hrbrain_label_category_tree_with_options(request, headers, runtime)
 
-    async def hrbrain_label_category_tree_async(self) -> dingtalkhrbrain__1__0_models.HrbrainLabelCategoryTreeResponse:
+    async def hrbrain_label_category_tree_async(
+        self,
+        request: dingtalkhrbrain__1__0_models.HrbrainLabelCategoryTreeRequest,
+    ) -> dingtalkhrbrain__1__0_models.HrbrainLabelCategoryTreeResponse:
         """
         @summary 标签分类树查询
         
+        @param request: HrbrainLabelCategoryTreeRequest
         @return: HrbrainLabelCategoryTreeResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkhrbrain__1__0_models.HrbrainLabelCategoryTreeHeaders()
-        return await self.hrbrain_label_category_tree_with_options_async(headers, runtime)
+        return await self.hrbrain_label_category_tree_with_options_async(request, headers, runtime)
 
     def hrbrain_label_category_update_with_options(
         self,

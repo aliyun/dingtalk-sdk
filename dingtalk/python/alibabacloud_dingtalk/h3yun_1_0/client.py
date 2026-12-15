@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -1212,16 +1213,19 @@ class Client(OpenApiClient):
 
     def get_roles_with_options(
         self,
+        request: dingtalkh_3yun__1__0_models.GetRolesRequest,
         headers: dingtalkh_3yun__1__0_models.GetRolesHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkh_3yun__1__0_models.GetRolesResponse:
         """
         @summary 获取角色数据
         
+        @param request: GetRolesRequest
         @param headers: GetRolesHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetRolesResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1248,16 +1252,19 @@ class Client(OpenApiClient):
 
     async def get_roles_with_options_async(
         self,
+        request: dingtalkh_3yun__1__0_models.GetRolesRequest,
         headers: dingtalkh_3yun__1__0_models.GetRolesHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkh_3yun__1__0_models.GetRolesResponse:
         """
         @summary 获取角色数据
         
+        @param request: GetRolesRequest
         @param headers: GetRolesHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetRolesResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1282,25 +1289,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def get_roles(self) -> dingtalkh_3yun__1__0_models.GetRolesResponse:
+    def get_roles(
+        self,
+        request: dingtalkh_3yun__1__0_models.GetRolesRequest,
+    ) -> dingtalkh_3yun__1__0_models.GetRolesResponse:
         """
         @summary 获取角色数据
         
+        @param request: GetRolesRequest
         @return: GetRolesResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkh_3yun__1__0_models.GetRolesHeaders()
-        return self.get_roles_with_options(headers, runtime)
+        return self.get_roles_with_options(request, headers, runtime)
 
-    async def get_roles_async(self) -> dingtalkh_3yun__1__0_models.GetRolesResponse:
+    async def get_roles_async(
+        self,
+        request: dingtalkh_3yun__1__0_models.GetRolesRequest,
+    ) -> dingtalkh_3yun__1__0_models.GetRolesResponse:
         """
         @summary 获取角色数据
         
+        @param request: GetRolesRequest
         @return: GetRolesResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkh_3yun__1__0_models.GetRolesHeaders()
-        return await self.get_roles_with_options_async(headers, runtime)
+        return await self.get_roles_with_options_async(request, headers, runtime)
 
     def get_upload_url_with_options(
         self,

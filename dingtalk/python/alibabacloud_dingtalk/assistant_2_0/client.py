@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -151,16 +152,19 @@ class Client(OpenApiClient):
     def create_assistant_run_with_options(
         self,
         thread_id: str,
+        request: dingtalkassistant__2__0_models.CreateAssistantRunRequest,
         headers: dingtalkassistant__2__0_models.CreateAssistantRunHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkassistant__2__0_models.CreateAssistantRunResponse:
         """
         @summary 创建AI助理的运行任务
         
+        @param request: CreateAssistantRunRequest
         @param headers: CreateAssistantRunHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: CreateAssistantRunResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -188,16 +192,19 @@ class Client(OpenApiClient):
     async def create_assistant_run_with_options_async(
         self,
         thread_id: str,
+        request: dingtalkassistant__2__0_models.CreateAssistantRunRequest,
         headers: dingtalkassistant__2__0_models.CreateAssistantRunHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkassistant__2__0_models.CreateAssistantRunResponse:
         """
         @summary 创建AI助理的运行任务
         
+        @param request: CreateAssistantRunRequest
         @param headers: CreateAssistantRunHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: CreateAssistantRunResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -225,41 +232,48 @@ class Client(OpenApiClient):
     def create_assistant_run(
         self,
         thread_id: str,
+        request: dingtalkassistant__2__0_models.CreateAssistantRunRequest,
     ) -> dingtalkassistant__2__0_models.CreateAssistantRunResponse:
         """
         @summary 创建AI助理的运行任务
         
+        @param request: CreateAssistantRunRequest
         @return: CreateAssistantRunResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkassistant__2__0_models.CreateAssistantRunHeaders()
-        return self.create_assistant_run_with_options(thread_id, headers, runtime)
+        return self.create_assistant_run_with_options(thread_id, request, headers, runtime)
 
     async def create_assistant_run_async(
         self,
         thread_id: str,
+        request: dingtalkassistant__2__0_models.CreateAssistantRunRequest,
     ) -> dingtalkassistant__2__0_models.CreateAssistantRunResponse:
         """
         @summary 创建AI助理的运行任务
         
+        @param request: CreateAssistantRunRequest
         @return: CreateAssistantRunResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkassistant__2__0_models.CreateAssistantRunHeaders()
-        return await self.create_assistant_run_with_options_async(thread_id, headers, runtime)
+        return await self.create_assistant_run_with_options_async(thread_id, request, headers, runtime)
 
     def create_assistant_thread_with_options(
         self,
+        request: dingtalkassistant__2__0_models.CreateAssistantThreadRequest,
         headers: dingtalkassistant__2__0_models.CreateAssistantThreadHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkassistant__2__0_models.CreateAssistantThreadResponse:
         """
         @summary 创建AI助理线程实例
         
+        @param request: CreateAssistantThreadRequest
         @param headers: CreateAssistantThreadHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: CreateAssistantThreadResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -286,16 +300,19 @@ class Client(OpenApiClient):
 
     async def create_assistant_thread_with_options_async(
         self,
+        request: dingtalkassistant__2__0_models.CreateAssistantThreadRequest,
         headers: dingtalkassistant__2__0_models.CreateAssistantThreadHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkassistant__2__0_models.CreateAssistantThreadResponse:
         """
         @summary 创建AI助理线程实例
         
+        @param request: CreateAssistantThreadRequest
         @param headers: CreateAssistantThreadHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: CreateAssistantThreadResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -320,40 +337,51 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def create_assistant_thread(self) -> dingtalkassistant__2__0_models.CreateAssistantThreadResponse:
+    def create_assistant_thread(
+        self,
+        request: dingtalkassistant__2__0_models.CreateAssistantThreadRequest,
+    ) -> dingtalkassistant__2__0_models.CreateAssistantThreadResponse:
         """
         @summary 创建AI助理线程实例
         
+        @param request: CreateAssistantThreadRequest
         @return: CreateAssistantThreadResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkassistant__2__0_models.CreateAssistantThreadHeaders()
-        return self.create_assistant_thread_with_options(headers, runtime)
+        return self.create_assistant_thread_with_options(request, headers, runtime)
 
-    async def create_assistant_thread_async(self) -> dingtalkassistant__2__0_models.CreateAssistantThreadResponse:
+    async def create_assistant_thread_async(
+        self,
+        request: dingtalkassistant__2__0_models.CreateAssistantThreadRequest,
+    ) -> dingtalkassistant__2__0_models.CreateAssistantThreadResponse:
         """
         @summary 创建AI助理线程实例
         
+        @param request: CreateAssistantThreadRequest
         @return: CreateAssistantThreadResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkassistant__2__0_models.CreateAssistantThreadHeaders()
-        return await self.create_assistant_thread_with_options_async(headers, runtime)
+        return await self.create_assistant_thread_with_options_async(request, headers, runtime)
 
     def delete_assistant_message_with_options(
         self,
         thread_id: str,
         message_id: str,
+        request: dingtalkassistant__2__0_models.DeleteAssistantMessageRequest,
         headers: dingtalkassistant__2__0_models.DeleteAssistantMessageHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkassistant__2__0_models.DeleteAssistantMessageResponse:
         """
         @summary 删除AI助理的消息体
         
+        @param request: DeleteAssistantMessageRequest
         @param headers: DeleteAssistantMessageHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DeleteAssistantMessageResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -382,16 +410,19 @@ class Client(OpenApiClient):
         self,
         thread_id: str,
         message_id: str,
+        request: dingtalkassistant__2__0_models.DeleteAssistantMessageRequest,
         headers: dingtalkassistant__2__0_models.DeleteAssistantMessageHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkassistant__2__0_models.DeleteAssistantMessageResponse:
         """
         @summary 删除AI助理的消息体
         
+        @param request: DeleteAssistantMessageRequest
         @param headers: DeleteAssistantMessageHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DeleteAssistantMessageResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -420,43 +451,50 @@ class Client(OpenApiClient):
         self,
         thread_id: str,
         message_id: str,
+        request: dingtalkassistant__2__0_models.DeleteAssistantMessageRequest,
     ) -> dingtalkassistant__2__0_models.DeleteAssistantMessageResponse:
         """
         @summary 删除AI助理的消息体
         
+        @param request: DeleteAssistantMessageRequest
         @return: DeleteAssistantMessageResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkassistant__2__0_models.DeleteAssistantMessageHeaders()
-        return self.delete_assistant_message_with_options(thread_id, message_id, headers, runtime)
+        return self.delete_assistant_message_with_options(thread_id, message_id, request, headers, runtime)
 
     async def delete_assistant_message_async(
         self,
         thread_id: str,
         message_id: str,
+        request: dingtalkassistant__2__0_models.DeleteAssistantMessageRequest,
     ) -> dingtalkassistant__2__0_models.DeleteAssistantMessageResponse:
         """
         @summary 删除AI助理的消息体
         
+        @param request: DeleteAssistantMessageRequest
         @return: DeleteAssistantMessageResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkassistant__2__0_models.DeleteAssistantMessageHeaders()
-        return await self.delete_assistant_message_with_options_async(thread_id, message_id, headers, runtime)
+        return await self.delete_assistant_message_with_options_async(thread_id, message_id, request, headers, runtime)
 
     def delete_assistant_thread_with_options(
         self,
         thread_id: str,
+        request: dingtalkassistant__2__0_models.DeleteAssistantThreadRequest,
         headers: dingtalkassistant__2__0_models.DeleteAssistantThreadHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkassistant__2__0_models.DeleteAssistantThreadResponse:
         """
         @summary 删除AI助理线程实例
         
+        @param request: DeleteAssistantThreadRequest
         @param headers: DeleteAssistantThreadHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DeleteAssistantThreadResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -484,16 +522,19 @@ class Client(OpenApiClient):
     async def delete_assistant_thread_with_options_async(
         self,
         thread_id: str,
+        request: dingtalkassistant__2__0_models.DeleteAssistantThreadRequest,
         headers: dingtalkassistant__2__0_models.DeleteAssistantThreadHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkassistant__2__0_models.DeleteAssistantThreadResponse:
         """
         @summary 删除AI助理线程实例
         
+        @param request: DeleteAssistantThreadRequest
         @param headers: DeleteAssistantThreadHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DeleteAssistantThreadResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -521,28 +562,32 @@ class Client(OpenApiClient):
     def delete_assistant_thread(
         self,
         thread_id: str,
+        request: dingtalkassistant__2__0_models.DeleteAssistantThreadRequest,
     ) -> dingtalkassistant__2__0_models.DeleteAssistantThreadResponse:
         """
         @summary 删除AI助理线程实例
         
+        @param request: DeleteAssistantThreadRequest
         @return: DeleteAssistantThreadResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkassistant__2__0_models.DeleteAssistantThreadHeaders()
-        return self.delete_assistant_thread_with_options(thread_id, headers, runtime)
+        return self.delete_assistant_thread_with_options(thread_id, request, headers, runtime)
 
     async def delete_assistant_thread_async(
         self,
         thread_id: str,
+        request: dingtalkassistant__2__0_models.DeleteAssistantThreadRequest,
     ) -> dingtalkassistant__2__0_models.DeleteAssistantThreadResponse:
         """
         @summary 删除AI助理线程实例
         
+        @param request: DeleteAssistantThreadRequest
         @return: DeleteAssistantThreadResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkassistant__2__0_models.DeleteAssistantThreadHeaders()
-        return await self.delete_assistant_thread_with_options_async(thread_id, headers, runtime)
+        return await self.delete_assistant_thread_with_options_async(thread_id, request, headers, runtime)
 
     def list_assistant_message_with_options(
         self,
@@ -808,16 +853,19 @@ class Client(OpenApiClient):
         self,
         thread_id: str,
         message_id: str,
+        request: dingtalkassistant__2__0_models.RetrieveAssistantMessageRequest,
         headers: dingtalkassistant__2__0_models.RetrieveAssistantMessageHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkassistant__2__0_models.RetrieveAssistantMessageResponse:
         """
         @summary 获取AI助理的消息体
         
+        @param request: RetrieveAssistantMessageRequest
         @param headers: RetrieveAssistantMessageHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: RetrieveAssistantMessageResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -846,16 +894,19 @@ class Client(OpenApiClient):
         self,
         thread_id: str,
         message_id: str,
+        request: dingtalkassistant__2__0_models.RetrieveAssistantMessageRequest,
         headers: dingtalkassistant__2__0_models.RetrieveAssistantMessageHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkassistant__2__0_models.RetrieveAssistantMessageResponse:
         """
         @summary 获取AI助理的消息体
         
+        @param request: RetrieveAssistantMessageRequest
         @param headers: RetrieveAssistantMessageHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: RetrieveAssistantMessageResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -884,43 +935,50 @@ class Client(OpenApiClient):
         self,
         thread_id: str,
         message_id: str,
+        request: dingtalkassistant__2__0_models.RetrieveAssistantMessageRequest,
     ) -> dingtalkassistant__2__0_models.RetrieveAssistantMessageResponse:
         """
         @summary 获取AI助理的消息体
         
+        @param request: RetrieveAssistantMessageRequest
         @return: RetrieveAssistantMessageResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkassistant__2__0_models.RetrieveAssistantMessageHeaders()
-        return self.retrieve_assistant_message_with_options(thread_id, message_id, headers, runtime)
+        return self.retrieve_assistant_message_with_options(thread_id, message_id, request, headers, runtime)
 
     async def retrieve_assistant_message_async(
         self,
         thread_id: str,
         message_id: str,
+        request: dingtalkassistant__2__0_models.RetrieveAssistantMessageRequest,
     ) -> dingtalkassistant__2__0_models.RetrieveAssistantMessageResponse:
         """
         @summary 获取AI助理的消息体
         
+        @param request: RetrieveAssistantMessageRequest
         @return: RetrieveAssistantMessageResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkassistant__2__0_models.RetrieveAssistantMessageHeaders()
-        return await self.retrieve_assistant_message_with_options_async(thread_id, message_id, headers, runtime)
+        return await self.retrieve_assistant_message_with_options_async(thread_id, message_id, request, headers, runtime)
 
     def retrieve_assistant_thread_with_options(
         self,
         thread_id: str,
+        request: dingtalkassistant__2__0_models.RetrieveAssistantThreadRequest,
         headers: dingtalkassistant__2__0_models.RetrieveAssistantThreadHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkassistant__2__0_models.RetrieveAssistantThreadResponse:
         """
         @summary 检索AI助理线程实例
         
+        @param request: RetrieveAssistantThreadRequest
         @param headers: RetrieveAssistantThreadHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: RetrieveAssistantThreadResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -948,16 +1006,19 @@ class Client(OpenApiClient):
     async def retrieve_assistant_thread_with_options_async(
         self,
         thread_id: str,
+        request: dingtalkassistant__2__0_models.RetrieveAssistantThreadRequest,
         headers: dingtalkassistant__2__0_models.RetrieveAssistantThreadHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkassistant__2__0_models.RetrieveAssistantThreadResponse:
         """
         @summary 检索AI助理线程实例
         
+        @param request: RetrieveAssistantThreadRequest
         @param headers: RetrieveAssistantThreadHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: RetrieveAssistantThreadResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -985,25 +1046,29 @@ class Client(OpenApiClient):
     def retrieve_assistant_thread(
         self,
         thread_id: str,
+        request: dingtalkassistant__2__0_models.RetrieveAssistantThreadRequest,
     ) -> dingtalkassistant__2__0_models.RetrieveAssistantThreadResponse:
         """
         @summary 检索AI助理线程实例
         
+        @param request: RetrieveAssistantThreadRequest
         @return: RetrieveAssistantThreadResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkassistant__2__0_models.RetrieveAssistantThreadHeaders()
-        return self.retrieve_assistant_thread_with_options(thread_id, headers, runtime)
+        return self.retrieve_assistant_thread_with_options(thread_id, request, headers, runtime)
 
     async def retrieve_assistant_thread_async(
         self,
         thread_id: str,
+        request: dingtalkassistant__2__0_models.RetrieveAssistantThreadRequest,
     ) -> dingtalkassistant__2__0_models.RetrieveAssistantThreadResponse:
         """
         @summary 检索AI助理线程实例
         
+        @param request: RetrieveAssistantThreadRequest
         @return: RetrieveAssistantThreadResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkassistant__2__0_models.RetrieveAssistantThreadHeaders()
-        return await self.retrieve_assistant_thread_with_options_async(thread_id, headers, runtime)
+        return await self.retrieve_assistant_thread_with_options_async(thread_id, request, headers, runtime)

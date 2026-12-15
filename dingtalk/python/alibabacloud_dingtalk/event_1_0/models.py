@@ -594,6 +594,181 @@ class InstallCoolAppResponse(TeaModel):
         return self
 
 
+class PushAppUserEventHeaders(TeaModel):
+    def __init__(
+        self,
+        common_headers: Dict[str, str] = None,
+        x_acs_dingtalk_access_token: str = None,
+    ):
+        self.common_headers = common_headers
+        self.x_acs_dingtalk_access_token = x_acs_dingtalk_access_token
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.common_headers is not None:
+            result['commonHeaders'] = self.common_headers
+        if self.x_acs_dingtalk_access_token is not None:
+            result['x-acs-dingtalk-access-token'] = self.x_acs_dingtalk_access_token
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('commonHeaders') is not None:
+            self.common_headers = m.get('commonHeaders')
+        if m.get('x-acs-dingtalk-access-token') is not None:
+            self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class PushAppUserEventRequest(TeaModel):
+    def __init__(
+        self,
+        event_id: str = None,
+        event_key: str = None,
+        occurred_at: str = None,
+        payload: Any = None,
+        payload_schema_version: str = None,
+        user_ids: List[str] = None,
+    ):
+        # This parameter is required.
+        self.event_id = event_id
+        # This parameter is required.
+        self.event_key = event_key
+        self.occurred_at = occurred_at
+        # This parameter is required.
+        self.payload = payload
+        # This parameter is required.
+        self.payload_schema_version = payload_schema_version
+        # This parameter is required.
+        self.user_ids = user_ids
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.event_id is not None:
+            result['eventId'] = self.event_id
+        if self.event_key is not None:
+            result['eventKey'] = self.event_key
+        if self.occurred_at is not None:
+            result['occurredAt'] = self.occurred_at
+        if self.payload is not None:
+            result['payload'] = self.payload
+        if self.payload_schema_version is not None:
+            result['payloadSchemaVersion'] = self.payload_schema_version
+        if self.user_ids is not None:
+            result['userIds'] = self.user_ids
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('eventId') is not None:
+            self.event_id = m.get('eventId')
+        if m.get('eventKey') is not None:
+            self.event_key = m.get('eventKey')
+        if m.get('occurredAt') is not None:
+            self.occurred_at = m.get('occurredAt')
+        if m.get('payload') is not None:
+            self.payload = m.get('payload')
+        if m.get('payloadSchemaVersion') is not None:
+            self.payload_schema_version = m.get('payloadSchemaVersion')
+        if m.get('userIds') is not None:
+            self.user_ids = m.get('userIds')
+        return self
+
+
+class PushAppUserEventResponseBody(TeaModel):
+    def __init__(
+        self,
+        duplicate: bool = None,
+        event_id: str = None,
+        status: str = None,
+    ):
+        self.duplicate = duplicate
+        self.event_id = event_id
+        self.status = status
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.duplicate is not None:
+            result['duplicate'] = self.duplicate
+        if self.event_id is not None:
+            result['eventId'] = self.event_id
+        if self.status is not None:
+            result['status'] = self.status
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('duplicate') is not None:
+            self.duplicate = m.get('duplicate')
+        if m.get('eventId') is not None:
+            self.event_id = m.get('eventId')
+        if m.get('status') is not None:
+            self.status = m.get('status')
+        return self
+
+
+class PushAppUserEventResponse(TeaModel):
+    def __init__(
+        self,
+        headers: Dict[str, str] = None,
+        status_code: int = None,
+        body: PushAppUserEventResponseBody = None,
+    ):
+        self.headers = headers
+        self.status_code = status_code
+        self.body = body
+
+    def validate(self):
+        if self.body:
+            self.body.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.headers is not None:
+            result['headers'] = self.headers
+        if self.status_code is not None:
+            result['statusCode'] = self.status_code
+        if self.body is not None:
+            result['body'] = self.body.to_map()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('headers') is not None:
+            self.headers = m.get('headers')
+        if m.get('statusCode') is not None:
+            self.status_code = m.get('statusCode')
+        if m.get('body') is not None:
+            temp_model = PushAppUserEventResponseBody()
+            self.body = temp_model.from_map(m['body'])
+        return self
+
+
 class RePushSuiteTicketRequest(TeaModel):
     def __init__(
         self,

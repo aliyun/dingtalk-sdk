@@ -2824,7 +2824,7 @@ class CreateBatchPaymentWaitPayOrderResponseBodyResult(TeaModel):
         order_no: str = None,
         out_biz_no: str = None,
         status: str = None,
-        sub_order_list: CreateBatchPaymentWaitPayOrderResponseBodyResultSubOrderList = None,
+        sub_order_list: List[CreateBatchPaymentWaitPayOrderResponseBodyResultSubOrderList] = None,
         total_count: int = None,
     ):
         self.amount = amount
@@ -2836,7 +2836,9 @@ class CreateBatchPaymentWaitPayOrderResponseBodyResult(TeaModel):
 
     def validate(self):
         if self.sub_order_list:
-            self.sub_order_list.validate()
+            for k in self.sub_order_list:
+                if k:
+                    k.validate()
 
     def to_map(self):
         _map = super().to_map()
@@ -2852,8 +2854,10 @@ class CreateBatchPaymentWaitPayOrderResponseBodyResult(TeaModel):
             result['outBizNo'] = self.out_biz_no
         if self.status is not None:
             result['status'] = self.status
+        result['subOrderList'] = []
         if self.sub_order_list is not None:
-            result['subOrderList'] = self.sub_order_list.to_map()
+            for k in self.sub_order_list:
+                result['subOrderList'].append(k.to_map() if k else None)
         if self.total_count is not None:
             result['totalCount'] = self.total_count
         return result
@@ -2868,9 +2872,11 @@ class CreateBatchPaymentWaitPayOrderResponseBodyResult(TeaModel):
             self.out_biz_no = m.get('outBizNo')
         if m.get('status') is not None:
             self.status = m.get('status')
+        self.sub_order_list = []
         if m.get('subOrderList') is not None:
-            temp_model = CreateBatchPaymentWaitPayOrderResponseBodyResultSubOrderList()
-            self.sub_order_list = temp_model.from_map(m['subOrderList'])
+            for k in m.get('subOrderList'):
+                temp_model = CreateBatchPaymentWaitPayOrderResponseBodyResultSubOrderList()
+                self.sub_order_list.append(temp_model.from_map(k))
         if m.get('totalCount') is not None:
             self.total_count = m.get('totalCount')
         return self
@@ -7022,6 +7028,26 @@ class PageQueryCorpPayAccountsHeaders(TeaModel):
         return self
 
 
+class PageQueryCorpPayAccountsRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class PageQueryCorpPayAccountsResponseBodyAccounts(TeaModel):
     def __init__(
         self,
@@ -7992,6 +8018,26 @@ class QueryBankHeaders(TeaModel):
             self.common_headers = m.get('commonHeaders')
         if m.get('x-acs-dingtalk-access-token') is not None:
             self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class QueryBankRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 
@@ -9867,6 +9913,26 @@ class QueryEnterpriseCodeOpenDetailHeaders(TeaModel):
         return self
 
 
+class QueryEnterpriseCodeOpenDetailRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class QueryEnterpriseCodeOpenDetailResponseBody(TeaModel):
     def __init__(
         self,
@@ -10671,7 +10737,7 @@ class QueryPaymentBenefitClientIdHeaders(TeaModel):
         return self
 
 
-class QueryPaymentBenefitClientIdRequestQueryPaymentBenefitRequest(TeaModel):
+class QueryPaymentBenefitClientIdRequest(TeaModel):
     def __init__(
         self,
         client_id: str = None,
@@ -10710,64 +10776,6 @@ class QueryPaymentBenefitClientIdRequestQueryPaymentBenefitRequest(TeaModel):
             self.corp_id = m.get('corpId')
         if m.get('userId') is not None:
             self.user_id = m.get('userId')
-        return self
-
-
-class QueryPaymentBenefitClientIdRequest(TeaModel):
-    def __init__(
-        self,
-        query_payment_benefit_request: QueryPaymentBenefitClientIdRequestQueryPaymentBenefitRequest = None,
-    ):
-        # This parameter is required.
-        self.query_payment_benefit_request = query_payment_benefit_request
-
-    def validate(self):
-        if self.query_payment_benefit_request:
-            self.query_payment_benefit_request.validate()
-
-    def to_map(self):
-        _map = super().to_map()
-        if _map is not None:
-            return _map
-
-        result = dict()
-        if self.query_payment_benefit_request is not None:
-            result['queryPaymentBenefitRequest'] = self.query_payment_benefit_request.to_map()
-        return result
-
-    def from_map(self, m: dict = None):
-        m = m or dict()
-        if m.get('queryPaymentBenefitRequest') is not None:
-            temp_model = QueryPaymentBenefitClientIdRequestQueryPaymentBenefitRequest()
-            self.query_payment_benefit_request = temp_model.from_map(m['queryPaymentBenefitRequest'])
-        return self
-
-
-class QueryPaymentBenefitClientIdShrinkRequest(TeaModel):
-    def __init__(
-        self,
-        query_payment_benefit_request_shrink: str = None,
-    ):
-        # This parameter is required.
-        self.query_payment_benefit_request_shrink = query_payment_benefit_request_shrink
-
-    def validate(self):
-        pass
-
-    def to_map(self):
-        _map = super().to_map()
-        if _map is not None:
-            return _map
-
-        result = dict()
-        if self.query_payment_benefit_request_shrink is not None:
-            result['queryPaymentBenefitRequest'] = self.query_payment_benefit_request_shrink
-        return result
-
-    def from_map(self, m: dict = None):
-        m = m or dict()
-        if m.get('queryPaymentBenefitRequest') is not None:
-            self.query_payment_benefit_request_shrink = m.get('queryPaymentBenefitRequest')
         return self
 
 
@@ -12354,6 +12362,26 @@ class QueryPermissionUserIdsHeaders(TeaModel):
         return self
 
 
+class QueryPermissionUserIdsRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class QueryPermissionUserIdsResponseBody(TeaModel):
     def __init__(
         self,
@@ -12921,6 +12949,26 @@ class QueryProvinceHeaders(TeaModel):
             self.common_headers = m.get('commonHeaders')
         if m.get('x-acs-dingtalk-access-token') is not None:
             self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class QueryProvinceRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 
@@ -14186,6 +14234,26 @@ class QueryUseNewInvoiceAppHeaders(TeaModel):
             self.common_headers = m.get('commonHeaders')
         if m.get('x-acs-dingtalk-access-token') is not None:
             self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class QueryUseNewInvoiceAppRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 
@@ -15593,6 +15661,26 @@ class UpdateInvoiceDataTransferDoneHeaders(TeaModel):
             self.common_headers = m.get('commonHeaders')
         if m.get('x-acs-dingtalk-access-token') is not None:
             self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class UpdateInvoiceDataTransferDoneRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 

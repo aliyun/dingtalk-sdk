@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -1499,16 +1500,19 @@ class Client(OpenApiClient):
     def get_flow_by_id_with_options(
         self,
         flow_id: str,
+        request: dingtalkats__1__0_models.GetFlowByIdRequest,
         headers: dingtalkats__1__0_models.GetFlowByIdHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkats__1__0_models.GetFlowByIdResponse:
         """
         @summary 根据流程id获取流程详情
         
+        @param request: GetFlowByIdRequest
         @param headers: GetFlowByIdHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetFlowByIdResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1536,16 +1540,19 @@ class Client(OpenApiClient):
     async def get_flow_by_id_with_options_async(
         self,
         flow_id: str,
+        request: dingtalkats__1__0_models.GetFlowByIdRequest,
         headers: dingtalkats__1__0_models.GetFlowByIdHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkats__1__0_models.GetFlowByIdResponse:
         """
         @summary 根据流程id获取流程详情
         
+        @param request: GetFlowByIdRequest
         @param headers: GetFlowByIdHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetFlowByIdResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1573,28 +1580,32 @@ class Client(OpenApiClient):
     def get_flow_by_id(
         self,
         flow_id: str,
+        request: dingtalkats__1__0_models.GetFlowByIdRequest,
     ) -> dingtalkats__1__0_models.GetFlowByIdResponse:
         """
         @summary 根据流程id获取流程详情
         
+        @param request: GetFlowByIdRequest
         @return: GetFlowByIdResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkats__1__0_models.GetFlowByIdHeaders()
-        return self.get_flow_by_id_with_options(flow_id, headers, runtime)
+        return self.get_flow_by_id_with_options(flow_id, request, headers, runtime)
 
     async def get_flow_by_id_async(
         self,
         flow_id: str,
+        request: dingtalkats__1__0_models.GetFlowByIdRequest,
     ) -> dingtalkats__1__0_models.GetFlowByIdResponse:
         """
         @summary 根据流程id获取流程详情
         
+        @param request: GetFlowByIdRequest
         @return: GetFlowByIdResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkats__1__0_models.GetFlowByIdHeaders()
-        return await self.get_flow_by_id_with_options_async(flow_id, headers, runtime)
+        return await self.get_flow_by_id_with_options_async(flow_id, request, headers, runtime)
 
     def get_flow_id_by_relation_entity_id_with_options(
         self,
@@ -1839,16 +1850,19 @@ class Client(OpenApiClient):
     def get_job_info_by_job_id_with_options(
         self,
         job_id: str,
+        request: dingtalkats__1__0_models.GetJobInfoByJobIdRequest,
         headers: dingtalkats__1__0_models.GetJobInfoByJobIdHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkats__1__0_models.GetJobInfoByJobIdResponse:
         """
         @summary 根据职位id获取职位信息
         
+        @param request: GetJobInfoByJobIdRequest
         @param headers: GetJobInfoByJobIdHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetJobInfoByJobIdResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1876,16 +1890,19 @@ class Client(OpenApiClient):
     async def get_job_info_by_job_id_with_options_async(
         self,
         job_id: str,
+        request: dingtalkats__1__0_models.GetJobInfoByJobIdRequest,
         headers: dingtalkats__1__0_models.GetJobInfoByJobIdHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkats__1__0_models.GetJobInfoByJobIdResponse:
         """
         @summary 根据职位id获取职位信息
         
+        @param request: GetJobInfoByJobIdRequest
         @param headers: GetJobInfoByJobIdHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetJobInfoByJobIdResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1913,28 +1930,32 @@ class Client(OpenApiClient):
     def get_job_info_by_job_id(
         self,
         job_id: str,
+        request: dingtalkats__1__0_models.GetJobInfoByJobIdRequest,
     ) -> dingtalkats__1__0_models.GetJobInfoByJobIdResponse:
         """
         @summary 根据职位id获取职位信息
         
+        @param request: GetJobInfoByJobIdRequest
         @return: GetJobInfoByJobIdResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkats__1__0_models.GetJobInfoByJobIdHeaders()
-        return self.get_job_info_by_job_id_with_options(job_id, headers, runtime)
+        return self.get_job_info_by_job_id_with_options(job_id, request, headers, runtime)
 
     async def get_job_info_by_job_id_async(
         self,
         job_id: str,
+        request: dingtalkats__1__0_models.GetJobInfoByJobIdRequest,
     ) -> dingtalkats__1__0_models.GetJobInfoByJobIdResponse:
         """
         @summary 根据职位id获取职位信息
         
+        @param request: GetJobInfoByJobIdRequest
         @return: GetJobInfoByJobIdResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkats__1__0_models.GetJobInfoByJobIdHeaders()
-        return await self.get_job_info_by_job_id_with_options_async(job_id, headers, runtime)
+        return await self.get_job_info_by_job_id_with_options_async(job_id, request, headers, runtime)
 
     def import_candidate_by_resume_with_options(
         self,

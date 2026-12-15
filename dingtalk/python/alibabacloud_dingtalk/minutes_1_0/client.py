@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -1042,6 +1043,124 @@ class Client(OpenApiClient):
         headers = dingtalkminutes__1__0_models.DeleteMinutesMediaHeaders()
         return await self.delete_minutes_media_with_options_async(request, headers, runtime)
 
+    def end_minutes_with_options(
+        self,
+        task_uuid: str,
+        request: dingtalkminutes__1__0_models.EndMinutesRequest,
+        headers: dingtalkminutes__1__0_models.EndMinutesHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkminutes__1__0_models.EndMinutesResponse:
+        """
+        @summary 结束听记
+        
+        @param request: EndMinutesRequest
+        @param headers: EndMinutesHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: EndMinutesResponse
+        """
+        UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.union_id):
+            query['unionId'] = request.union_id
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query)
+        )
+        params = open_api_models.Params(
+            action='EndMinutes',
+            version='minutes_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/minutes/flashMinutes/tasks/{task_uuid}/end',
+            method='POST',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkminutes__1__0_models.EndMinutesResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def end_minutes_with_options_async(
+        self,
+        task_uuid: str,
+        request: dingtalkminutes__1__0_models.EndMinutesRequest,
+        headers: dingtalkminutes__1__0_models.EndMinutesHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkminutes__1__0_models.EndMinutesResponse:
+        """
+        @summary 结束听记
+        
+        @param request: EndMinutesRequest
+        @param headers: EndMinutesHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: EndMinutesResponse
+        """
+        UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.union_id):
+            query['unionId'] = request.union_id
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query)
+        )
+        params = open_api_models.Params(
+            action='EndMinutes',
+            version='minutes_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/minutes/flashMinutes/tasks/{task_uuid}/end',
+            method='POST',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkminutes__1__0_models.EndMinutesResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def end_minutes(
+        self,
+        task_uuid: str,
+        request: dingtalkminutes__1__0_models.EndMinutesRequest,
+    ) -> dingtalkminutes__1__0_models.EndMinutesResponse:
+        """
+        @summary 结束听记
+        
+        @param request: EndMinutesRequest
+        @return: EndMinutesResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkminutes__1__0_models.EndMinutesHeaders()
+        return self.end_minutes_with_options(task_uuid, request, headers, runtime)
+
+    async def end_minutes_async(
+        self,
+        task_uuid: str,
+        request: dingtalkminutes__1__0_models.EndMinutesRequest,
+    ) -> dingtalkminutes__1__0_models.EndMinutesResponse:
+        """
+        @summary 结束听记
+        
+        @param request: EndMinutesRequest
+        @return: EndMinutesResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkminutes__1__0_models.EndMinutesHeaders()
+        return await self.end_minutes_with_options_async(task_uuid, request, headers, runtime)
+
     def export_minutes_task_result_with_options(
         self,
         request: dingtalkminutes__1__0_models.ExportMinutesTaskResultRequest,
@@ -1455,6 +1574,124 @@ class Client(OpenApiClient):
         runtime = util_models.RuntimeOptions()
         headers = dingtalkminutes__1__0_models.ListMinutesAttachmentsHeaders()
         return await self.list_minutes_attachments_with_options_async(task_uuid, request, headers, runtime)
+
+    def list_minutes_collaborators_with_options(
+        self,
+        task_uuid: str,
+        request: dingtalkminutes__1__0_models.ListMinutesCollaboratorsRequest,
+        headers: dingtalkminutes__1__0_models.ListMinutesCollaboratorsHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkminutes__1__0_models.ListMinutesCollaboratorsResponse:
+        """
+        @summary 查询听记协作者列表
+        
+        @param request: ListMinutesCollaboratorsRequest
+        @param headers: ListMinutesCollaboratorsHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: ListMinutesCollaboratorsResponse
+        """
+        UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.union_id):
+            query['unionId'] = request.union_id
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query)
+        )
+        params = open_api_models.Params(
+            action='ListMinutesCollaborators',
+            version='minutes_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/minutes/{task_uuid}/collaborators',
+            method='GET',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkminutes__1__0_models.ListMinutesCollaboratorsResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def list_minutes_collaborators_with_options_async(
+        self,
+        task_uuid: str,
+        request: dingtalkminutes__1__0_models.ListMinutesCollaboratorsRequest,
+        headers: dingtalkminutes__1__0_models.ListMinutesCollaboratorsHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkminutes__1__0_models.ListMinutesCollaboratorsResponse:
+        """
+        @summary 查询听记协作者列表
+        
+        @param request: ListMinutesCollaboratorsRequest
+        @param headers: ListMinutesCollaboratorsHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: ListMinutesCollaboratorsResponse
+        """
+        UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.union_id):
+            query['unionId'] = request.union_id
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query)
+        )
+        params = open_api_models.Params(
+            action='ListMinutesCollaborators',
+            version='minutes_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/minutes/{task_uuid}/collaborators',
+            method='GET',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkminutes__1__0_models.ListMinutesCollaboratorsResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def list_minutes_collaborators(
+        self,
+        task_uuid: str,
+        request: dingtalkminutes__1__0_models.ListMinutesCollaboratorsRequest,
+    ) -> dingtalkminutes__1__0_models.ListMinutesCollaboratorsResponse:
+        """
+        @summary 查询听记协作者列表
+        
+        @param request: ListMinutesCollaboratorsRequest
+        @return: ListMinutesCollaboratorsResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkminutes__1__0_models.ListMinutesCollaboratorsHeaders()
+        return self.list_minutes_collaborators_with_options(task_uuid, request, headers, runtime)
+
+    async def list_minutes_collaborators_async(
+        self,
+        task_uuid: str,
+        request: dingtalkminutes__1__0_models.ListMinutesCollaboratorsRequest,
+    ) -> dingtalkminutes__1__0_models.ListMinutesCollaboratorsResponse:
+        """
+        @summary 查询听记协作者列表
+        
+        @param request: ListMinutesCollaboratorsRequest
+        @return: ListMinutesCollaboratorsResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkminutes__1__0_models.ListMinutesCollaboratorsHeaders()
+        return await self.list_minutes_collaborators_with_options_async(task_uuid, request, headers, runtime)
 
     def move_out_temp_storage_with_options(
         self,
@@ -1944,6 +2181,120 @@ class Client(OpenApiClient):
         headers = dingtalkminutes__1__0_models.QueryCreateMinutesListHeaders()
         return await self.query_create_minutes_list_with_options_async(request, headers, runtime)
 
+    def query_ding_talk_aone_device_status_with_options(
+        self,
+        request: dingtalkminutes__1__0_models.QueryDingTalkAoneDeviceStatusRequest,
+        headers: dingtalkminutes__1__0_models.QueryDingTalkAoneDeviceStatusHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkminutes__1__0_models.QueryDingTalkAoneDeviceStatusResponse:
+        """
+        @summary 查询A1设备状态
+        
+        @param request: QueryDingTalkAoneDeviceStatusRequest
+        @param headers: QueryDingTalkAoneDeviceStatusHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: QueryDingTalkAoneDeviceStatusResponse
+        """
+        UtilClient.validate_model(request)
+        body = {}
+        if not UtilClient.is_unset(request.sn):
+            body['sn'] = request.sn
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            body=OpenApiUtilClient.parse_to_map(body)
+        )
+        params = open_api_models.Params(
+            action='QueryDingTalkAoneDeviceStatus',
+            version='minutes_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/minutes/smartdevice/device/status',
+            method='POST',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkminutes__1__0_models.QueryDingTalkAoneDeviceStatusResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def query_ding_talk_aone_device_status_with_options_async(
+        self,
+        request: dingtalkminutes__1__0_models.QueryDingTalkAoneDeviceStatusRequest,
+        headers: dingtalkminutes__1__0_models.QueryDingTalkAoneDeviceStatusHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkminutes__1__0_models.QueryDingTalkAoneDeviceStatusResponse:
+        """
+        @summary 查询A1设备状态
+        
+        @param request: QueryDingTalkAoneDeviceStatusRequest
+        @param headers: QueryDingTalkAoneDeviceStatusHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: QueryDingTalkAoneDeviceStatusResponse
+        """
+        UtilClient.validate_model(request)
+        body = {}
+        if not UtilClient.is_unset(request.sn):
+            body['sn'] = request.sn
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            body=OpenApiUtilClient.parse_to_map(body)
+        )
+        params = open_api_models.Params(
+            action='QueryDingTalkAoneDeviceStatus',
+            version='minutes_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/minutes/smartdevice/device/status',
+            method='POST',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkminutes__1__0_models.QueryDingTalkAoneDeviceStatusResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def query_ding_talk_aone_device_status(
+        self,
+        request: dingtalkminutes__1__0_models.QueryDingTalkAoneDeviceStatusRequest,
+    ) -> dingtalkminutes__1__0_models.QueryDingTalkAoneDeviceStatusResponse:
+        """
+        @summary 查询A1设备状态
+        
+        @param request: QueryDingTalkAoneDeviceStatusRequest
+        @return: QueryDingTalkAoneDeviceStatusResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkminutes__1__0_models.QueryDingTalkAoneDeviceStatusHeaders()
+        return self.query_ding_talk_aone_device_status_with_options(request, headers, runtime)
+
+    async def query_ding_talk_aone_device_status_async(
+        self,
+        request: dingtalkminutes__1__0_models.QueryDingTalkAoneDeviceStatusRequest,
+    ) -> dingtalkminutes__1__0_models.QueryDingTalkAoneDeviceStatusResponse:
+        """
+        @summary 查询A1设备状态
+        
+        @param request: QueryDingTalkAoneDeviceStatusRequest
+        @return: QueryDingTalkAoneDeviceStatusResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkminutes__1__0_models.QueryDingTalkAoneDeviceStatusHeaders()
+        return await self.query_ding_talk_aone_device_status_with_options_async(request, headers, runtime)
+
     def query_minutes_basic_info_with_options(
         self,
         request: dingtalkminutes__1__0_models.QueryMinutesBasicInfoRequest,
@@ -2432,6 +2783,10 @@ class Client(OpenApiClient):
         """
         UtilClient.validate_model(request)
         query = {}
+        if not UtilClient.is_unset(request.gmt_create_end):
+            query['gmtCreateEnd'] = request.gmt_create_end
+        if not UtilClient.is_unset(request.gmt_create_start):
+            query['gmtCreateStart'] = request.gmt_create_start
         if not UtilClient.is_unset(request.max_results):
             query['maxResults'] = request.max_results
         if not UtilClient.is_unset(request.next_token):
@@ -2481,6 +2836,10 @@ class Client(OpenApiClient):
         """
         UtilClient.validate_model(request)
         query = {}
+        if not UtilClient.is_unset(request.gmt_create_end):
+            query['gmtCreateEnd'] = request.gmt_create_end
+        if not UtilClient.is_unset(request.gmt_create_start):
+            query['gmtCreateStart'] = request.gmt_create_start
         if not UtilClient.is_unset(request.max_results):
             query['maxResults'] = request.max_results
         if not UtilClient.is_unset(request.next_token):
@@ -3876,16 +4235,19 @@ class Client(OpenApiClient):
         self,
         task_uuid: str,
         union_id: str,
+        request: dingtalkminutes__1__0_models.QueryUserMinutesPermissionRequest,
         headers: dingtalkminutes__1__0_models.QueryUserMinutesPermissionHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkminutes__1__0_models.QueryUserMinutesPermissionResponse:
         """
         @summary 查询指定用户对某篇听记的权限
         
+        @param request: QueryUserMinutesPermissionRequest
         @param headers: QueryUserMinutesPermissionHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryUserMinutesPermissionResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -3914,16 +4276,19 @@ class Client(OpenApiClient):
         self,
         task_uuid: str,
         union_id: str,
+        request: dingtalkminutes__1__0_models.QueryUserMinutesPermissionRequest,
         headers: dingtalkminutes__1__0_models.QueryUserMinutesPermissionHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkminutes__1__0_models.QueryUserMinutesPermissionResponse:
         """
         @summary 查询指定用户对某篇听记的权限
         
+        @param request: QueryUserMinutesPermissionRequest
         @param headers: QueryUserMinutesPermissionHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryUserMinutesPermissionResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -3952,29 +4317,33 @@ class Client(OpenApiClient):
         self,
         task_uuid: str,
         union_id: str,
+        request: dingtalkminutes__1__0_models.QueryUserMinutesPermissionRequest,
     ) -> dingtalkminutes__1__0_models.QueryUserMinutesPermissionResponse:
         """
         @summary 查询指定用户对某篇听记的权限
         
+        @param request: QueryUserMinutesPermissionRequest
         @return: QueryUserMinutesPermissionResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkminutes__1__0_models.QueryUserMinutesPermissionHeaders()
-        return self.query_user_minutes_permission_with_options(task_uuid, union_id, headers, runtime)
+        return self.query_user_minutes_permission_with_options(task_uuid, union_id, request, headers, runtime)
 
     async def query_user_minutes_permission_async(
         self,
         task_uuid: str,
         union_id: str,
+        request: dingtalkminutes__1__0_models.QueryUserMinutesPermissionRequest,
     ) -> dingtalkminutes__1__0_models.QueryUserMinutesPermissionResponse:
         """
         @summary 查询指定用户对某篇听记的权限
         
+        @param request: QueryUserMinutesPermissionRequest
         @return: QueryUserMinutesPermissionResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkminutes__1__0_models.QueryUserMinutesPermissionHeaders()
-        return await self.query_user_minutes_permission_with_options_async(task_uuid, union_id, headers, runtime)
+        return await self.query_user_minutes_permission_with_options_async(task_uuid, union_id, request, headers, runtime)
 
     def regenerate_chapters_with_options(
         self,
@@ -4101,6 +4470,136 @@ class Client(OpenApiClient):
         runtime = util_models.RuntimeOptions()
         headers = dingtalkminutes__1__0_models.RegenerateChaptersHeaders()
         return await self.regenerate_chapters_with_options_async(request, headers, runtime)
+
+    def send_smart_device_record_command_with_options(
+        self,
+        request: dingtalkminutes__1__0_models.SendSmartDeviceRecordCommandRequest,
+        headers: dingtalkminutes__1__0_models.SendSmartDeviceRecordCommandHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkminutes__1__0_models.SendSmartDeviceRecordCommandResponse:
+        """
+        @summary 发送智能硬件录音指令
+        
+        @param request: SendSmartDeviceRecordCommandRequest
+        @param headers: SendSmartDeviceRecordCommandHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: SendSmartDeviceRecordCommandResponse
+        """
+        UtilClient.validate_model(request)
+        body = {}
+        if not UtilClient.is_unset(request.action):
+            body['action'] = request.action
+        if not UtilClient.is_unset(request.attributes):
+            body['attributes'] = request.attributes
+        if not UtilClient.is_unset(request.expire_time):
+            body['expireTime'] = request.expire_time
+        if not UtilClient.is_unset(request.sn):
+            body['sn'] = request.sn
+        if not UtilClient.is_unset(request.task_type):
+            body['taskType'] = request.task_type
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            body=OpenApiUtilClient.parse_to_map(body)
+        )
+        params = open_api_models.Params(
+            action='SendSmartDeviceRecordCommand',
+            version='minutes_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/minutes/smartdevice/record/command',
+            method='POST',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkminutes__1__0_models.SendSmartDeviceRecordCommandResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def send_smart_device_record_command_with_options_async(
+        self,
+        request: dingtalkminutes__1__0_models.SendSmartDeviceRecordCommandRequest,
+        headers: dingtalkminutes__1__0_models.SendSmartDeviceRecordCommandHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkminutes__1__0_models.SendSmartDeviceRecordCommandResponse:
+        """
+        @summary 发送智能硬件录音指令
+        
+        @param request: SendSmartDeviceRecordCommandRequest
+        @param headers: SendSmartDeviceRecordCommandHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: SendSmartDeviceRecordCommandResponse
+        """
+        UtilClient.validate_model(request)
+        body = {}
+        if not UtilClient.is_unset(request.action):
+            body['action'] = request.action
+        if not UtilClient.is_unset(request.attributes):
+            body['attributes'] = request.attributes
+        if not UtilClient.is_unset(request.expire_time):
+            body['expireTime'] = request.expire_time
+        if not UtilClient.is_unset(request.sn):
+            body['sn'] = request.sn
+        if not UtilClient.is_unset(request.task_type):
+            body['taskType'] = request.task_type
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            body=OpenApiUtilClient.parse_to_map(body)
+        )
+        params = open_api_models.Params(
+            action='SendSmartDeviceRecordCommand',
+            version='minutes_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/minutes/smartdevice/record/command',
+            method='POST',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkminutes__1__0_models.SendSmartDeviceRecordCommandResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def send_smart_device_record_command(
+        self,
+        request: dingtalkminutes__1__0_models.SendSmartDeviceRecordCommandRequest,
+    ) -> dingtalkminutes__1__0_models.SendSmartDeviceRecordCommandResponse:
+        """
+        @summary 发送智能硬件录音指令
+        
+        @param request: SendSmartDeviceRecordCommandRequest
+        @return: SendSmartDeviceRecordCommandResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkminutes__1__0_models.SendSmartDeviceRecordCommandHeaders()
+        return self.send_smart_device_record_command_with_options(request, headers, runtime)
+
+    async def send_smart_device_record_command_async(
+        self,
+        request: dingtalkminutes__1__0_models.SendSmartDeviceRecordCommandRequest,
+    ) -> dingtalkminutes__1__0_models.SendSmartDeviceRecordCommandResponse:
+        """
+        @summary 发送智能硬件录音指令
+        
+        @param request: SendSmartDeviceRecordCommandRequest
+        @return: SendSmartDeviceRecordCommandResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkminutes__1__0_models.SendSmartDeviceRecordCommandHeaders()
+        return await self.send_smart_device_record_command_with_options_async(request, headers, runtime)
 
     def set_a1detail_page_custom_tab_with_options(
         self,
@@ -4723,6 +5222,124 @@ class Client(OpenApiClient):
         runtime = util_models.RuntimeOptions()
         headers = dingtalkminutes__1__0_models.UpdateMinutesTitleHeaders()
         return await self.update_minutes_title_with_options_async(task_uuid, request, headers, runtime)
+
+    def update_next_device_record_task_attributes_with_options(
+        self,
+        request: dingtalkminutes__1__0_models.UpdateNextDeviceRecordTaskAttributesRequest,
+        headers: dingtalkminutes__1__0_models.UpdateNextDeviceRecordTaskAttributesHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkminutes__1__0_models.UpdateNextDeviceRecordTaskAttributesResponse:
+        """
+        @summary 更新下次设备录音属性
+        
+        @param request: UpdateNextDeviceRecordTaskAttributesRequest
+        @param headers: UpdateNextDeviceRecordTaskAttributesHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: UpdateNextDeviceRecordTaskAttributesResponse
+        """
+        UtilClient.validate_model(request)
+        body = {}
+        if not UtilClient.is_unset(request.attributes):
+            body['attributes'] = request.attributes
+        if not UtilClient.is_unset(request.sn):
+            body['sn'] = request.sn
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            body=OpenApiUtilClient.parse_to_map(body)
+        )
+        params = open_api_models.Params(
+            action='UpdateNextDeviceRecordTaskAttributes',
+            version='minutes_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/minutes/smartdevice/task/record/attributes',
+            method='POST',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkminutes__1__0_models.UpdateNextDeviceRecordTaskAttributesResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def update_next_device_record_task_attributes_with_options_async(
+        self,
+        request: dingtalkminutes__1__0_models.UpdateNextDeviceRecordTaskAttributesRequest,
+        headers: dingtalkminutes__1__0_models.UpdateNextDeviceRecordTaskAttributesHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkminutes__1__0_models.UpdateNextDeviceRecordTaskAttributesResponse:
+        """
+        @summary 更新下次设备录音属性
+        
+        @param request: UpdateNextDeviceRecordTaskAttributesRequest
+        @param headers: UpdateNextDeviceRecordTaskAttributesHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: UpdateNextDeviceRecordTaskAttributesResponse
+        """
+        UtilClient.validate_model(request)
+        body = {}
+        if not UtilClient.is_unset(request.attributes):
+            body['attributes'] = request.attributes
+        if not UtilClient.is_unset(request.sn):
+            body['sn'] = request.sn
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            body=OpenApiUtilClient.parse_to_map(body)
+        )
+        params = open_api_models.Params(
+            action='UpdateNextDeviceRecordTaskAttributes',
+            version='minutes_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/minutes/smartdevice/task/record/attributes',
+            method='POST',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkminutes__1__0_models.UpdateNextDeviceRecordTaskAttributesResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def update_next_device_record_task_attributes(
+        self,
+        request: dingtalkminutes__1__0_models.UpdateNextDeviceRecordTaskAttributesRequest,
+    ) -> dingtalkminutes__1__0_models.UpdateNextDeviceRecordTaskAttributesResponse:
+        """
+        @summary 更新下次设备录音属性
+        
+        @param request: UpdateNextDeviceRecordTaskAttributesRequest
+        @return: UpdateNextDeviceRecordTaskAttributesResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkminutes__1__0_models.UpdateNextDeviceRecordTaskAttributesHeaders()
+        return self.update_next_device_record_task_attributes_with_options(request, headers, runtime)
+
+    async def update_next_device_record_task_attributes_async(
+        self,
+        request: dingtalkminutes__1__0_models.UpdateNextDeviceRecordTaskAttributesRequest,
+    ) -> dingtalkminutes__1__0_models.UpdateNextDeviceRecordTaskAttributesResponse:
+        """
+        @summary 更新下次设备录音属性
+        
+        @param request: UpdateNextDeviceRecordTaskAttributesRequest
+        @return: UpdateNextDeviceRecordTaskAttributesResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkminutes__1__0_models.UpdateNextDeviceRecordTaskAttributesHeaders()
+        return await self.update_next_device_record_task_attributes_with_options_async(request, headers, runtime)
 
     def update_permission_with_options(
         self,

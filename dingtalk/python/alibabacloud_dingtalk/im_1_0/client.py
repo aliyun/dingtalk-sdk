@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -682,16 +683,19 @@ class Client(OpenApiClient):
 
     def auto_open_ding_talk_connect_with_options(
         self,
+        request: dingtalkim__1__0_models.AutoOpenDingTalkConnectRequest,
         headers: dingtalkim__1__0_models.AutoOpenDingTalkConnectHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkim__1__0_models.AutoOpenDingTalkConnectResponse:
         """
         @summary 自动开通钉钉客联微应用
         
+        @param request: AutoOpenDingTalkConnectRequest
         @param headers: AutoOpenDingTalkConnectHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: AutoOpenDingTalkConnectResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -718,16 +722,19 @@ class Client(OpenApiClient):
 
     async def auto_open_ding_talk_connect_with_options_async(
         self,
+        request: dingtalkim__1__0_models.AutoOpenDingTalkConnectRequest,
         headers: dingtalkim__1__0_models.AutoOpenDingTalkConnectHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkim__1__0_models.AutoOpenDingTalkConnectResponse:
         """
         @summary 自动开通钉钉客联微应用
         
+        @param request: AutoOpenDingTalkConnectRequest
         @param headers: AutoOpenDingTalkConnectHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: AutoOpenDingTalkConnectResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -752,25 +759,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def auto_open_ding_talk_connect(self) -> dingtalkim__1__0_models.AutoOpenDingTalkConnectResponse:
+    def auto_open_ding_talk_connect(
+        self,
+        request: dingtalkim__1__0_models.AutoOpenDingTalkConnectRequest,
+    ) -> dingtalkim__1__0_models.AutoOpenDingTalkConnectResponse:
         """
         @summary 自动开通钉钉客联微应用
         
+        @param request: AutoOpenDingTalkConnectRequest
         @return: AutoOpenDingTalkConnectResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkim__1__0_models.AutoOpenDingTalkConnectHeaders()
-        return self.auto_open_ding_talk_connect_with_options(headers, runtime)
+        return self.auto_open_ding_talk_connect_with_options(request, headers, runtime)
 
-    async def auto_open_ding_talk_connect_async(self) -> dingtalkim__1__0_models.AutoOpenDingTalkConnectResponse:
+    async def auto_open_ding_talk_connect_async(
+        self,
+        request: dingtalkim__1__0_models.AutoOpenDingTalkConnectRequest,
+    ) -> dingtalkim__1__0_models.AutoOpenDingTalkConnectResponse:
         """
         @summary 自动开通钉钉客联微应用
         
+        @param request: AutoOpenDingTalkConnectRequest
         @return: AutoOpenDingTalkConnectResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkim__1__0_models.AutoOpenDingTalkConnectHeaders()
-        return await self.auto_open_ding_talk_connect_with_options_async(headers, runtime)
+        return await self.auto_open_ding_talk_connect_with_options_async(request, headers, runtime)
 
     def batch_query_family_school_message_with_options(
         self,
@@ -1263,16 +1278,19 @@ class Client(OpenApiClient):
     def chat_id_to_open_conversation_id_with_options(
         self,
         chat_id: str,
+        request: dingtalkim__1__0_models.ChatIdToOpenConversationIdRequest,
         headers: dingtalkim__1__0_models.ChatIdToOpenConversationIdHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkim__1__0_models.ChatIdToOpenConversationIdResponse:
         """
         @summary 会话开放的ChatId转OpenConversationId
         
+        @param request: ChatIdToOpenConversationIdRequest
         @param headers: ChatIdToOpenConversationIdHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ChatIdToOpenConversationIdResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1300,16 +1318,19 @@ class Client(OpenApiClient):
     async def chat_id_to_open_conversation_id_with_options_async(
         self,
         chat_id: str,
+        request: dingtalkim__1__0_models.ChatIdToOpenConversationIdRequest,
         headers: dingtalkim__1__0_models.ChatIdToOpenConversationIdHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkim__1__0_models.ChatIdToOpenConversationIdResponse:
         """
         @summary 会话开放的ChatId转OpenConversationId
         
+        @param request: ChatIdToOpenConversationIdRequest
         @param headers: ChatIdToOpenConversationIdHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ChatIdToOpenConversationIdResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1337,28 +1358,32 @@ class Client(OpenApiClient):
     def chat_id_to_open_conversation_id(
         self,
         chat_id: str,
+        request: dingtalkim__1__0_models.ChatIdToOpenConversationIdRequest,
     ) -> dingtalkim__1__0_models.ChatIdToOpenConversationIdResponse:
         """
         @summary 会话开放的ChatId转OpenConversationId
         
+        @param request: ChatIdToOpenConversationIdRequest
         @return: ChatIdToOpenConversationIdResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkim__1__0_models.ChatIdToOpenConversationIdHeaders()
-        return self.chat_id_to_open_conversation_id_with_options(chat_id, headers, runtime)
+        return self.chat_id_to_open_conversation_id_with_options(chat_id, request, headers, runtime)
 
     async def chat_id_to_open_conversation_id_async(
         self,
         chat_id: str,
+        request: dingtalkim__1__0_models.ChatIdToOpenConversationIdRequest,
     ) -> dingtalkim__1__0_models.ChatIdToOpenConversationIdResponse:
         """
         @summary 会话开放的ChatId转OpenConversationId
         
+        @param request: ChatIdToOpenConversationIdRequest
         @return: ChatIdToOpenConversationIdResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkim__1__0_models.ChatIdToOpenConversationIdHeaders()
-        return await self.chat_id_to_open_conversation_id_with_options_async(chat_id, headers, runtime)
+        return await self.chat_id_to_open_conversation_id_with_options_async(chat_id, request, headers, runtime)
 
     def chat_sub_admin_update_with_options(
         self,
@@ -1838,16 +1863,19 @@ class Client(OpenApiClient):
 
     def count_org_message_open_scene_groups_with_options(
         self,
+        request: dingtalkim__1__0_models.CountOrgMessageOpenSceneGroupsRequest,
         headers: dingtalkim__1__0_models.CountOrgMessageOpenSceneGroupsHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkim__1__0_models.CountOrgMessageOpenSceneGroupsResponse:
         """
         @summary 获取企业下消息开放场景群数量
         
+        @param request: CountOrgMessageOpenSceneGroupsRequest
         @param headers: CountOrgMessageOpenSceneGroupsHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: CountOrgMessageOpenSceneGroupsResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1874,16 +1902,19 @@ class Client(OpenApiClient):
 
     async def count_org_message_open_scene_groups_with_options_async(
         self,
+        request: dingtalkim__1__0_models.CountOrgMessageOpenSceneGroupsRequest,
         headers: dingtalkim__1__0_models.CountOrgMessageOpenSceneGroupsHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkim__1__0_models.CountOrgMessageOpenSceneGroupsResponse:
         """
         @summary 获取企业下消息开放场景群数量
         
+        @param request: CountOrgMessageOpenSceneGroupsRequest
         @param headers: CountOrgMessageOpenSceneGroupsHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: CountOrgMessageOpenSceneGroupsResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1908,39 +1939,50 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def count_org_message_open_scene_groups(self) -> dingtalkim__1__0_models.CountOrgMessageOpenSceneGroupsResponse:
+    def count_org_message_open_scene_groups(
+        self,
+        request: dingtalkim__1__0_models.CountOrgMessageOpenSceneGroupsRequest,
+    ) -> dingtalkim__1__0_models.CountOrgMessageOpenSceneGroupsResponse:
         """
         @summary 获取企业下消息开放场景群数量
         
+        @param request: CountOrgMessageOpenSceneGroupsRequest
         @return: CountOrgMessageOpenSceneGroupsResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkim__1__0_models.CountOrgMessageOpenSceneGroupsHeaders()
-        return self.count_org_message_open_scene_groups_with_options(headers, runtime)
+        return self.count_org_message_open_scene_groups_with_options(request, headers, runtime)
 
-    async def count_org_message_open_scene_groups_async(self) -> dingtalkim__1__0_models.CountOrgMessageOpenSceneGroupsResponse:
+    async def count_org_message_open_scene_groups_async(
+        self,
+        request: dingtalkim__1__0_models.CountOrgMessageOpenSceneGroupsRequest,
+    ) -> dingtalkim__1__0_models.CountOrgMessageOpenSceneGroupsResponse:
         """
         @summary 获取企业下消息开放场景群数量
         
+        @param request: CountOrgMessageOpenSceneGroupsRequest
         @return: CountOrgMessageOpenSceneGroupsResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkim__1__0_models.CountOrgMessageOpenSceneGroupsHeaders()
-        return await self.count_org_message_open_scene_groups_with_options_async(headers, runtime)
+        return await self.count_org_message_open_scene_groups_with_options_async(request, headers, runtime)
 
     def count_scene_groups_by_template_id_with_options(
         self,
         template_id: str,
+        request: dingtalkim__1__0_models.CountSceneGroupsByTemplateIdRequest,
         headers: dingtalkim__1__0_models.CountSceneGroupsByTemplateIdHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkim__1__0_models.CountSceneGroupsByTemplateIdResponse:
         """
         @summary 查询群模板关联的群数量
         
+        @param request: CountSceneGroupsByTemplateIdRequest
         @param headers: CountSceneGroupsByTemplateIdHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: CountSceneGroupsByTemplateIdResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1968,16 +2010,19 @@ class Client(OpenApiClient):
     async def count_scene_groups_by_template_id_with_options_async(
         self,
         template_id: str,
+        request: dingtalkim__1__0_models.CountSceneGroupsByTemplateIdRequest,
         headers: dingtalkim__1__0_models.CountSceneGroupsByTemplateIdHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkim__1__0_models.CountSceneGroupsByTemplateIdResponse:
         """
         @summary 查询群模板关联的群数量
         
+        @param request: CountSceneGroupsByTemplateIdRequest
         @param headers: CountSceneGroupsByTemplateIdHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: CountSceneGroupsByTemplateIdResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2005,28 +2050,32 @@ class Client(OpenApiClient):
     def count_scene_groups_by_template_id(
         self,
         template_id: str,
+        request: dingtalkim__1__0_models.CountSceneGroupsByTemplateIdRequest,
     ) -> dingtalkim__1__0_models.CountSceneGroupsByTemplateIdResponse:
         """
         @summary 查询群模板关联的群数量
         
+        @param request: CountSceneGroupsByTemplateIdRequest
         @return: CountSceneGroupsByTemplateIdResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkim__1__0_models.CountSceneGroupsByTemplateIdHeaders()
-        return self.count_scene_groups_by_template_id_with_options(template_id, headers, runtime)
+        return self.count_scene_groups_by_template_id_with_options(template_id, request, headers, runtime)
 
     async def count_scene_groups_by_template_id_async(
         self,
         template_id: str,
+        request: dingtalkim__1__0_models.CountSceneGroupsByTemplateIdRequest,
     ) -> dingtalkim__1__0_models.CountSceneGroupsByTemplateIdResponse:
         """
         @summary 查询群模板关联的群数量
         
+        @param request: CountSceneGroupsByTemplateIdRequest
         @return: CountSceneGroupsByTemplateIdResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkim__1__0_models.CountSceneGroupsByTemplateIdHeaders()
-        return await self.count_scene_groups_by_template_id_with_options_async(template_id, headers, runtime)
+        return await self.count_scene_groups_by_template_id_with_options_async(template_id, request, headers, runtime)
 
     def create_couple_group_conversation_with_options(
         self,
@@ -5335,16 +5384,19 @@ class Client(OpenApiClient):
     def get_scene_group_template_message_open_status_with_options(
         self,
         template_id: str,
+        request: dingtalkim__1__0_models.GetSceneGroupTemplateMessageOpenStatusRequest,
         headers: dingtalkim__1__0_models.GetSceneGroupTemplateMessageOpenStatusHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkim__1__0_models.GetSceneGroupTemplateMessageOpenStatusResponse:
         """
         @summary 查询场景群模板消息存档能力开启状态
         
+        @param request: GetSceneGroupTemplateMessageOpenStatusRequest
         @param headers: GetSceneGroupTemplateMessageOpenStatusHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetSceneGroupTemplateMessageOpenStatusResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -5372,16 +5424,19 @@ class Client(OpenApiClient):
     async def get_scene_group_template_message_open_status_with_options_async(
         self,
         template_id: str,
+        request: dingtalkim__1__0_models.GetSceneGroupTemplateMessageOpenStatusRequest,
         headers: dingtalkim__1__0_models.GetSceneGroupTemplateMessageOpenStatusHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkim__1__0_models.GetSceneGroupTemplateMessageOpenStatusResponse:
         """
         @summary 查询场景群模板消息存档能力开启状态
         
+        @param request: GetSceneGroupTemplateMessageOpenStatusRequest
         @param headers: GetSceneGroupTemplateMessageOpenStatusHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetSceneGroupTemplateMessageOpenStatusResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -5409,28 +5464,32 @@ class Client(OpenApiClient):
     def get_scene_group_template_message_open_status(
         self,
         template_id: str,
+        request: dingtalkim__1__0_models.GetSceneGroupTemplateMessageOpenStatusRequest,
     ) -> dingtalkim__1__0_models.GetSceneGroupTemplateMessageOpenStatusResponse:
         """
         @summary 查询场景群模板消息存档能力开启状态
         
+        @param request: GetSceneGroupTemplateMessageOpenStatusRequest
         @return: GetSceneGroupTemplateMessageOpenStatusResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkim__1__0_models.GetSceneGroupTemplateMessageOpenStatusHeaders()
-        return self.get_scene_group_template_message_open_status_with_options(template_id, headers, runtime)
+        return self.get_scene_group_template_message_open_status_with_options(template_id, request, headers, runtime)
 
     async def get_scene_group_template_message_open_status_async(
         self,
         template_id: str,
+        request: dingtalkim__1__0_models.GetSceneGroupTemplateMessageOpenStatusRequest,
     ) -> dingtalkim__1__0_models.GetSceneGroupTemplateMessageOpenStatusResponse:
         """
         @summary 查询场景群模板消息存档能力开启状态
         
+        @param request: GetSceneGroupTemplateMessageOpenStatusRequest
         @return: GetSceneGroupTemplateMessageOpenStatusResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkim__1__0_models.GetSceneGroupTemplateMessageOpenStatusHeaders()
-        return await self.get_scene_group_template_message_open_status_with_options_async(template_id, headers, runtime)
+        return await self.get_scene_group_template_message_open_status_with_options_async(template_id, request, headers, runtime)
 
     def get_single_chat_open_conversation_id_with_options(
         self,
@@ -7424,16 +7483,19 @@ class Client(OpenApiClient):
 
     def list_org_text_emotion_with_options(
         self,
+        request: dingtalkim__1__0_models.ListOrgTextEmotionRequest,
         headers: dingtalkim__1__0_models.ListOrgTextEmotionHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkim__1__0_models.ListOrgTextEmotionResponse:
         """
         @summary 拉取企业的所有文字表情，包含正常使用的、已经删除了的、安全审核不通过的文字表情
         
+        @param request: ListOrgTextEmotionRequest
         @param headers: ListOrgTextEmotionHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ListOrgTextEmotionResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -7460,16 +7522,19 @@ class Client(OpenApiClient):
 
     async def list_org_text_emotion_with_options_async(
         self,
+        request: dingtalkim__1__0_models.ListOrgTextEmotionRequest,
         headers: dingtalkim__1__0_models.ListOrgTextEmotionHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkim__1__0_models.ListOrgTextEmotionResponse:
         """
         @summary 拉取企业的所有文字表情，包含正常使用的、已经删除了的、安全审核不通过的文字表情
         
+        @param request: ListOrgTextEmotionRequest
         @param headers: ListOrgTextEmotionHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ListOrgTextEmotionResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -7494,25 +7559,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def list_org_text_emotion(self) -> dingtalkim__1__0_models.ListOrgTextEmotionResponse:
+    def list_org_text_emotion(
+        self,
+        request: dingtalkim__1__0_models.ListOrgTextEmotionRequest,
+    ) -> dingtalkim__1__0_models.ListOrgTextEmotionResponse:
         """
         @summary 拉取企业的所有文字表情，包含正常使用的、已经删除了的、安全审核不通过的文字表情
         
+        @param request: ListOrgTextEmotionRequest
         @return: ListOrgTextEmotionResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkim__1__0_models.ListOrgTextEmotionHeaders()
-        return self.list_org_text_emotion_with_options(headers, runtime)
+        return self.list_org_text_emotion_with_options(request, headers, runtime)
 
-    async def list_org_text_emotion_async(self) -> dingtalkim__1__0_models.ListOrgTextEmotionResponse:
+    async def list_org_text_emotion_async(
+        self,
+        request: dingtalkim__1__0_models.ListOrgTextEmotionRequest,
+    ) -> dingtalkim__1__0_models.ListOrgTextEmotionResponse:
         """
         @summary 拉取企业的所有文字表情，包含正常使用的、已经删除了的、安全审核不通过的文字表情
         
+        @param request: ListOrgTextEmotionRequest
         @return: ListOrgTextEmotionResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkim__1__0_models.ListOrgTextEmotionHeaders()
-        return await self.list_org_text_emotion_with_options_async(headers, runtime)
+        return await self.list_org_text_emotion_with_options_async(request, headers, runtime)
 
     def list_scene_groups_by_template_id_with_options(
         self,

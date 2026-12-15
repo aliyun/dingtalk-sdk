@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -3139,16 +3140,19 @@ class Client(OpenApiClient):
     def query_conference_info_with_options(
         self,
         conference_id: str,
+        request: dingtalkconference__1__0_models.QueryConferenceInfoRequest,
         headers: dingtalkconference__1__0_models.QueryConferenceInfoHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkconference__1__0_models.QueryConferenceInfoResponse:
         """
         @summary 查询视频会议信息
         
+        @param request: QueryConferenceInfoRequest
         @param headers: QueryConferenceInfoHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryConferenceInfoResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -3176,16 +3180,19 @@ class Client(OpenApiClient):
     async def query_conference_info_with_options_async(
         self,
         conference_id: str,
+        request: dingtalkconference__1__0_models.QueryConferenceInfoRequest,
         headers: dingtalkconference__1__0_models.QueryConferenceInfoHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkconference__1__0_models.QueryConferenceInfoResponse:
         """
         @summary 查询视频会议信息
         
+        @param request: QueryConferenceInfoRequest
         @param headers: QueryConferenceInfoHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryConferenceInfoResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -3213,28 +3220,32 @@ class Client(OpenApiClient):
     def query_conference_info(
         self,
         conference_id: str,
+        request: dingtalkconference__1__0_models.QueryConferenceInfoRequest,
     ) -> dingtalkconference__1__0_models.QueryConferenceInfoResponse:
         """
         @summary 查询视频会议信息
         
+        @param request: QueryConferenceInfoRequest
         @return: QueryConferenceInfoResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkconference__1__0_models.QueryConferenceInfoHeaders()
-        return self.query_conference_info_with_options(conference_id, headers, runtime)
+        return self.query_conference_info_with_options(conference_id, request, headers, runtime)
 
     async def query_conference_info_async(
         self,
         conference_id: str,
+        request: dingtalkconference__1__0_models.QueryConferenceInfoRequest,
     ) -> dingtalkconference__1__0_models.QueryConferenceInfoResponse:
         """
         @summary 查询视频会议信息
         
+        @param request: QueryConferenceInfoRequest
         @return: QueryConferenceInfoResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkconference__1__0_models.QueryConferenceInfoHeaders()
-        return await self.query_conference_info_with_options_async(conference_id, headers, runtime)
+        return await self.query_conference_info_with_options_async(conference_id, request, headers, runtime)
 
     def query_conference_info_batch_with_options(
         self,
@@ -6159,16 +6170,19 @@ class Client(OpenApiClient):
     def update_video_conference_ext_info_with_options(
         self,
         conference_id: str,
+        request: dingtalkconference__1__0_models.UpdateVideoConferenceExtInfoRequest,
         headers: dingtalkconference__1__0_models.UpdateVideoConferenceExtInfoHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkconference__1__0_models.UpdateVideoConferenceExtInfoResponse:
         """
         @summary 更新会议额外信息
         
+        @param request: UpdateVideoConferenceExtInfoRequest
         @param headers: UpdateVideoConferenceExtInfoHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: UpdateVideoConferenceExtInfoResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -6196,16 +6210,19 @@ class Client(OpenApiClient):
     async def update_video_conference_ext_info_with_options_async(
         self,
         conference_id: str,
+        request: dingtalkconference__1__0_models.UpdateVideoConferenceExtInfoRequest,
         headers: dingtalkconference__1__0_models.UpdateVideoConferenceExtInfoHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkconference__1__0_models.UpdateVideoConferenceExtInfoResponse:
         """
         @summary 更新会议额外信息
         
+        @param request: UpdateVideoConferenceExtInfoRequest
         @param headers: UpdateVideoConferenceExtInfoHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: UpdateVideoConferenceExtInfoResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -6233,28 +6250,32 @@ class Client(OpenApiClient):
     def update_video_conference_ext_info(
         self,
         conference_id: str,
+        request: dingtalkconference__1__0_models.UpdateVideoConferenceExtInfoRequest,
     ) -> dingtalkconference__1__0_models.UpdateVideoConferenceExtInfoResponse:
         """
         @summary 更新会议额外信息
         
+        @param request: UpdateVideoConferenceExtInfoRequest
         @return: UpdateVideoConferenceExtInfoResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkconference__1__0_models.UpdateVideoConferenceExtInfoHeaders()
-        return self.update_video_conference_ext_info_with_options(conference_id, headers, runtime)
+        return self.update_video_conference_ext_info_with_options(conference_id, request, headers, runtime)
 
     async def update_video_conference_ext_info_async(
         self,
         conference_id: str,
+        request: dingtalkconference__1__0_models.UpdateVideoConferenceExtInfoRequest,
     ) -> dingtalkconference__1__0_models.UpdateVideoConferenceExtInfoResponse:
         """
         @summary 更新会议额外信息
         
+        @param request: UpdateVideoConferenceExtInfoRequest
         @return: UpdateVideoConferenceExtInfoResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkconference__1__0_models.UpdateVideoConferenceExtInfoHeaders()
-        return await self.update_video_conference_ext_info_with_options_async(conference_id, headers, runtime)
+        return await self.update_video_conference_ext_info_with_options_async(conference_id, request, headers, runtime)
 
     def update_video_conference_setting_with_options(
         self,

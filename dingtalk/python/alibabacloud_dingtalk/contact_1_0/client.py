@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -3279,16 +3280,19 @@ class Client(OpenApiClient):
     def delete_contact_hide_by_scene_setting_with_options(
         self,
         setting_id: str,
+        request: dingtalkcontact__1__0_models.DeleteContactHideBySceneSettingRequest,
         headers: dingtalkcontact__1__0_models.DeleteContactHideBySceneSettingHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcontact__1__0_models.DeleteContactHideBySceneSettingResponse:
         """
         @summary 删除通讯录组织架构分场景隐藏设置
         
+        @param request: DeleteContactHideBySceneSettingRequest
         @param headers: DeleteContactHideBySceneSettingHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DeleteContactHideBySceneSettingResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -3316,16 +3320,19 @@ class Client(OpenApiClient):
     async def delete_contact_hide_by_scene_setting_with_options_async(
         self,
         setting_id: str,
+        request: dingtalkcontact__1__0_models.DeleteContactHideBySceneSettingRequest,
         headers: dingtalkcontact__1__0_models.DeleteContactHideBySceneSettingHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcontact__1__0_models.DeleteContactHideBySceneSettingResponse:
         """
         @summary 删除通讯录组织架构分场景隐藏设置
         
+        @param request: DeleteContactHideBySceneSettingRequest
         @param headers: DeleteContactHideBySceneSettingHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DeleteContactHideBySceneSettingResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -3353,42 +3360,49 @@ class Client(OpenApiClient):
     def delete_contact_hide_by_scene_setting(
         self,
         setting_id: str,
+        request: dingtalkcontact__1__0_models.DeleteContactHideBySceneSettingRequest,
     ) -> dingtalkcontact__1__0_models.DeleteContactHideBySceneSettingResponse:
         """
         @summary 删除通讯录组织架构分场景隐藏设置
         
+        @param request: DeleteContactHideBySceneSettingRequest
         @return: DeleteContactHideBySceneSettingResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcontact__1__0_models.DeleteContactHideBySceneSettingHeaders()
-        return self.delete_contact_hide_by_scene_setting_with_options(setting_id, headers, runtime)
+        return self.delete_contact_hide_by_scene_setting_with_options(setting_id, request, headers, runtime)
 
     async def delete_contact_hide_by_scene_setting_async(
         self,
         setting_id: str,
+        request: dingtalkcontact__1__0_models.DeleteContactHideBySceneSettingRequest,
     ) -> dingtalkcontact__1__0_models.DeleteContactHideBySceneSettingResponse:
         """
         @summary 删除通讯录组织架构分场景隐藏设置
         
+        @param request: DeleteContactHideBySceneSettingRequest
         @return: DeleteContactHideBySceneSettingResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcontact__1__0_models.DeleteContactHideBySceneSettingHeaders()
-        return await self.delete_contact_hide_by_scene_setting_with_options_async(setting_id, headers, runtime)
+        return await self.delete_contact_hide_by_scene_setting_with_options_async(setting_id, request, headers, runtime)
 
     def delete_contact_hide_setting_with_options(
         self,
         setting_id: str,
+        request: dingtalkcontact__1__0_models.DeleteContactHideSettingRequest,
         headers: dingtalkcontact__1__0_models.DeleteContactHideSettingHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcontact__1__0_models.DeleteContactHideSettingResponse:
         """
         @summary 删除通讯录隐藏设置
         
+        @param request: DeleteContactHideSettingRequest
         @param headers: DeleteContactHideSettingHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DeleteContactHideSettingResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -3416,16 +3430,19 @@ class Client(OpenApiClient):
     async def delete_contact_hide_setting_with_options_async(
         self,
         setting_id: str,
+        request: dingtalkcontact__1__0_models.DeleteContactHideSettingRequest,
         headers: dingtalkcontact__1__0_models.DeleteContactHideSettingHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcontact__1__0_models.DeleteContactHideSettingResponse:
         """
         @summary 删除通讯录隐藏设置
         
+        @param request: DeleteContactHideSettingRequest
         @param headers: DeleteContactHideSettingHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DeleteContactHideSettingResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -3453,42 +3470,49 @@ class Client(OpenApiClient):
     def delete_contact_hide_setting(
         self,
         setting_id: str,
+        request: dingtalkcontact__1__0_models.DeleteContactHideSettingRequest,
     ) -> dingtalkcontact__1__0_models.DeleteContactHideSettingResponse:
         """
         @summary 删除通讯录隐藏设置
         
+        @param request: DeleteContactHideSettingRequest
         @return: DeleteContactHideSettingResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcontact__1__0_models.DeleteContactHideSettingHeaders()
-        return self.delete_contact_hide_setting_with_options(setting_id, headers, runtime)
+        return self.delete_contact_hide_setting_with_options(setting_id, request, headers, runtime)
 
     async def delete_contact_hide_setting_async(
         self,
         setting_id: str,
+        request: dingtalkcontact__1__0_models.DeleteContactHideSettingRequest,
     ) -> dingtalkcontact__1__0_models.DeleteContactHideSettingResponse:
         """
         @summary 删除通讯录隐藏设置
         
+        @param request: DeleteContactHideSettingRequest
         @return: DeleteContactHideSettingResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcontact__1__0_models.DeleteContactHideSettingHeaders()
-        return await self.delete_contact_hide_setting_with_options_async(setting_id, headers, runtime)
+        return await self.delete_contact_hide_setting_with_options_async(setting_id, request, headers, runtime)
 
     def delete_contact_restrict_setting_with_options(
         self,
         setting_id: str,
+        request: dingtalkcontact__1__0_models.DeleteContactRestrictSettingRequest,
         headers: dingtalkcontact__1__0_models.DeleteContactRestrictSettingHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcontact__1__0_models.DeleteContactRestrictSettingResponse:
         """
         @summary 删除限制查看通讯录设置
         
+        @param request: DeleteContactRestrictSettingRequest
         @param headers: DeleteContactRestrictSettingHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DeleteContactRestrictSettingResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -3516,16 +3540,19 @@ class Client(OpenApiClient):
     async def delete_contact_restrict_setting_with_options_async(
         self,
         setting_id: str,
+        request: dingtalkcontact__1__0_models.DeleteContactRestrictSettingRequest,
         headers: dingtalkcontact__1__0_models.DeleteContactRestrictSettingHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcontact__1__0_models.DeleteContactRestrictSettingResponse:
         """
         @summary 删除限制查看通讯录设置
         
+        @param request: DeleteContactRestrictSettingRequest
         @param headers: DeleteContactRestrictSettingHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DeleteContactRestrictSettingResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -3553,42 +3580,49 @@ class Client(OpenApiClient):
     def delete_contact_restrict_setting(
         self,
         setting_id: str,
+        request: dingtalkcontact__1__0_models.DeleteContactRestrictSettingRequest,
     ) -> dingtalkcontact__1__0_models.DeleteContactRestrictSettingResponse:
         """
         @summary 删除限制查看通讯录设置
         
+        @param request: DeleteContactRestrictSettingRequest
         @return: DeleteContactRestrictSettingResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcontact__1__0_models.DeleteContactRestrictSettingHeaders()
-        return self.delete_contact_restrict_setting_with_options(setting_id, headers, runtime)
+        return self.delete_contact_restrict_setting_with_options(setting_id, request, headers, runtime)
 
     async def delete_contact_restrict_setting_async(
         self,
         setting_id: str,
+        request: dingtalkcontact__1__0_models.DeleteContactRestrictSettingRequest,
     ) -> dingtalkcontact__1__0_models.DeleteContactRestrictSettingResponse:
         """
         @summary 删除限制查看通讯录设置
         
+        @param request: DeleteContactRestrictSettingRequest
         @return: DeleteContactRestrictSettingResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcontact__1__0_models.DeleteContactRestrictSettingHeaders()
-        return await self.delete_contact_restrict_setting_with_options_async(setting_id, headers, runtime)
+        return await self.delete_contact_restrict_setting_with_options_async(setting_id, request, headers, runtime)
 
     def delete_emp_attribute_hide_by_scene_setting_with_options(
         self,
         setting_id: str,
+        request: dingtalkcontact__1__0_models.DeleteEmpAttributeHideBySceneSettingRequest,
         headers: dingtalkcontact__1__0_models.DeleteEmpAttributeHideBySceneSettingHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcontact__1__0_models.DeleteEmpAttributeHideBySceneSettingResponse:
         """
         @summary 删除员工属性分场景隐藏设置
         
+        @param request: DeleteEmpAttributeHideBySceneSettingRequest
         @param headers: DeleteEmpAttributeHideBySceneSettingHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DeleteEmpAttributeHideBySceneSettingResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -3616,16 +3650,19 @@ class Client(OpenApiClient):
     async def delete_emp_attribute_hide_by_scene_setting_with_options_async(
         self,
         setting_id: str,
+        request: dingtalkcontact__1__0_models.DeleteEmpAttributeHideBySceneSettingRequest,
         headers: dingtalkcontact__1__0_models.DeleteEmpAttributeHideBySceneSettingHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcontact__1__0_models.DeleteEmpAttributeHideBySceneSettingResponse:
         """
         @summary 删除员工属性分场景隐藏设置
         
+        @param request: DeleteEmpAttributeHideBySceneSettingRequest
         @param headers: DeleteEmpAttributeHideBySceneSettingHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DeleteEmpAttributeHideBySceneSettingResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -3653,42 +3690,49 @@ class Client(OpenApiClient):
     def delete_emp_attribute_hide_by_scene_setting(
         self,
         setting_id: str,
+        request: dingtalkcontact__1__0_models.DeleteEmpAttributeHideBySceneSettingRequest,
     ) -> dingtalkcontact__1__0_models.DeleteEmpAttributeHideBySceneSettingResponse:
         """
         @summary 删除员工属性分场景隐藏设置
         
+        @param request: DeleteEmpAttributeHideBySceneSettingRequest
         @return: DeleteEmpAttributeHideBySceneSettingResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcontact__1__0_models.DeleteEmpAttributeHideBySceneSettingHeaders()
-        return self.delete_emp_attribute_hide_by_scene_setting_with_options(setting_id, headers, runtime)
+        return self.delete_emp_attribute_hide_by_scene_setting_with_options(setting_id, request, headers, runtime)
 
     async def delete_emp_attribute_hide_by_scene_setting_async(
         self,
         setting_id: str,
+        request: dingtalkcontact__1__0_models.DeleteEmpAttributeHideBySceneSettingRequest,
     ) -> dingtalkcontact__1__0_models.DeleteEmpAttributeHideBySceneSettingResponse:
         """
         @summary 删除员工属性分场景隐藏设置
         
+        @param request: DeleteEmpAttributeHideBySceneSettingRequest
         @return: DeleteEmpAttributeHideBySceneSettingResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcontact__1__0_models.DeleteEmpAttributeHideBySceneSettingHeaders()
-        return await self.delete_emp_attribute_hide_by_scene_setting_with_options_async(setting_id, headers, runtime)
+        return await self.delete_emp_attribute_hide_by_scene_setting_with_options_async(setting_id, request, headers, runtime)
 
     def delete_emp_attribute_visibility_with_options(
         self,
         setting_id: str,
+        request: dingtalkcontact__1__0_models.DeleteEmpAttributeVisibilityRequest,
         headers: dingtalkcontact__1__0_models.DeleteEmpAttributeVisibilityHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcontact__1__0_models.DeleteEmpAttributeVisibilityResponse:
         """
         @summary 删除员工字段可见性设置
         
+        @param request: DeleteEmpAttributeVisibilityRequest
         @param headers: DeleteEmpAttributeVisibilityHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DeleteEmpAttributeVisibilityResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -3716,16 +3760,19 @@ class Client(OpenApiClient):
     async def delete_emp_attribute_visibility_with_options_async(
         self,
         setting_id: str,
+        request: dingtalkcontact__1__0_models.DeleteEmpAttributeVisibilityRequest,
         headers: dingtalkcontact__1__0_models.DeleteEmpAttributeVisibilityHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcontact__1__0_models.DeleteEmpAttributeVisibilityResponse:
         """
         @summary 删除员工字段可见性设置
         
+        @param request: DeleteEmpAttributeVisibilityRequest
         @param headers: DeleteEmpAttributeVisibilityHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DeleteEmpAttributeVisibilityResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -3753,42 +3800,49 @@ class Client(OpenApiClient):
     def delete_emp_attribute_visibility(
         self,
         setting_id: str,
+        request: dingtalkcontact__1__0_models.DeleteEmpAttributeVisibilityRequest,
     ) -> dingtalkcontact__1__0_models.DeleteEmpAttributeVisibilityResponse:
         """
         @summary 删除员工字段可见性设置
         
+        @param request: DeleteEmpAttributeVisibilityRequest
         @return: DeleteEmpAttributeVisibilityResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcontact__1__0_models.DeleteEmpAttributeVisibilityHeaders()
-        return self.delete_emp_attribute_visibility_with_options(setting_id, headers, runtime)
+        return self.delete_emp_attribute_visibility_with_options(setting_id, request, headers, runtime)
 
     async def delete_emp_attribute_visibility_async(
         self,
         setting_id: str,
+        request: dingtalkcontact__1__0_models.DeleteEmpAttributeVisibilityRequest,
     ) -> dingtalkcontact__1__0_models.DeleteEmpAttributeVisibilityResponse:
         """
         @summary 删除员工字段可见性设置
         
+        @param request: DeleteEmpAttributeVisibilityRequest
         @return: DeleteEmpAttributeVisibilityResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcontact__1__0_models.DeleteEmpAttributeVisibilityHeaders()
-        return await self.delete_emp_attribute_visibility_with_options_async(setting_id, headers, runtime)
+        return await self.delete_emp_attribute_visibility_with_options_async(setting_id, request, headers, runtime)
 
     def delete_management_group_with_options(
         self,
         group_id: str,
+        request: dingtalkcontact__1__0_models.DeleteManagementGroupRequest,
         headers: dingtalkcontact__1__0_models.DeleteManagementGroupHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcontact__1__0_models.DeleteManagementGroupResponse:
         """
         @summary 删除管理组
         
+        @param request: DeleteManagementGroupRequest
         @param headers: DeleteManagementGroupHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DeleteManagementGroupResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -3816,16 +3870,19 @@ class Client(OpenApiClient):
     async def delete_management_group_with_options_async(
         self,
         group_id: str,
+        request: dingtalkcontact__1__0_models.DeleteManagementGroupRequest,
         headers: dingtalkcontact__1__0_models.DeleteManagementGroupHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcontact__1__0_models.DeleteManagementGroupResponse:
         """
         @summary 删除管理组
         
+        @param request: DeleteManagementGroupRequest
         @param headers: DeleteManagementGroupHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DeleteManagementGroupResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -3853,28 +3910,32 @@ class Client(OpenApiClient):
     def delete_management_group(
         self,
         group_id: str,
+        request: dingtalkcontact__1__0_models.DeleteManagementGroupRequest,
     ) -> dingtalkcontact__1__0_models.DeleteManagementGroupResponse:
         """
         @summary 删除管理组
         
+        @param request: DeleteManagementGroupRequest
         @return: DeleteManagementGroupResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcontact__1__0_models.DeleteManagementGroupHeaders()
-        return self.delete_management_group_with_options(group_id, headers, runtime)
+        return self.delete_management_group_with_options(group_id, request, headers, runtime)
 
     async def delete_management_group_async(
         self,
         group_id: str,
+        request: dingtalkcontact__1__0_models.DeleteManagementGroupRequest,
     ) -> dingtalkcontact__1__0_models.DeleteManagementGroupResponse:
         """
         @summary 删除管理组
         
+        @param request: DeleteManagementGroupRequest
         @return: DeleteManagementGroupResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcontact__1__0_models.DeleteManagementGroupHeaders()
-        return await self.delete_management_group_with_options_async(group_id, headers, runtime)
+        return await self.delete_management_group_with_options_async(group_id, request, headers, runtime)
 
     def delete_user_group_with_options(
         self,
@@ -4493,16 +4554,19 @@ class Client(OpenApiClient):
     def get_card_in_user_holder_with_options(
         self,
         card_id: str,
+        request: dingtalkcontact__1__0_models.GetCardInUserHolderRequest,
         headers: dingtalkcontact__1__0_models.GetCardInUserHolderHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcontact__1__0_models.GetCardInUserHolderResponse:
         """
         @summary 查询用户名片夹中的某张名片信息
         
+        @param request: GetCardInUserHolderRequest
         @param headers: GetCardInUserHolderHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetCardInUserHolderResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -4530,16 +4594,19 @@ class Client(OpenApiClient):
     async def get_card_in_user_holder_with_options_async(
         self,
         card_id: str,
+        request: dingtalkcontact__1__0_models.GetCardInUserHolderRequest,
         headers: dingtalkcontact__1__0_models.GetCardInUserHolderHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcontact__1__0_models.GetCardInUserHolderResponse:
         """
         @summary 查询用户名片夹中的某张名片信息
         
+        @param request: GetCardInUserHolderRequest
         @param headers: GetCardInUserHolderHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetCardInUserHolderResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -4567,42 +4634,49 @@ class Client(OpenApiClient):
     def get_card_in_user_holder(
         self,
         card_id: str,
+        request: dingtalkcontact__1__0_models.GetCardInUserHolderRequest,
     ) -> dingtalkcontact__1__0_models.GetCardInUserHolderResponse:
         """
         @summary 查询用户名片夹中的某张名片信息
         
+        @param request: GetCardInUserHolderRequest
         @return: GetCardInUserHolderResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcontact__1__0_models.GetCardInUserHolderHeaders()
-        return self.get_card_in_user_holder_with_options(card_id, headers, runtime)
+        return self.get_card_in_user_holder_with_options(card_id, request, headers, runtime)
 
     async def get_card_in_user_holder_async(
         self,
         card_id: str,
+        request: dingtalkcontact__1__0_models.GetCardInUserHolderRequest,
     ) -> dingtalkcontact__1__0_models.GetCardInUserHolderResponse:
         """
         @summary 查询用户名片夹中的某张名片信息
         
+        @param request: GetCardInUserHolderRequest
         @return: GetCardInUserHolderResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcontact__1__0_models.GetCardInUserHolderHeaders()
-        return await self.get_card_in_user_holder_with_options_async(card_id, headers, runtime)
+        return await self.get_card_in_user_holder_with_options_async(card_id, request, headers, runtime)
 
     def get_card_info_with_options(
         self,
         card_id: str,
+        request: dingtalkcontact__1__0_models.GetCardInfoRequest,
         headers: dingtalkcontact__1__0_models.GetCardInfoHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcontact__1__0_models.GetCardInfoResponse:
         """
         @summary 查询用户名片信息
         
+        @param request: GetCardInfoRequest
         @param headers: GetCardInfoHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetCardInfoResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -4630,16 +4704,19 @@ class Client(OpenApiClient):
     async def get_card_info_with_options_async(
         self,
         card_id: str,
+        request: dingtalkcontact__1__0_models.GetCardInfoRequest,
         headers: dingtalkcontact__1__0_models.GetCardInfoHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcontact__1__0_models.GetCardInfoResponse:
         """
         @summary 查询用户名片信息
         
+        @param request: GetCardInfoRequest
         @param headers: GetCardInfoHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetCardInfoResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -4667,42 +4744,49 @@ class Client(OpenApiClient):
     def get_card_info(
         self,
         card_id: str,
+        request: dingtalkcontact__1__0_models.GetCardInfoRequest,
     ) -> dingtalkcontact__1__0_models.GetCardInfoResponse:
         """
         @summary 查询用户名片信息
         
+        @param request: GetCardInfoRequest
         @return: GetCardInfoResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcontact__1__0_models.GetCardInfoHeaders()
-        return self.get_card_info_with_options(card_id, headers, runtime)
+        return self.get_card_info_with_options(card_id, request, headers, runtime)
 
     async def get_card_info_async(
         self,
         card_id: str,
+        request: dingtalkcontact__1__0_models.GetCardInfoRequest,
     ) -> dingtalkcontact__1__0_models.GetCardInfoResponse:
         """
         @summary 查询用户名片信息
         
+        @param request: GetCardInfoRequest
         @return: GetCardInfoResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcontact__1__0_models.GetCardInfoHeaders()
-        return await self.get_card_info_with_options_async(card_id, headers, runtime)
+        return await self.get_card_info_with_options_async(card_id, request, headers, runtime)
 
     def get_contact_hide_by_scene_setting_with_options(
         self,
         setting_id: str,
+        request: dingtalkcontact__1__0_models.GetContactHideBySceneSettingRequest,
         headers: dingtalkcontact__1__0_models.GetContactHideBySceneSettingHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcontact__1__0_models.GetContactHideBySceneSettingResponse:
         """
         @summary 获取通讯录组织架构分场景隐藏设置
         
+        @param request: GetContactHideBySceneSettingRequest
         @param headers: GetContactHideBySceneSettingHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetContactHideBySceneSettingResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -4730,16 +4814,19 @@ class Client(OpenApiClient):
     async def get_contact_hide_by_scene_setting_with_options_async(
         self,
         setting_id: str,
+        request: dingtalkcontact__1__0_models.GetContactHideBySceneSettingRequest,
         headers: dingtalkcontact__1__0_models.GetContactHideBySceneSettingHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcontact__1__0_models.GetContactHideBySceneSettingResponse:
         """
         @summary 获取通讯录组织架构分场景隐藏设置
         
+        @param request: GetContactHideBySceneSettingRequest
         @param headers: GetContactHideBySceneSettingHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetContactHideBySceneSettingResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -4767,42 +4854,49 @@ class Client(OpenApiClient):
     def get_contact_hide_by_scene_setting(
         self,
         setting_id: str,
+        request: dingtalkcontact__1__0_models.GetContactHideBySceneSettingRequest,
     ) -> dingtalkcontact__1__0_models.GetContactHideBySceneSettingResponse:
         """
         @summary 获取通讯录组织架构分场景隐藏设置
         
+        @param request: GetContactHideBySceneSettingRequest
         @return: GetContactHideBySceneSettingResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcontact__1__0_models.GetContactHideBySceneSettingHeaders()
-        return self.get_contact_hide_by_scene_setting_with_options(setting_id, headers, runtime)
+        return self.get_contact_hide_by_scene_setting_with_options(setting_id, request, headers, runtime)
 
     async def get_contact_hide_by_scene_setting_async(
         self,
         setting_id: str,
+        request: dingtalkcontact__1__0_models.GetContactHideBySceneSettingRequest,
     ) -> dingtalkcontact__1__0_models.GetContactHideBySceneSettingResponse:
         """
         @summary 获取通讯录组织架构分场景隐藏设置
         
+        @param request: GetContactHideBySceneSettingRequest
         @return: GetContactHideBySceneSettingResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcontact__1__0_models.GetContactHideBySceneSettingHeaders()
-        return await self.get_contact_hide_by_scene_setting_with_options_async(setting_id, headers, runtime)
+        return await self.get_contact_hide_by_scene_setting_with_options_async(setting_id, request, headers, runtime)
 
     def get_cooperate_org_invite_info_with_options(
         self,
         cooperate_corp_id: str,
+        request: dingtalkcontact__1__0_models.GetCooperateOrgInviteInfoRequest,
         headers: dingtalkcontact__1__0_models.GetCooperateOrgInviteInfoHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcontact__1__0_models.GetCooperateOrgInviteInfoResponse:
         """
         @summary 获取邀请加入合作空间链接，分享链接之后企业可以申请加入
         
+        @param request: GetCooperateOrgInviteInfoRequest
         @param headers: GetCooperateOrgInviteInfoHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetCooperateOrgInviteInfoResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -4830,16 +4924,19 @@ class Client(OpenApiClient):
     async def get_cooperate_org_invite_info_with_options_async(
         self,
         cooperate_corp_id: str,
+        request: dingtalkcontact__1__0_models.GetCooperateOrgInviteInfoRequest,
         headers: dingtalkcontact__1__0_models.GetCooperateOrgInviteInfoHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcontact__1__0_models.GetCooperateOrgInviteInfoResponse:
         """
         @summary 获取邀请加入合作空间链接，分享链接之后企业可以申请加入
         
+        @param request: GetCooperateOrgInviteInfoRequest
         @param headers: GetCooperateOrgInviteInfoHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetCooperateOrgInviteInfoResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -4867,41 +4964,48 @@ class Client(OpenApiClient):
     def get_cooperate_org_invite_info(
         self,
         cooperate_corp_id: str,
+        request: dingtalkcontact__1__0_models.GetCooperateOrgInviteInfoRequest,
     ) -> dingtalkcontact__1__0_models.GetCooperateOrgInviteInfoResponse:
         """
         @summary 获取邀请加入合作空间链接，分享链接之后企业可以申请加入
         
+        @param request: GetCooperateOrgInviteInfoRequest
         @return: GetCooperateOrgInviteInfoResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcontact__1__0_models.GetCooperateOrgInviteInfoHeaders()
-        return self.get_cooperate_org_invite_info_with_options(cooperate_corp_id, headers, runtime)
+        return self.get_cooperate_org_invite_info_with_options(cooperate_corp_id, request, headers, runtime)
 
     async def get_cooperate_org_invite_info_async(
         self,
         cooperate_corp_id: str,
+        request: dingtalkcontact__1__0_models.GetCooperateOrgInviteInfoRequest,
     ) -> dingtalkcontact__1__0_models.GetCooperateOrgInviteInfoResponse:
         """
         @summary 获取邀请加入合作空间链接，分享链接之后企业可以申请加入
         
+        @param request: GetCooperateOrgInviteInfoRequest
         @return: GetCooperateOrgInviteInfoResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcontact__1__0_models.GetCooperateOrgInviteInfoHeaders()
-        return await self.get_cooperate_org_invite_info_with_options_async(cooperate_corp_id, headers, runtime)
+        return await self.get_cooperate_org_invite_info_with_options_async(cooperate_corp_id, request, headers, runtime)
 
     def get_corp_card_style_list_with_options(
         self,
+        request: dingtalkcontact__1__0_models.GetCorpCardStyleListRequest,
         headers: dingtalkcontact__1__0_models.GetCorpCardStyleListHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcontact__1__0_models.GetCorpCardStyleListResponse:
         """
         @summary 查询企业模板列表
         
+        @param request: GetCorpCardStyleListRequest
         @param headers: GetCorpCardStyleListHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetCorpCardStyleListResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -4928,16 +5032,19 @@ class Client(OpenApiClient):
 
     async def get_corp_card_style_list_with_options_async(
         self,
+        request: dingtalkcontact__1__0_models.GetCorpCardStyleListRequest,
         headers: dingtalkcontact__1__0_models.GetCorpCardStyleListHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcontact__1__0_models.GetCorpCardStyleListResponse:
         """
         @summary 查询企业模板列表
         
+        @param request: GetCorpCardStyleListRequest
         @param headers: GetCorpCardStyleListHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetCorpCardStyleListResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -4962,25 +5069,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def get_corp_card_style_list(self) -> dingtalkcontact__1__0_models.GetCorpCardStyleListResponse:
+    def get_corp_card_style_list(
+        self,
+        request: dingtalkcontact__1__0_models.GetCorpCardStyleListRequest,
+    ) -> dingtalkcontact__1__0_models.GetCorpCardStyleListResponse:
         """
         @summary 查询企业模板列表
         
+        @param request: GetCorpCardStyleListRequest
         @return: GetCorpCardStyleListResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcontact__1__0_models.GetCorpCardStyleListHeaders()
-        return self.get_corp_card_style_list_with_options(headers, runtime)
+        return self.get_corp_card_style_list_with_options(request, headers, runtime)
 
-    async def get_corp_card_style_list_async(self) -> dingtalkcontact__1__0_models.GetCorpCardStyleListResponse:
+    async def get_corp_card_style_list_async(
+        self,
+        request: dingtalkcontact__1__0_models.GetCorpCardStyleListRequest,
+    ) -> dingtalkcontact__1__0_models.GetCorpCardStyleListResponse:
         """
         @summary 查询企业模板列表
         
+        @param request: GetCorpCardStyleListRequest
         @return: GetCorpCardStyleListResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcontact__1__0_models.GetCorpCardStyleListHeaders()
-        return await self.get_corp_card_style_list_with_options_async(headers, runtime)
+        return await self.get_corp_card_style_list_with_options_async(request, headers, runtime)
 
     def get_ding_id_by_migration_ding_id_with_options(
         self,
@@ -5099,16 +5214,19 @@ class Client(OpenApiClient):
     def get_emp_attribute_hide_by_scene_setting_with_options(
         self,
         setting_id: str,
+        request: dingtalkcontact__1__0_models.GetEmpAttributeHideBySceneSettingRequest,
         headers: dingtalkcontact__1__0_models.GetEmpAttributeHideBySceneSettingHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcontact__1__0_models.GetEmpAttributeHideBySceneSettingResponse:
         """
         @summary 获取员工属性分场景隐藏设置
         
+        @param request: GetEmpAttributeHideBySceneSettingRequest
         @param headers: GetEmpAttributeHideBySceneSettingHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetEmpAttributeHideBySceneSettingResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -5136,16 +5254,19 @@ class Client(OpenApiClient):
     async def get_emp_attribute_hide_by_scene_setting_with_options_async(
         self,
         setting_id: str,
+        request: dingtalkcontact__1__0_models.GetEmpAttributeHideBySceneSettingRequest,
         headers: dingtalkcontact__1__0_models.GetEmpAttributeHideBySceneSettingHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcontact__1__0_models.GetEmpAttributeHideBySceneSettingResponse:
         """
         @summary 获取员工属性分场景隐藏设置
         
+        @param request: GetEmpAttributeHideBySceneSettingRequest
         @param headers: GetEmpAttributeHideBySceneSettingHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetEmpAttributeHideBySceneSettingResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -5173,41 +5294,48 @@ class Client(OpenApiClient):
     def get_emp_attribute_hide_by_scene_setting(
         self,
         setting_id: str,
+        request: dingtalkcontact__1__0_models.GetEmpAttributeHideBySceneSettingRequest,
     ) -> dingtalkcontact__1__0_models.GetEmpAttributeHideBySceneSettingResponse:
         """
         @summary 获取员工属性分场景隐藏设置
         
+        @param request: GetEmpAttributeHideBySceneSettingRequest
         @return: GetEmpAttributeHideBySceneSettingResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcontact__1__0_models.GetEmpAttributeHideBySceneSettingHeaders()
-        return self.get_emp_attribute_hide_by_scene_setting_with_options(setting_id, headers, runtime)
+        return self.get_emp_attribute_hide_by_scene_setting_with_options(setting_id, request, headers, runtime)
 
     async def get_emp_attribute_hide_by_scene_setting_async(
         self,
         setting_id: str,
+        request: dingtalkcontact__1__0_models.GetEmpAttributeHideBySceneSettingRequest,
     ) -> dingtalkcontact__1__0_models.GetEmpAttributeHideBySceneSettingResponse:
         """
         @summary 获取员工属性分场景隐藏设置
         
+        @param request: GetEmpAttributeHideBySceneSettingRequest
         @return: GetEmpAttributeHideBySceneSettingResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcontact__1__0_models.GetEmpAttributeHideBySceneSettingHeaders()
-        return await self.get_emp_attribute_hide_by_scene_setting_with_options_async(setting_id, headers, runtime)
+        return await self.get_emp_attribute_hide_by_scene_setting_with_options_async(setting_id, request, headers, runtime)
 
     def get_latest_ding_index_with_options(
         self,
+        request: dingtalkcontact__1__0_models.GetLatestDingIndexRequest,
         headers: dingtalkcontact__1__0_models.GetLatestDingIndexHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcontact__1__0_models.GetLatestDingIndexResponse:
         """
         @summary 获取企业最新的钉钉指数
         
+        @param request: GetLatestDingIndexRequest
         @param headers: GetLatestDingIndexHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetLatestDingIndexResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -5234,16 +5362,19 @@ class Client(OpenApiClient):
 
     async def get_latest_ding_index_with_options_async(
         self,
+        request: dingtalkcontact__1__0_models.GetLatestDingIndexRequest,
         headers: dingtalkcontact__1__0_models.GetLatestDingIndexHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcontact__1__0_models.GetLatestDingIndexResponse:
         """
         @summary 获取企业最新的钉钉指数
         
+        @param request: GetLatestDingIndexRequest
         @param headers: GetLatestDingIndexHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetLatestDingIndexResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -5268,25 +5399,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def get_latest_ding_index(self) -> dingtalkcontact__1__0_models.GetLatestDingIndexResponse:
+    def get_latest_ding_index(
+        self,
+        request: dingtalkcontact__1__0_models.GetLatestDingIndexRequest,
+    ) -> dingtalkcontact__1__0_models.GetLatestDingIndexResponse:
         """
         @summary 获取企业最新的钉钉指数
         
+        @param request: GetLatestDingIndexRequest
         @return: GetLatestDingIndexResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcontact__1__0_models.GetLatestDingIndexHeaders()
-        return self.get_latest_ding_index_with_options(headers, runtime)
+        return self.get_latest_ding_index_with_options(request, headers, runtime)
 
-    async def get_latest_ding_index_async(self) -> dingtalkcontact__1__0_models.GetLatestDingIndexResponse:
+    async def get_latest_ding_index_async(
+        self,
+        request: dingtalkcontact__1__0_models.GetLatestDingIndexRequest,
+    ) -> dingtalkcontact__1__0_models.GetLatestDingIndexResponse:
         """
         @summary 获取企业最新的钉钉指数
         
+        @param request: GetLatestDingIndexRequest
         @return: GetLatestDingIndexResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcontact__1__0_models.GetLatestDingIndexHeaders()
-        return await self.get_latest_ding_index_with_options_async(headers, runtime)
+        return await self.get_latest_ding_index_with_options_async(request, headers, runtime)
 
     def get_migration_ding_id_by_ding_id_with_options(
         self,
@@ -5861,16 +6000,19 @@ class Client(OpenApiClient):
     def get_user_with_options(
         self,
         union_id: str,
+        request: dingtalkcontact__1__0_models.GetUserRequest,
         headers: dingtalkcontact__1__0_models.GetUserHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcontact__1__0_models.GetUserResponse:
         """
         @summary 获取用户个人信息
         
+        @param request: GetUserRequest
         @param headers: GetUserHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetUserResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -5898,16 +6040,19 @@ class Client(OpenApiClient):
     async def get_user_with_options_async(
         self,
         union_id: str,
+        request: dingtalkcontact__1__0_models.GetUserRequest,
         headers: dingtalkcontact__1__0_models.GetUserHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcontact__1__0_models.GetUserResponse:
         """
         @summary 获取用户个人信息
         
+        @param request: GetUserRequest
         @param headers: GetUserHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetUserResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -5935,28 +6080,32 @@ class Client(OpenApiClient):
     def get_user(
         self,
         union_id: str,
+        request: dingtalkcontact__1__0_models.GetUserRequest,
     ) -> dingtalkcontact__1__0_models.GetUserResponse:
         """
         @summary 获取用户个人信息
         
+        @param request: GetUserRequest
         @return: GetUserResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcontact__1__0_models.GetUserHeaders()
-        return self.get_user_with_options(union_id, headers, runtime)
+        return self.get_user_with_options(union_id, request, headers, runtime)
 
     async def get_user_async(
         self,
         union_id: str,
+        request: dingtalkcontact__1__0_models.GetUserRequest,
     ) -> dingtalkcontact__1__0_models.GetUserResponse:
         """
         @summary 获取用户个人信息
         
+        @param request: GetUserRequest
         @return: GetUserResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcontact__1__0_models.GetUserHeaders()
-        return await self.get_user_with_options_async(union_id, headers, runtime)
+        return await self.get_user_with_options_async(union_id, request, headers, runtime)
 
     def get_user_by_ding_talk_id_with_options(
         self,
@@ -9115,16 +9264,19 @@ class Client(OpenApiClient):
     def query_resource_management_members_with_options(
         self,
         resource_id: str,
+        request: dingtalkcontact__1__0_models.QueryResourceManagementMembersRequest,
         headers: dingtalkcontact__1__0_models.QueryResourceManagementMembersHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcontact__1__0_models.QueryResourceManagementMembersResponse:
         """
         @summary 查询可管理资源的成员
         
+        @param request: QueryResourceManagementMembersRequest
         @param headers: QueryResourceManagementMembersHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryResourceManagementMembersResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -9152,16 +9304,19 @@ class Client(OpenApiClient):
     async def query_resource_management_members_with_options_async(
         self,
         resource_id: str,
+        request: dingtalkcontact__1__0_models.QueryResourceManagementMembersRequest,
         headers: dingtalkcontact__1__0_models.QueryResourceManagementMembersHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcontact__1__0_models.QueryResourceManagementMembersResponse:
         """
         @summary 查询可管理资源的成员
         
+        @param request: QueryResourceManagementMembersRequest
         @param headers: QueryResourceManagementMembersHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryResourceManagementMembersResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -9189,28 +9344,32 @@ class Client(OpenApiClient):
     def query_resource_management_members(
         self,
         resource_id: str,
+        request: dingtalkcontact__1__0_models.QueryResourceManagementMembersRequest,
     ) -> dingtalkcontact__1__0_models.QueryResourceManagementMembersResponse:
         """
         @summary 查询可管理资源的成员
         
+        @param request: QueryResourceManagementMembersRequest
         @return: QueryResourceManagementMembersResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcontact__1__0_models.QueryResourceManagementMembersHeaders()
-        return self.query_resource_management_members_with_options(resource_id, headers, runtime)
+        return self.query_resource_management_members_with_options(resource_id, request, headers, runtime)
 
     async def query_resource_management_members_async(
         self,
         resource_id: str,
+        request: dingtalkcontact__1__0_models.QueryResourceManagementMembersRequest,
     ) -> dingtalkcontact__1__0_models.QueryResourceManagementMembersResponse:
         """
         @summary 查询可管理资源的成员
         
+        @param request: QueryResourceManagementMembersRequest
         @return: QueryResourceManagementMembersResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcontact__1__0_models.QueryResourceManagementMembersHeaders()
-        return await self.query_resource_management_members_with_options_async(resource_id, headers, runtime)
+        return await self.query_resource_management_members_with_options_async(resource_id, request, headers, runtime)
 
     def query_status_with_options(
         self,
@@ -9333,16 +9492,19 @@ class Client(OpenApiClient):
     def query_user_management_resources_with_options(
         self,
         user_id: str,
+        request: dingtalkcontact__1__0_models.QueryUserManagementResourcesRequest,
         headers: dingtalkcontact__1__0_models.QueryUserManagementResourcesHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcontact__1__0_models.QueryUserManagementResourcesResponse:
         """
         @summary 查询用户可以管理的资源
         
+        @param request: QueryUserManagementResourcesRequest
         @param headers: QueryUserManagementResourcesHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryUserManagementResourcesResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -9370,16 +9532,19 @@ class Client(OpenApiClient):
     async def query_user_management_resources_with_options_async(
         self,
         user_id: str,
+        request: dingtalkcontact__1__0_models.QueryUserManagementResourcesRequest,
         headers: dingtalkcontact__1__0_models.QueryUserManagementResourcesHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcontact__1__0_models.QueryUserManagementResourcesResponse:
         """
         @summary 查询用户可以管理的资源
         
+        @param request: QueryUserManagementResourcesRequest
         @param headers: QueryUserManagementResourcesHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryUserManagementResourcesResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -9407,28 +9572,32 @@ class Client(OpenApiClient):
     def query_user_management_resources(
         self,
         user_id: str,
+        request: dingtalkcontact__1__0_models.QueryUserManagementResourcesRequest,
     ) -> dingtalkcontact__1__0_models.QueryUserManagementResourcesResponse:
         """
         @summary 查询用户可以管理的资源
         
+        @param request: QueryUserManagementResourcesRequest
         @return: QueryUserManagementResourcesResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcontact__1__0_models.QueryUserManagementResourcesHeaders()
-        return self.query_user_management_resources_with_options(user_id, headers, runtime)
+        return self.query_user_management_resources_with_options(user_id, request, headers, runtime)
 
     async def query_user_management_resources_async(
         self,
         user_id: str,
+        request: dingtalkcontact__1__0_models.QueryUserManagementResourcesRequest,
     ) -> dingtalkcontact__1__0_models.QueryUserManagementResourcesResponse:
         """
         @summary 查询用户可以管理的资源
         
+        @param request: QueryUserManagementResourcesRequest
         @return: QueryUserManagementResourcesResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcontact__1__0_models.QueryUserManagementResourcesHeaders()
-        return await self.query_user_management_resources_with_options_async(user_id, headers, runtime)
+        return await self.query_user_management_resources_with_options_async(user_id, request, headers, runtime)
 
     def query_verify_result_with_options(
         self,
@@ -11718,16 +11887,19 @@ class Client(OpenApiClient):
 
     def talent_query_personality_tag_with_options(
         self,
+        request: dingtalkcontact__1__0_models.TalentQueryPersonalityTagRequest,
         headers: dingtalkcontact__1__0_models.TalentQueryPersonalityTagHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcontact__1__0_models.TalentQueryPersonalityTagResponse:
         """
         @summary 人才标签：查询企业个性标签
         
+        @param request: TalentQueryPersonalityTagRequest
         @param headers: TalentQueryPersonalityTagHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: TalentQueryPersonalityTagResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -11754,16 +11926,19 @@ class Client(OpenApiClient):
 
     async def talent_query_personality_tag_with_options_async(
         self,
+        request: dingtalkcontact__1__0_models.TalentQueryPersonalityTagRequest,
         headers: dingtalkcontact__1__0_models.TalentQueryPersonalityTagHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcontact__1__0_models.TalentQueryPersonalityTagResponse:
         """
         @summary 人才标签：查询企业个性标签
         
+        @param request: TalentQueryPersonalityTagRequest
         @param headers: TalentQueryPersonalityTagHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: TalentQueryPersonalityTagResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -11788,25 +11963,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def talent_query_personality_tag(self) -> dingtalkcontact__1__0_models.TalentQueryPersonalityTagResponse:
+    def talent_query_personality_tag(
+        self,
+        request: dingtalkcontact__1__0_models.TalentQueryPersonalityTagRequest,
+    ) -> dingtalkcontact__1__0_models.TalentQueryPersonalityTagResponse:
         """
         @summary 人才标签：查询企业个性标签
         
+        @param request: TalentQueryPersonalityTagRequest
         @return: TalentQueryPersonalityTagResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcontact__1__0_models.TalentQueryPersonalityTagHeaders()
-        return self.talent_query_personality_tag_with_options(headers, runtime)
+        return self.talent_query_personality_tag_with_options(request, headers, runtime)
 
-    async def talent_query_personality_tag_async(self) -> dingtalkcontact__1__0_models.TalentQueryPersonalityTagResponse:
+    async def talent_query_personality_tag_async(
+        self,
+        request: dingtalkcontact__1__0_models.TalentQueryPersonalityTagRequest,
+    ) -> dingtalkcontact__1__0_models.TalentQueryPersonalityTagResponse:
         """
         @summary 人才标签：查询企业个性标签
         
+        @param request: TalentQueryPersonalityTagRequest
         @return: TalentQueryPersonalityTagResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcontact__1__0_models.TalentQueryPersonalityTagHeaders()
-        return await self.talent_query_personality_tag_with_options_async(headers, runtime)
+        return await self.talent_query_personality_tag_with_options_async(request, headers, runtime)
 
     def talent_query_tag_like_detail_list_with_options(
         self,
@@ -14077,6 +14260,128 @@ class Client(OpenApiClient):
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcontact__1__0_models.UpdateTitleAuditStatusHeaders()
         return await self.update_title_audit_status_with_options_async(request, headers, runtime)
+
+    def update_user_custom_fields_with_options(
+        self,
+        request: dingtalkcontact__1__0_models.UpdateUserCustomFieldsRequest,
+        headers: dingtalkcontact__1__0_models.UpdateUserCustomFieldsHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkcontact__1__0_models.UpdateUserCustomFieldsResponse:
+        """
+        @summary 更新员工自定义字段
+        
+        @param request: UpdateUserCustomFieldsRequest
+        @param headers: UpdateUserCustomFieldsHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: UpdateUserCustomFieldsResponse
+        """
+        UtilClient.validate_model(request)
+        body = {}
+        if not UtilClient.is_unset(request.ext_attrs):
+            body['extAttrs'] = request.ext_attrs
+        if not UtilClient.is_unset(request.ext_attrs_update_mode):
+            body['extAttrsUpdateMode'] = request.ext_attrs_update_mode
+        if not UtilClient.is_unset(request.user_id):
+            body['userId'] = request.user_id
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            body=OpenApiUtilClient.parse_to_map(body)
+        )
+        params = open_api_models.Params(
+            action='UpdateUserCustomFields',
+            version='contact_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/contact/users/customFields/update',
+            method='POST',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkcontact__1__0_models.UpdateUserCustomFieldsResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def update_user_custom_fields_with_options_async(
+        self,
+        request: dingtalkcontact__1__0_models.UpdateUserCustomFieldsRequest,
+        headers: dingtalkcontact__1__0_models.UpdateUserCustomFieldsHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkcontact__1__0_models.UpdateUserCustomFieldsResponse:
+        """
+        @summary 更新员工自定义字段
+        
+        @param request: UpdateUserCustomFieldsRequest
+        @param headers: UpdateUserCustomFieldsHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: UpdateUserCustomFieldsResponse
+        """
+        UtilClient.validate_model(request)
+        body = {}
+        if not UtilClient.is_unset(request.ext_attrs):
+            body['extAttrs'] = request.ext_attrs
+        if not UtilClient.is_unset(request.ext_attrs_update_mode):
+            body['extAttrsUpdateMode'] = request.ext_attrs_update_mode
+        if not UtilClient.is_unset(request.user_id):
+            body['userId'] = request.user_id
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            body=OpenApiUtilClient.parse_to_map(body)
+        )
+        params = open_api_models.Params(
+            action='UpdateUserCustomFields',
+            version='contact_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/contact/users/customFields/update',
+            method='POST',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkcontact__1__0_models.UpdateUserCustomFieldsResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def update_user_custom_fields(
+        self,
+        request: dingtalkcontact__1__0_models.UpdateUserCustomFieldsRequest,
+    ) -> dingtalkcontact__1__0_models.UpdateUserCustomFieldsResponse:
+        """
+        @summary 更新员工自定义字段
+        
+        @param request: UpdateUserCustomFieldsRequest
+        @return: UpdateUserCustomFieldsResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkcontact__1__0_models.UpdateUserCustomFieldsHeaders()
+        return self.update_user_custom_fields_with_options(request, headers, runtime)
+
+    async def update_user_custom_fields_async(
+        self,
+        request: dingtalkcontact__1__0_models.UpdateUserCustomFieldsRequest,
+    ) -> dingtalkcontact__1__0_models.UpdateUserCustomFieldsResponse:
+        """
+        @summary 更新员工自定义字段
+        
+        @param request: UpdateUserCustomFieldsRequest
+        @return: UpdateUserCustomFieldsResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkcontact__1__0_models.UpdateUserCustomFieldsHeaders()
+        return await self.update_user_custom_fields_with_options_async(request, headers, runtime)
 
     def update_user_ownness_with_options(
         self,

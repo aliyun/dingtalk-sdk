@@ -1585,6 +1585,26 @@ class DeletePersonalTodoTaskHeaders(TeaModel):
         return self
 
 
+class DeletePersonalTodoTaskRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class DeletePersonalTodoTaskResponseBody(TeaModel):
     def __init__(
         self,
@@ -1817,6 +1837,26 @@ class GetTodoTaskHeaders(TeaModel):
             self.common_headers = m.get('commonHeaders')
         if m.get('x-acs-dingtalk-access-token') is not None:
             self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class GetTodoTaskRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 
@@ -2088,6 +2128,26 @@ class GetTodoTaskBySourceIdHeaders(TeaModel):
         return self
 
 
+class GetTodoTaskBySourceIdRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class GetTodoTaskBySourceIdResponseBodyDetailUrl(TeaModel):
     def __init__(
         self,
@@ -2347,6 +2407,26 @@ class GetTodoTaskDetailHeaders(TeaModel):
             self.common_headers = m.get('commonHeaders')
         if m.get('x-acs-dingtalk-access-token') is not None:
             self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class GetTodoTaskDetailRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 
@@ -2833,6 +2913,26 @@ class GetTodoTypeConfigHeaders(TeaModel):
         return self
 
 
+class GetTodoTypeConfigRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class GetTodoTypeConfigResponseBodyActionList(TeaModel):
     def __init__(
         self,
@@ -3119,6 +3219,26 @@ class HideUserTodoTaskHeaders(TeaModel):
         return self
 
 
+class HideUserTodoTaskRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class HideUserTodoTaskResponseBody(TeaModel):
     def __init__(
         self,
@@ -3217,6 +3337,26 @@ class ListAllBizCategoryHeaders(TeaModel):
             self.common_headers = m.get('commonHeaders')
         if m.get('x-acs-dingtalk-access-token') is not None:
             self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class ListAllBizCategoryRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 
@@ -3380,6 +3520,26 @@ class QueryOrgConfigHeaders(TeaModel):
         return self
 
 
+class QueryOrgConfigRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class QueryOrgConfigResponseBody(TeaModel):
     def __init__(
         self,
@@ -3511,6 +3671,7 @@ class QueryOrgTodoByUserRequest(TeaModel):
         from_due_time: int = None,
         is_done: bool = None,
         max_results: int = None,
+        modified_time: int = None,
         need_personal_todo: bool = None,
         next_token: str = None,
         order_by: str = None,
@@ -3523,6 +3684,7 @@ class QueryOrgTodoByUserRequest(TeaModel):
         self.from_due_time = from_due_time
         self.is_done = is_done
         self.max_results = max_results
+        self.modified_time = modified_time
         self.need_personal_todo = need_personal_todo
         self.next_token = next_token
         self.order_by = order_by
@@ -3547,6 +3709,8 @@ class QueryOrgTodoByUserRequest(TeaModel):
             result['isDone'] = self.is_done
         if self.max_results is not None:
             result['maxResults'] = self.max_results
+        if self.modified_time is not None:
+            result['modifiedTime'] = self.modified_time
         if self.need_personal_todo is not None:
             result['needPersonalTodo'] = self.need_personal_todo
         if self.next_token is not None:
@@ -3573,6 +3737,8 @@ class QueryOrgTodoByUserRequest(TeaModel):
             self.is_done = m.get('isDone')
         if m.get('maxResults') is not None:
             self.max_results = m.get('maxResults')
+        if m.get('modifiedTime') is not None:
+            self.modified_time = m.get('modifiedTime')
         if m.get('needPersonalTodo') is not None:
             self.need_personal_todo = m.get('needPersonalTodo')
         if m.get('nextToken') is not None:

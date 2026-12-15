@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -261,16 +262,19 @@ class Client(OpenApiClient):
     def get_mcp_detail_with_options(
         self,
         mcp_id: str,
+        request: dingtalkmcp__1__0_models.GetMcpDetailRequest,
         headers: dingtalkmcp__1__0_models.GetMcpDetailHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkmcp__1__0_models.GetMcpDetailResponse:
         """
         @summary 根据mcpId获取MCP详情
         
+        @param request: GetMcpDetailRequest
         @param headers: GetMcpDetailHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetMcpDetailResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -298,16 +302,19 @@ class Client(OpenApiClient):
     async def get_mcp_detail_with_options_async(
         self,
         mcp_id: str,
+        request: dingtalkmcp__1__0_models.GetMcpDetailRequest,
         headers: dingtalkmcp__1__0_models.GetMcpDetailHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkmcp__1__0_models.GetMcpDetailResponse:
         """
         @summary 根据mcpId获取MCP详情
         
+        @param request: GetMcpDetailRequest
         @param headers: GetMcpDetailHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetMcpDetailResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -335,42 +342,49 @@ class Client(OpenApiClient):
     def get_mcp_detail(
         self,
         mcp_id: str,
+        request: dingtalkmcp__1__0_models.GetMcpDetailRequest,
     ) -> dingtalkmcp__1__0_models.GetMcpDetailResponse:
         """
         @summary 根据mcpId获取MCP详情
         
+        @param request: GetMcpDetailRequest
         @return: GetMcpDetailResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkmcp__1__0_models.GetMcpDetailHeaders()
-        return self.get_mcp_detail_with_options(mcp_id, headers, runtime)
+        return self.get_mcp_detail_with_options(mcp_id, request, headers, runtime)
 
     async def get_mcp_detail_async(
         self,
         mcp_id: str,
+        request: dingtalkmcp__1__0_models.GetMcpDetailRequest,
     ) -> dingtalkmcp__1__0_models.GetMcpDetailResponse:
         """
         @summary 根据mcpId获取MCP详情
         
+        @param request: GetMcpDetailRequest
         @return: GetMcpDetailResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkmcp__1__0_models.GetMcpDetailHeaders()
-        return await self.get_mcp_detail_with_options_async(mcp_id, headers, runtime)
+        return await self.get_mcp_detail_with_options_async(mcp_id, request, headers, runtime)
 
     def get_skill_detail_with_options(
         self,
         skill_id: str,
+        request: dingtalkmcp__1__0_models.GetSkillDetailRequest,
         headers: dingtalkmcp__1__0_models.GetSkillDetailHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkmcp__1__0_models.GetSkillDetailResponse:
         """
         @summary 根据skillId查询Skill详情及安装包下载链接
         
+        @param request: GetSkillDetailRequest
         @param headers: GetSkillDetailHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetSkillDetailResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -398,16 +412,19 @@ class Client(OpenApiClient):
     async def get_skill_detail_with_options_async(
         self,
         skill_id: str,
+        request: dingtalkmcp__1__0_models.GetSkillDetailRequest,
         headers: dingtalkmcp__1__0_models.GetSkillDetailHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkmcp__1__0_models.GetSkillDetailResponse:
         """
         @summary 根据skillId查询Skill详情及安装包下载链接
         
+        @param request: GetSkillDetailRequest
         @param headers: GetSkillDetailHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetSkillDetailResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -435,28 +452,32 @@ class Client(OpenApiClient):
     def get_skill_detail(
         self,
         skill_id: str,
+        request: dingtalkmcp__1__0_models.GetSkillDetailRequest,
     ) -> dingtalkmcp__1__0_models.GetSkillDetailResponse:
         """
         @summary 根据skillId查询Skill详情及安装包下载链接
         
+        @param request: GetSkillDetailRequest
         @return: GetSkillDetailResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkmcp__1__0_models.GetSkillDetailHeaders()
-        return self.get_skill_detail_with_options(skill_id, headers, runtime)
+        return self.get_skill_detail_with_options(skill_id, request, headers, runtime)
 
     async def get_skill_detail_async(
         self,
         skill_id: str,
+        request: dingtalkmcp__1__0_models.GetSkillDetailRequest,
     ) -> dingtalkmcp__1__0_models.GetSkillDetailResponse:
         """
         @summary 根据skillId查询Skill详情及安装包下载链接
         
+        @param request: GetSkillDetailRequest
         @return: GetSkillDetailResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkmcp__1__0_models.GetSkillDetailHeaders()
-        return await self.get_skill_detail_with_options_async(skill_id, headers, runtime)
+        return await self.get_skill_detail_with_options_async(skill_id, request, headers, runtime)
 
     def list_market_mcps_with_options(
         self,

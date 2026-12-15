@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -1264,16 +1265,19 @@ class Client(OpenApiClient):
 
     def get_industry_type_with_options(
         self,
+        request: dingtalkresident__1__0_models.GetIndustryTypeRequest,
         headers: dingtalkresident__1__0_models.GetIndustryTypeHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkresident__1__0_models.GetIndustryTypeResponse:
         """
         @summary 获取组织的行业类型
         
+        @param request: GetIndustryTypeRequest
         @param headers: GetIndustryTypeHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetIndustryTypeResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1300,16 +1304,19 @@ class Client(OpenApiClient):
 
     async def get_industry_type_with_options_async(
         self,
+        request: dingtalkresident__1__0_models.GetIndustryTypeRequest,
         headers: dingtalkresident__1__0_models.GetIndustryTypeHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkresident__1__0_models.GetIndustryTypeResponse:
         """
         @summary 获取组织的行业类型
         
+        @param request: GetIndustryTypeRequest
         @param headers: GetIndustryTypeHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetIndustryTypeResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1334,25 +1341,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def get_industry_type(self) -> dingtalkresident__1__0_models.GetIndustryTypeResponse:
+    def get_industry_type(
+        self,
+        request: dingtalkresident__1__0_models.GetIndustryTypeRequest,
+    ) -> dingtalkresident__1__0_models.GetIndustryTypeResponse:
         """
         @summary 获取组织的行业类型
         
+        @param request: GetIndustryTypeRequest
         @return: GetIndustryTypeResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkresident__1__0_models.GetIndustryTypeHeaders()
-        return self.get_industry_type_with_options(headers, runtime)
+        return self.get_industry_type_with_options(request, headers, runtime)
 
-    async def get_industry_type_async(self) -> dingtalkresident__1__0_models.GetIndustryTypeResponse:
+    async def get_industry_type_async(
+        self,
+        request: dingtalkresident__1__0_models.GetIndustryTypeRequest,
+    ) -> dingtalkresident__1__0_models.GetIndustryTypeResponse:
         """
         @summary 获取组织的行业类型
         
+        @param request: GetIndustryTypeRequest
         @return: GetIndustryTypeResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkresident__1__0_models.GetIndustryTypeHeaders()
-        return await self.get_industry_type_with_options_async(headers, runtime)
+        return await self.get_industry_type_with_options_async(request, headers, runtime)
 
     def get_property_info_with_options(
         self,

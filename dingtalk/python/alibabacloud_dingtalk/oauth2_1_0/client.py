@@ -21,25 +21,28 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
-        self._signature_algorithm = 'v2'
         self._endpoint_rule = ''
         if UtilClient.empty(self._endpoint):
             self._endpoint = 'api.dingtalk.com'
 
     def create_jsapi_ticket_with_options(
         self,
+        request: dingtalkoauth_2__1__0_models.CreateJsapiTicketRequest,
         headers: dingtalkoauth_2__1__0_models.CreateJsapiTicketHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkoauth_2__1__0_models.CreateJsapiTicketResponse:
         """
         @summary 生成jsapi ticket
         
+        @param request: CreateJsapiTicketRequest
         @param headers: CreateJsapiTicketHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: CreateJsapiTicketResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -66,16 +69,19 @@ class Client(OpenApiClient):
 
     async def create_jsapi_ticket_with_options_async(
         self,
+        request: dingtalkoauth_2__1__0_models.CreateJsapiTicketRequest,
         headers: dingtalkoauth_2__1__0_models.CreateJsapiTicketHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkoauth_2__1__0_models.CreateJsapiTicketResponse:
         """
         @summary 生成jsapi ticket
         
+        @param request: CreateJsapiTicketRequest
         @param headers: CreateJsapiTicketHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: CreateJsapiTicketResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -100,25 +106,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def create_jsapi_ticket(self) -> dingtalkoauth_2__1__0_models.CreateJsapiTicketResponse:
+    def create_jsapi_ticket(
+        self,
+        request: dingtalkoauth_2__1__0_models.CreateJsapiTicketRequest,
+    ) -> dingtalkoauth_2__1__0_models.CreateJsapiTicketResponse:
         """
         @summary 生成jsapi ticket
         
+        @param request: CreateJsapiTicketRequest
         @return: CreateJsapiTicketResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkoauth_2__1__0_models.CreateJsapiTicketHeaders()
-        return self.create_jsapi_ticket_with_options(headers, runtime)
+        return self.create_jsapi_ticket_with_options(request, headers, runtime)
 
-    async def create_jsapi_ticket_async(self) -> dingtalkoauth_2__1__0_models.CreateJsapiTicketResponse:
+    async def create_jsapi_ticket_async(
+        self,
+        request: dingtalkoauth_2__1__0_models.CreateJsapiTicketRequest,
+    ) -> dingtalkoauth_2__1__0_models.CreateJsapiTicketResponse:
         """
         @summary 生成jsapi ticket
         
+        @param request: CreateJsapiTicketRequest
         @return: CreateJsapiTicketResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkoauth_2__1__0_models.CreateJsapiTicketHeaders()
-        return await self.create_jsapi_ticket_with_options_async(headers, runtime)
+        return await self.create_jsapi_ticket_with_options_async(request, headers, runtime)
 
     def get_access_token_with_options(
         self,
@@ -460,16 +474,19 @@ class Client(OpenApiClient):
 
     def get_personal_auth_rule_with_options(
         self,
+        request: dingtalkoauth_2__1__0_models.GetPersonalAuthRuleRequest,
         headers: dingtalkoauth_2__1__0_models.GetPersonalAuthRuleHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkoauth_2__1__0_models.GetPersonalAuthRuleResponse:
         """
         @summary 查询个人授权记录
         
+        @param request: GetPersonalAuthRuleRequest
         @param headers: GetPersonalAuthRuleHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetPersonalAuthRuleResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -496,16 +513,19 @@ class Client(OpenApiClient):
 
     async def get_personal_auth_rule_with_options_async(
         self,
+        request: dingtalkoauth_2__1__0_models.GetPersonalAuthRuleRequest,
         headers: dingtalkoauth_2__1__0_models.GetPersonalAuthRuleHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkoauth_2__1__0_models.GetPersonalAuthRuleResponse:
         """
         @summary 查询个人授权记录
         
+        @param request: GetPersonalAuthRuleRequest
         @param headers: GetPersonalAuthRuleHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetPersonalAuthRuleResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -530,25 +550,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def get_personal_auth_rule(self) -> dingtalkoauth_2__1__0_models.GetPersonalAuthRuleResponse:
+    def get_personal_auth_rule(
+        self,
+        request: dingtalkoauth_2__1__0_models.GetPersonalAuthRuleRequest,
+    ) -> dingtalkoauth_2__1__0_models.GetPersonalAuthRuleResponse:
         """
         @summary 查询个人授权记录
         
+        @param request: GetPersonalAuthRuleRequest
         @return: GetPersonalAuthRuleResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkoauth_2__1__0_models.GetPersonalAuthRuleHeaders()
-        return self.get_personal_auth_rule_with_options(headers, runtime)
+        return self.get_personal_auth_rule_with_options(request, headers, runtime)
 
-    async def get_personal_auth_rule_async(self) -> dingtalkoauth_2__1__0_models.GetPersonalAuthRuleResponse:
+    async def get_personal_auth_rule_async(
+        self,
+        request: dingtalkoauth_2__1__0_models.GetPersonalAuthRuleRequest,
+    ) -> dingtalkoauth_2__1__0_models.GetPersonalAuthRuleResponse:
         """
         @summary 查询个人授权记录
         
+        @param request: GetPersonalAuthRuleRequest
         @return: GetPersonalAuthRuleResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkoauth_2__1__0_models.GetPersonalAuthRuleHeaders()
-        return await self.get_personal_auth_rule_with_options_async(headers, runtime)
+        return await self.get_personal_auth_rule_with_options_async(request, headers, runtime)
 
     def get_sso_access_token_with_options(
         self,

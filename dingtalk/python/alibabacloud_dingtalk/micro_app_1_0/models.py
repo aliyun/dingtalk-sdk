@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # This file is auto-generated, don't edit it. Thanks.
 from Tea.model import TeaModel
-from typing import Dict, List
+from typing import Dict, List, Any
 
 
 class AddAppRolesToMemberHeaders(TeaModel):
@@ -545,6 +545,26 @@ class AddMemberToAppRoleResponse(TeaModel):
         return self
 
 
+class AnheiPRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class AnheiPResponseBody(TeaModel):
     def __init__(
         self,
@@ -610,6 +630,26 @@ class AnheiPResponse(TeaModel):
         if m.get('body') is not None:
             temp_model = AnheiPResponseBody()
             self.body = temp_model.from_map(m['body'])
+        return self
+
+
+class AnheiTest888Request(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 
@@ -681,6 +721,26 @@ class AnheiTest888Response(TeaModel):
         return self
 
 
+class AnheiTestBRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class AnheiTestBResponseBody(TeaModel):
     def __init__(
         self,
@@ -746,6 +806,26 @@ class AnheiTestBResponse(TeaModel):
         if m.get('body') is not None:
             temp_model = AnheiTestBResponseBody()
             self.body = temp_model.from_map(m['body'])
+        return self
+
+
+class AnheiTestNineRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 
@@ -912,6 +992,26 @@ class AppStatusManagerTestResponse(TeaModel):
         return self
 
 
+class AyunTestRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class AyunTestResponseBody(TeaModel):
     def __init__(
         self,
@@ -977,6 +1077,26 @@ class AyunTestResponse(TeaModel):
         if m.get('body') is not None:
             temp_model = AyunTestResponseBody()
             self.body = temp_model.from_map(m['body'])
+        return self
+
+
+class AyunTestOnlineRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 
@@ -2220,6 +2340,26 @@ class GetApaasAppHeaders(TeaModel):
         return self
 
 
+class GetApaasAppRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class GetApaasAppResponseBody(TeaModel):
     def __init__(
         self,
@@ -2500,6 +2640,26 @@ class GetAppRoleScopeByRoleIdHeaders(TeaModel):
         return self
 
 
+class GetAppRoleScopeByRoleIdRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class GetAppRoleScopeByRoleIdResponseBody(TeaModel):
     def __init__(
         self,
@@ -2634,6 +2794,26 @@ class GetInnerAppHeaders(TeaModel):
             self.common_headers = m.get('commonHeaders')
         if m.get('x-acs-dingtalk-access-token') is not None:
             self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class GetInnerAppRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 
@@ -2801,6 +2981,26 @@ class GetInnerAppInfoHeaders(TeaModel):
             self.common_headers = m.get('commonHeaders')
         if m.get('x-acs-dingtalk-access-token') is not None:
             self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class GetInnerAppInfoRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 
@@ -3037,6 +3237,26 @@ class GetMicroAppScopeHeaders(TeaModel):
         return self
 
 
+class GetMicroAppScopeRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class GetMicroAppScopeResponseBodyResult(TeaModel):
     def __init__(
         self,
@@ -3186,6 +3406,26 @@ class GetMicroAppUserAccessHeaders(TeaModel):
             self.common_headers = m.get('commonHeaders')
         if m.get('x-acs-dingtalk-access-token') is not None:
             self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class GetMicroAppUserAccessRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 
@@ -3522,6 +3762,26 @@ class GetUserAppDevAccessHeaders(TeaModel):
             self.common_headers = m.get('commonHeaders')
         if m.get('x-acs-dingtalk-access-token') is not None:
             self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class GetUserAppDevAccessRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 
@@ -4046,6 +4306,26 @@ class ListAllAppHeaders(TeaModel):
         return self
 
 
+class ListAllAppRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class ListAllAppResponseBodyAppList(TeaModel):
     def __init__(
         self,
@@ -4243,6 +4523,26 @@ class ListAllInnerAppsHeaders(TeaModel):
             self.common_headers = m.get('commonHeaders')
         if m.get('x-acs-dingtalk-access-token') is not None:
             self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class ListAllInnerAppsRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 
@@ -4535,6 +4835,26 @@ class ListAppByClientIdHeaders(TeaModel):
         return self
 
 
+class ListAppByClientIdRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class ListAppByClientIdResponseBody(TeaModel):
     def __init__(
         self,
@@ -4653,6 +4973,209 @@ class ListAppByClientIdResponse(TeaModel):
             self.status_code = m.get('statusCode')
         if m.get('body') is not None:
             temp_model = ListAppByClientIdResponseBody()
+            self.body = temp_model.from_map(m['body'])
+        return self
+
+
+class ListAppPermissionsHeaders(TeaModel):
+    def __init__(
+        self,
+        common_headers: Dict[str, str] = None,
+        x_acs_dingtalk_access_token: str = None,
+    ):
+        self.common_headers = common_headers
+        self.x_acs_dingtalk_access_token = x_acs_dingtalk_access_token
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.common_headers is not None:
+            result['commonHeaders'] = self.common_headers
+        if self.x_acs_dingtalk_access_token is not None:
+            result['x-acs-dingtalk-access-token'] = self.x_acs_dingtalk_access_token
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('commonHeaders') is not None:
+            self.common_headers = m.get('commonHeaders')
+        if m.get('x-acs-dingtalk-access-token') is not None:
+            self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class ListAppPermissionsRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
+class ListAppPermissionsResponseBodyResultPermissions(TeaModel):
+    def __init__(
+        self,
+        data_scope: Dict[str, Any] = None,
+        permission_code: str = None,
+        permission_info: str = None,
+        permission_type: str = None,
+    ):
+        self.data_scope = data_scope
+        self.permission_code = permission_code
+        self.permission_info = permission_info
+        self.permission_type = permission_type
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.data_scope is not None:
+            result['dataScope'] = self.data_scope
+        if self.permission_code is not None:
+            result['permissionCode'] = self.permission_code
+        if self.permission_info is not None:
+            result['permissionInfo'] = self.permission_info
+        if self.permission_type is not None:
+            result['permissionType'] = self.permission_type
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('dataScope') is not None:
+            self.data_scope = m.get('dataScope')
+        if m.get('permissionCode') is not None:
+            self.permission_code = m.get('permissionCode')
+        if m.get('permissionInfo') is not None:
+            self.permission_info = m.get('permissionInfo')
+        if m.get('permissionType') is not None:
+            self.permission_type = m.get('permissionType')
+        return self
+
+
+class ListAppPermissionsResponseBodyResult(TeaModel):
+    def __init__(
+        self,
+        permissions: List[ListAppPermissionsResponseBodyResultPermissions] = None,
+    ):
+        self.permissions = permissions
+
+    def validate(self):
+        if self.permissions:
+            for k in self.permissions:
+                if k:
+                    k.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        result['permissions'] = []
+        if self.permissions is not None:
+            for k in self.permissions:
+                result['permissions'].append(k.to_map() if k else None)
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        self.permissions = []
+        if m.get('permissions') is not None:
+            for k in m.get('permissions'):
+                temp_model = ListAppPermissionsResponseBodyResultPermissions()
+                self.permissions.append(temp_model.from_map(k))
+        return self
+
+
+class ListAppPermissionsResponseBody(TeaModel):
+    def __init__(
+        self,
+        result: ListAppPermissionsResponseBodyResult = None,
+    ):
+        self.result = result
+
+    def validate(self):
+        if self.result:
+            self.result.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.result is not None:
+            result['result'] = self.result.to_map()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('result') is not None:
+            temp_model = ListAppPermissionsResponseBodyResult()
+            self.result = temp_model.from_map(m['result'])
+        return self
+
+
+class ListAppPermissionsResponse(TeaModel):
+    def __init__(
+        self,
+        headers: Dict[str, str] = None,
+        status_code: int = None,
+        body: ListAppPermissionsResponseBody = None,
+    ):
+        self.headers = headers
+        self.status_code = status_code
+        self.body = body
+
+    def validate(self):
+        if self.body:
+            self.body.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.headers is not None:
+            result['headers'] = self.headers
+        if self.status_code is not None:
+            result['statusCode'] = self.status_code
+        if self.body is not None:
+            result['body'] = self.body.to_map()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('headers') is not None:
+            self.headers = m.get('headers')
+        if m.get('statusCode') is not None:
+            self.status_code = m.get('statusCode')
+        if m.get('body') is not None:
+            temp_model = ListAppPermissionsResponseBody()
             self.body = temp_model.from_map(m['body'])
         return self
 
@@ -5104,6 +5627,26 @@ class ListInnerAppVersionHeaders(TeaModel):
             self.common_headers = m.get('commonHeaders')
         if m.get('x-acs-dingtalk-access-token') is not None:
             self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class ListInnerAppVersionRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 
@@ -5842,6 +6385,26 @@ class ListRoleInfoByUserHeaders(TeaModel):
         return self
 
 
+class ListRoleInfoByUserRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class ListRoleInfoByUserResponseBodyResult(TeaModel):
     def __init__(
         self,
@@ -5987,6 +6550,26 @@ class ListUserVilebleAppHeaders(TeaModel):
             self.common_headers = m.get('commonHeaders')
         if m.get('x-acs-dingtalk-access-token') is not None:
             self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class ListUserVilebleAppRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 
@@ -8694,6 +9277,7 @@ class UpdateRobotRequest(TeaModel):
         mode: int = None,
         name: str = None,
         outgoing_url: str = None,
+        preview_media_id: str = None,
         unified_app_id: str = None,
         user_id: str = None,
     ):
@@ -8704,6 +9288,7 @@ class UpdateRobotRequest(TeaModel):
         self.mode = mode
         self.name = name
         self.outgoing_url = outgoing_url
+        self.preview_media_id = preview_media_id
         self.unified_app_id = unified_app_id
         self.user_id = user_id
 
@@ -8730,6 +9315,8 @@ class UpdateRobotRequest(TeaModel):
             result['name'] = self.name
         if self.outgoing_url is not None:
             result['outgoingUrl'] = self.outgoing_url
+        if self.preview_media_id is not None:
+            result['previewMediaId'] = self.preview_media_id
         if self.unified_app_id is not None:
             result['unifiedAppId'] = self.unified_app_id
         if self.user_id is not None:
@@ -8752,6 +9339,8 @@ class UpdateRobotRequest(TeaModel):
             self.name = m.get('name')
         if m.get('outgoingUrl') is not None:
             self.outgoing_url = m.get('outgoingUrl')
+        if m.get('previewMediaId') is not None:
+            self.preview_media_id = m.get('previewMediaId')
         if m.get('unifiedAppId') is not None:
             self.unified_app_id = m.get('unifiedAppId')
         if m.get('userId') is not None:

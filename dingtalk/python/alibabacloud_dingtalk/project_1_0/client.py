@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -152,16 +153,19 @@ class Client(OpenApiClient):
         self,
         user_id: str,
         project_id: str,
+        request: dingtalkproject__1__0_models.ArchiveProjectRequest,
         headers: dingtalkproject__1__0_models.ArchiveProjectHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkproject__1__0_models.ArchiveProjectResponse:
         """
         @summary 项目放入回收站
         
+        @param request: ArchiveProjectRequest
         @param headers: ArchiveProjectHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ArchiveProjectResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -190,16 +194,19 @@ class Client(OpenApiClient):
         self,
         user_id: str,
         project_id: str,
+        request: dingtalkproject__1__0_models.ArchiveProjectRequest,
         headers: dingtalkproject__1__0_models.ArchiveProjectHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkproject__1__0_models.ArchiveProjectResponse:
         """
         @summary 项目放入回收站
         
+        @param request: ArchiveProjectRequest
         @param headers: ArchiveProjectHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ArchiveProjectResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -228,44 +235,51 @@ class Client(OpenApiClient):
         self,
         user_id: str,
         project_id: str,
+        request: dingtalkproject__1__0_models.ArchiveProjectRequest,
     ) -> dingtalkproject__1__0_models.ArchiveProjectResponse:
         """
         @summary 项目放入回收站
         
+        @param request: ArchiveProjectRequest
         @return: ArchiveProjectResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkproject__1__0_models.ArchiveProjectHeaders()
-        return self.archive_project_with_options(user_id, project_id, headers, runtime)
+        return self.archive_project_with_options(user_id, project_id, request, headers, runtime)
 
     async def archive_project_async(
         self,
         user_id: str,
         project_id: str,
+        request: dingtalkproject__1__0_models.ArchiveProjectRequest,
     ) -> dingtalkproject__1__0_models.ArchiveProjectResponse:
         """
         @summary 项目放入回收站
         
+        @param request: ArchiveProjectRequest
         @return: ArchiveProjectResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkproject__1__0_models.ArchiveProjectHeaders()
-        return await self.archive_project_with_options_async(user_id, project_id, headers, runtime)
+        return await self.archive_project_with_options_async(user_id, project_id, request, headers, runtime)
 
     def archive_task_with_options(
         self,
         user_id: str,
         task_id: str,
+        request: dingtalkproject__1__0_models.ArchiveTaskRequest,
         headers: dingtalkproject__1__0_models.ArchiveTaskHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkproject__1__0_models.ArchiveTaskResponse:
         """
         @summary 任务迁移至回收站
         
+        @param request: ArchiveTaskRequest
         @param headers: ArchiveTaskHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ArchiveTaskResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -294,16 +308,19 @@ class Client(OpenApiClient):
         self,
         user_id: str,
         task_id: str,
+        request: dingtalkproject__1__0_models.ArchiveTaskRequest,
         headers: dingtalkproject__1__0_models.ArchiveTaskHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkproject__1__0_models.ArchiveTaskResponse:
         """
         @summary 任务迁移至回收站
         
+        @param request: ArchiveTaskRequest
         @param headers: ArchiveTaskHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ArchiveTaskResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -332,29 +349,33 @@ class Client(OpenApiClient):
         self,
         user_id: str,
         task_id: str,
+        request: dingtalkproject__1__0_models.ArchiveTaskRequest,
     ) -> dingtalkproject__1__0_models.ArchiveTaskResponse:
         """
         @summary 任务迁移至回收站
         
+        @param request: ArchiveTaskRequest
         @return: ArchiveTaskResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkproject__1__0_models.ArchiveTaskHeaders()
-        return self.archive_task_with_options(user_id, task_id, headers, runtime)
+        return self.archive_task_with_options(user_id, task_id, request, headers, runtime)
 
     async def archive_task_async(
         self,
         user_id: str,
         task_id: str,
+        request: dingtalkproject__1__0_models.ArchiveTaskRequest,
     ) -> dingtalkproject__1__0_models.ArchiveTaskResponse:
         """
         @summary 任务迁移至回收站
         
+        @param request: ArchiveTaskRequest
         @return: ArchiveTaskResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkproject__1__0_models.ArchiveTaskHeaders()
-        return await self.archive_task_with_options_async(user_id, task_id, headers, runtime)
+        return await self.archive_task_with_options_async(user_id, task_id, request, headers, runtime)
 
     def create_organization_task_with_options(
         self,
@@ -1800,16 +1821,19 @@ class Client(OpenApiClient):
         self,
         user_id: str,
         task_id: str,
+        request: dingtalkproject__1__0_models.DeleteTaskRequest,
         headers: dingtalkproject__1__0_models.DeleteTaskHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkproject__1__0_models.DeleteTaskResponse:
         """
         @summary 删除任务
         
+        @param request: DeleteTaskRequest
         @param headers: DeleteTaskHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DeleteTaskResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1838,16 +1862,19 @@ class Client(OpenApiClient):
         self,
         user_id: str,
         task_id: str,
+        request: dingtalkproject__1__0_models.DeleteTaskRequest,
         headers: dingtalkproject__1__0_models.DeleteTaskHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkproject__1__0_models.DeleteTaskResponse:
         """
         @summary 删除任务
         
+        @param request: DeleteTaskRequest
         @param headers: DeleteTaskHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DeleteTaskResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1876,29 +1903,33 @@ class Client(OpenApiClient):
         self,
         user_id: str,
         task_id: str,
+        request: dingtalkproject__1__0_models.DeleteTaskRequest,
     ) -> dingtalkproject__1__0_models.DeleteTaskResponse:
         """
         @summary 删除任务
         
+        @param request: DeleteTaskRequest
         @return: DeleteTaskResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkproject__1__0_models.DeleteTaskHeaders()
-        return self.delete_task_with_options(user_id, task_id, headers, runtime)
+        return self.delete_task_with_options(user_id, task_id, request, headers, runtime)
 
     async def delete_task_async(
         self,
         user_id: str,
         task_id: str,
+        request: dingtalkproject__1__0_models.DeleteTaskRequest,
     ) -> dingtalkproject__1__0_models.DeleteTaskResponse:
         """
         @summary 删除任务
         
+        @param request: DeleteTaskRequest
         @return: DeleteTaskResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkproject__1__0_models.DeleteTaskHeaders()
-        return await self.delete_task_with_options_async(user_id, task_id, headers, runtime)
+        return await self.delete_task_with_options_async(user_id, task_id, request, headers, runtime)
 
     def get_depts_by_org_id_with_options(
         self,
@@ -2281,16 +2312,19 @@ class Client(OpenApiClient):
     def get_organization_priority_list_with_options(
         self,
         user_id: str,
+        request: dingtalkproject__1__0_models.GetOrganizationPriorityListRequest,
         headers: dingtalkproject__1__0_models.GetOrganizationPriorityListHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkproject__1__0_models.GetOrganizationPriorityListResponse:
         """
         @summary 获取企业优先级列表
         
+        @param request: GetOrganizationPriorityListRequest
         @param headers: GetOrganizationPriorityListHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetOrganizationPriorityListResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2318,16 +2352,19 @@ class Client(OpenApiClient):
     async def get_organization_priority_list_with_options_async(
         self,
         user_id: str,
+        request: dingtalkproject__1__0_models.GetOrganizationPriorityListRequest,
         headers: dingtalkproject__1__0_models.GetOrganizationPriorityListHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkproject__1__0_models.GetOrganizationPriorityListResponse:
         """
         @summary 获取企业优先级列表
         
+        @param request: GetOrganizationPriorityListRequest
         @param headers: GetOrganizationPriorityListHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetOrganizationPriorityListResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2355,43 +2392,50 @@ class Client(OpenApiClient):
     def get_organization_priority_list(
         self,
         user_id: str,
+        request: dingtalkproject__1__0_models.GetOrganizationPriorityListRequest,
     ) -> dingtalkproject__1__0_models.GetOrganizationPriorityListResponse:
         """
         @summary 获取企业优先级列表
         
+        @param request: GetOrganizationPriorityListRequest
         @return: GetOrganizationPriorityListResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkproject__1__0_models.GetOrganizationPriorityListHeaders()
-        return self.get_organization_priority_list_with_options(user_id, headers, runtime)
+        return self.get_organization_priority_list_with_options(user_id, request, headers, runtime)
 
     async def get_organization_priority_list_async(
         self,
         user_id: str,
+        request: dingtalkproject__1__0_models.GetOrganizationPriorityListRequest,
     ) -> dingtalkproject__1__0_models.GetOrganizationPriorityListResponse:
         """
         @summary 获取企业优先级列表
         
+        @param request: GetOrganizationPriorityListRequest
         @return: GetOrganizationPriorityListResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkproject__1__0_models.GetOrganizationPriorityListHeaders()
-        return await self.get_organization_priority_list_with_options_async(user_id, headers, runtime)
+        return await self.get_organization_priority_list_with_options_async(user_id, request, headers, runtime)
 
     def get_organization_task_with_options(
         self,
         task_id: str,
         user_id: str,
+        request: dingtalkproject__1__0_models.GetOrganizationTaskRequest,
         headers: dingtalkproject__1__0_models.GetOrganizationTaskHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkproject__1__0_models.GetOrganizationTaskResponse:
         """
         @summary 获取自由任务详情
         
+        @param request: GetOrganizationTaskRequest
         @param headers: GetOrganizationTaskHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetOrganizationTaskResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2420,16 +2464,19 @@ class Client(OpenApiClient):
         self,
         task_id: str,
         user_id: str,
+        request: dingtalkproject__1__0_models.GetOrganizationTaskRequest,
         headers: dingtalkproject__1__0_models.GetOrganizationTaskHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkproject__1__0_models.GetOrganizationTaskResponse:
         """
         @summary 获取自由任务详情
         
+        @param request: GetOrganizationTaskRequest
         @param headers: GetOrganizationTaskHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetOrganizationTaskResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2458,29 +2505,33 @@ class Client(OpenApiClient):
         self,
         task_id: str,
         user_id: str,
+        request: dingtalkproject__1__0_models.GetOrganizationTaskRequest,
     ) -> dingtalkproject__1__0_models.GetOrganizationTaskResponse:
         """
         @summary 获取自由任务详情
         
+        @param request: GetOrganizationTaskRequest
         @return: GetOrganizationTaskResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkproject__1__0_models.GetOrganizationTaskHeaders()
-        return self.get_organization_task_with_options(task_id, user_id, headers, runtime)
+        return self.get_organization_task_with_options(task_id, user_id, request, headers, runtime)
 
     async def get_organization_task_async(
         self,
         task_id: str,
         user_id: str,
+        request: dingtalkproject__1__0_models.GetOrganizationTaskRequest,
     ) -> dingtalkproject__1__0_models.GetOrganizationTaskResponse:
         """
         @summary 获取自由任务详情
         
+        @param request: GetOrganizationTaskRequest
         @return: GetOrganizationTaskResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkproject__1__0_models.GetOrganizationTaskHeaders()
-        return await self.get_organization_task_with_options_async(task_id, user_id, headers, runtime)
+        return await self.get_organization_task_with_options_async(task_id, user_id, request, headers, runtime)
 
     def get_project_group_with_options(
         self,
@@ -2742,16 +2793,19 @@ class Client(OpenApiClient):
         self,
         user_id: str,
         project_id: str,
+        request: dingtalkproject__1__0_models.GetProjectStatusListRequest,
         headers: dingtalkproject__1__0_models.GetProjectStatusListHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkproject__1__0_models.GetProjectStatusListResponse:
         """
         @summary 查询项目状态
         
+        @param request: GetProjectStatusListRequest
         @param headers: GetProjectStatusListHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetProjectStatusListResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2780,16 +2834,19 @@ class Client(OpenApiClient):
         self,
         user_id: str,
         project_id: str,
+        request: dingtalkproject__1__0_models.GetProjectStatusListRequest,
         headers: dingtalkproject__1__0_models.GetProjectStatusListHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkproject__1__0_models.GetProjectStatusListResponse:
         """
         @summary 查询项目状态
         
+        @param request: GetProjectStatusListRequest
         @param headers: GetProjectStatusListHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetProjectStatusListResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2818,29 +2875,33 @@ class Client(OpenApiClient):
         self,
         user_id: str,
         project_id: str,
+        request: dingtalkproject__1__0_models.GetProjectStatusListRequest,
     ) -> dingtalkproject__1__0_models.GetProjectStatusListResponse:
         """
         @summary 查询项目状态
         
+        @param request: GetProjectStatusListRequest
         @return: GetProjectStatusListResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkproject__1__0_models.GetProjectStatusListHeaders()
-        return self.get_project_status_list_with_options(user_id, project_id, headers, runtime)
+        return self.get_project_status_list_with_options(user_id, project_id, request, headers, runtime)
 
     async def get_project_status_list_async(
         self,
         user_id: str,
         project_id: str,
+        request: dingtalkproject__1__0_models.GetProjectStatusListRequest,
     ) -> dingtalkproject__1__0_models.GetProjectStatusListResponse:
         """
         @summary 查询项目状态
         
+        @param request: GetProjectStatusListRequest
         @return: GetProjectStatusListResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkproject__1__0_models.GetProjectStatusListHeaders()
-        return await self.get_project_status_list_with_options_async(user_id, project_id, headers, runtime)
+        return await self.get_project_status_list_with_options_async(user_id, project_id, request, headers, runtime)
 
     def get_task_by_ids_with_options(
         self,
@@ -3214,16 +3275,19 @@ class Client(OpenApiClient):
 
     def get_tb_project_source_with_options(
         self,
+        request: dingtalkproject__1__0_models.GetTbProjectSourceRequest,
         headers: dingtalkproject__1__0_models.GetTbProjectSourceHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkproject__1__0_models.GetTbProjectSourceResponse:
         """
         @summary 获取项目来源
         
+        @param request: GetTbProjectSourceRequest
         @param headers: GetTbProjectSourceHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetTbProjectSourceResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -3260,16 +3324,19 @@ class Client(OpenApiClient):
 
     async def get_tb_project_source_with_options_async(
         self,
+        request: dingtalkproject__1__0_models.GetTbProjectSourceRequest,
         headers: dingtalkproject__1__0_models.GetTbProjectSourceHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkproject__1__0_models.GetTbProjectSourceResponse:
         """
         @summary 获取项目来源
         
+        @param request: GetTbProjectSourceRequest
         @param headers: GetTbProjectSourceHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetTbProjectSourceResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -3304,25 +3371,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def get_tb_project_source(self) -> dingtalkproject__1__0_models.GetTbProjectSourceResponse:
+    def get_tb_project_source(
+        self,
+        request: dingtalkproject__1__0_models.GetTbProjectSourceRequest,
+    ) -> dingtalkproject__1__0_models.GetTbProjectSourceResponse:
         """
         @summary 获取项目来源
         
+        @param request: GetTbProjectSourceRequest
         @return: GetTbProjectSourceResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkproject__1__0_models.GetTbProjectSourceHeaders()
-        return self.get_tb_project_source_with_options(headers, runtime)
+        return self.get_tb_project_source_with_options(request, headers, runtime)
 
-    async def get_tb_project_source_async(self) -> dingtalkproject__1__0_models.GetTbProjectSourceResponse:
+    async def get_tb_project_source_async(
+        self,
+        request: dingtalkproject__1__0_models.GetTbProjectSourceRequest,
+    ) -> dingtalkproject__1__0_models.GetTbProjectSourceResponse:
         """
         @summary 获取项目来源
         
+        @param request: GetTbProjectSourceRequest
         @return: GetTbProjectSourceResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkproject__1__0_models.GetTbProjectSourceHeaders()
-        return await self.get_tb_project_source_with_options_async(headers, runtime)
+        return await self.get_tb_project_source_with_options_async(request, headers, runtime)
 
     def get_tb_user_id_by_staff_id_with_options(
         self,
@@ -5030,16 +5105,19 @@ class Client(OpenApiClient):
         self,
         project_id: str,
         user_id: str,
+        request: dingtalkproject__1__0_models.SuspendProjectRequest,
         headers: dingtalkproject__1__0_models.SuspendProjectHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkproject__1__0_models.SuspendProjectResponse:
         """
         @summary 归档项目
         
+        @param request: SuspendProjectRequest
         @param headers: SuspendProjectHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: SuspendProjectResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -5068,16 +5146,19 @@ class Client(OpenApiClient):
         self,
         project_id: str,
         user_id: str,
+        request: dingtalkproject__1__0_models.SuspendProjectRequest,
         headers: dingtalkproject__1__0_models.SuspendProjectHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkproject__1__0_models.SuspendProjectResponse:
         """
         @summary 归档项目
         
+        @param request: SuspendProjectRequest
         @param headers: SuspendProjectHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: SuspendProjectResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -5106,44 +5187,51 @@ class Client(OpenApiClient):
         self,
         project_id: str,
         user_id: str,
+        request: dingtalkproject__1__0_models.SuspendProjectRequest,
     ) -> dingtalkproject__1__0_models.SuspendProjectResponse:
         """
         @summary 归档项目
         
+        @param request: SuspendProjectRequest
         @return: SuspendProjectResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkproject__1__0_models.SuspendProjectHeaders()
-        return self.suspend_project_with_options(project_id, user_id, headers, runtime)
+        return self.suspend_project_with_options(project_id, user_id, request, headers, runtime)
 
     async def suspend_project_async(
         self,
         project_id: str,
         user_id: str,
+        request: dingtalkproject__1__0_models.SuspendProjectRequest,
     ) -> dingtalkproject__1__0_models.SuspendProjectResponse:
         """
         @summary 归档项目
         
+        @param request: SuspendProjectRequest
         @return: SuspendProjectResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkproject__1__0_models.SuspendProjectHeaders()
-        return await self.suspend_project_with_options_async(project_id, user_id, headers, runtime)
+        return await self.suspend_project_with_options_async(project_id, user_id, request, headers, runtime)
 
     def un_suspend_project_with_options(
         self,
         project_id: str,
         user_id: str,
+        request: dingtalkproject__1__0_models.UnSuspendProjectRequest,
         headers: dingtalkproject__1__0_models.UnSuspendProjectHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkproject__1__0_models.UnSuspendProjectResponse:
         """
         @summary 恢复项目归档
         
+        @param request: UnSuspendProjectRequest
         @param headers: UnSuspendProjectHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: UnSuspendProjectResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -5172,16 +5260,19 @@ class Client(OpenApiClient):
         self,
         project_id: str,
         user_id: str,
+        request: dingtalkproject__1__0_models.UnSuspendProjectRequest,
         headers: dingtalkproject__1__0_models.UnSuspendProjectHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkproject__1__0_models.UnSuspendProjectResponse:
         """
         @summary 恢复项目归档
         
+        @param request: UnSuspendProjectRequest
         @param headers: UnSuspendProjectHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: UnSuspendProjectResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -5210,29 +5301,33 @@ class Client(OpenApiClient):
         self,
         project_id: str,
         user_id: str,
+        request: dingtalkproject__1__0_models.UnSuspendProjectRequest,
     ) -> dingtalkproject__1__0_models.UnSuspendProjectResponse:
         """
         @summary 恢复项目归档
         
+        @param request: UnSuspendProjectRequest
         @return: UnSuspendProjectResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkproject__1__0_models.UnSuspendProjectHeaders()
-        return self.un_suspend_project_with_options(project_id, user_id, headers, runtime)
+        return self.un_suspend_project_with_options(project_id, user_id, request, headers, runtime)
 
     async def un_suspend_project_async(
         self,
         project_id: str,
         user_id: str,
+        request: dingtalkproject__1__0_models.UnSuspendProjectRequest,
     ) -> dingtalkproject__1__0_models.UnSuspendProjectResponse:
         """
         @summary 恢复项目归档
         
+        @param request: UnSuspendProjectRequest
         @return: UnSuspendProjectResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkproject__1__0_models.UnSuspendProjectHeaders()
-        return await self.un_suspend_project_with_options_async(project_id, user_id, headers, runtime)
+        return await self.un_suspend_project_with_options_async(project_id, user_id, request, headers, runtime)
 
     def update_customfield_value_with_options(
         self,

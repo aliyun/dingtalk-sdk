@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -1026,16 +1027,19 @@ class Client(OpenApiClient):
         self,
         device_id: str,
         book_id: str,
+        request: dingtalksmart_device__1__0_models.QueryDeviceVideoConferenceBookRequest,
         headers: dingtalksmart_device__1__0_models.QueryDeviceVideoConferenceBookHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalksmart_device__1__0_models.QueryDeviceVideoConferenceBookResponse:
         """
         @summary 查询硬件视频会议预约信息
         
+        @param request: QueryDeviceVideoConferenceBookRequest
         @param headers: QueryDeviceVideoConferenceBookHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryDeviceVideoConferenceBookResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1064,16 +1068,19 @@ class Client(OpenApiClient):
         self,
         device_id: str,
         book_id: str,
+        request: dingtalksmart_device__1__0_models.QueryDeviceVideoConferenceBookRequest,
         headers: dingtalksmart_device__1__0_models.QueryDeviceVideoConferenceBookHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalksmart_device__1__0_models.QueryDeviceVideoConferenceBookResponse:
         """
         @summary 查询硬件视频会议预约信息
         
+        @param request: QueryDeviceVideoConferenceBookRequest
         @param headers: QueryDeviceVideoConferenceBookHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryDeviceVideoConferenceBookResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1102,29 +1109,33 @@ class Client(OpenApiClient):
         self,
         device_id: str,
         book_id: str,
+        request: dingtalksmart_device__1__0_models.QueryDeviceVideoConferenceBookRequest,
     ) -> dingtalksmart_device__1__0_models.QueryDeviceVideoConferenceBookResponse:
         """
         @summary 查询硬件视频会议预约信息
         
+        @param request: QueryDeviceVideoConferenceBookRequest
         @return: QueryDeviceVideoConferenceBookResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalksmart_device__1__0_models.QueryDeviceVideoConferenceBookHeaders()
-        return self.query_device_video_conference_book_with_options(device_id, book_id, headers, runtime)
+        return self.query_device_video_conference_book_with_options(device_id, book_id, request, headers, runtime)
 
     async def query_device_video_conference_book_async(
         self,
         device_id: str,
         book_id: str,
+        request: dingtalksmart_device__1__0_models.QueryDeviceVideoConferenceBookRequest,
     ) -> dingtalksmart_device__1__0_models.QueryDeviceVideoConferenceBookResponse:
         """
         @summary 查询硬件视频会议预约信息
         
+        @param request: QueryDeviceVideoConferenceBookRequest
         @return: QueryDeviceVideoConferenceBookResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalksmart_device__1__0_models.QueryDeviceVideoConferenceBookHeaders()
-        return await self.query_device_video_conference_book_with_options_async(device_id, book_id, headers, runtime)
+        return await self.query_device_video_conference_book_with_options_async(device_id, book_id, request, headers, runtime)
 
     def remove_user_face_with_options(
         self,

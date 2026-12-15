@@ -21,9 +21,9 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
-        self._signature_algorithm = 'v2'
         self._endpoint_rule = ''
         if UtilClient.empty(self._endpoint):
             self._endpoint = 'api.dingtalk.com'
@@ -2732,20 +2732,177 @@ class Client(OpenApiClient):
         headers = dingtalkcontract__1__0_models.CreateTemplateProcessTaskHeaders()
         return await self.create_template_process_task_with_options_async(request, headers, runtime)
 
+    def create_template_sign_flow_with_options(
+        self,
+        request: dingtalkcontract__1__0_models.CreateTemplateSignFlowRequest,
+        headers: dingtalkcontract__1__0_models.CreateTemplateSignFlowHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkcontract__1__0_models.CreateTemplateSignFlowResponse:
+        """
+        @summary 通过模板发起电子签署流程
+        
+        @param request: CreateTemplateSignFlowRequest
+        @param headers: CreateTemplateSignFlowHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: CreateTemplateSignFlowResponse
+        """
+        UtilClient.validate_model(request)
+        body = {}
+        if not UtilClient.is_unset(request.biz_flow_id):
+            body['bizFlowId'] = request.biz_flow_id
+        if not UtilClient.is_unset(request.corp_id):
+            body['corpId'] = request.corp_id
+        if not UtilClient.is_unset(request.filler_assignments):
+            body['fillerAssignments'] = request.filler_assignments
+        if not UtilClient.is_unset(request.prefill_data):
+            body['prefillData'] = request.prefill_data
+        if not UtilClient.is_unset(request.request_id):
+            body['requestId'] = request.request_id
+        if not UtilClient.is_unset(request.sign_flow_config):
+            body['signFlowConfig'] = request.sign_flow_config
+        if not UtilClient.is_unset(request.sign_flow_initiator):
+            body['signFlowInitiator'] = request.sign_flow_initiator
+        if not UtilClient.is_unset(request.signer_assignments):
+            body['signerAssignments'] = request.signer_assignments
+        if not UtilClient.is_unset(request.template_id):
+            body['templateId'] = request.template_id
+        if not UtilClient.is_unset(request.user_id):
+            body['userId'] = request.user_id
+        if not UtilClient.is_unset(request.version_id):
+            body['versionId'] = request.version_id
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            body=OpenApiUtilClient.parse_to_map(body)
+        )
+        params = open_api_models.Params(
+            action='CreateTemplateSignFlow',
+            version='contract_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/contract/dingEsign/templateSignFlow',
+            method='POST',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkcontract__1__0_models.CreateTemplateSignFlowResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def create_template_sign_flow_with_options_async(
+        self,
+        request: dingtalkcontract__1__0_models.CreateTemplateSignFlowRequest,
+        headers: dingtalkcontract__1__0_models.CreateTemplateSignFlowHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkcontract__1__0_models.CreateTemplateSignFlowResponse:
+        """
+        @summary 通过模板发起电子签署流程
+        
+        @param request: CreateTemplateSignFlowRequest
+        @param headers: CreateTemplateSignFlowHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: CreateTemplateSignFlowResponse
+        """
+        UtilClient.validate_model(request)
+        body = {}
+        if not UtilClient.is_unset(request.biz_flow_id):
+            body['bizFlowId'] = request.biz_flow_id
+        if not UtilClient.is_unset(request.corp_id):
+            body['corpId'] = request.corp_id
+        if not UtilClient.is_unset(request.filler_assignments):
+            body['fillerAssignments'] = request.filler_assignments
+        if not UtilClient.is_unset(request.prefill_data):
+            body['prefillData'] = request.prefill_data
+        if not UtilClient.is_unset(request.request_id):
+            body['requestId'] = request.request_id
+        if not UtilClient.is_unset(request.sign_flow_config):
+            body['signFlowConfig'] = request.sign_flow_config
+        if not UtilClient.is_unset(request.sign_flow_initiator):
+            body['signFlowInitiator'] = request.sign_flow_initiator
+        if not UtilClient.is_unset(request.signer_assignments):
+            body['signerAssignments'] = request.signer_assignments
+        if not UtilClient.is_unset(request.template_id):
+            body['templateId'] = request.template_id
+        if not UtilClient.is_unset(request.user_id):
+            body['userId'] = request.user_id
+        if not UtilClient.is_unset(request.version_id):
+            body['versionId'] = request.version_id
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            body=OpenApiUtilClient.parse_to_map(body)
+        )
+        params = open_api_models.Params(
+            action='CreateTemplateSignFlow',
+            version='contract_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/contract/dingEsign/templateSignFlow',
+            method='POST',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkcontract__1__0_models.CreateTemplateSignFlowResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def create_template_sign_flow(
+        self,
+        request: dingtalkcontract__1__0_models.CreateTemplateSignFlowRequest,
+    ) -> dingtalkcontract__1__0_models.CreateTemplateSignFlowResponse:
+        """
+        @summary 通过模板发起电子签署流程
+        
+        @param request: CreateTemplateSignFlowRequest
+        @return: CreateTemplateSignFlowResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkcontract__1__0_models.CreateTemplateSignFlowHeaders()
+        return self.create_template_sign_flow_with_options(request, headers, runtime)
+
+    async def create_template_sign_flow_async(
+        self,
+        request: dingtalkcontract__1__0_models.CreateTemplateSignFlowRequest,
+    ) -> dingtalkcontract__1__0_models.CreateTemplateSignFlowResponse:
+        """
+        @summary 通过模板发起电子签署流程
+        
+        @param request: CreateTemplateSignFlowRequest
+        @return: CreateTemplateSignFlowResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkcontract__1__0_models.CreateTemplateSignFlowHeaders()
+        return await self.create_template_sign_flow_with_options_async(request, headers, runtime)
+
     def delete_checklist_rule_with_options(
         self,
         rule_id: str,
         checklist_id: str,
+        request: dingtalkcontract__1__0_models.DeleteChecklistRuleRequest,
         headers: dingtalkcontract__1__0_models.DeleteChecklistRuleHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcontract__1__0_models.DeleteChecklistRuleResponse:
         """
         @summary 删除审查清单里的自定义规则
         
+        @param request: DeleteChecklistRuleRequest
         @param headers: DeleteChecklistRuleHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DeleteChecklistRuleResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2774,16 +2931,19 @@ class Client(OpenApiClient):
         self,
         rule_id: str,
         checklist_id: str,
+        request: dingtalkcontract__1__0_models.DeleteChecklistRuleRequest,
         headers: dingtalkcontract__1__0_models.DeleteChecklistRuleHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcontract__1__0_models.DeleteChecklistRuleResponse:
         """
         @summary 删除审查清单里的自定义规则
         
+        @param request: DeleteChecklistRuleRequest
         @param headers: DeleteChecklistRuleHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DeleteChecklistRuleResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2812,43 +2972,50 @@ class Client(OpenApiClient):
         self,
         rule_id: str,
         checklist_id: str,
+        request: dingtalkcontract__1__0_models.DeleteChecklistRuleRequest,
     ) -> dingtalkcontract__1__0_models.DeleteChecklistRuleResponse:
         """
         @summary 删除审查清单里的自定义规则
         
+        @param request: DeleteChecklistRuleRequest
         @return: DeleteChecklistRuleResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcontract__1__0_models.DeleteChecklistRuleHeaders()
-        return self.delete_checklist_rule_with_options(rule_id, checklist_id, headers, runtime)
+        return self.delete_checklist_rule_with_options(rule_id, checklist_id, request, headers, runtime)
 
     async def delete_checklist_rule_async(
         self,
         rule_id: str,
         checklist_id: str,
+        request: dingtalkcontract__1__0_models.DeleteChecklistRuleRequest,
     ) -> dingtalkcontract__1__0_models.DeleteChecklistRuleResponse:
         """
         @summary 删除审查清单里的自定义规则
         
+        @param request: DeleteChecklistRuleRequest
         @return: DeleteChecklistRuleResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcontract__1__0_models.DeleteChecklistRuleHeaders()
-        return await self.delete_checklist_rule_with_options_async(rule_id, checklist_id, headers, runtime)
+        return await self.delete_checklist_rule_with_options_async(rule_id, checklist_id, request, headers, runtime)
 
     def delete_review_checklist_with_options(
         self,
         checklist_id: str,
+        request: dingtalkcontract__1__0_models.DeleteReviewChecklistRequest,
         headers: dingtalkcontract__1__0_models.DeleteReviewChecklistHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcontract__1__0_models.DeleteReviewChecklistResponse:
         """
         @summary 删除自定义审查清单
         
+        @param request: DeleteReviewChecklistRequest
         @param headers: DeleteReviewChecklistHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DeleteReviewChecklistResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2876,16 +3043,19 @@ class Client(OpenApiClient):
     async def delete_review_checklist_with_options_async(
         self,
         checklist_id: str,
+        request: dingtalkcontract__1__0_models.DeleteReviewChecklistRequest,
         headers: dingtalkcontract__1__0_models.DeleteReviewChecklistHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcontract__1__0_models.DeleteReviewChecklistResponse:
         """
         @summary 删除自定义审查清单
         
+        @param request: DeleteReviewChecklistRequest
         @param headers: DeleteReviewChecklistHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DeleteReviewChecklistResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2913,28 +3083,32 @@ class Client(OpenApiClient):
     def delete_review_checklist(
         self,
         checklist_id: str,
+        request: dingtalkcontract__1__0_models.DeleteReviewChecklistRequest,
     ) -> dingtalkcontract__1__0_models.DeleteReviewChecklistResponse:
         """
         @summary 删除自定义审查清单
         
+        @param request: DeleteReviewChecklistRequest
         @return: DeleteReviewChecklistResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcontract__1__0_models.DeleteReviewChecklistHeaders()
-        return self.delete_review_checklist_with_options(checklist_id, headers, runtime)
+        return self.delete_review_checklist_with_options(checklist_id, request, headers, runtime)
 
     async def delete_review_checklist_async(
         self,
         checklist_id: str,
+        request: dingtalkcontract__1__0_models.DeleteReviewChecklistRequest,
     ) -> dingtalkcontract__1__0_models.DeleteReviewChecklistResponse:
         """
         @summary 删除自定义审查清单
         
+        @param request: DeleteReviewChecklistRequest
         @return: DeleteReviewChecklistResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcontract__1__0_models.DeleteReviewChecklistHeaders()
-        return await self.delete_review_checklist_with_options_async(checklist_id, headers, runtime)
+        return await self.delete_review_checklist_with_options_async(checklist_id, request, headers, runtime)
 
     def esign_query_approval_info_with_options(
         self,
@@ -4631,16 +4805,19 @@ class Client(OpenApiClient):
     def get_review_checklist_with_options(
         self,
         checklist_id: str,
+        request: dingtalkcontract__1__0_models.GetReviewChecklistRequest,
         headers: dingtalkcontract__1__0_models.GetReviewChecklistHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcontract__1__0_models.GetReviewChecklistResponse:
         """
         @summary 获取自定义审查清单
         
+        @param request: GetReviewChecklistRequest
         @param headers: GetReviewChecklistHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetReviewChecklistResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -4668,16 +4845,19 @@ class Client(OpenApiClient):
     async def get_review_checklist_with_options_async(
         self,
         checklist_id: str,
+        request: dingtalkcontract__1__0_models.GetReviewChecklistRequest,
         headers: dingtalkcontract__1__0_models.GetReviewChecklistHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcontract__1__0_models.GetReviewChecklistResponse:
         """
         @summary 获取自定义审查清单
         
+        @param request: GetReviewChecklistRequest
         @param headers: GetReviewChecklistHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetReviewChecklistResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -4705,41 +4885,48 @@ class Client(OpenApiClient):
     def get_review_checklist(
         self,
         checklist_id: str,
+        request: dingtalkcontract__1__0_models.GetReviewChecklistRequest,
     ) -> dingtalkcontract__1__0_models.GetReviewChecklistResponse:
         """
         @summary 获取自定义审查清单
         
+        @param request: GetReviewChecklistRequest
         @return: GetReviewChecklistResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcontract__1__0_models.GetReviewChecklistHeaders()
-        return self.get_review_checklist_with_options(checklist_id, headers, runtime)
+        return self.get_review_checklist_with_options(checklist_id, request, headers, runtime)
 
     async def get_review_checklist_async(
         self,
         checklist_id: str,
+        request: dingtalkcontract__1__0_models.GetReviewChecklistRequest,
     ) -> dingtalkcontract__1__0_models.GetReviewChecklistResponse:
         """
         @summary 获取自定义审查清单
         
+        @param request: GetReviewChecklistRequest
         @return: GetReviewChecklistResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcontract__1__0_models.GetReviewChecklistHeaders()
-        return await self.get_review_checklist_with_options_async(checklist_id, headers, runtime)
+        return await self.get_review_checklist_with_options_async(checklist_id, request, headers, runtime)
 
     def list_review_checklists_with_options(
         self,
+        request: dingtalkcontract__1__0_models.ListReviewChecklistsRequest,
         headers: dingtalkcontract__1__0_models.ListReviewChecklistsHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcontract__1__0_models.ListReviewChecklistsResponse:
         """
         @summary 列出企业审查清单
         
+        @param request: ListReviewChecklistsRequest
         @param headers: ListReviewChecklistsHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ListReviewChecklistsResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -4766,16 +4953,19 @@ class Client(OpenApiClient):
 
     async def list_review_checklists_with_options_async(
         self,
+        request: dingtalkcontract__1__0_models.ListReviewChecklistsRequest,
         headers: dingtalkcontract__1__0_models.ListReviewChecklistsHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcontract__1__0_models.ListReviewChecklistsResponse:
         """
         @summary 列出企业审查清单
         
+        @param request: ListReviewChecklistsRequest
         @param headers: ListReviewChecklistsHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ListReviewChecklistsResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -4800,25 +4990,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def list_review_checklists(self) -> dingtalkcontract__1__0_models.ListReviewChecklistsResponse:
+    def list_review_checklists(
+        self,
+        request: dingtalkcontract__1__0_models.ListReviewChecklistsRequest,
+    ) -> dingtalkcontract__1__0_models.ListReviewChecklistsResponse:
         """
         @summary 列出企业审查清单
         
+        @param request: ListReviewChecklistsRequest
         @return: ListReviewChecklistsResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcontract__1__0_models.ListReviewChecklistsHeaders()
-        return self.list_review_checklists_with_options(headers, runtime)
+        return self.list_review_checklists_with_options(request, headers, runtime)
 
-    async def list_review_checklists_async(self) -> dingtalkcontract__1__0_models.ListReviewChecklistsResponse:
+    async def list_review_checklists_async(
+        self,
+        request: dingtalkcontract__1__0_models.ListReviewChecklistsRequest,
+    ) -> dingtalkcontract__1__0_models.ListReviewChecklistsResponse:
         """
         @summary 列出企业审查清单
         
+        @param request: ListReviewChecklistsRequest
         @return: ListReviewChecklistsResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcontract__1__0_models.ListReviewChecklistsHeaders()
-        return await self.list_review_checklists_with_options_async(headers, runtime)
+        return await self.list_review_checklists_with_options_async(request, headers, runtime)
 
     def open_esign_free_trail_with_options(
         self,
@@ -6655,6 +6853,270 @@ class Client(OpenApiClient):
         runtime = util_models.RuntimeOptions()
         headers = {}
         return await self.query_subject_public_risk_with_options_async(request, headers, runtime)
+
+    def query_template_detail_with_options(
+        self,
+        request: dingtalkcontract__1__0_models.QueryTemplateDetailRequest,
+        headers: dingtalkcontract__1__0_models.QueryTemplateDetailHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkcontract__1__0_models.QueryTemplateDetailResponse:
+        """
+        @summary 查询电子签模板详情
+        
+        @param request: QueryTemplateDetailRequest
+        @param headers: QueryTemplateDetailHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: QueryTemplateDetailResponse
+        """
+        UtilClient.validate_model(request)
+        body = {}
+        if not UtilClient.is_unset(request.corp_id):
+            body['corpId'] = request.corp_id
+        if not UtilClient.is_unset(request.request_id):
+            body['requestId'] = request.request_id
+        if not UtilClient.is_unset(request.template_id):
+            body['templateId'] = request.template_id
+        if not UtilClient.is_unset(request.user_id):
+            body['userId'] = request.user_id
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            body=OpenApiUtilClient.parse_to_map(body)
+        )
+        params = open_api_models.Params(
+            action='QueryTemplateDetail',
+            version='contract_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/contract/dingEsign/templates/detail',
+            method='POST',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkcontract__1__0_models.QueryTemplateDetailResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def query_template_detail_with_options_async(
+        self,
+        request: dingtalkcontract__1__0_models.QueryTemplateDetailRequest,
+        headers: dingtalkcontract__1__0_models.QueryTemplateDetailHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkcontract__1__0_models.QueryTemplateDetailResponse:
+        """
+        @summary 查询电子签模板详情
+        
+        @param request: QueryTemplateDetailRequest
+        @param headers: QueryTemplateDetailHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: QueryTemplateDetailResponse
+        """
+        UtilClient.validate_model(request)
+        body = {}
+        if not UtilClient.is_unset(request.corp_id):
+            body['corpId'] = request.corp_id
+        if not UtilClient.is_unset(request.request_id):
+            body['requestId'] = request.request_id
+        if not UtilClient.is_unset(request.template_id):
+            body['templateId'] = request.template_id
+        if not UtilClient.is_unset(request.user_id):
+            body['userId'] = request.user_id
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            body=OpenApiUtilClient.parse_to_map(body)
+        )
+        params = open_api_models.Params(
+            action='QueryTemplateDetail',
+            version='contract_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/contract/dingEsign/templates/detail',
+            method='POST',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkcontract__1__0_models.QueryTemplateDetailResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def query_template_detail(
+        self,
+        request: dingtalkcontract__1__0_models.QueryTemplateDetailRequest,
+    ) -> dingtalkcontract__1__0_models.QueryTemplateDetailResponse:
+        """
+        @summary 查询电子签模板详情
+        
+        @param request: QueryTemplateDetailRequest
+        @return: QueryTemplateDetailResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkcontract__1__0_models.QueryTemplateDetailHeaders()
+        return self.query_template_detail_with_options(request, headers, runtime)
+
+    async def query_template_detail_async(
+        self,
+        request: dingtalkcontract__1__0_models.QueryTemplateDetailRequest,
+    ) -> dingtalkcontract__1__0_models.QueryTemplateDetailResponse:
+        """
+        @summary 查询电子签模板详情
+        
+        @param request: QueryTemplateDetailRequest
+        @return: QueryTemplateDetailResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkcontract__1__0_models.QueryTemplateDetailHeaders()
+        return await self.query_template_detail_with_options_async(request, headers, runtime)
+
+    def query_templates_with_options(
+        self,
+        request: dingtalkcontract__1__0_models.QueryTemplatesRequest,
+        headers: dingtalkcontract__1__0_models.QueryTemplatesHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkcontract__1__0_models.QueryTemplatesResponse:
+        """
+        @summary 查询电子签模板列表
+        
+        @param request: QueryTemplatesRequest
+        @param headers: QueryTemplatesHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: QueryTemplatesResponse
+        """
+        UtilClient.validate_model(request)
+        body = {}
+        if not UtilClient.is_unset(request.company_id):
+            body['companyId'] = request.company_id
+        if not UtilClient.is_unset(request.company_name):
+            body['companyName'] = request.company_name
+        if not UtilClient.is_unset(request.corp_id):
+            body['corpId'] = request.corp_id
+        if not UtilClient.is_unset(request.page_number):
+            body['pageNumber'] = request.page_number
+        if not UtilClient.is_unset(request.page_size):
+            body['pageSize'] = request.page_size
+        if not UtilClient.is_unset(request.request_id):
+            body['requestId'] = request.request_id
+        if not UtilClient.is_unset(request.user_id):
+            body['userId'] = request.user_id
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            body=OpenApiUtilClient.parse_to_map(body)
+        )
+        params = open_api_models.Params(
+            action='QueryTemplates',
+            version='contract_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/contract/dingEsign/templates/query',
+            method='POST',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkcontract__1__0_models.QueryTemplatesResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def query_templates_with_options_async(
+        self,
+        request: dingtalkcontract__1__0_models.QueryTemplatesRequest,
+        headers: dingtalkcontract__1__0_models.QueryTemplatesHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkcontract__1__0_models.QueryTemplatesResponse:
+        """
+        @summary 查询电子签模板列表
+        
+        @param request: QueryTemplatesRequest
+        @param headers: QueryTemplatesHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: QueryTemplatesResponse
+        """
+        UtilClient.validate_model(request)
+        body = {}
+        if not UtilClient.is_unset(request.company_id):
+            body['companyId'] = request.company_id
+        if not UtilClient.is_unset(request.company_name):
+            body['companyName'] = request.company_name
+        if not UtilClient.is_unset(request.corp_id):
+            body['corpId'] = request.corp_id
+        if not UtilClient.is_unset(request.page_number):
+            body['pageNumber'] = request.page_number
+        if not UtilClient.is_unset(request.page_size):
+            body['pageSize'] = request.page_size
+        if not UtilClient.is_unset(request.request_id):
+            body['requestId'] = request.request_id
+        if not UtilClient.is_unset(request.user_id):
+            body['userId'] = request.user_id
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            body=OpenApiUtilClient.parse_to_map(body)
+        )
+        params = open_api_models.Params(
+            action='QueryTemplates',
+            version='contract_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/contract/dingEsign/templates/query',
+            method='POST',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkcontract__1__0_models.QueryTemplatesResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def query_templates(
+        self,
+        request: dingtalkcontract__1__0_models.QueryTemplatesRequest,
+    ) -> dingtalkcontract__1__0_models.QueryTemplatesResponse:
+        """
+        @summary 查询电子签模板列表
+        
+        @param request: QueryTemplatesRequest
+        @return: QueryTemplatesResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkcontract__1__0_models.QueryTemplatesHeaders()
+        return self.query_templates_with_options(request, headers, runtime)
+
+    async def query_templates_async(
+        self,
+        request: dingtalkcontract__1__0_models.QueryTemplatesRequest,
+    ) -> dingtalkcontract__1__0_models.QueryTemplatesResponse:
+        """
+        @summary 查询电子签模板列表
+        
+        @param request: QueryTemplatesRequest
+        @return: QueryTemplatesResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkcontract__1__0_models.QueryTemplatesHeaders()
+        return await self.query_templates_with_options_async(request, headers, runtime)
 
     def search_file_keyword_positions_with_options(
         self,

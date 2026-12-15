@@ -43,6 +43,26 @@ class ApprovalListHeaders(TeaModel):
         return self
 
 
+class ApprovalListRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class ApprovalListResponseBodyDataApprovalNodes(TeaModel):
     def __init__(
         self,
@@ -1382,6 +1402,26 @@ class GetAttachsApprovalHeaders(TeaModel):
         return self
 
 
+class GetAttachsApprovalRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class GetAttachsApprovalResponseBodyDataFiles(TeaModel):
     def __init__(
         self,
@@ -1732,6 +1772,26 @@ class GetContractMarginHeaders(TeaModel):
         return self
 
 
+class GetContractMarginRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class GetContractMarginResponseBody(TeaModel):
     def __init__(
         self,
@@ -1839,6 +1899,26 @@ class GetCorpConsoleHeaders(TeaModel):
         return self
 
 
+class GetCorpConsoleRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class GetCorpConsoleResponseBody(TeaModel):
     def __init__(
         self,
@@ -1943,6 +2023,26 @@ class GetCorpInfoHeaders(TeaModel):
             self.service_group = m.get('serviceGroup')
         if m.get('x-acs-dingtalk-access-token') is not None:
             self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class GetCorpInfoRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 
@@ -2221,6 +2321,26 @@ class GetFileInfoHeaders(TeaModel):
             self.service_group = m.get('serviceGroup')
         if m.get('x-acs-dingtalk-access-token') is not None:
             self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class GetFileInfoRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 
@@ -2528,6 +2648,26 @@ class GetFlowDetailHeaders(TeaModel):
         return self
 
 
+class GetFlowDetailRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class GetFlowDetailResponseBodyLogs(TeaModel):
     def __init__(
         self,
@@ -2712,6 +2852,26 @@ class GetFlowDocsHeaders(TeaModel):
         return self
 
 
+class GetFlowDocsRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class GetFlowDocsResponseBodyData(TeaModel):
     def __init__(
         self,
@@ -2866,6 +3026,26 @@ class GetIsvStatusHeaders(TeaModel):
         return self
 
 
+class GetIsvStatusRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class GetIsvStatusResponseBody(TeaModel):
     def __init__(
         self,
@@ -2976,6 +3156,26 @@ class GetSignDetailHeaders(TeaModel):
             self.service_group = m.get('serviceGroup')
         if m.get('x-acs-dingtalk-access-token') is not None:
             self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class GetSignDetailRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 
@@ -3141,6 +3341,26 @@ class GetUserInfoHeaders(TeaModel):
             self.service_group = m.get('serviceGroup')
         if m.get('x-acs-dingtalk-access-token') is not None:
             self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class GetUserInfoRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 

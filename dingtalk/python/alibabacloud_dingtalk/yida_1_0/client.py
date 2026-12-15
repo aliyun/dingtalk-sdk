@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -5509,6 +5510,8 @@ class Client(OpenApiClient):
         """
         UtilClient.validate_model(request)
         query = {}
+        if not UtilClient.is_unset(request.env):
+            query['env'] = request.env
         if not UtilClient.is_unset(request.file_url):
             query['fileUrl'] = request.file_url
         if not UtilClient.is_unset(request.language):
@@ -5561,6 +5564,8 @@ class Client(OpenApiClient):
         """
         UtilClient.validate_model(request)
         query = {}
+        if not UtilClient.is_unset(request.env):
+            query['env'] = request.env
         if not UtilClient.is_unset(request.file_url):
             query['fileUrl'] = request.file_url
         if not UtilClient.is_unset(request.language):

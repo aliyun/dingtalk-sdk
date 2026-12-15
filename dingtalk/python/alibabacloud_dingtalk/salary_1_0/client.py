@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -146,16 +147,19 @@ class Client(OpenApiClient):
 
     def get_salary_group_with_options(
         self,
+        request: dingtalksalary__1__0_models.GetSalaryGroupRequest,
         headers: dingtalksalary__1__0_models.GetSalaryGroupHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalksalary__1__0_models.GetSalaryGroupResponse:
         """
         @summary 小微薪酬获取薪资组
         
+        @param request: GetSalaryGroupRequest
         @param headers: GetSalaryGroupHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetSalaryGroupResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -182,16 +186,19 @@ class Client(OpenApiClient):
 
     async def get_salary_group_with_options_async(
         self,
+        request: dingtalksalary__1__0_models.GetSalaryGroupRequest,
         headers: dingtalksalary__1__0_models.GetSalaryGroupHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalksalary__1__0_models.GetSalaryGroupResponse:
         """
         @summary 小微薪酬获取薪资组
         
+        @param request: GetSalaryGroupRequest
         @param headers: GetSalaryGroupHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetSalaryGroupResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -216,25 +223,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def get_salary_group(self) -> dingtalksalary__1__0_models.GetSalaryGroupResponse:
+    def get_salary_group(
+        self,
+        request: dingtalksalary__1__0_models.GetSalaryGroupRequest,
+    ) -> dingtalksalary__1__0_models.GetSalaryGroupResponse:
         """
         @summary 小微薪酬获取薪资组
         
+        @param request: GetSalaryGroupRequest
         @return: GetSalaryGroupResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalksalary__1__0_models.GetSalaryGroupHeaders()
-        return self.get_salary_group_with_options(headers, runtime)
+        return self.get_salary_group_with_options(request, headers, runtime)
 
-    async def get_salary_group_async(self) -> dingtalksalary__1__0_models.GetSalaryGroupResponse:
+    async def get_salary_group_async(
+        self,
+        request: dingtalksalary__1__0_models.GetSalaryGroupRequest,
+    ) -> dingtalksalary__1__0_models.GetSalaryGroupResponse:
         """
         @summary 小微薪酬获取薪资组
         
+        @param request: GetSalaryGroupRequest
         @return: GetSalaryGroupResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalksalary__1__0_models.GetSalaryGroupHeaders()
-        return await self.get_salary_group_with_options_async(headers, runtime)
+        return await self.get_salary_group_with_options_async(request, headers, runtime)
 
     def get_salary_item_with_options(
         self,
@@ -352,16 +367,19 @@ class Client(OpenApiClient):
 
     def get_salary_item_group_with_options(
         self,
+        request: dingtalksalary__1__0_models.GetSalaryItemGroupRequest,
         headers: dingtalksalary__1__0_models.GetSalaryItemGroupHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalksalary__1__0_models.GetSalaryItemGroupResponse:
         """
         @summary 小微薪酬获取薪资项目大类
         
+        @param request: GetSalaryItemGroupRequest
         @param headers: GetSalaryItemGroupHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetSalaryItemGroupResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -388,16 +406,19 @@ class Client(OpenApiClient):
 
     async def get_salary_item_group_with_options_async(
         self,
+        request: dingtalksalary__1__0_models.GetSalaryItemGroupRequest,
         headers: dingtalksalary__1__0_models.GetSalaryItemGroupHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalksalary__1__0_models.GetSalaryItemGroupResponse:
         """
         @summary 小微薪酬获取薪资项目大类
         
+        @param request: GetSalaryItemGroupRequest
         @param headers: GetSalaryItemGroupHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetSalaryItemGroupResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -422,25 +443,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def get_salary_item_group(self) -> dingtalksalary__1__0_models.GetSalaryItemGroupResponse:
+    def get_salary_item_group(
+        self,
+        request: dingtalksalary__1__0_models.GetSalaryItemGroupRequest,
+    ) -> dingtalksalary__1__0_models.GetSalaryItemGroupResponse:
         """
         @summary 小微薪酬获取薪资项目大类
         
+        @param request: GetSalaryItemGroupRequest
         @return: GetSalaryItemGroupResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalksalary__1__0_models.GetSalaryItemGroupHeaders()
-        return self.get_salary_item_group_with_options(headers, runtime)
+        return self.get_salary_item_group_with_options(request, headers, runtime)
 
-    async def get_salary_item_group_async(self) -> dingtalksalary__1__0_models.GetSalaryItemGroupResponse:
+    async def get_salary_item_group_async(
+        self,
+        request: dingtalksalary__1__0_models.GetSalaryItemGroupRequest,
+    ) -> dingtalksalary__1__0_models.GetSalaryItemGroupResponse:
         """
         @summary 小微薪酬获取薪资项目大类
         
+        @param request: GetSalaryItemGroupRequest
         @return: GetSalaryItemGroupResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalksalary__1__0_models.GetSalaryItemGroupHeaders()
-        return await self.get_salary_item_group_with_options_async(headers, runtime)
+        return await self.get_salary_item_group_with_options_async(request, headers, runtime)
 
     def list_salary_calculation_with_options(
         self,

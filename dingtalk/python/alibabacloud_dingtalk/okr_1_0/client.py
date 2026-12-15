@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -1182,16 +1183,19 @@ class Client(OpenApiClient):
 
     def get_period_list_with_options(
         self,
+        request: dingtalkokr__1__0_models.GetPeriodListRequest,
         headers: dingtalkokr__1__0_models.GetPeriodListHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkokr__1__0_models.GetPeriodListResponse:
         """
         @summary 获取周期列表
         
+        @param request: GetPeriodListRequest
         @param headers: GetPeriodListHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetPeriodListResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1218,16 +1222,19 @@ class Client(OpenApiClient):
 
     async def get_period_list_with_options_async(
         self,
+        request: dingtalkokr__1__0_models.GetPeriodListRequest,
         headers: dingtalkokr__1__0_models.GetPeriodListHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkokr__1__0_models.GetPeriodListResponse:
         """
         @summary 获取周期列表
         
+        @param request: GetPeriodListRequest
         @param headers: GetPeriodListHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetPeriodListResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1252,25 +1259,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def get_period_list(self) -> dingtalkokr__1__0_models.GetPeriodListResponse:
+    def get_period_list(
+        self,
+        request: dingtalkokr__1__0_models.GetPeriodListRequest,
+    ) -> dingtalkokr__1__0_models.GetPeriodListResponse:
         """
         @summary 获取周期列表
         
+        @param request: GetPeriodListRequest
         @return: GetPeriodListResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkokr__1__0_models.GetPeriodListHeaders()
-        return self.get_period_list_with_options(headers, runtime)
+        return self.get_period_list_with_options(request, headers, runtime)
 
-    async def get_period_list_async(self) -> dingtalkokr__1__0_models.GetPeriodListResponse:
+    async def get_period_list_async(
+        self,
+        request: dingtalkokr__1__0_models.GetPeriodListRequest,
+    ) -> dingtalkokr__1__0_models.GetPeriodListResponse:
         """
         @summary 获取周期列表
         
+        @param request: GetPeriodListRequest
         @return: GetPeriodListResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkokr__1__0_models.GetPeriodListHeaders()
-        return await self.get_period_list_with_options_async(headers, runtime)
+        return await self.get_period_list_with_options_async(request, headers, runtime)
 
     def get_permission_with_options(
         self,

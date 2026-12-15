@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -782,6 +783,8 @@ class Client(OpenApiClient):
             body['operatorUserId'] = request.operator_user_id
         if not UtilClient.is_unset(request.report_content):
             body['reportContent'] = request.report_content
+        if not UtilClient.is_unset(request.report_fields):
+            body['reportFields'] = request.report_fields
         if not UtilClient.is_unset(request.sub_tasks):
             body['subTasks'] = request.sub_tasks
         real_headers = {}
@@ -837,6 +840,8 @@ class Client(OpenApiClient):
             body['operatorUserId'] = request.operator_user_id
         if not UtilClient.is_unset(request.report_content):
             body['reportContent'] = request.report_content
+        if not UtilClient.is_unset(request.report_fields):
+            body['reportFields'] = request.report_fields
         if not UtilClient.is_unset(request.sub_tasks):
             body['subTasks'] = request.sub_tasks
         real_headers = {}
@@ -1269,16 +1274,19 @@ class Client(OpenApiClient):
     def delete_recording_schedule_with_options(
         self,
         task_id: str,
+        request: dingtalkdvi__1__0_models.DeleteRecordingScheduleRequest,
         headers: dingtalkdvi__1__0_models.DeleteRecordingScheduleHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkdvi__1__0_models.DeleteRecordingScheduleResponse:
         """
         @summary 删除录制计划
         
+        @param request: DeleteRecordingScheduleRequest
         @param headers: DeleteRecordingScheduleHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DeleteRecordingScheduleResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1306,16 +1314,19 @@ class Client(OpenApiClient):
     async def delete_recording_schedule_with_options_async(
         self,
         task_id: str,
+        request: dingtalkdvi__1__0_models.DeleteRecordingScheduleRequest,
         headers: dingtalkdvi__1__0_models.DeleteRecordingScheduleHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkdvi__1__0_models.DeleteRecordingScheduleResponse:
         """
         @summary 删除录制计划
         
+        @param request: DeleteRecordingScheduleRequest
         @param headers: DeleteRecordingScheduleHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DeleteRecordingScheduleResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1343,28 +1354,32 @@ class Client(OpenApiClient):
     def delete_recording_schedule(
         self,
         task_id: str,
+        request: dingtalkdvi__1__0_models.DeleteRecordingScheduleRequest,
     ) -> dingtalkdvi__1__0_models.DeleteRecordingScheduleResponse:
         """
         @summary 删除录制计划
         
+        @param request: DeleteRecordingScheduleRequest
         @return: DeleteRecordingScheduleResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkdvi__1__0_models.DeleteRecordingScheduleHeaders()
-        return self.delete_recording_schedule_with_options(task_id, headers, runtime)
+        return self.delete_recording_schedule_with_options(task_id, request, headers, runtime)
 
     async def delete_recording_schedule_async(
         self,
         task_id: str,
+        request: dingtalkdvi__1__0_models.DeleteRecordingScheduleRequest,
     ) -> dingtalkdvi__1__0_models.DeleteRecordingScheduleResponse:
         """
         @summary 删除录制计划
         
+        @param request: DeleteRecordingScheduleRequest
         @return: DeleteRecordingScheduleResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkdvi__1__0_models.DeleteRecordingScheduleHeaders()
-        return await self.delete_recording_schedule_with_options_async(task_id, headers, runtime)
+        return await self.delete_recording_schedule_with_options_async(task_id, request, headers, runtime)
 
     def get_a1device_binding_with_options(
         self,
@@ -1952,6 +1967,116 @@ class Client(OpenApiClient):
         headers = dingtalkdvi__1__0_models.GetAudioFileInfoHeaders()
         return await self.get_audio_file_info_with_options_async(request, headers, runtime)
 
+    def get_audio_transcript_with_options(
+        self,
+        file_id: str,
+        request: dingtalkdvi__1__0_models.GetAudioTranscriptRequest,
+        headers: dingtalkdvi__1__0_models.GetAudioTranscriptHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkdvi__1__0_models.GetAudioTranscriptResponse:
+        """
+        @summary 获取音频转写信息
+        
+        @param request: GetAudioTranscriptRequest
+        @param headers: GetAudioTranscriptHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: GetAudioTranscriptResponse
+        """
+        UtilClient.validate_model(request)
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers
+        )
+        params = open_api_models.Params(
+            action='GetAudioTranscript',
+            version='dvi_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/dvi/audio/raw/files/{file_id}/transcripts',
+            method='GET',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkdvi__1__0_models.GetAudioTranscriptResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def get_audio_transcript_with_options_async(
+        self,
+        file_id: str,
+        request: dingtalkdvi__1__0_models.GetAudioTranscriptRequest,
+        headers: dingtalkdvi__1__0_models.GetAudioTranscriptHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkdvi__1__0_models.GetAudioTranscriptResponse:
+        """
+        @summary 获取音频转写信息
+        
+        @param request: GetAudioTranscriptRequest
+        @param headers: GetAudioTranscriptHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: GetAudioTranscriptResponse
+        """
+        UtilClient.validate_model(request)
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers
+        )
+        params = open_api_models.Params(
+            action='GetAudioTranscript',
+            version='dvi_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/dvi/audio/raw/files/{file_id}/transcripts',
+            method='GET',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkdvi__1__0_models.GetAudioTranscriptResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def get_audio_transcript(
+        self,
+        file_id: str,
+        request: dingtalkdvi__1__0_models.GetAudioTranscriptRequest,
+    ) -> dingtalkdvi__1__0_models.GetAudioTranscriptResponse:
+        """
+        @summary 获取音频转写信息
+        
+        @param request: GetAudioTranscriptRequest
+        @return: GetAudioTranscriptResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkdvi__1__0_models.GetAudioTranscriptHeaders()
+        return self.get_audio_transcript_with_options(file_id, request, headers, runtime)
+
+    async def get_audio_transcript_async(
+        self,
+        file_id: str,
+        request: dingtalkdvi__1__0_models.GetAudioTranscriptRequest,
+    ) -> dingtalkdvi__1__0_models.GetAudioTranscriptResponse:
+        """
+        @summary 获取音频转写信息
+        
+        @param request: GetAudioTranscriptRequest
+        @return: GetAudioTranscriptResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkdvi__1__0_models.GetAudioTranscriptHeaders()
+        return await self.get_audio_transcript_with_options_async(file_id, request, headers, runtime)
+
     def get_customer_info_with_options(
         self,
         request: dingtalkdvi__1__0_models.GetCustomerInfoRequest,
@@ -2525,16 +2650,19 @@ class Client(OpenApiClient):
     def get_recording_schedule_with_options(
         self,
         task_id: str,
+        request: dingtalkdvi__1__0_models.GetRecordingScheduleRequest,
         headers: dingtalkdvi__1__0_models.GetRecordingScheduleHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkdvi__1__0_models.GetRecordingScheduleResponse:
         """
         @summary 获取录制计划
         
+        @param request: GetRecordingScheduleRequest
         @param headers: GetRecordingScheduleHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetRecordingScheduleResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2562,16 +2690,19 @@ class Client(OpenApiClient):
     async def get_recording_schedule_with_options_async(
         self,
         task_id: str,
+        request: dingtalkdvi__1__0_models.GetRecordingScheduleRequest,
         headers: dingtalkdvi__1__0_models.GetRecordingScheduleHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkdvi__1__0_models.GetRecordingScheduleResponse:
         """
         @summary 获取录制计划
         
+        @param request: GetRecordingScheduleRequest
         @param headers: GetRecordingScheduleHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetRecordingScheduleResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2599,28 +2730,32 @@ class Client(OpenApiClient):
     def get_recording_schedule(
         self,
         task_id: str,
+        request: dingtalkdvi__1__0_models.GetRecordingScheduleRequest,
     ) -> dingtalkdvi__1__0_models.GetRecordingScheduleResponse:
         """
         @summary 获取录制计划
         
+        @param request: GetRecordingScheduleRequest
         @return: GetRecordingScheduleResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkdvi__1__0_models.GetRecordingScheduleHeaders()
-        return self.get_recording_schedule_with_options(task_id, headers, runtime)
+        return self.get_recording_schedule_with_options(task_id, request, headers, runtime)
 
     async def get_recording_schedule_async(
         self,
         task_id: str,
+        request: dingtalkdvi__1__0_models.GetRecordingScheduleRequest,
     ) -> dingtalkdvi__1__0_models.GetRecordingScheduleResponse:
         """
         @summary 获取录制计划
         
+        @param request: GetRecordingScheduleRequest
         @return: GetRecordingScheduleResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkdvi__1__0_models.GetRecordingScheduleHeaders()
-        return await self.get_recording_schedule_with_options_async(task_id, headers, runtime)
+        return await self.get_recording_schedule_with_options_async(task_id, request, headers, runtime)
 
     def get_service_chapter_summary_with_options(
         self,
@@ -3194,16 +3329,19 @@ class Client(OpenApiClient):
 
     def get_solution_config_with_options(
         self,
+        request: dingtalkdvi__1__0_models.GetSolutionConfigRequest,
         headers: dingtalkdvi__1__0_models.GetSolutionConfigHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkdvi__1__0_models.GetSolutionConfigResponse:
         """
         @summary 获取分析方案配置
         
+        @param request: GetSolutionConfigRequest
         @param headers: GetSolutionConfigHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetSolutionConfigResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -3230,16 +3368,19 @@ class Client(OpenApiClient):
 
     async def get_solution_config_with_options_async(
         self,
+        request: dingtalkdvi__1__0_models.GetSolutionConfigRequest,
         headers: dingtalkdvi__1__0_models.GetSolutionConfigHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkdvi__1__0_models.GetSolutionConfigResponse:
         """
         @summary 获取分析方案配置
         
+        @param request: GetSolutionConfigRequest
         @param headers: GetSolutionConfigHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetSolutionConfigResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -3264,39 +3405,50 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def get_solution_config(self) -> dingtalkdvi__1__0_models.GetSolutionConfigResponse:
+    def get_solution_config(
+        self,
+        request: dingtalkdvi__1__0_models.GetSolutionConfigRequest,
+    ) -> dingtalkdvi__1__0_models.GetSolutionConfigResponse:
         """
         @summary 获取分析方案配置
         
+        @param request: GetSolutionConfigRequest
         @return: GetSolutionConfigResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkdvi__1__0_models.GetSolutionConfigHeaders()
-        return self.get_solution_config_with_options(headers, runtime)
+        return self.get_solution_config_with_options(request, headers, runtime)
 
-    async def get_solution_config_async(self) -> dingtalkdvi__1__0_models.GetSolutionConfigResponse:
+    async def get_solution_config_async(
+        self,
+        request: dingtalkdvi__1__0_models.GetSolutionConfigRequest,
+    ) -> dingtalkdvi__1__0_models.GetSolutionConfigResponse:
         """
         @summary 获取分析方案配置
         
+        @param request: GetSolutionConfigRequest
         @return: GetSolutionConfigResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkdvi__1__0_models.GetSolutionConfigHeaders()
-        return await self.get_solution_config_with_options_async(headers, runtime)
+        return await self.get_solution_config_with_options_async(request, headers, runtime)
 
     def get_team_with_options(
         self,
         team_code: str,
+        request: dingtalkdvi__1__0_models.GetTeamRequest,
         headers: dingtalkdvi__1__0_models.GetTeamHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkdvi__1__0_models.GetTeamResponse:
         """
         @summary 获取团队信息
         
+        @param request: GetTeamRequest
         @param headers: GetTeamHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetTeamResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -3324,16 +3476,19 @@ class Client(OpenApiClient):
     async def get_team_with_options_async(
         self,
         team_code: str,
+        request: dingtalkdvi__1__0_models.GetTeamRequest,
         headers: dingtalkdvi__1__0_models.GetTeamHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkdvi__1__0_models.GetTeamResponse:
         """
         @summary 获取团队信息
         
+        @param request: GetTeamRequest
         @param headers: GetTeamHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetTeamResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -3361,42 +3516,49 @@ class Client(OpenApiClient):
     def get_team(
         self,
         team_code: str,
+        request: dingtalkdvi__1__0_models.GetTeamRequest,
     ) -> dingtalkdvi__1__0_models.GetTeamResponse:
         """
         @summary 获取团队信息
         
+        @param request: GetTeamRequest
         @return: GetTeamResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkdvi__1__0_models.GetTeamHeaders()
-        return self.get_team_with_options(team_code, headers, runtime)
+        return self.get_team_with_options(team_code, request, headers, runtime)
 
     async def get_team_async(
         self,
         team_code: str,
+        request: dingtalkdvi__1__0_models.GetTeamRequest,
     ) -> dingtalkdvi__1__0_models.GetTeamResponse:
         """
         @summary 获取团队信息
         
+        @param request: GetTeamRequest
         @return: GetTeamResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkdvi__1__0_models.GetTeamHeaders()
-        return await self.get_team_with_options_async(team_code, headers, runtime)
+        return await self.get_team_with_options_async(team_code, request, headers, runtime)
 
     def get_team_member_with_options(
         self,
         team_code: str,
+        request: dingtalkdvi__1__0_models.GetTeamMemberRequest,
         headers: dingtalkdvi__1__0_models.GetTeamMemberHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkdvi__1__0_models.GetTeamMemberResponse:
         """
         @summary 查询团队成员
         
+        @param request: GetTeamMemberRequest
         @param headers: GetTeamMemberHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetTeamMemberResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -3424,16 +3586,19 @@ class Client(OpenApiClient):
     async def get_team_member_with_options_async(
         self,
         team_code: str,
+        request: dingtalkdvi__1__0_models.GetTeamMemberRequest,
         headers: dingtalkdvi__1__0_models.GetTeamMemberHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkdvi__1__0_models.GetTeamMemberResponse:
         """
         @summary 查询团队成员
         
+        @param request: GetTeamMemberRequest
         @param headers: GetTeamMemberHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetTeamMemberResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -3461,28 +3626,32 @@ class Client(OpenApiClient):
     def get_team_member(
         self,
         team_code: str,
+        request: dingtalkdvi__1__0_models.GetTeamMemberRequest,
     ) -> dingtalkdvi__1__0_models.GetTeamMemberResponse:
         """
         @summary 查询团队成员
         
+        @param request: GetTeamMemberRequest
         @return: GetTeamMemberResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkdvi__1__0_models.GetTeamMemberHeaders()
-        return self.get_team_member_with_options(team_code, headers, runtime)
+        return self.get_team_member_with_options(team_code, request, headers, runtime)
 
     async def get_team_member_async(
         self,
         team_code: str,
+        request: dingtalkdvi__1__0_models.GetTeamMemberRequest,
     ) -> dingtalkdvi__1__0_models.GetTeamMemberResponse:
         """
         @summary 查询团队成员
         
+        @param request: GetTeamMemberRequest
         @return: GetTeamMemberResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkdvi__1__0_models.GetTeamMemberHeaders()
-        return await self.get_team_member_with_options_async(team_code, headers, runtime)
+        return await self.get_team_member_with_options_async(team_code, request, headers, runtime)
 
     def get_transcript_summary_with_options(
         self,
@@ -5842,6 +6011,136 @@ class Client(OpenApiClient):
         headers = dingtalkdvi__1__0_models.QueryFileInfoByMinutesIdHeaders()
         return await self.query_file_info_by_minutes_id_with_options_async(request, headers, runtime)
 
+    def query_raw_audio_file_with_options(
+        self,
+        request: dingtalkdvi__1__0_models.QueryRawAudioFileRequest,
+        headers: dingtalkdvi__1__0_models.QueryRawAudioFileHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkdvi__1__0_models.QueryRawAudioFileResponse:
+        """
+        @summary 分页查询指定设备的完整原始录音文件
+        
+        @param request: QueryRawAudioFileRequest
+        @param headers: QueryRawAudioFileHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: QueryRawAudioFileResponse
+        """
+        UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.end_timestamp):
+            query['endTimestamp'] = request.end_timestamp
+        if not UtilClient.is_unset(request.max_results):
+            query['maxResults'] = request.max_results
+        if not UtilClient.is_unset(request.next_token):
+            query['nextToken'] = request.next_token
+        if not UtilClient.is_unset(request.sn):
+            query['sn'] = request.sn
+        if not UtilClient.is_unset(request.start_timestamp):
+            query['startTimestamp'] = request.start_timestamp
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query)
+        )
+        params = open_api_models.Params(
+            action='QueryRawAudioFile',
+            version='dvi_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/dvi/audio/raw/files',
+            method='GET',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkdvi__1__0_models.QueryRawAudioFileResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def query_raw_audio_file_with_options_async(
+        self,
+        request: dingtalkdvi__1__0_models.QueryRawAudioFileRequest,
+        headers: dingtalkdvi__1__0_models.QueryRawAudioFileHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkdvi__1__0_models.QueryRawAudioFileResponse:
+        """
+        @summary 分页查询指定设备的完整原始录音文件
+        
+        @param request: QueryRawAudioFileRequest
+        @param headers: QueryRawAudioFileHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: QueryRawAudioFileResponse
+        """
+        UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.end_timestamp):
+            query['endTimestamp'] = request.end_timestamp
+        if not UtilClient.is_unset(request.max_results):
+            query['maxResults'] = request.max_results
+        if not UtilClient.is_unset(request.next_token):
+            query['nextToken'] = request.next_token
+        if not UtilClient.is_unset(request.sn):
+            query['sn'] = request.sn
+        if not UtilClient.is_unset(request.start_timestamp):
+            query['startTimestamp'] = request.start_timestamp
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query)
+        )
+        params = open_api_models.Params(
+            action='QueryRawAudioFile',
+            version='dvi_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/dvi/audio/raw/files',
+            method='GET',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkdvi__1__0_models.QueryRawAudioFileResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def query_raw_audio_file(
+        self,
+        request: dingtalkdvi__1__0_models.QueryRawAudioFileRequest,
+    ) -> dingtalkdvi__1__0_models.QueryRawAudioFileResponse:
+        """
+        @summary 分页查询指定设备的完整原始录音文件
+        
+        @param request: QueryRawAudioFileRequest
+        @return: QueryRawAudioFileResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkdvi__1__0_models.QueryRawAudioFileHeaders()
+        return self.query_raw_audio_file_with_options(request, headers, runtime)
+
+    async def query_raw_audio_file_async(
+        self,
+        request: dingtalkdvi__1__0_models.QueryRawAudioFileRequest,
+    ) -> dingtalkdvi__1__0_models.QueryRawAudioFileResponse:
+        """
+        @summary 分页查询指定设备的完整原始录音文件
+        
+        @param request: QueryRawAudioFileRequest
+        @return: QueryRawAudioFileResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkdvi__1__0_models.QueryRawAudioFileHeaders()
+        return await self.query_raw_audio_file_with_options_async(request, headers, runtime)
+
     def query_sales_insights_with_options(
         self,
         tmp_req: dingtalkdvi__1__0_models.QuerySalesInsightsRequest,
@@ -7260,6 +7559,8 @@ class Client(OpenApiClient):
             body['operatorUserId'] = request.operator_user_id
         if not UtilClient.is_unset(request.report_content):
             body['reportContent'] = request.report_content
+        if not UtilClient.is_unset(request.report_fields):
+            body['reportFields'] = request.report_fields
         if not UtilClient.is_unset(request.sub_tasks):
             body['subTasks'] = request.sub_tasks
         if not UtilClient.is_unset(request.task_id):
@@ -7317,6 +7618,8 @@ class Client(OpenApiClient):
             body['operatorUserId'] = request.operator_user_id
         if not UtilClient.is_unset(request.report_content):
             body['reportContent'] = request.report_content
+        if not UtilClient.is_unset(request.report_fields):
+            body['reportFields'] = request.report_fields
         if not UtilClient.is_unset(request.sub_tasks):
             body['subTasks'] = request.sub_tasks
         if not UtilClient.is_unset(request.task_id):

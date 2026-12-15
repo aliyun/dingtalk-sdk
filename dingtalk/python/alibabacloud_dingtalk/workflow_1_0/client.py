@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -1980,16 +1981,19 @@ class Client(OpenApiClient):
 
     def get_crm_proc_codes_with_options(
         self,
+        request: dingtalkworkflow__1__0_models.GetCrmProcCodesRequest,
         headers: dingtalkworkflow__1__0_models.GetCrmProcCodesHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkworkflow__1__0_models.GetCrmProcCodesResponse:
         """
         @summary 获取CRM所有流程code
         
+        @param request: GetCrmProcCodesRequest
         @param headers: GetCrmProcCodesHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetCrmProcCodesResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2016,16 +2020,19 @@ class Client(OpenApiClient):
 
     async def get_crm_proc_codes_with_options_async(
         self,
+        request: dingtalkworkflow__1__0_models.GetCrmProcCodesRequest,
         headers: dingtalkworkflow__1__0_models.GetCrmProcCodesHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkworkflow__1__0_models.GetCrmProcCodesResponse:
         """
         @summary 获取CRM所有流程code
         
+        @param request: GetCrmProcCodesRequest
         @param headers: GetCrmProcCodesHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetCrmProcCodesResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2050,25 +2057,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def get_crm_proc_codes(self) -> dingtalkworkflow__1__0_models.GetCrmProcCodesResponse:
+    def get_crm_proc_codes(
+        self,
+        request: dingtalkworkflow__1__0_models.GetCrmProcCodesRequest,
+    ) -> dingtalkworkflow__1__0_models.GetCrmProcCodesResponse:
         """
         @summary 获取CRM所有流程code
         
+        @param request: GetCrmProcCodesRequest
         @return: GetCrmProcCodesResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkworkflow__1__0_models.GetCrmProcCodesHeaders()
-        return self.get_crm_proc_codes_with_options(headers, runtime)
+        return self.get_crm_proc_codes_with_options(request, headers, runtime)
 
-    async def get_crm_proc_codes_async(self) -> dingtalkworkflow__1__0_models.GetCrmProcCodesResponse:
+    async def get_crm_proc_codes_async(
+        self,
+        request: dingtalkworkflow__1__0_models.GetCrmProcCodesRequest,
+    ) -> dingtalkworkflow__1__0_models.GetCrmProcCodesResponse:
         """
         @summary 获取CRM所有流程code
         
+        @param request: GetCrmProcCodesRequest
         @return: GetCrmProcCodesResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkworkflow__1__0_models.GetCrmProcCodesHeaders()
-        return await self.get_crm_proc_codes_with_options_async(headers, runtime)
+        return await self.get_crm_proc_codes_with_options_async(request, headers, runtime)
 
     def get_field_modified_history_with_options(
         self,

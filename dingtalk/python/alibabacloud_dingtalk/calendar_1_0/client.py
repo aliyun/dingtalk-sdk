@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -429,16 +430,19 @@ class Client(OpenApiClient):
         user_id: str,
         calendar_id: str,
         event_id: str,
+        request: dingtalkcalendar__1__0_models.CheckInRequest,
         headers: dingtalkcalendar__1__0_models.CheckInHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcalendar__1__0_models.CheckInResponse:
         """
         @summary 签到
         
+        @param request: CheckInRequest
         @param headers: CheckInHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: CheckInResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -468,16 +472,19 @@ class Client(OpenApiClient):
         user_id: str,
         calendar_id: str,
         event_id: str,
+        request: dingtalkcalendar__1__0_models.CheckInRequest,
         headers: dingtalkcalendar__1__0_models.CheckInHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcalendar__1__0_models.CheckInResponse:
         """
         @summary 签到
         
+        @param request: CheckInRequest
         @param headers: CheckInHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: CheckInResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -507,30 +514,34 @@ class Client(OpenApiClient):
         user_id: str,
         calendar_id: str,
         event_id: str,
+        request: dingtalkcalendar__1__0_models.CheckInRequest,
     ) -> dingtalkcalendar__1__0_models.CheckInResponse:
         """
         @summary 签到
         
+        @param request: CheckInRequest
         @return: CheckInResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcalendar__1__0_models.CheckInHeaders()
-        return self.check_in_with_options(user_id, calendar_id, event_id, headers, runtime)
+        return self.check_in_with_options(user_id, calendar_id, event_id, request, headers, runtime)
 
     async def check_in_async(
         self,
         user_id: str,
         calendar_id: str,
         event_id: str,
+        request: dingtalkcalendar__1__0_models.CheckInRequest,
     ) -> dingtalkcalendar__1__0_models.CheckInResponse:
         """
         @summary 签到
         
+        @param request: CheckInRequest
         @return: CheckInResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcalendar__1__0_models.CheckInHeaders()
-        return await self.check_in_with_options_async(user_id, calendar_id, event_id, headers, runtime)
+        return await self.check_in_with_options_async(user_id, calendar_id, event_id, request, headers, runtime)
 
     def convert_legacy_event_id_with_options(
         self,
@@ -1275,16 +1286,19 @@ class Client(OpenApiClient):
         user_id: str,
         calendar_id: str,
         acl_id: str,
+        request: dingtalkcalendar__1__0_models.DeleteAclRequest,
         headers: dingtalkcalendar__1__0_models.DeleteAclHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcalendar__1__0_models.DeleteAclResponse:
         """
         @summary 删除访问控制
         
+        @param request: DeleteAclRequest
         @param headers: DeleteAclHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DeleteAclResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1314,16 +1328,19 @@ class Client(OpenApiClient):
         user_id: str,
         calendar_id: str,
         acl_id: str,
+        request: dingtalkcalendar__1__0_models.DeleteAclRequest,
         headers: dingtalkcalendar__1__0_models.DeleteAclHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcalendar__1__0_models.DeleteAclResponse:
         """
         @summary 删除访问控制
         
+        @param request: DeleteAclRequest
         @param headers: DeleteAclHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DeleteAclResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1353,30 +1370,34 @@ class Client(OpenApiClient):
         user_id: str,
         calendar_id: str,
         acl_id: str,
+        request: dingtalkcalendar__1__0_models.DeleteAclRequest,
     ) -> dingtalkcalendar__1__0_models.DeleteAclResponse:
         """
         @summary 删除访问控制
         
+        @param request: DeleteAclRequest
         @return: DeleteAclResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcalendar__1__0_models.DeleteAclHeaders()
-        return self.delete_acl_with_options(user_id, calendar_id, acl_id, headers, runtime)
+        return self.delete_acl_with_options(user_id, calendar_id, acl_id, request, headers, runtime)
 
     async def delete_acl_async(
         self,
         user_id: str,
         calendar_id: str,
         acl_id: str,
+        request: dingtalkcalendar__1__0_models.DeleteAclRequest,
     ) -> dingtalkcalendar__1__0_models.DeleteAclResponse:
         """
         @summary 删除访问控制
         
+        @param request: DeleteAclRequest
         @return: DeleteAclResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcalendar__1__0_models.DeleteAclHeaders()
-        return await self.delete_acl_with_options_async(user_id, calendar_id, acl_id, headers, runtime)
+        return await self.delete_acl_with_options_async(user_id, calendar_id, acl_id, request, headers, runtime)
 
     def delete_event_with_options(
         self,
@@ -1512,16 +1533,19 @@ class Client(OpenApiClient):
         self,
         user_id: str,
         calendar_id: str,
+        request: dingtalkcalendar__1__0_models.DeleteSubscribedCalendarRequest,
         headers: dingtalkcalendar__1__0_models.DeleteSubscribedCalendarHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcalendar__1__0_models.DeleteSubscribedCalendarResponse:
         """
         @summary 删除指定订阅日历
         
+        @param request: DeleteSubscribedCalendarRequest
         @param headers: DeleteSubscribedCalendarHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DeleteSubscribedCalendarResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1550,16 +1574,19 @@ class Client(OpenApiClient):
         self,
         user_id: str,
         calendar_id: str,
+        request: dingtalkcalendar__1__0_models.DeleteSubscribedCalendarRequest,
         headers: dingtalkcalendar__1__0_models.DeleteSubscribedCalendarHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcalendar__1__0_models.DeleteSubscribedCalendarResponse:
         """
         @summary 删除指定订阅日历
         
+        @param request: DeleteSubscribedCalendarRequest
         @param headers: DeleteSubscribedCalendarHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: DeleteSubscribedCalendarResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1588,29 +1615,33 @@ class Client(OpenApiClient):
         self,
         user_id: str,
         calendar_id: str,
+        request: dingtalkcalendar__1__0_models.DeleteSubscribedCalendarRequest,
     ) -> dingtalkcalendar__1__0_models.DeleteSubscribedCalendarResponse:
         """
         @summary 删除指定订阅日历
         
+        @param request: DeleteSubscribedCalendarRequest
         @return: DeleteSubscribedCalendarResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcalendar__1__0_models.DeleteSubscribedCalendarHeaders()
-        return self.delete_subscribed_calendar_with_options(user_id, calendar_id, headers, runtime)
+        return self.delete_subscribed_calendar_with_options(user_id, calendar_id, request, headers, runtime)
 
     async def delete_subscribed_calendar_async(
         self,
         user_id: str,
         calendar_id: str,
+        request: dingtalkcalendar__1__0_models.DeleteSubscribedCalendarRequest,
     ) -> dingtalkcalendar__1__0_models.DeleteSubscribedCalendarResponse:
         """
         @summary 删除指定订阅日历
         
+        @param request: DeleteSubscribedCalendarRequest
         @return: DeleteSubscribedCalendarResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcalendar__1__0_models.DeleteSubscribedCalendarHeaders()
-        return await self.delete_subscribed_calendar_with_options_async(user_id, calendar_id, headers, runtime)
+        return await self.delete_subscribed_calendar_with_options_async(user_id, calendar_id, request, headers, runtime)
 
     def generate_caldav_account_with_options(
         self,
@@ -2243,16 +2274,19 @@ class Client(OpenApiClient):
         calendar_id: str,
         user_id: str,
         event_id: str,
+        request: dingtalkcalendar__1__0_models.GetSignInLinkRequest,
         headers: dingtalkcalendar__1__0_models.GetSignInLinkHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcalendar__1__0_models.GetSignInLinkResponse:
         """
         @summary 获取签到链接
         
+        @param request: GetSignInLinkRequest
         @param headers: GetSignInLinkHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetSignInLinkResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2282,16 +2316,19 @@ class Client(OpenApiClient):
         calendar_id: str,
         user_id: str,
         event_id: str,
+        request: dingtalkcalendar__1__0_models.GetSignInLinkRequest,
         headers: dingtalkcalendar__1__0_models.GetSignInLinkHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcalendar__1__0_models.GetSignInLinkResponse:
         """
         @summary 获取签到链接
         
+        @param request: GetSignInLinkRequest
         @param headers: GetSignInLinkHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetSignInLinkResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2321,30 +2358,34 @@ class Client(OpenApiClient):
         calendar_id: str,
         user_id: str,
         event_id: str,
+        request: dingtalkcalendar__1__0_models.GetSignInLinkRequest,
     ) -> dingtalkcalendar__1__0_models.GetSignInLinkResponse:
         """
         @summary 获取签到链接
         
+        @param request: GetSignInLinkRequest
         @return: GetSignInLinkResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcalendar__1__0_models.GetSignInLinkHeaders()
-        return self.get_sign_in_link_with_options(calendar_id, user_id, event_id, headers, runtime)
+        return self.get_sign_in_link_with_options(calendar_id, user_id, event_id, request, headers, runtime)
 
     async def get_sign_in_link_async(
         self,
         calendar_id: str,
         user_id: str,
         event_id: str,
+        request: dingtalkcalendar__1__0_models.GetSignInLinkRequest,
     ) -> dingtalkcalendar__1__0_models.GetSignInLinkResponse:
         """
         @summary 获取签到链接
         
+        @param request: GetSignInLinkRequest
         @return: GetSignInLinkResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcalendar__1__0_models.GetSignInLinkHeaders()
-        return await self.get_sign_in_link_with_options_async(calendar_id, user_id, event_id, headers, runtime)
+        return await self.get_sign_in_link_with_options_async(calendar_id, user_id, event_id, request, headers, runtime)
 
     def get_sign_in_list_with_options(
         self,
@@ -2485,16 +2526,19 @@ class Client(OpenApiClient):
         calendar_id: str,
         user_id: str,
         event_id: str,
+        request: dingtalkcalendar__1__0_models.GetSignOutLinkRequest,
         headers: dingtalkcalendar__1__0_models.GetSignOutLinkHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcalendar__1__0_models.GetSignOutLinkResponse:
         """
         @summary 获取签退链接
         
+        @param request: GetSignOutLinkRequest
         @param headers: GetSignOutLinkHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetSignOutLinkResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2524,16 +2568,19 @@ class Client(OpenApiClient):
         calendar_id: str,
         user_id: str,
         event_id: str,
+        request: dingtalkcalendar__1__0_models.GetSignOutLinkRequest,
         headers: dingtalkcalendar__1__0_models.GetSignOutLinkHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcalendar__1__0_models.GetSignOutLinkResponse:
         """
         @summary 获取签退链接
         
+        @param request: GetSignOutLinkRequest
         @param headers: GetSignOutLinkHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetSignOutLinkResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2563,30 +2610,34 @@ class Client(OpenApiClient):
         calendar_id: str,
         user_id: str,
         event_id: str,
+        request: dingtalkcalendar__1__0_models.GetSignOutLinkRequest,
     ) -> dingtalkcalendar__1__0_models.GetSignOutLinkResponse:
         """
         @summary 获取签退链接
         
+        @param request: GetSignOutLinkRequest
         @return: GetSignOutLinkResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcalendar__1__0_models.GetSignOutLinkHeaders()
-        return self.get_sign_out_link_with_options(calendar_id, user_id, event_id, headers, runtime)
+        return self.get_sign_out_link_with_options(calendar_id, user_id, event_id, request, headers, runtime)
 
     async def get_sign_out_link_async(
         self,
         calendar_id: str,
         user_id: str,
         event_id: str,
+        request: dingtalkcalendar__1__0_models.GetSignOutLinkRequest,
     ) -> dingtalkcalendar__1__0_models.GetSignOutLinkResponse:
         """
         @summary 获取签退链接
         
+        @param request: GetSignOutLinkRequest
         @return: GetSignOutLinkResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcalendar__1__0_models.GetSignOutLinkHeaders()
-        return await self.get_sign_out_link_with_options_async(calendar_id, user_id, event_id, headers, runtime)
+        return await self.get_sign_out_link_with_options_async(calendar_id, user_id, event_id, request, headers, runtime)
 
     def get_sign_out_list_with_options(
         self,
@@ -2726,16 +2777,19 @@ class Client(OpenApiClient):
         self,
         user_id: str,
         calendar_id: str,
+        request: dingtalkcalendar__1__0_models.GetSubscribedCalendarRequest,
         headers: dingtalkcalendar__1__0_models.GetSubscribedCalendarHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcalendar__1__0_models.GetSubscribedCalendarResponse:
         """
         @summary 获取指定订阅日历详情
         
+        @param request: GetSubscribedCalendarRequest
         @param headers: GetSubscribedCalendarHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetSubscribedCalendarResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2764,16 +2818,19 @@ class Client(OpenApiClient):
         self,
         user_id: str,
         calendar_id: str,
+        request: dingtalkcalendar__1__0_models.GetSubscribedCalendarRequest,
         headers: dingtalkcalendar__1__0_models.GetSubscribedCalendarHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcalendar__1__0_models.GetSubscribedCalendarResponse:
         """
         @summary 获取指定订阅日历详情
         
+        @param request: GetSubscribedCalendarRequest
         @param headers: GetSubscribedCalendarHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetSubscribedCalendarResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2802,44 +2859,51 @@ class Client(OpenApiClient):
         self,
         user_id: str,
         calendar_id: str,
+        request: dingtalkcalendar__1__0_models.GetSubscribedCalendarRequest,
     ) -> dingtalkcalendar__1__0_models.GetSubscribedCalendarResponse:
         """
         @summary 获取指定订阅日历详情
         
+        @param request: GetSubscribedCalendarRequest
         @return: GetSubscribedCalendarResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcalendar__1__0_models.GetSubscribedCalendarHeaders()
-        return self.get_subscribed_calendar_with_options(user_id, calendar_id, headers, runtime)
+        return self.get_subscribed_calendar_with_options(user_id, calendar_id, request, headers, runtime)
 
     async def get_subscribed_calendar_async(
         self,
         user_id: str,
         calendar_id: str,
+        request: dingtalkcalendar__1__0_models.GetSubscribedCalendarRequest,
     ) -> dingtalkcalendar__1__0_models.GetSubscribedCalendarResponse:
         """
         @summary 获取指定订阅日历详情
         
+        @param request: GetSubscribedCalendarRequest
         @return: GetSubscribedCalendarResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcalendar__1__0_models.GetSubscribedCalendarHeaders()
-        return await self.get_subscribed_calendar_with_options_async(user_id, calendar_id, headers, runtime)
+        return await self.get_subscribed_calendar_with_options_async(user_id, calendar_id, request, headers, runtime)
 
     def list_acls_with_options(
         self,
         user_id: str,
         calendar_id: str,
+        request: dingtalkcalendar__1__0_models.ListAclsRequest,
         headers: dingtalkcalendar__1__0_models.ListAclsHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcalendar__1__0_models.ListAclsResponse:
         """
         @summary 获取访问控制列表
         
+        @param request: ListAclsRequest
         @param headers: ListAclsHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ListAclsResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2868,16 +2932,19 @@ class Client(OpenApiClient):
         self,
         user_id: str,
         calendar_id: str,
+        request: dingtalkcalendar__1__0_models.ListAclsRequest,
         headers: dingtalkcalendar__1__0_models.ListAclsHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcalendar__1__0_models.ListAclsResponse:
         """
         @summary 获取访问控制列表
         
+        @param request: ListAclsRequest
         @param headers: ListAclsHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ListAclsResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -2906,29 +2973,33 @@ class Client(OpenApiClient):
         self,
         user_id: str,
         calendar_id: str,
+        request: dingtalkcalendar__1__0_models.ListAclsRequest,
     ) -> dingtalkcalendar__1__0_models.ListAclsResponse:
         """
         @summary 获取访问控制列表
         
+        @param request: ListAclsRequest
         @return: ListAclsResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcalendar__1__0_models.ListAclsHeaders()
-        return self.list_acls_with_options(user_id, calendar_id, headers, runtime)
+        return self.list_acls_with_options(user_id, calendar_id, request, headers, runtime)
 
     async def list_acls_async(
         self,
         user_id: str,
         calendar_id: str,
+        request: dingtalkcalendar__1__0_models.ListAclsRequest,
     ) -> dingtalkcalendar__1__0_models.ListAclsResponse:
         """
         @summary 获取访问控制列表
         
+        @param request: ListAclsRequest
         @return: ListAclsResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcalendar__1__0_models.ListAclsHeaders()
-        return await self.list_acls_with_options_async(user_id, calendar_id, headers, runtime)
+        return await self.list_acls_with_options_async(user_id, calendar_id, request, headers, runtime)
 
     def list_ai_minutes_with_options(
         self,
@@ -3209,16 +3280,19 @@ class Client(OpenApiClient):
     def list_calendars_with_options(
         self,
         user_id: str,
+        request: dingtalkcalendar__1__0_models.ListCalendarsRequest,
         headers: dingtalkcalendar__1__0_models.ListCalendarsHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcalendar__1__0_models.ListCalendarsResponse:
         """
         @summary 日历本查询
         
+        @param request: ListCalendarsRequest
         @param headers: ListCalendarsHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ListCalendarsResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -3246,16 +3320,19 @@ class Client(OpenApiClient):
     async def list_calendars_with_options_async(
         self,
         user_id: str,
+        request: dingtalkcalendar__1__0_models.ListCalendarsRequest,
         headers: dingtalkcalendar__1__0_models.ListCalendarsHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcalendar__1__0_models.ListCalendarsResponse:
         """
         @summary 日历本查询
         
+        @param request: ListCalendarsRequest
         @param headers: ListCalendarsHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ListCalendarsResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -3283,42 +3360,49 @@ class Client(OpenApiClient):
     def list_calendars(
         self,
         user_id: str,
+        request: dingtalkcalendar__1__0_models.ListCalendarsRequest,
     ) -> dingtalkcalendar__1__0_models.ListCalendarsResponse:
         """
         @summary 日历本查询
         
+        @param request: ListCalendarsRequest
         @return: ListCalendarsResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcalendar__1__0_models.ListCalendarsHeaders()
-        return self.list_calendars_with_options(user_id, headers, runtime)
+        return self.list_calendars_with_options(user_id, request, headers, runtime)
 
     async def list_calendars_async(
         self,
         user_id: str,
+        request: dingtalkcalendar__1__0_models.ListCalendarsRequest,
     ) -> dingtalkcalendar__1__0_models.ListCalendarsResponse:
         """
         @summary 日历本查询
         
+        @param request: ListCalendarsRequest
         @return: ListCalendarsResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcalendar__1__0_models.ListCalendarsHeaders()
-        return await self.list_calendars_with_options_async(user_id, headers, runtime)
+        return await self.list_calendars_with_options_async(user_id, request, headers, runtime)
 
     def list_categories_with_options(
         self,
         user_id: str,
+        request: dingtalkcalendar__1__0_models.ListCategoriesRequest,
         headers: dingtalkcalendar__1__0_models.ListCategoriesHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcalendar__1__0_models.ListCategoriesResponse:
         """
         @summary 获取会议类型列表
         
+        @param request: ListCategoriesRequest
         @param headers: ListCategoriesHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ListCategoriesResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -3348,16 +3432,19 @@ class Client(OpenApiClient):
     async def list_categories_with_options_async(
         self,
         user_id: str,
+        request: dingtalkcalendar__1__0_models.ListCategoriesRequest,
         headers: dingtalkcalendar__1__0_models.ListCategoriesHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcalendar__1__0_models.ListCategoriesResponse:
         """
         @summary 获取会议类型列表
         
+        @param request: ListCategoriesRequest
         @param headers: ListCategoriesHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ListCategoriesResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -3387,28 +3474,32 @@ class Client(OpenApiClient):
     def list_categories(
         self,
         user_id: str,
+        request: dingtalkcalendar__1__0_models.ListCategoriesRequest,
     ) -> dingtalkcalendar__1__0_models.ListCategoriesResponse:
         """
         @summary 获取会议类型列表
         
+        @param request: ListCategoriesRequest
         @return: ListCategoriesResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcalendar__1__0_models.ListCategoriesHeaders()
-        return self.list_categories_with_options(user_id, headers, runtime)
+        return self.list_categories_with_options(user_id, request, headers, runtime)
 
     async def list_categories_async(
         self,
         user_id: str,
+        request: dingtalkcalendar__1__0_models.ListCategoriesRequest,
     ) -> dingtalkcalendar__1__0_models.ListCategoriesResponse:
         """
         @summary 获取会议类型列表
         
+        @param request: ListCategoriesRequest
         @return: ListCategoriesResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcalendar__1__0_models.ListCategoriesHeaders()
-        return await self.list_categories_with_options_async(user_id, headers, runtime)
+        return await self.list_categories_with_options_async(user_id, request, headers, runtime)
 
     def list_events_with_options(
         self,
@@ -4114,16 +4205,19 @@ class Client(OpenApiClient):
 
     def list_org_plugins_with_options(
         self,
+        request: dingtalkcalendar__1__0_models.ListOrgPluginsRequest,
         headers: dingtalkcalendar__1__0_models.ListOrgPluginsHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcalendar__1__0_models.ListOrgPluginsResponse:
         """
         @summary 拉取企业内插件列表
         
+        @param request: ListOrgPluginsRequest
         @param headers: ListOrgPluginsHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ListOrgPluginsResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -4162,16 +4256,19 @@ class Client(OpenApiClient):
 
     async def list_org_plugins_with_options_async(
         self,
+        request: dingtalkcalendar__1__0_models.ListOrgPluginsRequest,
         headers: dingtalkcalendar__1__0_models.ListOrgPluginsHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcalendar__1__0_models.ListOrgPluginsResponse:
         """
         @summary 拉取企业内插件列表
         
+        @param request: ListOrgPluginsRequest
         @param headers: ListOrgPluginsHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ListOrgPluginsResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -4208,25 +4305,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def list_org_plugins(self) -> dingtalkcalendar__1__0_models.ListOrgPluginsResponse:
+    def list_org_plugins(
+        self,
+        request: dingtalkcalendar__1__0_models.ListOrgPluginsRequest,
+    ) -> dingtalkcalendar__1__0_models.ListOrgPluginsResponse:
         """
         @summary 拉取企业内插件列表
         
+        @param request: ListOrgPluginsRequest
         @return: ListOrgPluginsResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcalendar__1__0_models.ListOrgPluginsHeaders()
-        return self.list_org_plugins_with_options(headers, runtime)
+        return self.list_org_plugins_with_options(request, headers, runtime)
 
-    async def list_org_plugins_async(self) -> dingtalkcalendar__1__0_models.ListOrgPluginsResponse:
+    async def list_org_plugins_async(
+        self,
+        request: dingtalkcalendar__1__0_models.ListOrgPluginsRequest,
+    ) -> dingtalkcalendar__1__0_models.ListOrgPluginsResponse:
         """
         @summary 拉取企业内插件列表
         
+        @param request: ListOrgPluginsRequest
         @return: ListOrgPluginsResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcalendar__1__0_models.ListOrgPluginsHeaders()
-        return await self.list_org_plugins_with_options_async(headers, runtime)
+        return await self.list_org_plugins_with_options_async(request, headers, runtime)
 
     def meeting_room_respond_with_options(
         self,
@@ -4387,10 +4492,6 @@ class Client(OpenApiClient):
         body = {}
         if not UtilClient.is_unset(request.attendees):
             body['attendees'] = request.attendees
-        if not UtilClient.is_unset(request.card_instances):
-            body['cardInstances'] = request.card_instances
-        if not UtilClient.is_unset(request.categories):
-            body['categories'] = request.categories
         if not UtilClient.is_unset(request.description):
             body['description'] = request.description
         if not UtilClient.is_unset(request.end):
@@ -4467,10 +4568,6 @@ class Client(OpenApiClient):
         body = {}
         if not UtilClient.is_unset(request.attendees):
             body['attendees'] = request.attendees
-        if not UtilClient.is_unset(request.card_instances):
-            body['cardInstances'] = request.card_instances
-        if not UtilClient.is_unset(request.categories):
-            body['categories'] = request.categories
         if not UtilClient.is_unset(request.description):
             body['description'] = request.description
         if not UtilClient.is_unset(request.end):
@@ -4955,16 +5052,19 @@ class Client(OpenApiClient):
         user_id: str,
         calendar_id: str,
         event_id: str,
+        request: dingtalkcalendar__1__0_models.SignInRequest,
         headers: dingtalkcalendar__1__0_models.SignInHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcalendar__1__0_models.SignInResponse:
         """
         @summary 签到
         
+        @param request: SignInRequest
         @param headers: SignInHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: SignInResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -4994,16 +5094,19 @@ class Client(OpenApiClient):
         user_id: str,
         calendar_id: str,
         event_id: str,
+        request: dingtalkcalendar__1__0_models.SignInRequest,
         headers: dingtalkcalendar__1__0_models.SignInHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcalendar__1__0_models.SignInResponse:
         """
         @summary 签到
         
+        @param request: SignInRequest
         @param headers: SignInHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: SignInResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -5033,46 +5136,53 @@ class Client(OpenApiClient):
         user_id: str,
         calendar_id: str,
         event_id: str,
+        request: dingtalkcalendar__1__0_models.SignInRequest,
     ) -> dingtalkcalendar__1__0_models.SignInResponse:
         """
         @summary 签到
         
+        @param request: SignInRequest
         @return: SignInResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcalendar__1__0_models.SignInHeaders()
-        return self.sign_in_with_options(user_id, calendar_id, event_id, headers, runtime)
+        return self.sign_in_with_options(user_id, calendar_id, event_id, request, headers, runtime)
 
     async def sign_in_async(
         self,
         user_id: str,
         calendar_id: str,
         event_id: str,
+        request: dingtalkcalendar__1__0_models.SignInRequest,
     ) -> dingtalkcalendar__1__0_models.SignInResponse:
         """
         @summary 签到
         
+        @param request: SignInRequest
         @return: SignInResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcalendar__1__0_models.SignInHeaders()
-        return await self.sign_in_with_options_async(user_id, calendar_id, event_id, headers, runtime)
+        return await self.sign_in_with_options_async(user_id, calendar_id, event_id, request, headers, runtime)
 
     def sign_out_with_options(
         self,
         user_id: str,
         calendar_id: str,
         event_id: str,
+        request: dingtalkcalendar__1__0_models.SignOutRequest,
         headers: dingtalkcalendar__1__0_models.SignOutHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcalendar__1__0_models.SignOutResponse:
         """
         @summary 签退
         
+        @param request: SignOutRequest
         @param headers: SignOutHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: SignOutResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -5102,16 +5212,19 @@ class Client(OpenApiClient):
         user_id: str,
         calendar_id: str,
         event_id: str,
+        request: dingtalkcalendar__1__0_models.SignOutRequest,
         headers: dingtalkcalendar__1__0_models.SignOutHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcalendar__1__0_models.SignOutResponse:
         """
         @summary 签退
         
+        @param request: SignOutRequest
         @param headers: SignOutHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: SignOutResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -5141,45 +5254,52 @@ class Client(OpenApiClient):
         user_id: str,
         calendar_id: str,
         event_id: str,
+        request: dingtalkcalendar__1__0_models.SignOutRequest,
     ) -> dingtalkcalendar__1__0_models.SignOutResponse:
         """
         @summary 签退
         
+        @param request: SignOutRequest
         @return: SignOutResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcalendar__1__0_models.SignOutHeaders()
-        return self.sign_out_with_options(user_id, calendar_id, event_id, headers, runtime)
+        return self.sign_out_with_options(user_id, calendar_id, event_id, request, headers, runtime)
 
     async def sign_out_async(
         self,
         user_id: str,
         calendar_id: str,
         event_id: str,
+        request: dingtalkcalendar__1__0_models.SignOutRequest,
     ) -> dingtalkcalendar__1__0_models.SignOutResponse:
         """
         @summary 签退
         
+        @param request: SignOutRequest
         @return: SignOutResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcalendar__1__0_models.SignOutHeaders()
-        return await self.sign_out_with_options_async(user_id, calendar_id, event_id, headers, runtime)
+        return await self.sign_out_with_options_async(user_id, calendar_id, event_id, request, headers, runtime)
 
     def subscribe_calendar_with_options(
         self,
         user_id: str,
         calendar_id: str,
+        request: dingtalkcalendar__1__0_models.SubscribeCalendarRequest,
         headers: dingtalkcalendar__1__0_models.SubscribeCalendarHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcalendar__1__0_models.SubscribeCalendarResponse:
         """
         @summary 订阅公共日历
         
+        @param request: SubscribeCalendarRequest
         @param headers: SubscribeCalendarHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: SubscribeCalendarResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -5208,16 +5328,19 @@ class Client(OpenApiClient):
         self,
         user_id: str,
         calendar_id: str,
+        request: dingtalkcalendar__1__0_models.SubscribeCalendarRequest,
         headers: dingtalkcalendar__1__0_models.SubscribeCalendarHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcalendar__1__0_models.SubscribeCalendarResponse:
         """
         @summary 订阅公共日历
         
+        @param request: SubscribeCalendarRequest
         @param headers: SubscribeCalendarHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: SubscribeCalendarResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -5246,29 +5369,33 @@ class Client(OpenApiClient):
         self,
         user_id: str,
         calendar_id: str,
+        request: dingtalkcalendar__1__0_models.SubscribeCalendarRequest,
     ) -> dingtalkcalendar__1__0_models.SubscribeCalendarResponse:
         """
         @summary 订阅公共日历
         
+        @param request: SubscribeCalendarRequest
         @return: SubscribeCalendarResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcalendar__1__0_models.SubscribeCalendarHeaders()
-        return self.subscribe_calendar_with_options(user_id, calendar_id, headers, runtime)
+        return self.subscribe_calendar_with_options(user_id, calendar_id, request, headers, runtime)
 
     async def subscribe_calendar_async(
         self,
         user_id: str,
         calendar_id: str,
+        request: dingtalkcalendar__1__0_models.SubscribeCalendarRequest,
     ) -> dingtalkcalendar__1__0_models.SubscribeCalendarResponse:
         """
         @summary 订阅公共日历
         
+        @param request: SubscribeCalendarRequest
         @return: SubscribeCalendarResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcalendar__1__0_models.SubscribeCalendarHeaders()
-        return await self.subscribe_calendar_with_options_async(user_id, calendar_id, headers, runtime)
+        return await self.subscribe_calendar_with_options_async(user_id, calendar_id, request, headers, runtime)
 
     def transfer_event_with_options(
         self,
@@ -5412,16 +5539,19 @@ class Client(OpenApiClient):
         self,
         user_id: str,
         calendar_id: str,
+        request: dingtalkcalendar__1__0_models.UnsubscribeCalendarRequest,
         headers: dingtalkcalendar__1__0_models.UnsubscribeCalendarHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcalendar__1__0_models.UnsubscribeCalendarResponse:
         """
         @summary 取消订阅公共日历
         
+        @param request: UnsubscribeCalendarRequest
         @param headers: UnsubscribeCalendarHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: UnsubscribeCalendarResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -5450,16 +5580,19 @@ class Client(OpenApiClient):
         self,
         user_id: str,
         calendar_id: str,
+        request: dingtalkcalendar__1__0_models.UnsubscribeCalendarRequest,
         headers: dingtalkcalendar__1__0_models.UnsubscribeCalendarHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkcalendar__1__0_models.UnsubscribeCalendarResponse:
         """
         @summary 取消订阅公共日历
         
+        @param request: UnsubscribeCalendarRequest
         @param headers: UnsubscribeCalendarHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: UnsubscribeCalendarResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -5488,29 +5621,33 @@ class Client(OpenApiClient):
         self,
         user_id: str,
         calendar_id: str,
+        request: dingtalkcalendar__1__0_models.UnsubscribeCalendarRequest,
     ) -> dingtalkcalendar__1__0_models.UnsubscribeCalendarResponse:
         """
         @summary 取消订阅公共日历
         
+        @param request: UnsubscribeCalendarRequest
         @return: UnsubscribeCalendarResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcalendar__1__0_models.UnsubscribeCalendarHeaders()
-        return self.unsubscribe_calendar_with_options(user_id, calendar_id, headers, runtime)
+        return self.unsubscribe_calendar_with_options(user_id, calendar_id, request, headers, runtime)
 
     async def unsubscribe_calendar_async(
         self,
         user_id: str,
         calendar_id: str,
+        request: dingtalkcalendar__1__0_models.UnsubscribeCalendarRequest,
     ) -> dingtalkcalendar__1__0_models.UnsubscribeCalendarResponse:
         """
         @summary 取消订阅公共日历
         
+        @param request: UnsubscribeCalendarRequest
         @return: UnsubscribeCalendarResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkcalendar__1__0_models.UnsubscribeCalendarHeaders()
-        return await self.unsubscribe_calendar_with_options_async(user_id, calendar_id, headers, runtime)
+        return await self.unsubscribe_calendar_with_options_async(user_id, calendar_id, request, headers, runtime)
 
     def update_org_plugin_subscribers_with_options(
         self,

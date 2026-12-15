@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -151,16 +152,19 @@ class Client(OpenApiClient):
     def get_ding_portal_detail_with_options(
         self,
         app_uuid: str,
+        request: dingtalkworkbench__1__0_models.GetDingPortalDetailRequest,
         headers: dingtalkworkbench__1__0_models.GetDingPortalDetailHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkworkbench__1__0_models.GetDingPortalDetailResponse:
         """
         @summary 查询自定义工作台
         
+        @param request: GetDingPortalDetailRequest
         @param headers: GetDingPortalDetailHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetDingPortalDetailResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -188,16 +192,19 @@ class Client(OpenApiClient):
     async def get_ding_portal_detail_with_options_async(
         self,
         app_uuid: str,
+        request: dingtalkworkbench__1__0_models.GetDingPortalDetailRequest,
         headers: dingtalkworkbench__1__0_models.GetDingPortalDetailHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkworkbench__1__0_models.GetDingPortalDetailResponse:
         """
         @summary 查询自定义工作台
         
+        @param request: GetDingPortalDetailRequest
         @param headers: GetDingPortalDetailHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetDingPortalDetailResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -225,28 +232,32 @@ class Client(OpenApiClient):
     def get_ding_portal_detail(
         self,
         app_uuid: str,
+        request: dingtalkworkbench__1__0_models.GetDingPortalDetailRequest,
     ) -> dingtalkworkbench__1__0_models.GetDingPortalDetailResponse:
         """
         @summary 查询自定义工作台
         
+        @param request: GetDingPortalDetailRequest
         @return: GetDingPortalDetailResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkworkbench__1__0_models.GetDingPortalDetailHeaders()
-        return self.get_ding_portal_detail_with_options(app_uuid, headers, runtime)
+        return self.get_ding_portal_detail_with_options(app_uuid, request, headers, runtime)
 
     async def get_ding_portal_detail_async(
         self,
         app_uuid: str,
+        request: dingtalkworkbench__1__0_models.GetDingPortalDetailRequest,
     ) -> dingtalkworkbench__1__0_models.GetDingPortalDetailResponse:
         """
         @summary 查询自定义工作台
         
+        @param request: GetDingPortalDetailRequest
         @return: GetDingPortalDetailResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkworkbench__1__0_models.GetDingPortalDetailHeaders()
-        return await self.get_ding_portal_detail_with_options_async(app_uuid, headers, runtime)
+        return await self.get_ding_portal_detail_with_options_async(app_uuid, request, headers, runtime)
 
     def get_plugin_permission_point_with_options(
         self,
@@ -735,16 +746,19 @@ class Client(OpenApiClient):
     def query_component_scopes_with_options(
         self,
         component_id: str,
+        request: dingtalkworkbench__1__0_models.QueryComponentScopesRequest,
         headers: dingtalkworkbench__1__0_models.QueryComponentScopesHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkworkbench__1__0_models.QueryComponentScopesResponse:
         """
         @summary 工作台组件授权范围查询
         
+        @param request: QueryComponentScopesRequest
         @param headers: QueryComponentScopesHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryComponentScopesResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -772,16 +786,19 @@ class Client(OpenApiClient):
     async def query_component_scopes_with_options_async(
         self,
         component_id: str,
+        request: dingtalkworkbench__1__0_models.QueryComponentScopesRequest,
         headers: dingtalkworkbench__1__0_models.QueryComponentScopesHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkworkbench__1__0_models.QueryComponentScopesResponse:
         """
         @summary 工作台组件授权范围查询
         
+        @param request: QueryComponentScopesRequest
         @param headers: QueryComponentScopesHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryComponentScopesResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -809,42 +826,49 @@ class Client(OpenApiClient):
     def query_component_scopes(
         self,
         component_id: str,
+        request: dingtalkworkbench__1__0_models.QueryComponentScopesRequest,
     ) -> dingtalkworkbench__1__0_models.QueryComponentScopesResponse:
         """
         @summary 工作台组件授权范围查询
         
+        @param request: QueryComponentScopesRequest
         @return: QueryComponentScopesResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkworkbench__1__0_models.QueryComponentScopesHeaders()
-        return self.query_component_scopes_with_options(component_id, headers, runtime)
+        return self.query_component_scopes_with_options(component_id, request, headers, runtime)
 
     async def query_component_scopes_async(
         self,
         component_id: str,
+        request: dingtalkworkbench__1__0_models.QueryComponentScopesRequest,
     ) -> dingtalkworkbench__1__0_models.QueryComponentScopesResponse:
         """
         @summary 工作台组件授权范围查询
         
+        @param request: QueryComponentScopesRequest
         @return: QueryComponentScopesResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkworkbench__1__0_models.QueryComponentScopesHeaders()
-        return await self.query_component_scopes_with_options_async(component_id, headers, runtime)
+        return await self.query_component_scopes_with_options_async(component_id, request, headers, runtime)
 
     def query_shortcut_scopes_with_options(
         self,
         shortcut_key: str,
+        request: dingtalkworkbench__1__0_models.QueryShortcutScopesRequest,
         headers: dingtalkworkbench__1__0_models.QueryShortcutScopesHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkworkbench__1__0_models.QueryShortcutScopesResponse:
         """
         @summary 查询快捷方式可见范围
         
+        @param request: QueryShortcutScopesRequest
         @param headers: QueryShortcutScopesHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryShortcutScopesResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -872,16 +896,19 @@ class Client(OpenApiClient):
     async def query_shortcut_scopes_with_options_async(
         self,
         shortcut_key: str,
+        request: dingtalkworkbench__1__0_models.QueryShortcutScopesRequest,
         headers: dingtalkworkbench__1__0_models.QueryShortcutScopesHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkworkbench__1__0_models.QueryShortcutScopesResponse:
         """
         @summary 查询快捷方式可见范围
         
+        @param request: QueryShortcutScopesRequest
         @param headers: QueryShortcutScopesHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryShortcutScopesResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -909,28 +936,32 @@ class Client(OpenApiClient):
     def query_shortcut_scopes(
         self,
         shortcut_key: str,
+        request: dingtalkworkbench__1__0_models.QueryShortcutScopesRequest,
     ) -> dingtalkworkbench__1__0_models.QueryShortcutScopesResponse:
         """
         @summary 查询快捷方式可见范围
         
+        @param request: QueryShortcutScopesRequest
         @return: QueryShortcutScopesResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkworkbench__1__0_models.QueryShortcutScopesHeaders()
-        return self.query_shortcut_scopes_with_options(shortcut_key, headers, runtime)
+        return self.query_shortcut_scopes_with_options(shortcut_key, request, headers, runtime)
 
     async def query_shortcut_scopes_async(
         self,
         shortcut_key: str,
+        request: dingtalkworkbench__1__0_models.QueryShortcutScopesRequest,
     ) -> dingtalkworkbench__1__0_models.QueryShortcutScopesResponse:
         """
         @summary 查询快捷方式可见范围
         
+        @param request: QueryShortcutScopesRequest
         @return: QueryShortcutScopesResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkworkbench__1__0_models.QueryShortcutScopesHeaders()
-        return await self.query_shortcut_scopes_with_options_async(shortcut_key, headers, runtime)
+        return await self.query_shortcut_scopes_with_options_async(shortcut_key, request, headers, runtime)
 
     def undo_deletion_with_options(
         self,

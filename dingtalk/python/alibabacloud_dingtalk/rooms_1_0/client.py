@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -1341,16 +1342,19 @@ class Client(OpenApiClient):
     def query_device_custom_template_with_options(
         self,
         template_id: str,
+        request: dingtalkrooms__1__0_models.QueryDeviceCustomTemplateRequest,
         headers: dingtalkrooms__1__0_models.QueryDeviceCustomTemplateHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkrooms__1__0_models.QueryDeviceCustomTemplateResponse:
         """
         @summary 查询自定义屏幕模板
         
+        @param request: QueryDeviceCustomTemplateRequest
         @param headers: QueryDeviceCustomTemplateHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryDeviceCustomTemplateResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1378,16 +1382,19 @@ class Client(OpenApiClient):
     async def query_device_custom_template_with_options_async(
         self,
         template_id: str,
+        request: dingtalkrooms__1__0_models.QueryDeviceCustomTemplateRequest,
         headers: dingtalkrooms__1__0_models.QueryDeviceCustomTemplateHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkrooms__1__0_models.QueryDeviceCustomTemplateResponse:
         """
         @summary 查询自定义屏幕模板
         
+        @param request: QueryDeviceCustomTemplateRequest
         @param headers: QueryDeviceCustomTemplateHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryDeviceCustomTemplateResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1415,41 +1422,48 @@ class Client(OpenApiClient):
     def query_device_custom_template(
         self,
         template_id: str,
+        request: dingtalkrooms__1__0_models.QueryDeviceCustomTemplateRequest,
     ) -> dingtalkrooms__1__0_models.QueryDeviceCustomTemplateResponse:
         """
         @summary 查询自定义屏幕模板
         
+        @param request: QueryDeviceCustomTemplateRequest
         @return: QueryDeviceCustomTemplateResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkrooms__1__0_models.QueryDeviceCustomTemplateHeaders()
-        return self.query_device_custom_template_with_options(template_id, headers, runtime)
+        return self.query_device_custom_template_with_options(template_id, request, headers, runtime)
 
     async def query_device_custom_template_async(
         self,
         template_id: str,
+        request: dingtalkrooms__1__0_models.QueryDeviceCustomTemplateRequest,
     ) -> dingtalkrooms__1__0_models.QueryDeviceCustomTemplateResponse:
         """
         @summary 查询自定义屏幕模板
         
+        @param request: QueryDeviceCustomTemplateRequest
         @return: QueryDeviceCustomTemplateResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkrooms__1__0_models.QueryDeviceCustomTemplateHeaders()
-        return await self.query_device_custom_template_with_options_async(template_id, headers, runtime)
+        return await self.query_device_custom_template_with_options_async(template_id, request, headers, runtime)
 
     def query_device_custom_template_list_with_options(
         self,
+        request: dingtalkrooms__1__0_models.QueryDeviceCustomTemplateListRequest,
         headers: dingtalkrooms__1__0_models.QueryDeviceCustomTemplateListHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkrooms__1__0_models.QueryDeviceCustomTemplateListResponse:
         """
         @summary 查询自定义屏幕模板列表
         
+        @param request: QueryDeviceCustomTemplateListRequest
         @param headers: QueryDeviceCustomTemplateListHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryDeviceCustomTemplateListResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1476,16 +1490,19 @@ class Client(OpenApiClient):
 
     async def query_device_custom_template_list_with_options_async(
         self,
+        request: dingtalkrooms__1__0_models.QueryDeviceCustomTemplateListRequest,
         headers: dingtalkrooms__1__0_models.QueryDeviceCustomTemplateListHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkrooms__1__0_models.QueryDeviceCustomTemplateListResponse:
         """
         @summary 查询自定义屏幕模板列表
         
+        @param request: QueryDeviceCustomTemplateListRequest
         @param headers: QueryDeviceCustomTemplateListHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: QueryDeviceCustomTemplateListResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1510,25 +1527,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def query_device_custom_template_list(self) -> dingtalkrooms__1__0_models.QueryDeviceCustomTemplateListResponse:
+    def query_device_custom_template_list(
+        self,
+        request: dingtalkrooms__1__0_models.QueryDeviceCustomTemplateListRequest,
+    ) -> dingtalkrooms__1__0_models.QueryDeviceCustomTemplateListResponse:
         """
         @summary 查询自定义屏幕模板列表
         
+        @param request: QueryDeviceCustomTemplateListRequest
         @return: QueryDeviceCustomTemplateListResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkrooms__1__0_models.QueryDeviceCustomTemplateListHeaders()
-        return self.query_device_custom_template_list_with_options(headers, runtime)
+        return self.query_device_custom_template_list_with_options(request, headers, runtime)
 
-    async def query_device_custom_template_list_async(self) -> dingtalkrooms__1__0_models.QueryDeviceCustomTemplateListResponse:
+    async def query_device_custom_template_list_async(
+        self,
+        request: dingtalkrooms__1__0_models.QueryDeviceCustomTemplateListRequest,
+    ) -> dingtalkrooms__1__0_models.QueryDeviceCustomTemplateListResponse:
         """
         @summary 查询自定义屏幕模板列表
         
+        @param request: QueryDeviceCustomTemplateListRequest
         @return: QueryDeviceCustomTemplateListResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkrooms__1__0_models.QueryDeviceCustomTemplateListHeaders()
-        return await self.query_device_custom_template_list_with_options_async(headers, runtime)
+        return await self.query_device_custom_template_list_with_options_async(request, headers, runtime)
 
     def query_device_ip_by_code_with_options(
         self,

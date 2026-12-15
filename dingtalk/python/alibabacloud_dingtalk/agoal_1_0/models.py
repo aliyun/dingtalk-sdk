@@ -2970,6 +2970,26 @@ class AgoalFiscalYearschemeListHeaders(TeaModel):
         return self
 
 
+class AgoalFiscalYearschemeListRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class AgoalFiscalYearschemeListResponseBody(TeaModel):
     def __init__(
         self,
@@ -4528,6 +4548,26 @@ class AgoalOrgObjectiveRuleListHeaders(TeaModel):
         return self
 
 
+class AgoalOrgObjectiveRuleListRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class AgoalOrgObjectiveRuleListResponseBody(TeaModel):
     def __init__(
         self,
@@ -5726,6 +5766,26 @@ class AgoalUserAdminListHeaders(TeaModel):
             self.common_headers = m.get('commonHeaders')
         if m.get('x-acs-dingtalk-access-token') is not None:
             self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class AgoalUserAdminListRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
         return self
 
 

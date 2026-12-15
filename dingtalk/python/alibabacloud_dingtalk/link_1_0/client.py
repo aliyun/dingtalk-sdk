@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -874,16 +875,19 @@ class Client(OpenApiClient):
 
     def list_account_with_options(
         self,
+        request: dingtalklink__1__0_models.ListAccountRequest,
         headers: dingtalklink__1__0_models.ListAccountHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalklink__1__0_models.ListAccountResponse:
         """
         @summary 获取企业下服务窗帐号列表
         
+        @param request: ListAccountRequest
         @param headers: ListAccountHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ListAccountResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -910,16 +914,19 @@ class Client(OpenApiClient):
 
     async def list_account_with_options_async(
         self,
+        request: dingtalklink__1__0_models.ListAccountRequest,
         headers: dingtalklink__1__0_models.ListAccountHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalklink__1__0_models.ListAccountResponse:
         """
         @summary 获取企业下服务窗帐号列表
         
+        @param request: ListAccountRequest
         @param headers: ListAccountHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ListAccountResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -944,38 +951,49 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def list_account(self) -> dingtalklink__1__0_models.ListAccountResponse:
+    def list_account(
+        self,
+        request: dingtalklink__1__0_models.ListAccountRequest,
+    ) -> dingtalklink__1__0_models.ListAccountResponse:
         """
         @summary 获取企业下服务窗帐号列表
         
+        @param request: ListAccountRequest
         @return: ListAccountResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalklink__1__0_models.ListAccountHeaders()
-        return self.list_account_with_options(headers, runtime)
+        return self.list_account_with_options(request, headers, runtime)
 
-    async def list_account_async(self) -> dingtalklink__1__0_models.ListAccountResponse:
+    async def list_account_async(
+        self,
+        request: dingtalklink__1__0_models.ListAccountRequest,
+    ) -> dingtalklink__1__0_models.ListAccountResponse:
         """
         @summary 获取企业下服务窗帐号列表
         
+        @param request: ListAccountRequest
         @return: ListAccountResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalklink__1__0_models.ListAccountHeaders()
-        return await self.list_account_with_options_async(headers, runtime)
+        return await self.list_account_with_options_async(request, headers, runtime)
 
     def list_account_info_with_options(
         self,
+        request: dingtalklink__1__0_models.ListAccountInfoRequest,
         headers: dingtalklink__1__0_models.ListAccountInfoHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalklink__1__0_models.ListAccountInfoResponse:
         """
         @summary 第三方企业应用查询服务窗帐号列表
         
+        @param request: ListAccountInfoRequest
         @param headers: ListAccountInfoHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ListAccountInfoResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1002,16 +1020,19 @@ class Client(OpenApiClient):
 
     async def list_account_info_with_options_async(
         self,
+        request: dingtalklink__1__0_models.ListAccountInfoRequest,
         headers: dingtalklink__1__0_models.ListAccountInfoHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalklink__1__0_models.ListAccountInfoResponse:
         """
         @summary 第三方企业应用查询服务窗帐号列表
         
+        @param request: ListAccountInfoRequest
         @param headers: ListAccountInfoHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ListAccountInfoResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1036,25 +1057,33 @@ class Client(OpenApiClient):
             await self.execute_async(params, req, runtime)
         )
 
-    def list_account_info(self) -> dingtalklink__1__0_models.ListAccountInfoResponse:
+    def list_account_info(
+        self,
+        request: dingtalklink__1__0_models.ListAccountInfoRequest,
+    ) -> dingtalklink__1__0_models.ListAccountInfoResponse:
         """
         @summary 第三方企业应用查询服务窗帐号列表
         
+        @param request: ListAccountInfoRequest
         @return: ListAccountInfoResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalklink__1__0_models.ListAccountInfoHeaders()
-        return self.list_account_info_with_options(headers, runtime)
+        return self.list_account_info_with_options(request, headers, runtime)
 
-    async def list_account_info_async(self) -> dingtalklink__1__0_models.ListAccountInfoResponse:
+    async def list_account_info_async(
+        self,
+        request: dingtalklink__1__0_models.ListAccountInfoRequest,
+    ) -> dingtalklink__1__0_models.ListAccountInfoResponse:
         """
         @summary 第三方企业应用查询服务窗帐号列表
         
+        @param request: ListAccountInfoRequest
         @return: ListAccountInfoResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalklink__1__0_models.ListAccountInfoHeaders()
-        return await self.list_account_info_with_options_async(headers, runtime)
+        return await self.list_account_info_with_options_async(request, headers, runtime)
 
     def list_follower_with_options(
         self,

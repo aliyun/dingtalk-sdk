@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -5923,16 +5924,19 @@ class Client(OpenApiClient):
     def list_user_teams_with_options(
         self,
         user_id: str,
+        request: dingtalkservice_group__1__0_models.ListUserTeamsRequest,
         headers: dingtalkservice_group__1__0_models.ListUserTeamsHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkservice_group__1__0_models.ListUserTeamsResponse:
         """
         @summary 查询用户所在团队
         
+        @param request: ListUserTeamsRequest
         @param headers: ListUserTeamsHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ListUserTeamsResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -5960,16 +5964,19 @@ class Client(OpenApiClient):
     async def list_user_teams_with_options_async(
         self,
         user_id: str,
+        request: dingtalkservice_group__1__0_models.ListUserTeamsRequest,
         headers: dingtalkservice_group__1__0_models.ListUserTeamsHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkservice_group__1__0_models.ListUserTeamsResponse:
         """
         @summary 查询用户所在团队
         
+        @param request: ListUserTeamsRequest
         @param headers: ListUserTeamsHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ListUserTeamsResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -5997,28 +6004,32 @@ class Client(OpenApiClient):
     def list_user_teams(
         self,
         user_id: str,
+        request: dingtalkservice_group__1__0_models.ListUserTeamsRequest,
     ) -> dingtalkservice_group__1__0_models.ListUserTeamsResponse:
         """
         @summary 查询用户所在团队
         
+        @param request: ListUserTeamsRequest
         @return: ListUserTeamsResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkservice_group__1__0_models.ListUserTeamsHeaders()
-        return self.list_user_teams_with_options(user_id, headers, runtime)
+        return self.list_user_teams_with_options(user_id, request, headers, runtime)
 
     async def list_user_teams_async(
         self,
         user_id: str,
+        request: dingtalkservice_group__1__0_models.ListUserTeamsRequest,
     ) -> dingtalkservice_group__1__0_models.ListUserTeamsResponse:
         """
         @summary 查询用户所在团队
         
+        @param request: ListUserTeamsRequest
         @return: ListUserTeamsResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalkservice_group__1__0_models.ListUserTeamsHeaders()
-        return await self.list_user_teams_with_options_async(user_id, headers, runtime)
+        return await self.list_user_teams_with_options_async(user_id, request, headers, runtime)
 
     def query_active_users_with_options(
         self,

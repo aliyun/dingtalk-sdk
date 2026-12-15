@@ -1196,6 +1196,26 @@ class QueryDeviceVideoConferenceBookHeaders(TeaModel):
         return self
 
 
+class QueryDeviceVideoConferenceBookRequest(TeaModel):
+    def __init__(self):
+        pass
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        return self
+
+
 class QueryDeviceVideoConferenceBookResponseBody(TeaModel):
     def __init__(
         self,

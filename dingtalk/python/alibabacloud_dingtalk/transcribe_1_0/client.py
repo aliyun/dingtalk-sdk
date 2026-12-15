@@ -20,6 +20,7 @@ class Client(OpenApiClient):
         config: open_api_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dingtalk'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = ''
@@ -29,16 +30,19 @@ class Client(OpenApiClient):
     def get_transcribe_brief_with_options(
         self,
         task_uuid: str,
+        request: dingtalktranscribe__1__0_models.GetTranscribeBriefRequest,
         headers: dingtalktranscribe__1__0_models.GetTranscribeBriefHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalktranscribe__1__0_models.GetTranscribeBriefResponse:
         """
         @summary 获取闪记任务的概要信息
         
+        @param request: GetTranscribeBriefRequest
         @param headers: GetTranscribeBriefHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetTranscribeBriefResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -66,16 +70,19 @@ class Client(OpenApiClient):
     async def get_transcribe_brief_with_options_async(
         self,
         task_uuid: str,
+        request: dingtalktranscribe__1__0_models.GetTranscribeBriefRequest,
         headers: dingtalktranscribe__1__0_models.GetTranscribeBriefHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalktranscribe__1__0_models.GetTranscribeBriefResponse:
         """
         @summary 获取闪记任务的概要信息
         
+        @param request: GetTranscribeBriefRequest
         @param headers: GetTranscribeBriefHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: GetTranscribeBriefResponse
         """
+        UtilClient.validate_model(request)
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -103,28 +110,32 @@ class Client(OpenApiClient):
     def get_transcribe_brief(
         self,
         task_uuid: str,
+        request: dingtalktranscribe__1__0_models.GetTranscribeBriefRequest,
     ) -> dingtalktranscribe__1__0_models.GetTranscribeBriefResponse:
         """
         @summary 获取闪记任务的概要信息
         
+        @param request: GetTranscribeBriefRequest
         @return: GetTranscribeBriefResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalktranscribe__1__0_models.GetTranscribeBriefHeaders()
-        return self.get_transcribe_brief_with_options(task_uuid, headers, runtime)
+        return self.get_transcribe_brief_with_options(task_uuid, request, headers, runtime)
 
     async def get_transcribe_brief_async(
         self,
         task_uuid: str,
+        request: dingtalktranscribe__1__0_models.GetTranscribeBriefRequest,
     ) -> dingtalktranscribe__1__0_models.GetTranscribeBriefResponse:
         """
         @summary 获取闪记任务的概要信息
         
+        @param request: GetTranscribeBriefRequest
         @return: GetTranscribeBriefResponse
         """
         runtime = util_models.RuntimeOptions()
         headers = dingtalktranscribe__1__0_models.GetTranscribeBriefHeaders()
-        return await self.get_transcribe_brief_with_options_async(task_uuid, headers, runtime)
+        return await self.get_transcribe_brief_with_options_async(task_uuid, request, headers, runtime)
 
     def remove_permission_with_options(
         self,
