@@ -15,6 +15,9 @@ use AlibabaCloud\SDK\Dingtalk\Vevent_1_0\Models\InstallCoolAppHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vevent_1_0\Models\InstallCoolAppRequest;
 use AlibabaCloud\SDK\Dingtalk\Vevent_1_0\Models\InstallCoolAppResponse;
 use AlibabaCloud\SDK\Dingtalk\Vevent_1_0\Models\InstallCoolAppShrinkRequest;
+use AlibabaCloud\SDK\Dingtalk\Vevent_1_0\Models\PushAppUserEventHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vevent_1_0\Models\PushAppUserEventRequest;
+use AlibabaCloud\SDK\Dingtalk\Vevent_1_0\Models\PushAppUserEventResponse;
 use AlibabaCloud\SDK\Dingtalk\Vevent_1_0\Models\RePushSuiteTicketRequest;
 use AlibabaCloud\SDK\Dingtalk\Vevent_1_0\Models\RePushSuiteTicketResponse;
 use AlibabaCloud\Tea\Utils\Utils;
@@ -29,9 +32,9 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
-        $this->_signatureAlgorithm = 'v2';
         $this->_endpointRule = '';
         if (Utils::empty_($this->_endpoint)) {
             $this->_endpoint = 'api.dingtalk.com';
@@ -248,6 +251,78 @@ class Dingtalk extends OpenApiClient
         $headers = new InstallCoolAppHeaders([]);
 
         return $this->installCoolAppWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * @summary 推送应用用户事件
+     *  *
+     * @param PushAppUserEventRequest $request PushAppUserEventRequest
+     * @param PushAppUserEventHeaders $headers PushAppUserEventHeaders
+     * @param RuntimeOptions          $runtime runtime options for this request RuntimeOptions
+     *
+     * @return PushAppUserEventResponse PushAppUserEventResponse
+     */
+    public function pushAppUserEventWithOptions($request, $headers, $runtime)
+    {
+        Utils::validateModel($request);
+        $body = [];
+        if (!Utils::isUnset($request->eventId)) {
+            $body['eventId'] = $request->eventId;
+        }
+        if (!Utils::isUnset($request->eventKey)) {
+            $body['eventKey'] = $request->eventKey;
+        }
+        if (!Utils::isUnset($request->occurredAt)) {
+            $body['occurredAt'] = $request->occurredAt;
+        }
+        if (!Utils::isUnset($request->payload)) {
+            $body['payload'] = $request->payload;
+        }
+        if (!Utils::isUnset($request->payloadSchemaVersion)) {
+            $body['payloadSchemaVersion'] = $request->payloadSchemaVersion;
+        }
+        if (!Utils::isUnset($request->userIds)) {
+            $body['userIds'] = $request->userIds;
+        }
+        $realHeaders = [];
+        if (!Utils::isUnset($headers->commonHeaders)) {
+            $realHeaders = $headers->commonHeaders;
+        }
+        if (!Utils::isUnset($headers->xAcsDingtalkAccessToken)) {
+            $realHeaders['x-acs-dingtalk-access-token'] = Utils::toJSONString($headers->xAcsDingtalkAccessToken);
+        }
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'body' => OpenApiUtilClient::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'PushAppUserEvent',
+            'version' => 'event_1.0',
+            'protocol' => 'HTTP',
+            'pathname' => '/v1.0/event/user/push',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'none',
+            'bodyType' => 'json',
+        ]);
+
+        return PushAppUserEventResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * @summary 推送应用用户事件
+     *  *
+     * @param PushAppUserEventRequest $request PushAppUserEventRequest
+     *
+     * @return PushAppUserEventResponse PushAppUserEventResponse
+     */
+    public function pushAppUserEvent($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new PushAppUserEventHeaders([]);
+
+        return $this->pushAppUserEventWithOptions($request, $headers, $runtime);
     }
 
     /**

@@ -18,23 +18,31 @@ use AlibabaCloud\SDK\Dingtalk\Vtodo_1_0\Models\CreateTodoTypeConfigHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vtodo_1_0\Models\CreateTodoTypeConfigRequest;
 use AlibabaCloud\SDK\Dingtalk\Vtodo_1_0\Models\CreateTodoTypeConfigResponse;
 use AlibabaCloud\SDK\Dingtalk\Vtodo_1_0\Models\DeletePersonalTodoTaskHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vtodo_1_0\Models\DeletePersonalTodoTaskRequest;
 use AlibabaCloud\SDK\Dingtalk\Vtodo_1_0\Models\DeletePersonalTodoTaskResponse;
 use AlibabaCloud\SDK\Dingtalk\Vtodo_1_0\Models\DeleteTodoTaskHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vtodo_1_0\Models\DeleteTodoTaskRequest;
 use AlibabaCloud\SDK\Dingtalk\Vtodo_1_0\Models\DeleteTodoTaskResponse;
 use AlibabaCloud\SDK\Dingtalk\Vtodo_1_0\Models\GetTodoTaskBySourceIdHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vtodo_1_0\Models\GetTodoTaskBySourceIdRequest;
 use AlibabaCloud\SDK\Dingtalk\Vtodo_1_0\Models\GetTodoTaskBySourceIdResponse;
 use AlibabaCloud\SDK\Dingtalk\Vtodo_1_0\Models\GetTodoTaskDetailHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vtodo_1_0\Models\GetTodoTaskDetailRequest;
 use AlibabaCloud\SDK\Dingtalk\Vtodo_1_0\Models\GetTodoTaskDetailResponse;
 use AlibabaCloud\SDK\Dingtalk\Vtodo_1_0\Models\GetTodoTaskHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vtodo_1_0\Models\GetTodoTaskRequest;
 use AlibabaCloud\SDK\Dingtalk\Vtodo_1_0\Models\GetTodoTaskResponse;
 use AlibabaCloud\SDK\Dingtalk\Vtodo_1_0\Models\GetTodoTypeConfigHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vtodo_1_0\Models\GetTodoTypeConfigRequest;
 use AlibabaCloud\SDK\Dingtalk\Vtodo_1_0\Models\GetTodoTypeConfigResponse;
 use AlibabaCloud\SDK\Dingtalk\Vtodo_1_0\Models\HideUserTodoTaskHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vtodo_1_0\Models\HideUserTodoTaskRequest;
 use AlibabaCloud\SDK\Dingtalk\Vtodo_1_0\Models\HideUserTodoTaskResponse;
 use AlibabaCloud\SDK\Dingtalk\Vtodo_1_0\Models\ListAllBizCategoryHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vtodo_1_0\Models\ListAllBizCategoryRequest;
 use AlibabaCloud\SDK\Dingtalk\Vtodo_1_0\Models\ListAllBizCategoryResponse;
 use AlibabaCloud\SDK\Dingtalk\Vtodo_1_0\Models\QueryOrgConfigHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vtodo_1_0\Models\QueryOrgConfigRequest;
 use AlibabaCloud\SDK\Dingtalk\Vtodo_1_0\Models\QueryOrgConfigResponse;
 use AlibabaCloud\SDK\Dingtalk\Vtodo_1_0\Models\QueryOrgTodoByUserHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vtodo_1_0\Models\QueryOrgTodoByUserRequest;
@@ -81,6 +89,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -436,13 +445,15 @@ class Dingtalk extends OpenApiClient
      * @summary 以用户个人身份删除待办
      *  *
      * @param string                        $taskId
+     * @param DeletePersonalTodoTaskRequest $request DeletePersonalTodoTaskRequest
      * @param DeletePersonalTodoTaskHeaders $headers DeletePersonalTodoTaskHeaders
      * @param RuntimeOptions                $runtime runtime options for this request RuntimeOptions
      *
      * @return DeletePersonalTodoTaskResponse DeletePersonalTodoTaskResponse
      */
-    public function deletePersonalTodoTaskWithOptions($taskId, $headers, $runtime)
+    public function deletePersonalTodoTaskWithOptions($taskId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -471,16 +482,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 以用户个人身份删除待办
      *  *
-     * @param string $taskId
+     * @param string                        $taskId
+     * @param DeletePersonalTodoTaskRequest $request DeletePersonalTodoTaskRequest
      *
      * @return DeletePersonalTodoTaskResponse DeletePersonalTodoTaskResponse
      */
-    public function deletePersonalTodoTask($taskId)
+    public function deletePersonalTodoTask($taskId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new DeletePersonalTodoTaskHeaders([]);
 
-        return $this->deletePersonalTodoTaskWithOptions($taskId, $headers, $runtime);
+        return $this->deletePersonalTodoTaskWithOptions($taskId, $request, $headers, $runtime);
     }
 
     /**
@@ -549,13 +561,15 @@ class Dingtalk extends OpenApiClient
      *  *
      * @param string             $unionId
      * @param string             $taskId
+     * @param GetTodoTaskRequest $request GetTodoTaskRequest
      * @param GetTodoTaskHeaders $headers GetTodoTaskHeaders
      * @param RuntimeOptions     $runtime runtime options for this request RuntimeOptions
      *
      * @return GetTodoTaskResponse GetTodoTaskResponse
      */
-    public function getTodoTaskWithOptions($unionId, $taskId, $headers, $runtime)
+    public function getTodoTaskWithOptions($unionId, $taskId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -584,17 +598,18 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询待办
      *  *
-     * @param string $unionId
-     * @param string $taskId
+     * @param string             $unionId
+     * @param string             $taskId
+     * @param GetTodoTaskRequest $request GetTodoTaskRequest
      *
      * @return GetTodoTaskResponse GetTodoTaskResponse
      */
-    public function getTodoTask($unionId, $taskId)
+    public function getTodoTask($unionId, $taskId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetTodoTaskHeaders([]);
 
-        return $this->getTodoTaskWithOptions($unionId, $taskId, $headers, $runtime);
+        return $this->getTodoTaskWithOptions($unionId, $taskId, $request, $headers, $runtime);
     }
 
     /**
@@ -602,13 +617,15 @@ class Dingtalk extends OpenApiClient
      *  *
      * @param string                       $unionId
      * @param string                       $sourceId
+     * @param GetTodoTaskBySourceIdRequest $request  GetTodoTaskBySourceIdRequest
      * @param GetTodoTaskBySourceIdHeaders $headers  GetTodoTaskBySourceIdHeaders
      * @param RuntimeOptions               $runtime  runtime options for this request RuntimeOptions
      *
      * @return GetTodoTaskBySourceIdResponse GetTodoTaskBySourceIdResponse
      */
-    public function getTodoTaskBySourceIdWithOptions($unionId, $sourceId, $headers, $runtime)
+    public function getTodoTaskBySourceIdWithOptions($unionId, $sourceId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -637,17 +654,18 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 根据sourceId查询待办详情
      *  *
-     * @param string $unionId
-     * @param string $sourceId
+     * @param string                       $unionId
+     * @param string                       $sourceId
+     * @param GetTodoTaskBySourceIdRequest $request  GetTodoTaskBySourceIdRequest
      *
      * @return GetTodoTaskBySourceIdResponse GetTodoTaskBySourceIdResponse
      */
-    public function getTodoTaskBySourceId($unionId, $sourceId)
+    public function getTodoTaskBySourceId($unionId, $sourceId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetTodoTaskBySourceIdHeaders([]);
 
-        return $this->getTodoTaskBySourceIdWithOptions($unionId, $sourceId, $headers, $runtime);
+        return $this->getTodoTaskBySourceIdWithOptions($unionId, $sourceId, $request, $headers, $runtime);
     }
 
     /**
@@ -655,13 +673,15 @@ class Dingtalk extends OpenApiClient
      *  *
      * @param string                   $taskId
      * @param string                   $unionId
+     * @param GetTodoTaskDetailRequest $request GetTodoTaskDetailRequest
      * @param GetTodoTaskDetailHeaders $headers GetTodoTaskDetailHeaders
      * @param RuntimeOptions           $runtime runtime options for this request RuntimeOptions
      *
      * @return GetTodoTaskDetailResponse GetTodoTaskDetailResponse
      */
-    public function getTodoTaskDetailWithOptions($taskId, $unionId, $headers, $runtime)
+    public function getTodoTaskDetailWithOptions($taskId, $unionId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -690,17 +710,18 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 专属钉根据待办ID查询待办详情
      *  *
-     * @param string $taskId
-     * @param string $unionId
+     * @param string                   $taskId
+     * @param string                   $unionId
+     * @param GetTodoTaskDetailRequest $request GetTodoTaskDetailRequest
      *
      * @return GetTodoTaskDetailResponse GetTodoTaskDetailResponse
      */
-    public function getTodoTaskDetail($taskId, $unionId)
+    public function getTodoTaskDetail($taskId, $unionId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetTodoTaskDetailHeaders([]);
 
-        return $this->getTodoTaskDetailWithOptions($taskId, $unionId, $headers, $runtime);
+        return $this->getTodoTaskDetailWithOptions($taskId, $unionId, $request, $headers, $runtime);
     }
 
     /**
@@ -708,13 +729,15 @@ class Dingtalk extends OpenApiClient
      *  *
      * @param string                   $unionId
      * @param string                   $cardTypeId
+     * @param GetTodoTypeConfigRequest $request    GetTodoTypeConfigRequest
      * @param GetTodoTypeConfigHeaders $headers    GetTodoTypeConfigHeaders
      * @param RuntimeOptions           $runtime    runtime options for this request RuntimeOptions
      *
      * @return GetTodoTypeConfigResponse GetTodoTypeConfigResponse
      */
-    public function getTodoTypeConfigWithOptions($unionId, $cardTypeId, $headers, $runtime)
+    public function getTodoTypeConfigWithOptions($unionId, $cardTypeId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -743,17 +766,18 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 根据id获取待办卡片类型配置
      *  *
-     * @param string $unionId
-     * @param string $cardTypeId
+     * @param string                   $unionId
+     * @param string                   $cardTypeId
+     * @param GetTodoTypeConfigRequest $request    GetTodoTypeConfigRequest
      *
      * @return GetTodoTypeConfigResponse GetTodoTypeConfigResponse
      */
-    public function getTodoTypeConfig($unionId, $cardTypeId)
+    public function getTodoTypeConfig($unionId, $cardTypeId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetTodoTypeConfigHeaders([]);
 
-        return $this->getTodoTypeConfigWithOptions($unionId, $cardTypeId, $headers, $runtime);
+        return $this->getTodoTypeConfigWithOptions($unionId, $cardTypeId, $request, $headers, $runtime);
     }
 
     /**
@@ -761,13 +785,15 @@ class Dingtalk extends OpenApiClient
      *  *
      * @param string                  $unionId
      * @param string                  $taskId
+     * @param HideUserTodoTaskRequest $request HideUserTodoTaskRequest
      * @param HideUserTodoTaskHeaders $headers HideUserTodoTaskHeaders
      * @param RuntimeOptions          $runtime runtime options for this request RuntimeOptions
      *
      * @return HideUserTodoTaskResponse HideUserTodoTaskResponse
      */
-    public function hideUserTodoTaskWithOptions($unionId, $taskId, $headers, $runtime)
+    public function hideUserTodoTaskWithOptions($unionId, $taskId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -796,29 +822,32 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 根据待办ID删除用户的某条待办任务。该操作仅删除某个用户自己的待办视图，该待办本身依然还存在，其他执行者依然可以看见该待办。
      *  *
-     * @param string $unionId
-     * @param string $taskId
+     * @param string                  $unionId
+     * @param string                  $taskId
+     * @param HideUserTodoTaskRequest $request HideUserTodoTaskRequest
      *
      * @return HideUserTodoTaskResponse HideUserTodoTaskResponse
      */
-    public function hideUserTodoTask($unionId, $taskId)
+    public function hideUserTodoTask($unionId, $taskId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new HideUserTodoTaskHeaders([]);
 
-        return $this->hideUserTodoTaskWithOptions($unionId, $taskId, $headers, $runtime);
+        return $this->hideUserTodoTaskWithOptions($unionId, $taskId, $request, $headers, $runtime);
     }
 
     /**
      * @summary 查询待办应用下所有二级分类
      *  *
+     * @param ListAllBizCategoryRequest $request ListAllBizCategoryRequest
      * @param ListAllBizCategoryHeaders $headers ListAllBizCategoryHeaders
      * @param RuntimeOptions            $runtime runtime options for this request RuntimeOptions
      *
      * @return ListAllBizCategoryResponse ListAllBizCategoryResponse
      */
-    public function listAllBizCategoryWithOptions($headers, $runtime)
+    public function listAllBizCategoryWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -847,26 +876,30 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询待办应用下所有二级分类
      *  *
+     * @param ListAllBizCategoryRequest $request ListAllBizCategoryRequest
+     *
      * @return ListAllBizCategoryResponse ListAllBizCategoryResponse
      */
-    public function listAllBizCategory()
+    public function listAllBizCategory($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new ListAllBizCategoryHeaders([]);
 
-        return $this->listAllBizCategoryWithOptions($headers, $runtime);
+        return $this->listAllBizCategoryWithOptions($request, $headers, $runtime);
     }
 
     /**
      * @summary 查询企业配置
      *  *
+     * @param QueryOrgConfigRequest $request QueryOrgConfigRequest
      * @param QueryOrgConfigHeaders $headers QueryOrgConfigHeaders
      * @param RuntimeOptions        $runtime runtime options for this request RuntimeOptions
      *
      * @return QueryOrgConfigResponse QueryOrgConfigResponse
      */
-    public function queryOrgConfigWithOptions($headers, $runtime)
+    public function queryOrgConfigWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -895,14 +928,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询企业配置
      *  *
+     * @param QueryOrgConfigRequest $request QueryOrgConfigRequest
+     *
      * @return QueryOrgConfigResponse QueryOrgConfigResponse
      */
-    public function queryOrgConfig()
+    public function queryOrgConfig($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new QueryOrgConfigHeaders([]);
 
-        return $this->queryOrgConfigWithOptions($headers, $runtime);
+        return $this->queryOrgConfigWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -927,6 +962,9 @@ class Dingtalk extends OpenApiClient
         }
         if (!Utils::isUnset($request->maxResults)) {
             $body['maxResults'] = $request->maxResults;
+        }
+        if (!Utils::isUnset($request->modifiedTime)) {
+            $body['modifiedTime'] = $request->modifiedTime;
         }
         if (!Utils::isUnset($request->needPersonalTodo)) {
             $body['needPersonalTodo'] = $request->needPersonalTodo;

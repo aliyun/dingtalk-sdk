@@ -40,6 +40,7 @@ use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\DeleteReceiptHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\DeleteReceiptRequest;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\DeleteReceiptResponse;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\GetBookkeepingUserListHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\GetBookkeepingUserListRequest;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\GetBookkeepingUserListResponse;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\GetCategoryHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\GetCategoryRequest;
@@ -51,14 +52,17 @@ use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\GetFinanceAccountHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\GetFinanceAccountRequest;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\GetFinanceAccountResponse;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\GetFormTemplateInfoHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\GetFormTemplateInfoRequest;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\GetFormTemplateInfoResponse;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\GetInvoiceByPageHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\GetInvoiceByPageRequest;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\GetInvoiceByPageResponse;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\GetInvoiceByPageShrinkRequest;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\GetIsNewVersionHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\GetIsNewVersionRequest;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\GetIsNewVersionResponse;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\GetMultiCompanyInfoByCodeHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\GetMultiCompanyInfoByCodeRequest;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\GetMultiCompanyInfoByCodeResponse;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\GetProductHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\GetProductRequest;
@@ -76,6 +80,7 @@ use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\GetYongYouOpenApiTokenHeade
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\GetYongYouOpenApiTokenRequest;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\GetYongYouOpenApiTokenResponse;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\GetYongYouOrgRelationHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\GetYongYouOrgRelationRequest;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\GetYongYouOrgRelationResponse;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\ProfessionBenefitConsumeHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\ProfessionBenefitConsumeRequest;
@@ -102,8 +107,10 @@ use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\QueryEnterpriseAccountByPag
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\QueryEnterpriseAccountByPageRequest;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\QueryEnterpriseAccountByPageResponse;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\QueryFinanceCompanyInfoHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\QueryFinanceCompanyInfoRequest;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\QueryFinanceCompanyInfoResponse;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\QueryInvoiceRelationCountHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\QueryInvoiceRelationCountRequest;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\QueryInvoiceRelationCountResponse;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\QueryMultiCompanyInfoHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_1_0\Models\QueryMultiCompanyInfoRequest;
@@ -198,6 +205,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -946,13 +954,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取可以查看账本的用户列表
      *  *
+     * @param GetBookkeepingUserListRequest $request GetBookkeepingUserListRequest
      * @param GetBookkeepingUserListHeaders $headers GetBookkeepingUserListHeaders
      * @param RuntimeOptions                $runtime runtime options for this request RuntimeOptions
      *
      * @return GetBookkeepingUserListResponse GetBookkeepingUserListResponse
      */
-    public function getBookkeepingUserListWithOptions($headers, $runtime)
+    public function getBookkeepingUserListWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -981,14 +991,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取可以查看账本的用户列表
      *  *
+     * @param GetBookkeepingUserListRequest $request GetBookkeepingUserListRequest
+     *
      * @return GetBookkeepingUserListResponse GetBookkeepingUserListResponse
      */
-    public function getBookkeepingUserList()
+    public function getBookkeepingUserList($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetBookkeepingUserListHeaders([]);
 
-        return $this->getBookkeepingUserListWithOptions($headers, $runtime);
+        return $this->getBookkeepingUserListWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -1165,13 +1177,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取智能财务套件模版信息
      *  *
+     * @param GetFormTemplateInfoRequest $request GetFormTemplateInfoRequest
      * @param GetFormTemplateInfoHeaders $headers GetFormTemplateInfoHeaders
      * @param RuntimeOptions             $runtime runtime options for this request RuntimeOptions
      *
      * @return GetFormTemplateInfoResponse GetFormTemplateInfoResponse
      */
-    public function getFormTemplateInfoWithOptions($headers, $runtime)
+    public function getFormTemplateInfoWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1200,14 +1214,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取智能财务套件模版信息
      *  *
+     * @param GetFormTemplateInfoRequest $request GetFormTemplateInfoRequest
+     *
      * @return GetFormTemplateInfoResponse GetFormTemplateInfoResponse
      */
-    public function getFormTemplateInfo()
+    public function getFormTemplateInfo($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetFormTemplateInfoHeaders([]);
 
-        return $this->getFormTemplateInfoWithOptions($headers, $runtime);
+        return $this->getFormTemplateInfoWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -1275,13 +1291,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 用来给isv提供是否使用智能账本的判断接口
      *  *
+     * @param GetIsNewVersionRequest $request GetIsNewVersionRequest
      * @param GetIsNewVersionHeaders $headers GetIsNewVersionHeaders
      * @param RuntimeOptions         $runtime runtime options for this request RuntimeOptions
      *
      * @return GetIsNewVersionResponse GetIsNewVersionResponse
      */
-    public function getIsNewVersionWithOptions($headers, $runtime)
+    public function getIsNewVersionWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1310,27 +1328,31 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 用来给isv提供是否使用智能账本的判断接口
      *  *
+     * @param GetIsNewVersionRequest $request GetIsNewVersionRequest
+     *
      * @return GetIsNewVersionResponse GetIsNewVersionResponse
      */
-    public function getIsNewVersion()
+    public function getIsNewVersion($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetIsNewVersionHeaders([]);
 
-        return $this->getIsNewVersionWithOptions($headers, $runtime);
+        return $this->getIsNewVersionWithOptions($request, $headers, $runtime);
     }
 
     /**
      * @summary 根据comanyCode查询钉钉智能财务多主体信息
      *  *
      * @param string                           $companyCode
+     * @param GetMultiCompanyInfoByCodeRequest $request     GetMultiCompanyInfoByCodeRequest
      * @param GetMultiCompanyInfoByCodeHeaders $headers     GetMultiCompanyInfoByCodeHeaders
      * @param RuntimeOptions                   $runtime     runtime options for this request RuntimeOptions
      *
      * @return GetMultiCompanyInfoByCodeResponse GetMultiCompanyInfoByCodeResponse
      */
-    public function getMultiCompanyInfoByCodeWithOptions($companyCode, $headers, $runtime)
+    public function getMultiCompanyInfoByCodeWithOptions($companyCode, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1359,16 +1381,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 根据comanyCode查询钉钉智能财务多主体信息
      *  *
-     * @param string $companyCode
+     * @param string                           $companyCode
+     * @param GetMultiCompanyInfoByCodeRequest $request     GetMultiCompanyInfoByCodeRequest
      *
      * @return GetMultiCompanyInfoByCodeResponse GetMultiCompanyInfoByCodeResponse
      */
-    public function getMultiCompanyInfoByCode($companyCode)
+    public function getMultiCompanyInfoByCode($companyCode, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetMultiCompanyInfoByCodeHeaders([]);
 
-        return $this->getMultiCompanyInfoByCodeWithOptions($companyCode, $headers, $runtime);
+        return $this->getMultiCompanyInfoByCodeWithOptions($companyCode, $request, $headers, $runtime);
     }
 
     /**
@@ -1662,13 +1685,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询钉钉组织绑定的畅捷通组织
      *  *
+     * @param GetYongYouOrgRelationRequest $request GetYongYouOrgRelationRequest
      * @param GetYongYouOrgRelationHeaders $headers GetYongYouOrgRelationHeaders
      * @param RuntimeOptions               $runtime runtime options for this request RuntimeOptions
      *
      * @return GetYongYouOrgRelationResponse GetYongYouOrgRelationResponse
      */
-    public function getYongYouOrgRelationWithOptions($headers, $runtime)
+    public function getYongYouOrgRelationWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1697,14 +1722,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询钉钉组织绑定的畅捷通组织
      *  *
+     * @param GetYongYouOrgRelationRequest $request GetYongYouOrgRelationRequest
+     *
      * @return GetYongYouOrgRelationResponse GetYongYouOrgRelationResponse
      */
-    public function getYongYouOrgRelation()
+    public function getYongYouOrgRelation($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetYongYouOrgRelationHeaders([]);
 
-        return $this->getYongYouOrgRelationWithOptions($headers, $runtime);
+        return $this->getYongYouOrgRelationWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -2202,13 +2229,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询智能财务配置的企业信息
      *  *
+     * @param QueryFinanceCompanyInfoRequest $request QueryFinanceCompanyInfoRequest
      * @param QueryFinanceCompanyInfoHeaders $headers QueryFinanceCompanyInfoHeaders
      * @param RuntimeOptions                 $runtime runtime options for this request RuntimeOptions
      *
      * @return QueryFinanceCompanyInfoResponse QueryFinanceCompanyInfoResponse
      */
-    public function queryFinanceCompanyInfoWithOptions($headers, $runtime)
+    public function queryFinanceCompanyInfoWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -2237,26 +2266,30 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询智能财务配置的企业信息
      *  *
+     * @param QueryFinanceCompanyInfoRequest $request QueryFinanceCompanyInfoRequest
+     *
      * @return QueryFinanceCompanyInfoResponse QueryFinanceCompanyInfoResponse
      */
-    public function queryFinanceCompanyInfo()
+    public function queryFinanceCompanyInfo($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new QueryFinanceCompanyInfoHeaders([]);
 
-        return $this->queryFinanceCompanyInfoWithOptions($headers, $runtime);
+        return $this->queryFinanceCompanyInfoWithOptions($request, $headers, $runtime);
     }
 
     /**
      * @summary 查询开票申请单的提单数量
      *  *
+     * @param QueryInvoiceRelationCountRequest $request QueryInvoiceRelationCountRequest
      * @param QueryInvoiceRelationCountHeaders $headers QueryInvoiceRelationCountHeaders
      * @param RuntimeOptions                   $runtime runtime options for this request RuntimeOptions
      *
      * @return QueryInvoiceRelationCountResponse QueryInvoiceRelationCountResponse
      */
-    public function queryInvoiceRelationCountWithOptions($headers, $runtime)
+    public function queryInvoiceRelationCountWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -2285,14 +2318,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询开票申请单的提单数量
      *  *
+     * @param QueryInvoiceRelationCountRequest $request QueryInvoiceRelationCountRequest
+     *
      * @return QueryInvoiceRelationCountResponse QueryInvoiceRelationCountResponse
      */
-    public function queryInvoiceRelationCount()
+    public function queryInvoiceRelationCount($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new QueryInvoiceRelationCountHeaders([]);
 
-        return $this->queryInvoiceRelationCountWithOptions($headers, $runtime);
+        return $this->queryInvoiceRelationCountWithOptions($request, $headers, $runtime);
     }
 
     /**

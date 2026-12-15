@@ -9,8 +9,10 @@ use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\AddProjectMemberHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\AddProjectMemberRequest;
 use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\AddProjectMemberResponse;
 use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\ArchiveProjectHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\ArchiveProjectRequest;
 use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\ArchiveProjectResponse;
 use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\ArchiveTaskHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\ArchiveTaskRequest;
 use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\ArchiveTaskResponse;
 use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\CreateOrganizationTaskHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\CreateOrganizationTaskRequest;
@@ -43,6 +45,7 @@ use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\DeleteProjectMemberHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\DeleteProjectMemberRequest;
 use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\DeleteProjectMemberResponse;
 use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\DeleteTaskHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\DeleteTaskRequest;
 use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\DeleteTaskResponse;
 use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\GetDeptsByOrgIdHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\GetDeptsByOrgIdRequest;
@@ -51,8 +54,10 @@ use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\GetEmpsByOrgIdHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\GetEmpsByOrgIdRequest;
 use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\GetEmpsByOrgIdResponse;
 use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\GetOrganizationPriorityListHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\GetOrganizationPriorityListRequest;
 use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\GetOrganizationPriorityListResponse;
 use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\GetOrganizationTaskHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\GetOrganizationTaskRequest;
 use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\GetOrganizationTaskResponse;
 use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\GetOrganizatioTaskByIdsHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\GetOrganizatioTaskByIdsRequest;
@@ -64,6 +69,7 @@ use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\GetProjectMemebersHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\GetProjectMemebersRequest;
 use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\GetProjectMemebersResponse;
 use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\GetProjectStatusListHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\GetProjectStatusListRequest;
 use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\GetProjectStatusListResponse;
 use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\GetTaskByIdsHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\GetTaskByIdsRequest;
@@ -75,6 +81,7 @@ use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\GetTbProjectGrayHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\GetTbProjectGrayRequest;
 use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\GetTbProjectGrayResponse;
 use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\GetTbProjectSourceHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\GetTbProjectSourceRequest;
 use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\GetTbProjectSourceResponse;
 use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\GetTbUserIdByStaffIdHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\GetTbUserIdByStaffIdRequest;
@@ -116,8 +123,10 @@ use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\SearchUserTaskHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\SearchUserTaskRequest;
 use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\SearchUserTaskResponse;
 use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\SuspendProjectHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\SuspendProjectRequest;
 use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\SuspendProjectResponse;
 use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\UnSuspendProjectHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\UnSuspendProjectRequest;
 use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\UnSuspendProjectResponse;
 use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\UpdateCustomfieldValueHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vproject_1_0\Models\UpdateCustomfieldValueRequest;
@@ -188,6 +197,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -262,13 +272,15 @@ class Dingtalk extends OpenApiClient
      *  *
      * @param string                $userId
      * @param string                $projectId
+     * @param ArchiveProjectRequest $request   ArchiveProjectRequest
      * @param ArchiveProjectHeaders $headers   ArchiveProjectHeaders
      * @param RuntimeOptions        $runtime   runtime options for this request RuntimeOptions
      *
      * @return ArchiveProjectResponse ArchiveProjectResponse
      */
-    public function archiveProjectWithOptions($userId, $projectId, $headers, $runtime)
+    public function archiveProjectWithOptions($userId, $projectId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -297,17 +309,18 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 项目放入回收站
      *  *
-     * @param string $userId
-     * @param string $projectId
+     * @param string                $userId
+     * @param string                $projectId
+     * @param ArchiveProjectRequest $request   ArchiveProjectRequest
      *
      * @return ArchiveProjectResponse ArchiveProjectResponse
      */
-    public function archiveProject($userId, $projectId)
+    public function archiveProject($userId, $projectId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new ArchiveProjectHeaders([]);
 
-        return $this->archiveProjectWithOptions($userId, $projectId, $headers, $runtime);
+        return $this->archiveProjectWithOptions($userId, $projectId, $request, $headers, $runtime);
     }
 
     /**
@@ -315,13 +328,15 @@ class Dingtalk extends OpenApiClient
      *  *
      * @param string             $userId
      * @param string             $taskId
+     * @param ArchiveTaskRequest $request ArchiveTaskRequest
      * @param ArchiveTaskHeaders $headers ArchiveTaskHeaders
      * @param RuntimeOptions     $runtime runtime options for this request RuntimeOptions
      *
      * @return ArchiveTaskResponse ArchiveTaskResponse
      */
-    public function archiveTaskWithOptions($userId, $taskId, $headers, $runtime)
+    public function archiveTaskWithOptions($userId, $taskId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -350,17 +365,18 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 任务迁移至回收站
      *  *
-     * @param string $userId
-     * @param string $taskId
+     * @param string             $userId
+     * @param string             $taskId
+     * @param ArchiveTaskRequest $request ArchiveTaskRequest
      *
      * @return ArchiveTaskResponse ArchiveTaskResponse
      */
-    public function archiveTask($userId, $taskId)
+    public function archiveTask($userId, $taskId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new ArchiveTaskHeaders([]);
 
-        return $this->archiveTaskWithOptions($userId, $taskId, $headers, $runtime);
+        return $this->archiveTaskWithOptions($userId, $taskId, $request, $headers, $runtime);
     }
 
     /**
@@ -1148,13 +1164,15 @@ class Dingtalk extends OpenApiClient
      *  *
      * @param string            $userId
      * @param string            $taskId
+     * @param DeleteTaskRequest $request DeleteTaskRequest
      * @param DeleteTaskHeaders $headers DeleteTaskHeaders
      * @param RuntimeOptions    $runtime runtime options for this request RuntimeOptions
      *
      * @return DeleteTaskResponse DeleteTaskResponse
      */
-    public function deleteTaskWithOptions($userId, $taskId, $headers, $runtime)
+    public function deleteTaskWithOptions($userId, $taskId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1183,17 +1201,18 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 删除任务
      *  *
-     * @param string $userId
-     * @param string $taskId
+     * @param string            $userId
+     * @param string            $taskId
+     * @param DeleteTaskRequest $request DeleteTaskRequest
      *
      * @return DeleteTaskResponse DeleteTaskResponse
      */
-    public function deleteTask($userId, $taskId)
+    public function deleteTask($userId, $taskId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new DeleteTaskHeaders([]);
 
-        return $this->deleteTaskWithOptions($userId, $taskId, $headers, $runtime);
+        return $this->deleteTaskWithOptions($userId, $taskId, $request, $headers, $runtime);
     }
 
     /**
@@ -1397,13 +1416,15 @@ class Dingtalk extends OpenApiClient
      * @summary 获取企业优先级列表
      *  *
      * @param string                             $userId
+     * @param GetOrganizationPriorityListRequest $request GetOrganizationPriorityListRequest
      * @param GetOrganizationPriorityListHeaders $headers GetOrganizationPriorityListHeaders
      * @param RuntimeOptions                     $runtime runtime options for this request RuntimeOptions
      *
      * @return GetOrganizationPriorityListResponse GetOrganizationPriorityListResponse
      */
-    public function getOrganizationPriorityListWithOptions($userId, $headers, $runtime)
+    public function getOrganizationPriorityListWithOptions($userId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1432,16 +1453,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取企业优先级列表
      *  *
-     * @param string $userId
+     * @param string                             $userId
+     * @param GetOrganizationPriorityListRequest $request GetOrganizationPriorityListRequest
      *
      * @return GetOrganizationPriorityListResponse GetOrganizationPriorityListResponse
      */
-    public function getOrganizationPriorityList($userId)
+    public function getOrganizationPriorityList($userId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetOrganizationPriorityListHeaders([]);
 
-        return $this->getOrganizationPriorityListWithOptions($userId, $headers, $runtime);
+        return $this->getOrganizationPriorityListWithOptions($userId, $request, $headers, $runtime);
     }
 
     /**
@@ -1449,13 +1471,15 @@ class Dingtalk extends OpenApiClient
      *  *
      * @param string                     $taskId
      * @param string                     $userId
+     * @param GetOrganizationTaskRequest $request GetOrganizationTaskRequest
      * @param GetOrganizationTaskHeaders $headers GetOrganizationTaskHeaders
      * @param RuntimeOptions             $runtime runtime options for this request RuntimeOptions
      *
      * @return GetOrganizationTaskResponse GetOrganizationTaskResponse
      */
-    public function getOrganizationTaskWithOptions($taskId, $userId, $headers, $runtime)
+    public function getOrganizationTaskWithOptions($taskId, $userId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1484,17 +1508,18 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取自由任务详情
      *  *
-     * @param string $taskId
-     * @param string $userId
+     * @param string                     $taskId
+     * @param string                     $userId
+     * @param GetOrganizationTaskRequest $request GetOrganizationTaskRequest
      *
      * @return GetOrganizationTaskResponse GetOrganizationTaskResponse
      */
-    public function getOrganizationTask($taskId, $userId)
+    public function getOrganizationTask($taskId, $userId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetOrganizationTaskHeaders([]);
 
-        return $this->getOrganizationTaskWithOptions($taskId, $userId, $headers, $runtime);
+        return $this->getOrganizationTaskWithOptions($taskId, $userId, $request, $headers, $runtime);
     }
 
     /**
@@ -1634,13 +1659,15 @@ class Dingtalk extends OpenApiClient
      *  *
      * @param string                      $userId
      * @param string                      $projectId
+     * @param GetProjectStatusListRequest $request   GetProjectStatusListRequest
      * @param GetProjectStatusListHeaders $headers   GetProjectStatusListHeaders
      * @param RuntimeOptions              $runtime   runtime options for this request RuntimeOptions
      *
      * @return GetProjectStatusListResponse GetProjectStatusListResponse
      */
-    public function getProjectStatusListWithOptions($userId, $projectId, $headers, $runtime)
+    public function getProjectStatusListWithOptions($userId, $projectId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1669,17 +1696,18 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询项目状态
      *  *
-     * @param string $userId
-     * @param string $projectId
+     * @param string                      $userId
+     * @param string                      $projectId
+     * @param GetProjectStatusListRequest $request   GetProjectStatusListRequest
      *
      * @return GetProjectStatusListResponse GetProjectStatusListResponse
      */
-    public function getProjectStatusList($userId, $projectId)
+    public function getProjectStatusList($userId, $projectId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetProjectStatusListHeaders([]);
 
-        return $this->getProjectStatusListWithOptions($userId, $projectId, $headers, $runtime);
+        return $this->getProjectStatusListWithOptions($userId, $projectId, $request, $headers, $runtime);
     }
 
     /**
@@ -1876,13 +1904,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取项目来源
      *  *
+     * @param GetTbProjectSourceRequest $request GetTbProjectSourceRequest
      * @param GetTbProjectSourceHeaders $headers GetTbProjectSourceHeaders
      * @param RuntimeOptions            $runtime runtime options for this request RuntimeOptions
      *
      * @return GetTbProjectSourceResponse GetTbProjectSourceResponse
      */
-    public function getTbProjectSourceWithOptions($headers, $runtime)
+    public function getTbProjectSourceWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1926,14 +1956,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取项目来源
      *  *
+     * @param GetTbProjectSourceRequest $request GetTbProjectSourceRequest
+     *
      * @return GetTbProjectSourceResponse GetTbProjectSourceResponse
      */
-    public function getTbProjectSource()
+    public function getTbProjectSource($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetTbProjectSourceHeaders([]);
 
-        return $this->getTbProjectSourceWithOptions($headers, $runtime);
+        return $this->getTbProjectSourceWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -2829,13 +2861,15 @@ class Dingtalk extends OpenApiClient
      *  *
      * @param string                $projectId
      * @param string                $userId
+     * @param SuspendProjectRequest $request   SuspendProjectRequest
      * @param SuspendProjectHeaders $headers   SuspendProjectHeaders
      * @param RuntimeOptions        $runtime   runtime options for this request RuntimeOptions
      *
      * @return SuspendProjectResponse SuspendProjectResponse
      */
-    public function suspendProjectWithOptions($projectId, $userId, $headers, $runtime)
+    public function suspendProjectWithOptions($projectId, $userId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -2864,17 +2898,18 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 归档项目
      *  *
-     * @param string $projectId
-     * @param string $userId
+     * @param string                $projectId
+     * @param string                $userId
+     * @param SuspendProjectRequest $request   SuspendProjectRequest
      *
      * @return SuspendProjectResponse SuspendProjectResponse
      */
-    public function suspendProject($projectId, $userId)
+    public function suspendProject($projectId, $userId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new SuspendProjectHeaders([]);
 
-        return $this->suspendProjectWithOptions($projectId, $userId, $headers, $runtime);
+        return $this->suspendProjectWithOptions($projectId, $userId, $request, $headers, $runtime);
     }
 
     /**
@@ -2882,13 +2917,15 @@ class Dingtalk extends OpenApiClient
      *  *
      * @param string                  $projectId
      * @param string                  $userId
+     * @param UnSuspendProjectRequest $request   UnSuspendProjectRequest
      * @param UnSuspendProjectHeaders $headers   UnSuspendProjectHeaders
      * @param RuntimeOptions          $runtime   runtime options for this request RuntimeOptions
      *
      * @return UnSuspendProjectResponse UnSuspendProjectResponse
      */
-    public function unSuspendProjectWithOptions($projectId, $userId, $headers, $runtime)
+    public function unSuspendProjectWithOptions($projectId, $userId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -2917,17 +2954,18 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 恢复项目归档
      *  *
-     * @param string $projectId
-     * @param string $userId
+     * @param string                  $projectId
+     * @param string                  $userId
+     * @param UnSuspendProjectRequest $request   UnSuspendProjectRequest
      *
      * @return UnSuspendProjectResponse UnSuspendProjectResponse
      */
-    public function unSuspendProject($projectId, $userId)
+    public function unSuspendProject($projectId, $userId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new UnSuspendProjectHeaders([]);
 
-        return $this->unSuspendProjectWithOptions($projectId, $userId, $headers, $runtime);
+        return $this->unSuspendProjectWithOptions($projectId, $userId, $request, $headers, $runtime);
     }
 
     /**

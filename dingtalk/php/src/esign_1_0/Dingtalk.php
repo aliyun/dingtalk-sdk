@@ -9,15 +9,19 @@ use AlibabaCloud\SDK\Dingtalk\Vesign_1_0\Models\AuthUrlHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vesign_1_0\Models\AuthUrlRequest;
 use AlibabaCloud\SDK\Dingtalk\Vesign_1_0\Models\AuthUrlResponse;
 use AlibabaCloud\SDK\Dingtalk\Vesign_1_0\Models\CancelCorpAuthHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vesign_1_0\Models\CancelCorpAuthRequest;
 use AlibabaCloud\SDK\Dingtalk\Vesign_1_0\Models\CancelCorpAuthResponse;
 use AlibabaCloud\SDK\Dingtalk\Vesign_1_0\Models\ChannelOrderHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vesign_1_0\Models\ChannelOrderRequest;
 use AlibabaCloud\SDK\Dingtalk\Vesign_1_0\Models\ChannelOrderResponse;
 use AlibabaCloud\SDK\Dingtalk\Vesign_1_0\Models\ContractMarginHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vesign_1_0\Models\ContractMarginRequest;
 use AlibabaCloud\SDK\Dingtalk\Vesign_1_0\Models\ContractMarginResponse;
 use AlibabaCloud\SDK\Dingtalk\Vesign_1_0\Models\CorpConsoleHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vesign_1_0\Models\CorpConsoleRequest;
 use AlibabaCloud\SDK\Dingtalk\Vesign_1_0\Models\CorpConsoleResponse;
 use AlibabaCloud\SDK\Dingtalk\Vesign_1_0\Models\CorpInfoHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vesign_1_0\Models\CorpInfoRequest;
 use AlibabaCloud\SDK\Dingtalk\Vesign_1_0\Models\CorpInfoResponse;
 use AlibabaCloud\SDK\Dingtalk\Vesign_1_0\Models\CreateDeveloperHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vesign_1_0\Models\CreateDeveloperRequest;
@@ -26,8 +30,10 @@ use AlibabaCloud\SDK\Dingtalk\Vesign_1_0\Models\GetCorpRealnameUrlHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vesign_1_0\Models\GetCorpRealnameUrlRequest;
 use AlibabaCloud\SDK\Dingtalk\Vesign_1_0\Models\GetCorpRealnameUrlResponse;
 use AlibabaCloud\SDK\Dingtalk\Vesign_1_0\Models\GetCropStatusHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vesign_1_0\Models\GetCropStatusRequest;
 use AlibabaCloud\SDK\Dingtalk\Vesign_1_0\Models\GetCropStatusResponse;
 use AlibabaCloud\SDK\Dingtalk\Vesign_1_0\Models\GetFileHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vesign_1_0\Models\GetFileRequest;
 use AlibabaCloud\SDK\Dingtalk\Vesign_1_0\Models\GetFileResponse;
 use AlibabaCloud\SDK\Dingtalk\Vesign_1_0\Models\GetFlowDetailHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vesign_1_0\Models\GetFlowDetailRequest;
@@ -45,6 +51,7 @@ use AlibabaCloud\SDK\Dingtalk\Vesign_1_0\Models\GetUploadUrlHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vesign_1_0\Models\GetUploadUrlRequest;
 use AlibabaCloud\SDK\Dingtalk\Vesign_1_0\Models\GetUploadUrlResponse;
 use AlibabaCloud\SDK\Dingtalk\Vesign_1_0\Models\GetUserInfoHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vesign_1_0\Models\GetUserInfoRequest;
 use AlibabaCloud\SDK\Dingtalk\Vesign_1_0\Models\GetUserInfoResponse;
 use AlibabaCloud\SDK\Dingtalk\Vesign_1_0\Models\GetUserRealnameUrlHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vesign_1_0\Models\GetUserRealnameUrlRequest;
@@ -70,6 +77,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -138,13 +146,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 取消企业的授权
      *  *
+     * @param CancelCorpAuthRequest $request CancelCorpAuthRequest
      * @param CancelCorpAuthHeaders $headers CancelCorpAuthHeaders
      * @param RuntimeOptions        $runtime runtime options for this request RuntimeOptions
      *
      * @return CancelCorpAuthResponse CancelCorpAuthResponse
      */
-    public function cancelCorpAuthWithOptions($headers, $runtime)
+    public function cancelCorpAuthWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -173,14 +183,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 取消企业的授权
      *  *
+     * @param CancelCorpAuthRequest $request CancelCorpAuthRequest
+     *
      * @return CancelCorpAuthResponse CancelCorpAuthResponse
      */
-    public function cancelCorpAuth()
+    public function cancelCorpAuth($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new CancelCorpAuthHeaders([]);
 
-        return $this->cancelCorpAuthWithOptions($headers, $runtime);
+        return $this->cancelCorpAuthWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -258,13 +270,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询套餐余量
      *  *
+     * @param ContractMarginRequest $request ContractMarginRequest
      * @param ContractMarginHeaders $headers ContractMarginHeaders
      * @param RuntimeOptions        $runtime runtime options for this request RuntimeOptions
      *
      * @return ContractMarginResponse ContractMarginResponse
      */
-    public function contractMarginWithOptions($headers, $runtime)
+    public function contractMarginWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -293,26 +307,30 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询套餐余量
      *  *
+     * @param ContractMarginRequest $request ContractMarginRequest
+     *
      * @return ContractMarginResponse ContractMarginResponse
      */
-    public function contractMargin()
+    public function contractMargin($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new ContractMarginHeaders([]);
 
-        return $this->contractMarginWithOptions($headers, $runtime);
+        return $this->contractMarginWithOptions($request, $headers, $runtime);
     }
 
     /**
      * @summary 查询个人信息
      *  *
+     * @param CorpConsoleRequest $request CorpConsoleRequest
      * @param CorpConsoleHeaders $headers CorpConsoleHeaders
      * @param RuntimeOptions     $runtime runtime options for this request RuntimeOptions
      *
      * @return CorpConsoleResponse CorpConsoleResponse
      */
-    public function corpConsoleWithOptions($headers, $runtime)
+    public function corpConsoleWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -341,26 +359,30 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询个人信息
      *  *
+     * @param CorpConsoleRequest $request CorpConsoleRequest
+     *
      * @return CorpConsoleResponse CorpConsoleResponse
      */
-    public function corpConsole()
+    public function corpConsole($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new CorpConsoleHeaders([]);
 
-        return $this->corpConsoleWithOptions($headers, $runtime);
+        return $this->corpConsoleWithOptions($request, $headers, $runtime);
     }
 
     /**
      * @summary 查询企业信息
      *  *
+     * @param CorpInfoRequest $request CorpInfoRequest
      * @param CorpInfoHeaders $headers CorpInfoHeaders
      * @param RuntimeOptions  $runtime runtime options for this request RuntimeOptions
      *
      * @return CorpInfoResponse CorpInfoResponse
      */
-    public function corpInfoWithOptions($headers, $runtime)
+    public function corpInfoWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -389,14 +411,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询企业信息
      *  *
+     * @param CorpInfoRequest $request CorpInfoRequest
+     *
      * @return CorpInfoResponse CorpInfoResponse
      */
-    public function corpInfo()
+    public function corpInfo($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new CorpInfoHeaders([]);
 
-        return $this->corpInfoWithOptions($headers, $runtime);
+        return $this->corpInfoWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -516,13 +540,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取企业e签宝微应用状态
      *  *
+     * @param GetCropStatusRequest $request GetCropStatusRequest
      * @param GetCropStatusHeaders $headers GetCropStatusHeaders
      * @param RuntimeOptions       $runtime runtime options for this request RuntimeOptions
      *
      * @return GetCropStatusResponse GetCropStatusResponse
      */
-    public function getCropStatusWithOptions($headers, $runtime)
+    public function getCropStatusWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -551,27 +577,31 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取企业e签宝微应用状态
      *  *
+     * @param GetCropStatusRequest $request GetCropStatusRequest
+     *
      * @return GetCropStatusResponse GetCropStatusResponse
      */
-    public function getCropStatus()
+    public function getCropStatus($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetCropStatusHeaders([]);
 
-        return $this->getCropStatusWithOptions($headers, $runtime);
+        return $this->getCropStatusWithOptions($request, $headers, $runtime);
     }
 
     /**
      * @summary 查询文件详情/下载文件
      *  *
      * @param string         $fileId
+     * @param GetFileRequest $request GetFileRequest
      * @param GetFileHeaders $headers GetFileHeaders
      * @param RuntimeOptions $runtime runtime options for this request RuntimeOptions
      *
      * @return GetFileResponse GetFileResponse
      */
-    public function getFileWithOptions($fileId, $headers, $runtime)
+    public function getFileWithOptions($fileId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -600,16 +630,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询文件详情/下载文件
      *  *
-     * @param string $fileId
+     * @param string         $fileId
+     * @param GetFileRequest $request GetFileRequest
      *
      * @return GetFileResponse GetFileResponse
      */
-    public function getFile($fileId)
+    public function getFile($fileId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetFileHeaders([]);
 
-        return $this->getFileWithOptions($fileId, $headers, $runtime);
+        return $this->getFileWithOptions($fileId, $request, $headers, $runtime);
     }
 
     /**
@@ -931,13 +962,15 @@ class Dingtalk extends OpenApiClient
      * @summary 查询个人信息
      *  *
      * @param string             $userId
+     * @param GetUserInfoRequest $request GetUserInfoRequest
      * @param GetUserInfoHeaders $headers GetUserInfoHeaders
      * @param RuntimeOptions     $runtime runtime options for this request RuntimeOptions
      *
      * @return GetUserInfoResponse GetUserInfoResponse
      */
-    public function getUserInfoWithOptions($userId, $headers, $runtime)
+    public function getUserInfoWithOptions($userId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -966,16 +999,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询个人信息
      *  *
-     * @param string $userId
+     * @param string             $userId
+     * @param GetUserInfoRequest $request GetUserInfoRequest
      *
      * @return GetUserInfoResponse GetUserInfoResponse
      */
-    public function getUserInfo($userId)
+    public function getUserInfo($userId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetUserInfoHeaders([]);
 
-        return $this->getUserInfoWithOptions($userId, $headers, $runtime);
+        return $this->getUserInfoWithOptions($userId, $request, $headers, $runtime);
     }
 
     /**

@@ -12,20 +12,25 @@ use AlibabaCloud\SDK\Dingtalk\Vsearch_1_0\Models\CreateSearchTabHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vsearch_1_0\Models\CreateSearchTabRequest;
 use AlibabaCloud\SDK\Dingtalk\Vsearch_1_0\Models\CreateSearchTabResponse;
 use AlibabaCloud\SDK\Dingtalk\Vsearch_1_0\Models\DeleteSearchItemHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vsearch_1_0\Models\DeleteSearchItemRequest;
 use AlibabaCloud\SDK\Dingtalk\Vsearch_1_0\Models\DeleteSearchItemResponse;
 use AlibabaCloud\SDK\Dingtalk\Vsearch_1_0\Models\DeleteSearchTabHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vsearch_1_0\Models\DeleteSearchTabRequest;
 use AlibabaCloud\SDK\Dingtalk\Vsearch_1_0\Models\DeleteSearchTabResponse;
 use AlibabaCloud\SDK\Dingtalk\Vsearch_1_0\Models\GetSearchItemHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vsearch_1_0\Models\GetSearchItemRequest;
 use AlibabaCloud\SDK\Dingtalk\Vsearch_1_0\Models\GetSearchItemResponse;
 use AlibabaCloud\SDK\Dingtalk\Vsearch_1_0\Models\GetSearchItemsByKeyWordHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vsearch_1_0\Models\GetSearchItemsByKeyWordRequest;
 use AlibabaCloud\SDK\Dingtalk\Vsearch_1_0\Models\GetSearchItemsByKeyWordResponse;
 use AlibabaCloud\SDK\Dingtalk\Vsearch_1_0\Models\GetSearchTabHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vsearch_1_0\Models\GetSearchTabRequest;
 use AlibabaCloud\SDK\Dingtalk\Vsearch_1_0\Models\GetSearchTabResponse;
 use AlibabaCloud\SDK\Dingtalk\Vsearch_1_0\Models\InsertSearchItemHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vsearch_1_0\Models\InsertSearchItemRequest;
 use AlibabaCloud\SDK\Dingtalk\Vsearch_1_0\Models\InsertSearchItemResponse;
 use AlibabaCloud\SDK\Dingtalk\Vsearch_1_0\Models\ListSearchTabsByOrgIdHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vsearch_1_0\Models\ListSearchTabsByOrgIdRequest;
 use AlibabaCloud\SDK\Dingtalk\Vsearch_1_0\Models\ListSearchTabsByOrgIdResponse;
 use AlibabaCloud\SDK\Dingtalk\Vsearch_1_0\Models\UpdateSearchTabHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vsearch_1_0\Models\UpdateSearchTabRequest;
@@ -42,6 +47,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -186,13 +192,15 @@ class Dingtalk extends OpenApiClient
      *  *
      * @param string                  $tabId
      * @param string                  $itemId
+     * @param DeleteSearchItemRequest $request DeleteSearchItemRequest
      * @param DeleteSearchItemHeaders $headers DeleteSearchItemHeaders
      * @param RuntimeOptions          $runtime runtime options for this request RuntimeOptions
      *
      * @return DeleteSearchItemResponse DeleteSearchItemResponse
      */
-    public function deleteSearchItemWithOptions($tabId, $itemId, $headers, $runtime)
+    public function deleteSearchItemWithOptions($tabId, $itemId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -221,30 +229,33 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 从指定的数据源中删除一条数据项
      *  *
-     * @param string $tabId
-     * @param string $itemId
+     * @param string                  $tabId
+     * @param string                  $itemId
+     * @param DeleteSearchItemRequest $request DeleteSearchItemRequest
      *
      * @return DeleteSearchItemResponse DeleteSearchItemResponse
      */
-    public function deleteSearchItem($tabId, $itemId)
+    public function deleteSearchItem($tabId, $itemId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new DeleteSearchItemHeaders([]);
 
-        return $this->deleteSearchItemWithOptions($tabId, $itemId, $headers, $runtime);
+        return $this->deleteSearchItemWithOptions($tabId, $itemId, $request, $headers, $runtime);
     }
 
     /**
      * @summary 删除搜索数据源
      *  *
      * @param string                 $tabId
+     * @param DeleteSearchTabRequest $request DeleteSearchTabRequest
      * @param DeleteSearchTabHeaders $headers DeleteSearchTabHeaders
      * @param RuntimeOptions         $runtime runtime options for this request RuntimeOptions
      *
      * @return DeleteSearchTabResponse DeleteSearchTabResponse
      */
-    public function deleteSearchTabWithOptions($tabId, $headers, $runtime)
+    public function deleteSearchTabWithOptions($tabId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -273,16 +284,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 删除搜索数据源
      *  *
-     * @param string $tabId
+     * @param string                 $tabId
+     * @param DeleteSearchTabRequest $request DeleteSearchTabRequest
      *
      * @return DeleteSearchTabResponse DeleteSearchTabResponse
      */
-    public function deleteSearchTab($tabId)
+    public function deleteSearchTab($tabId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new DeleteSearchTabHeaders([]);
 
-        return $this->deleteSearchTabWithOptions($tabId, $headers, $runtime);
+        return $this->deleteSearchTabWithOptions($tabId, $request, $headers, $runtime);
     }
 
     /**
@@ -290,13 +302,15 @@ class Dingtalk extends OpenApiClient
      *  *
      * @param string               $tabId
      * @param string               $itemId
+     * @param GetSearchItemRequest $request GetSearchItemRequest
      * @param GetSearchItemHeaders $headers GetSearchItemHeaders
      * @param RuntimeOptions       $runtime runtime options for this request RuntimeOptions
      *
      * @return GetSearchItemResponse GetSearchItemResponse
      */
-    public function getSearchItemWithOptions($tabId, $itemId, $headers, $runtime)
+    public function getSearchItemWithOptions($tabId, $itemId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -325,17 +339,18 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取指定数据源中的一条数据项
      *  *
-     * @param string $tabId
-     * @param string $itemId
+     * @param string               $tabId
+     * @param string               $itemId
+     * @param GetSearchItemRequest $request GetSearchItemRequest
      *
      * @return GetSearchItemResponse GetSearchItemResponse
      */
-    public function getSearchItem($tabId, $itemId)
+    public function getSearchItem($tabId, $itemId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetSearchItemHeaders([]);
 
-        return $this->getSearchItemWithOptions($tabId, $itemId, $headers, $runtime);
+        return $this->getSearchItemWithOptions($tabId, $itemId, $request, $headers, $runtime);
     }
 
     /**
@@ -407,13 +422,15 @@ class Dingtalk extends OpenApiClient
      * @summary 获取搜索数据源
      *  *
      * @param string              $tabId
+     * @param GetSearchTabRequest $request GetSearchTabRequest
      * @param GetSearchTabHeaders $headers GetSearchTabHeaders
      * @param RuntimeOptions      $runtime runtime options for this request RuntimeOptions
      *
      * @return GetSearchTabResponse GetSearchTabResponse
      */
-    public function getSearchTabWithOptions($tabId, $headers, $runtime)
+    public function getSearchTabWithOptions($tabId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -442,16 +459,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取搜索数据源
      *  *
-     * @param string $tabId
+     * @param string              $tabId
+     * @param GetSearchTabRequest $request GetSearchTabRequest
      *
      * @return GetSearchTabResponse GetSearchTabResponse
      */
-    public function getSearchTab($tabId)
+    public function getSearchTab($tabId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetSearchTabHeaders([]);
 
-        return $this->getSearchTabWithOptions($tabId, $headers, $runtime);
+        return $this->getSearchTabWithOptions($tabId, $request, $headers, $runtime);
     }
 
     /**
@@ -537,13 +555,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 列出企业所有的搜索数据源
      *  *
+     * @param ListSearchTabsByOrgIdRequest $request ListSearchTabsByOrgIdRequest
      * @param ListSearchTabsByOrgIdHeaders $headers ListSearchTabsByOrgIdHeaders
      * @param RuntimeOptions               $runtime runtime options for this request RuntimeOptions
      *
      * @return ListSearchTabsByOrgIdResponse ListSearchTabsByOrgIdResponse
      */
-    public function listSearchTabsByOrgIdWithOptions($headers, $runtime)
+    public function listSearchTabsByOrgIdWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -572,14 +592,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 列出企业所有的搜索数据源
      *  *
+     * @param ListSearchTabsByOrgIdRequest $request ListSearchTabsByOrgIdRequest
+     *
      * @return ListSearchTabsByOrgIdResponse ListSearchTabsByOrgIdResponse
      */
-    public function listSearchTabsByOrgId()
+    public function listSearchTabsByOrgId($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new ListSearchTabsByOrgIdHeaders([]);
 
-        return $this->listSearchTabsByOrgIdWithOptions($headers, $runtime);
+        return $this->listSearchTabsByOrgIdWithOptions($request, $headers, $runtime);
     }
 
     /**

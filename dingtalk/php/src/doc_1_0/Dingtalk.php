@@ -195,6 +195,7 @@ use AlibabaCloud\SDK\Dingtalk\Vdoc_1_0\Models\GetWorkspaceHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vdoc_1_0\Models\GetWorkspaceNodeHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vdoc_1_0\Models\GetWorkspaceNodeRequest;
 use AlibabaCloud\SDK\Dingtalk\Vdoc_1_0\Models\GetWorkspaceNodeResponse;
+use AlibabaCloud\SDK\Dingtalk\Vdoc_1_0\Models\GetWorkspaceRequest;
 use AlibabaCloud\SDK\Dingtalk\Vdoc_1_0\Models\GetWorkspaceResponse;
 use AlibabaCloud\SDK\Dingtalk\Vdoc_1_0\Models\InitDocumentHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vdoc_1_0\Models\InitDocumentRequest;
@@ -301,6 +302,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -4366,13 +4368,15 @@ class Dingtalk extends OpenApiClient
      * @summary 查询知识库信息
      *  *
      * @param string              $workspaceId
+     * @param GetWorkspaceRequest $request     GetWorkspaceRequest
      * @param GetWorkspaceHeaders $headers     GetWorkspaceHeaders
      * @param RuntimeOptions      $runtime     runtime options for this request RuntimeOptions
      *
      * @return GetWorkspaceResponse GetWorkspaceResponse
      */
-    public function getWorkspaceWithOptions($workspaceId, $headers, $runtime)
+    public function getWorkspaceWithOptions($workspaceId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -4401,16 +4405,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询知识库信息
      *  *
-     * @param string $workspaceId
+     * @param string              $workspaceId
+     * @param GetWorkspaceRequest $request     GetWorkspaceRequest
      *
      * @return GetWorkspaceResponse GetWorkspaceResponse
      */
-    public function getWorkspace($workspaceId)
+    public function getWorkspace($workspaceId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetWorkspaceHeaders([]);
 
-        return $this->getWorkspaceWithOptions($workspaceId, $headers, $runtime);
+        return $this->getWorkspaceWithOptions($workspaceId, $request, $headers, $runtime);
     }
 
     /**

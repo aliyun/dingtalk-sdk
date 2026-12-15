@@ -15,6 +15,7 @@ use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\CancelEventHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\CancelEventRequest;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\CancelEventResponse;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\CheckInHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\CheckInRequest;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\CheckInResponse;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\ConvertLegacyEventIdHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\ConvertLegacyEventIdRequest;
@@ -32,11 +33,13 @@ use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\CreateSubscribedCalendarHeade
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\CreateSubscribedCalendarRequest;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\CreateSubscribedCalendarResponse;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\DeleteAclHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\DeleteAclRequest;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\DeleteAclResponse;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\DeleteEventHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\DeleteEventRequest;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\DeleteEventResponse;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\DeleteSubscribedCalendarHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\DeleteSubscribedCalendarRequest;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\DeleteSubscribedCalendarResponse;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\GenerateCaldavAccountHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\GenerateCaldavAccountRequest;
@@ -54,18 +57,22 @@ use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\GetScheduleHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\GetScheduleRequest;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\GetScheduleResponse;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\GetSignInLinkHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\GetSignInLinkRequest;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\GetSignInLinkResponse;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\GetSignInListHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\GetSignInListRequest;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\GetSignInListResponse;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\GetSignOutLinkHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\GetSignOutLinkRequest;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\GetSignOutLinkResponse;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\GetSignOutListHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\GetSignOutListRequest;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\GetSignOutListResponse;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\GetSubscribedCalendarHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\GetSubscribedCalendarRequest;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\GetSubscribedCalendarResponse;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\ListAclsHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\ListAclsRequest;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\ListAclsResponse;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\ListAiMinutesHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\ListAiMinutesRequest;
@@ -74,8 +81,10 @@ use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\ListAttendeesHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\ListAttendeesRequest;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\ListAttendeesResponse;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\ListCalendarsHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\ListCalendarsRequest;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\ListCalendarsResponse;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\ListCategoriesHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\ListCategoriesRequest;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\ListCategoriesResponse;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\ListEventsHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\ListEventsInstancesHeaders;
@@ -93,6 +102,7 @@ use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\ListInstancesHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\ListInstancesRequest;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\ListInstancesResponse;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\ListOrgPluginsHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\ListOrgPluginsRequest;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\ListOrgPluginsResponse;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\MeetingRoomRespondHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\MeetingRoomRespondRequest;
@@ -110,15 +120,19 @@ use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\RespondEventHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\RespondEventRequest;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\RespondEventResponse;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\SignInHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\SignInRequest;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\SignInResponse;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\SignOutHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\SignOutRequest;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\SignOutResponse;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\SubscribeCalendarHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\SubscribeCalendarRequest;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\SubscribeCalendarResponse;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\TransferEventHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\TransferEventRequest;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\TransferEventResponse;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\UnsubscribeCalendarHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\UnsubscribeCalendarRequest;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\UnsubscribeCalendarResponse;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\UpdateOrgPluginSubscribersHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\UpdateOrgPluginSubscribersRequest;
@@ -138,6 +152,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -356,13 +371,15 @@ class Dingtalk extends OpenApiClient
      * @param string         $userId
      * @param string         $calendarId
      * @param string         $eventId
+     * @param CheckInRequest $request    CheckInRequest
      * @param CheckInHeaders $headers    CheckInHeaders
      * @param RuntimeOptions $runtime    runtime options for this request RuntimeOptions
      *
      * @return CheckInResponse CheckInResponse
      */
-    public function checkInWithOptions($userId, $calendarId, $eventId, $headers, $runtime)
+    public function checkInWithOptions($userId, $calendarId, $eventId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -391,18 +408,19 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 签到
      *  *
-     * @param string $userId
-     * @param string $calendarId
-     * @param string $eventId
+     * @param string         $userId
+     * @param string         $calendarId
+     * @param string         $eventId
+     * @param CheckInRequest $request    CheckInRequest
      *
      * @return CheckInResponse CheckInResponse
      */
-    public function checkIn($userId, $calendarId, $eventId)
+    public function checkIn($userId, $calendarId, $eventId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new CheckInHeaders([]);
 
-        return $this->checkInWithOptions($userId, $calendarId, $eventId, $headers, $runtime);
+        return $this->checkInWithOptions($userId, $calendarId, $eventId, $request, $headers, $runtime);
     }
 
     /**
@@ -815,13 +833,15 @@ class Dingtalk extends OpenApiClient
      * @param string           $userId
      * @param string           $calendarId
      * @param string           $aclId
+     * @param DeleteAclRequest $request    DeleteAclRequest
      * @param DeleteAclHeaders $headers    DeleteAclHeaders
      * @param RuntimeOptions   $runtime    runtime options for this request RuntimeOptions
      *
      * @return DeleteAclResponse DeleteAclResponse
      */
-    public function deleteAclWithOptions($userId, $calendarId, $aclId, $headers, $runtime)
+    public function deleteAclWithOptions($userId, $calendarId, $aclId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -850,18 +870,19 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 删除访问控制
      *  *
-     * @param string $userId
-     * @param string $calendarId
-     * @param string $aclId
+     * @param string           $userId
+     * @param string           $calendarId
+     * @param string           $aclId
+     * @param DeleteAclRequest $request    DeleteAclRequest
      *
      * @return DeleteAclResponse DeleteAclResponse
      */
-    public function deleteAcl($userId, $calendarId, $aclId)
+    public function deleteAcl($userId, $calendarId, $aclId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new DeleteAclHeaders([]);
 
-        return $this->deleteAclWithOptions($userId, $calendarId, $aclId, $headers, $runtime);
+        return $this->deleteAclWithOptions($userId, $calendarId, $aclId, $request, $headers, $runtime);
     }
 
     /**
@@ -935,13 +956,15 @@ class Dingtalk extends OpenApiClient
      *  *
      * @param string                          $userId
      * @param string                          $calendarId
+     * @param DeleteSubscribedCalendarRequest $request    DeleteSubscribedCalendarRequest
      * @param DeleteSubscribedCalendarHeaders $headers    DeleteSubscribedCalendarHeaders
      * @param RuntimeOptions                  $runtime    runtime options for this request RuntimeOptions
      *
      * @return DeleteSubscribedCalendarResponse DeleteSubscribedCalendarResponse
      */
-    public function deleteSubscribedCalendarWithOptions($userId, $calendarId, $headers, $runtime)
+    public function deleteSubscribedCalendarWithOptions($userId, $calendarId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -970,17 +993,18 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 删除指定订阅日历
      *  *
-     * @param string $userId
-     * @param string $calendarId
+     * @param string                          $userId
+     * @param string                          $calendarId
+     * @param DeleteSubscribedCalendarRequest $request    DeleteSubscribedCalendarRequest
      *
      * @return DeleteSubscribedCalendarResponse DeleteSubscribedCalendarResponse
      */
-    public function deleteSubscribedCalendar($userId, $calendarId)
+    public function deleteSubscribedCalendar($userId, $calendarId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new DeleteSubscribedCalendarHeaders([]);
 
-        return $this->deleteSubscribedCalendarWithOptions($userId, $calendarId, $headers, $runtime);
+        return $this->deleteSubscribedCalendarWithOptions($userId, $calendarId, $request, $headers, $runtime);
     }
 
     /**
@@ -1310,13 +1334,15 @@ class Dingtalk extends OpenApiClient
      * @param string               $calendarId
      * @param string               $userId
      * @param string               $eventId
+     * @param GetSignInLinkRequest $request    GetSignInLinkRequest
      * @param GetSignInLinkHeaders $headers    GetSignInLinkHeaders
      * @param RuntimeOptions       $runtime    runtime options for this request RuntimeOptions
      *
      * @return GetSignInLinkResponse GetSignInLinkResponse
      */
-    public function getSignInLinkWithOptions($calendarId, $userId, $eventId, $headers, $runtime)
+    public function getSignInLinkWithOptions($calendarId, $userId, $eventId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1345,18 +1371,19 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取签到链接
      *  *
-     * @param string $calendarId
-     * @param string $userId
-     * @param string $eventId
+     * @param string               $calendarId
+     * @param string               $userId
+     * @param string               $eventId
+     * @param GetSignInLinkRequest $request    GetSignInLinkRequest
      *
      * @return GetSignInLinkResponse GetSignInLinkResponse
      */
-    public function getSignInLink($calendarId, $userId, $eventId)
+    public function getSignInLink($calendarId, $userId, $eventId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetSignInLinkHeaders([]);
 
-        return $this->getSignInLinkWithOptions($calendarId, $userId, $eventId, $headers, $runtime);
+        return $this->getSignInLinkWithOptions($calendarId, $userId, $eventId, $request, $headers, $runtime);
     }
 
     /**
@@ -1434,13 +1461,15 @@ class Dingtalk extends OpenApiClient
      * @param string                $calendarId
      * @param string                $userId
      * @param string                $eventId
+     * @param GetSignOutLinkRequest $request    GetSignOutLinkRequest
      * @param GetSignOutLinkHeaders $headers    GetSignOutLinkHeaders
      * @param RuntimeOptions        $runtime    runtime options for this request RuntimeOptions
      *
      * @return GetSignOutLinkResponse GetSignOutLinkResponse
      */
-    public function getSignOutLinkWithOptions($calendarId, $userId, $eventId, $headers, $runtime)
+    public function getSignOutLinkWithOptions($calendarId, $userId, $eventId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1469,18 +1498,19 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取签退链接
      *  *
-     * @param string $calendarId
-     * @param string $userId
-     * @param string $eventId
+     * @param string                $calendarId
+     * @param string                $userId
+     * @param string                $eventId
+     * @param GetSignOutLinkRequest $request    GetSignOutLinkRequest
      *
      * @return GetSignOutLinkResponse GetSignOutLinkResponse
      */
-    public function getSignOutLink($calendarId, $userId, $eventId)
+    public function getSignOutLink($calendarId, $userId, $eventId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetSignOutLinkHeaders([]);
 
-        return $this->getSignOutLinkWithOptions($calendarId, $userId, $eventId, $headers, $runtime);
+        return $this->getSignOutLinkWithOptions($calendarId, $userId, $eventId, $request, $headers, $runtime);
     }
 
     /**
@@ -1557,13 +1587,15 @@ class Dingtalk extends OpenApiClient
      *  *
      * @param string                       $userId
      * @param string                       $calendarId
+     * @param GetSubscribedCalendarRequest $request    GetSubscribedCalendarRequest
      * @param GetSubscribedCalendarHeaders $headers    GetSubscribedCalendarHeaders
      * @param RuntimeOptions               $runtime    runtime options for this request RuntimeOptions
      *
      * @return GetSubscribedCalendarResponse GetSubscribedCalendarResponse
      */
-    public function getSubscribedCalendarWithOptions($userId, $calendarId, $headers, $runtime)
+    public function getSubscribedCalendarWithOptions($userId, $calendarId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1592,17 +1624,18 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取指定订阅日历详情
      *  *
-     * @param string $userId
-     * @param string $calendarId
+     * @param string                       $userId
+     * @param string                       $calendarId
+     * @param GetSubscribedCalendarRequest $request    GetSubscribedCalendarRequest
      *
      * @return GetSubscribedCalendarResponse GetSubscribedCalendarResponse
      */
-    public function getSubscribedCalendar($userId, $calendarId)
+    public function getSubscribedCalendar($userId, $calendarId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetSubscribedCalendarHeaders([]);
 
-        return $this->getSubscribedCalendarWithOptions($userId, $calendarId, $headers, $runtime);
+        return $this->getSubscribedCalendarWithOptions($userId, $calendarId, $request, $headers, $runtime);
     }
 
     /**
@@ -1610,13 +1643,15 @@ class Dingtalk extends OpenApiClient
      *  *
      * @param string          $userId
      * @param string          $calendarId
+     * @param ListAclsRequest $request    ListAclsRequest
      * @param ListAclsHeaders $headers    ListAclsHeaders
      * @param RuntimeOptions  $runtime    runtime options for this request RuntimeOptions
      *
      * @return ListAclsResponse ListAclsResponse
      */
-    public function listAclsWithOptions($userId, $calendarId, $headers, $runtime)
+    public function listAclsWithOptions($userId, $calendarId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1645,17 +1680,18 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取访问控制列表
      *  *
-     * @param string $userId
-     * @param string $calendarId
+     * @param string          $userId
+     * @param string          $calendarId
+     * @param ListAclsRequest $request    ListAclsRequest
      *
      * @return ListAclsResponse ListAclsResponse
      */
-    public function listAcls($userId, $calendarId)
+    public function listAcls($userId, $calendarId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new ListAclsHeaders([]);
 
-        return $this->listAclsWithOptions($userId, $calendarId, $headers, $runtime);
+        return $this->listAclsWithOptions($userId, $calendarId, $request, $headers, $runtime);
     }
 
     /**
@@ -1806,13 +1842,15 @@ class Dingtalk extends OpenApiClient
      * @summary 日历本查询
      *  *
      * @param string               $userId
+     * @param ListCalendarsRequest $request ListCalendarsRequest
      * @param ListCalendarsHeaders $headers ListCalendarsHeaders
      * @param RuntimeOptions       $runtime runtime options for this request RuntimeOptions
      *
      * @return ListCalendarsResponse ListCalendarsResponse
      */
-    public function listCalendarsWithOptions($userId, $headers, $runtime)
+    public function listCalendarsWithOptions($userId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1841,29 +1879,32 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 日历本查询
      *  *
-     * @param string $userId
+     * @param string               $userId
+     * @param ListCalendarsRequest $request ListCalendarsRequest
      *
      * @return ListCalendarsResponse ListCalendarsResponse
      */
-    public function listCalendars($userId)
+    public function listCalendars($userId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new ListCalendarsHeaders([]);
 
-        return $this->listCalendarsWithOptions($userId, $headers, $runtime);
+        return $this->listCalendarsWithOptions($userId, $request, $headers, $runtime);
     }
 
     /**
      * @summary 获取会议类型列表
      *  *
      * @param string                $userId
+     * @param ListCategoriesRequest $request ListCategoriesRequest
      * @param ListCategoriesHeaders $headers ListCategoriesHeaders
      * @param RuntimeOptions        $runtime runtime options for this request RuntimeOptions
      *
      * @return ListCategoriesResponse ListCategoriesResponse
      */
-    public function listCategoriesWithOptions($userId, $headers, $runtime)
+    public function listCategoriesWithOptions($userId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1895,16 +1936,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取会议类型列表
      *  *
-     * @param string $userId
+     * @param string                $userId
+     * @param ListCategoriesRequest $request ListCategoriesRequest
      *
      * @return ListCategoriesResponse ListCategoriesResponse
      */
-    public function listCategories($userId)
+    public function listCategories($userId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new ListCategoriesHeaders([]);
 
-        return $this->listCategoriesWithOptions($userId, $headers, $runtime);
+        return $this->listCategoriesWithOptions($userId, $request, $headers, $runtime);
     }
 
     /**
@@ -2284,13 +2326,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 拉取企业内插件列表
      *  *
+     * @param ListOrgPluginsRequest $request ListOrgPluginsRequest
      * @param ListOrgPluginsHeaders $headers ListOrgPluginsHeaders
      * @param RuntimeOptions        $runtime runtime options for this request RuntimeOptions
      *
      * @return ListOrgPluginsResponse ListOrgPluginsResponse
      */
-    public function listOrgPluginsWithOptions($headers, $runtime)
+    public function listOrgPluginsWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -2337,14 +2381,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 拉取企业内插件列表
      *  *
+     * @param ListOrgPluginsRequest $request ListOrgPluginsRequest
+     *
      * @return ListOrgPluginsResponse ListOrgPluginsResponse
      */
-    public function listOrgPlugins()
+    public function listOrgPlugins($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new ListOrgPluginsHeaders([]);
 
-        return $this->listOrgPluginsWithOptions($headers, $runtime);
+        return $this->listOrgPluginsWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -2436,12 +2482,6 @@ class Dingtalk extends OpenApiClient
         $body = [];
         if (!Utils::isUnset($request->attendees)) {
             $body['attendees'] = $request->attendees;
-        }
-        if (!Utils::isUnset($request->cardInstances)) {
-            $body['cardInstances'] = $request->cardInstances;
-        }
-        if (!Utils::isUnset($request->categories)) {
-            $body['categories'] = $request->categories;
         }
         if (!Utils::isUnset($request->description)) {
             $body['description'] = $request->description;
@@ -2736,13 +2776,15 @@ class Dingtalk extends OpenApiClient
      * @param string         $userId
      * @param string         $calendarId
      * @param string         $eventId
+     * @param SignInRequest  $request    SignInRequest
      * @param SignInHeaders  $headers    SignInHeaders
      * @param RuntimeOptions $runtime    runtime options for this request RuntimeOptions
      *
      * @return SignInResponse SignInResponse
      */
-    public function signInWithOptions($userId, $calendarId, $eventId, $headers, $runtime)
+    public function signInWithOptions($userId, $calendarId, $eventId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -2771,18 +2813,19 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 签到
      *  *
-     * @param string $userId
-     * @param string $calendarId
-     * @param string $eventId
+     * @param string        $userId
+     * @param string        $calendarId
+     * @param string        $eventId
+     * @param SignInRequest $request    SignInRequest
      *
      * @return SignInResponse SignInResponse
      */
-    public function signIn($userId, $calendarId, $eventId)
+    public function signIn($userId, $calendarId, $eventId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new SignInHeaders([]);
 
-        return $this->signInWithOptions($userId, $calendarId, $eventId, $headers, $runtime);
+        return $this->signInWithOptions($userId, $calendarId, $eventId, $request, $headers, $runtime);
     }
 
     /**
@@ -2791,13 +2834,15 @@ class Dingtalk extends OpenApiClient
      * @param string         $userId
      * @param string         $calendarId
      * @param string         $eventId
+     * @param SignOutRequest $request    SignOutRequest
      * @param SignOutHeaders $headers    SignOutHeaders
      * @param RuntimeOptions $runtime    runtime options for this request RuntimeOptions
      *
      * @return SignOutResponse SignOutResponse
      */
-    public function signOutWithOptions($userId, $calendarId, $eventId, $headers, $runtime)
+    public function signOutWithOptions($userId, $calendarId, $eventId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -2826,18 +2871,19 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 签退
      *  *
-     * @param string $userId
-     * @param string $calendarId
-     * @param string $eventId
+     * @param string         $userId
+     * @param string         $calendarId
+     * @param string         $eventId
+     * @param SignOutRequest $request    SignOutRequest
      *
      * @return SignOutResponse SignOutResponse
      */
-    public function signOut($userId, $calendarId, $eventId)
+    public function signOut($userId, $calendarId, $eventId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new SignOutHeaders([]);
 
-        return $this->signOutWithOptions($userId, $calendarId, $eventId, $headers, $runtime);
+        return $this->signOutWithOptions($userId, $calendarId, $eventId, $request, $headers, $runtime);
     }
 
     /**
@@ -2845,13 +2891,15 @@ class Dingtalk extends OpenApiClient
      *  *
      * @param string                   $userId
      * @param string                   $calendarId
+     * @param SubscribeCalendarRequest $request    SubscribeCalendarRequest
      * @param SubscribeCalendarHeaders $headers    SubscribeCalendarHeaders
      * @param RuntimeOptions           $runtime    runtime options for this request RuntimeOptions
      *
      * @return SubscribeCalendarResponse SubscribeCalendarResponse
      */
-    public function subscribeCalendarWithOptions($userId, $calendarId, $headers, $runtime)
+    public function subscribeCalendarWithOptions($userId, $calendarId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -2880,17 +2928,18 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 订阅公共日历
      *  *
-     * @param string $userId
-     * @param string $calendarId
+     * @param string                   $userId
+     * @param string                   $calendarId
+     * @param SubscribeCalendarRequest $request    SubscribeCalendarRequest
      *
      * @return SubscribeCalendarResponse SubscribeCalendarResponse
      */
-    public function subscribeCalendar($userId, $calendarId)
+    public function subscribeCalendar($userId, $calendarId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new SubscribeCalendarHeaders([]);
 
-        return $this->subscribeCalendarWithOptions($userId, $calendarId, $headers, $runtime);
+        return $this->subscribeCalendarWithOptions($userId, $calendarId, $request, $headers, $runtime);
     }
 
     /**
@@ -2970,13 +3019,15 @@ class Dingtalk extends OpenApiClient
      *  *
      * @param string                     $userId
      * @param string                     $calendarId
+     * @param UnsubscribeCalendarRequest $request    UnsubscribeCalendarRequest
      * @param UnsubscribeCalendarHeaders $headers    UnsubscribeCalendarHeaders
      * @param RuntimeOptions             $runtime    runtime options for this request RuntimeOptions
      *
      * @return UnsubscribeCalendarResponse UnsubscribeCalendarResponse
      */
-    public function unsubscribeCalendarWithOptions($userId, $calendarId, $headers, $runtime)
+    public function unsubscribeCalendarWithOptions($userId, $calendarId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -3005,17 +3056,18 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 取消订阅公共日历
      *  *
-     * @param string $userId
-     * @param string $calendarId
+     * @param string                     $userId
+     * @param string                     $calendarId
+     * @param UnsubscribeCalendarRequest $request    UnsubscribeCalendarRequest
      *
      * @return UnsubscribeCalendarResponse UnsubscribeCalendarResponse
      */
-    public function unsubscribeCalendar($userId, $calendarId)
+    public function unsubscribeCalendar($userId, $calendarId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new UnsubscribeCalendarHeaders([]);
 
-        return $this->unsubscribeCalendarWithOptions($userId, $calendarId, $headers, $runtime);
+        return $this->unsubscribeCalendarWithOptions($userId, $calendarId, $request, $headers, $runtime);
     }
 
     /**

@@ -12,22 +12,28 @@ use AlibabaCloud\SDK\Dingtalk\Vnotable_2_0\Models\CreateSheetHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_2_0\Models\CreateSheetRequest;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_2_0\Models\CreateSheetResponse;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_2_0\Models\DeleteFieldHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vnotable_2_0\Models\DeleteFieldRequest;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_2_0\Models\DeleteFieldResponse;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_2_0\Models\DeleteRecordsHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_2_0\Models\DeleteRecordsRequest;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_2_0\Models\DeleteRecordsResponse;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_2_0\Models\DeleteSheetHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vnotable_2_0\Models\DeleteSheetRequest;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_2_0\Models\DeleteSheetResponse;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_2_0\Models\GetAllFieldsHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vnotable_2_0\Models\GetAllFieldsRequest;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_2_0\Models\GetAllFieldsResponse;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_2_0\Models\GetAllSheetsHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vnotable_2_0\Models\GetAllSheetsRequest;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_2_0\Models\GetAllSheetsResponse;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_2_0\Models\GetRecordHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vnotable_2_0\Models\GetRecordRequest;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_2_0\Models\GetRecordResponse;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_2_0\Models\GetRecordsHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_2_0\Models\GetRecordsRequest;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_2_0\Models\GetRecordsResponse;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_2_0\Models\GetSheetHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vnotable_2_0\Models\GetSheetRequest;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_2_0\Models\GetSheetResponse;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_2_0\Models\InsertRecordsHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_2_0\Models\InsertRecordsRequest;
@@ -53,6 +59,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -196,13 +203,15 @@ class Dingtalk extends OpenApiClient
      * @param string             $baseId
      * @param string             $sheetIdOrName
      * @param string             $fieldIdOrName
+     * @param DeleteFieldRequest $request       DeleteFieldRequest
      * @param DeleteFieldHeaders $headers       DeleteFieldHeaders
      * @param RuntimeOptions     $runtime       runtime options for this request RuntimeOptions
      *
      * @return DeleteFieldResponse DeleteFieldResponse
      */
-    public function deleteFieldWithOptions($baseId, $sheetIdOrName, $fieldIdOrName, $headers, $runtime)
+    public function deleteFieldWithOptions($baseId, $sheetIdOrName, $fieldIdOrName, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -231,18 +240,19 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 删除数据表字段
      *  *
-     * @param string $baseId
-     * @param string $sheetIdOrName
-     * @param string $fieldIdOrName
+     * @param string             $baseId
+     * @param string             $sheetIdOrName
+     * @param string             $fieldIdOrName
+     * @param DeleteFieldRequest $request       DeleteFieldRequest
      *
      * @return DeleteFieldResponse DeleteFieldResponse
      */
-    public function deleteField($baseId, $sheetIdOrName, $fieldIdOrName)
+    public function deleteField($baseId, $sheetIdOrName, $fieldIdOrName, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new DeleteFieldHeaders([]);
 
-        return $this->deleteFieldWithOptions($baseId, $sheetIdOrName, $fieldIdOrName, $headers, $runtime);
+        return $this->deleteFieldWithOptions($baseId, $sheetIdOrName, $fieldIdOrName, $request, $headers, $runtime);
     }
 
     /**
@@ -311,13 +321,15 @@ class Dingtalk extends OpenApiClient
      *  *
      * @param string             $baseId
      * @param string             $sheetIdOrName
+     * @param DeleteSheetRequest $request       DeleteSheetRequest
      * @param DeleteSheetHeaders $headers       DeleteSheetHeaders
      * @param RuntimeOptions     $runtime       runtime options for this request RuntimeOptions
      *
      * @return DeleteSheetResponse DeleteSheetResponse
      */
-    public function deleteSheetWithOptions($baseId, $sheetIdOrName, $headers, $runtime)
+    public function deleteSheetWithOptions($baseId, $sheetIdOrName, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -346,17 +358,18 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 删除数据表
      *  *
-     * @param string $baseId
-     * @param string $sheetIdOrName
+     * @param string             $baseId
+     * @param string             $sheetIdOrName
+     * @param DeleteSheetRequest $request       DeleteSheetRequest
      *
      * @return DeleteSheetResponse DeleteSheetResponse
      */
-    public function deleteSheet($baseId, $sheetIdOrName)
+    public function deleteSheet($baseId, $sheetIdOrName, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new DeleteSheetHeaders([]);
 
-        return $this->deleteSheetWithOptions($baseId, $sheetIdOrName, $headers, $runtime);
+        return $this->deleteSheetWithOptions($baseId, $sheetIdOrName, $request, $headers, $runtime);
     }
 
     /**
@@ -364,13 +377,15 @@ class Dingtalk extends OpenApiClient
      *  *
      * @param string              $baseId
      * @param string              $sheetIdOrName
+     * @param GetAllFieldsRequest $request       GetAllFieldsRequest
      * @param GetAllFieldsHeaders $headers       GetAllFieldsHeaders
      * @param RuntimeOptions      $runtime       runtime options for this request RuntimeOptions
      *
      * @return GetAllFieldsResponse GetAllFieldsResponse
      */
-    public function getAllFieldsWithOptions($baseId, $sheetIdOrName, $headers, $runtime)
+    public function getAllFieldsWithOptions($baseId, $sheetIdOrName, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -399,30 +414,33 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取所有字段
      *  *
-     * @param string $baseId
-     * @param string $sheetIdOrName
+     * @param string              $baseId
+     * @param string              $sheetIdOrName
+     * @param GetAllFieldsRequest $request       GetAllFieldsRequest
      *
      * @return GetAllFieldsResponse GetAllFieldsResponse
      */
-    public function getAllFields($baseId, $sheetIdOrName)
+    public function getAllFields($baseId, $sheetIdOrName, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetAllFieldsHeaders([]);
 
-        return $this->getAllFieldsWithOptions($baseId, $sheetIdOrName, $headers, $runtime);
+        return $this->getAllFieldsWithOptions($baseId, $sheetIdOrName, $request, $headers, $runtime);
     }
 
     /**
      * @summary 获取所有数据表
      *  *
      * @param string              $baseId
+     * @param GetAllSheetsRequest $request GetAllSheetsRequest
      * @param GetAllSheetsHeaders $headers GetAllSheetsHeaders
      * @param RuntimeOptions      $runtime runtime options for this request RuntimeOptions
      *
      * @return GetAllSheetsResponse GetAllSheetsResponse
      */
-    public function getAllSheetsWithOptions($baseId, $headers, $runtime)
+    public function getAllSheetsWithOptions($baseId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -451,16 +469,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取所有数据表
      *  *
-     * @param string $baseId
+     * @param string              $baseId
+     * @param GetAllSheetsRequest $request GetAllSheetsRequest
      *
      * @return GetAllSheetsResponse GetAllSheetsResponse
      */
-    public function getAllSheets($baseId)
+    public function getAllSheets($baseId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetAllSheetsHeaders([]);
 
-        return $this->getAllSheetsWithOptions($baseId, $headers, $runtime);
+        return $this->getAllSheetsWithOptions($baseId, $request, $headers, $runtime);
     }
 
     /**
@@ -469,13 +488,15 @@ class Dingtalk extends OpenApiClient
      * @param string           $baseId
      * @param string           $sheetIdOrName
      * @param string           $recordId
+     * @param GetRecordRequest $request       GetRecordRequest
      * @param GetRecordHeaders $headers       GetRecordHeaders
      * @param RuntimeOptions   $runtime       runtime options for this request RuntimeOptions
      *
      * @return GetRecordResponse GetRecordResponse
      */
-    public function getRecordWithOptions($baseId, $sheetIdOrName, $recordId, $headers, $runtime)
+    public function getRecordWithOptions($baseId, $sheetIdOrName, $recordId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -504,18 +525,19 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取记录
      *  *
-     * @param string $baseId
-     * @param string $sheetIdOrName
-     * @param string $recordId
+     * @param string           $baseId
+     * @param string           $sheetIdOrName
+     * @param string           $recordId
+     * @param GetRecordRequest $request       GetRecordRequest
      *
      * @return GetRecordResponse GetRecordResponse
      */
-    public function getRecord($baseId, $sheetIdOrName, $recordId)
+    public function getRecord($baseId, $sheetIdOrName, $recordId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetRecordHeaders([]);
 
-        return $this->getRecordWithOptions($baseId, $sheetIdOrName, $recordId, $headers, $runtime);
+        return $this->getRecordWithOptions($baseId, $sheetIdOrName, $recordId, $request, $headers, $runtime);
     }
 
     /**
@@ -587,13 +609,15 @@ class Dingtalk extends OpenApiClient
      *  *
      * @param string          $baseId
      * @param string          $sheetIdOrName
+     * @param GetSheetRequest $request       GetSheetRequest
      * @param GetSheetHeaders $headers       GetSheetHeaders
      * @param RuntimeOptions  $runtime       runtime options for this request RuntimeOptions
      *
      * @return GetSheetResponse GetSheetResponse
      */
-    public function getSheetWithOptions($baseId, $sheetIdOrName, $headers, $runtime)
+    public function getSheetWithOptions($baseId, $sheetIdOrName, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -622,17 +646,18 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取数据表
      *  *
-     * @param string $baseId
-     * @param string $sheetIdOrName
+     * @param string          $baseId
+     * @param string          $sheetIdOrName
+     * @param GetSheetRequest $request       GetSheetRequest
      *
      * @return GetSheetResponse GetSheetResponse
      */
-    public function getSheet($baseId, $sheetIdOrName)
+    public function getSheet($baseId, $sheetIdOrName, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetSheetHeaders([]);
 
-        return $this->getSheetWithOptions($baseId, $sheetIdOrName, $headers, $runtime);
+        return $this->getSheetWithOptions($baseId, $sheetIdOrName, $request, $headers, $runtime);
     }
 
     /**

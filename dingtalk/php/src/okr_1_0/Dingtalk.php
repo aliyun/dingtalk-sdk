@@ -33,6 +33,7 @@ use AlibabaCloud\SDK\Dingtalk\Vokr_1_0\Models\DeletePermissionHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vokr_1_0\Models\DeletePermissionRequest;
 use AlibabaCloud\SDK\Dingtalk\Vokr_1_0\Models\DeletePermissionResponse;
 use AlibabaCloud\SDK\Dingtalk\Vokr_1_0\Models\GetPeriodListHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vokr_1_0\Models\GetPeriodListRequest;
 use AlibabaCloud\SDK\Dingtalk\Vokr_1_0\Models\GetPeriodListResponse;
 use AlibabaCloud\SDK\Dingtalk\Vokr_1_0\Models\GetPermissionHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vokr_1_0\Models\GetPermissionRequest;
@@ -79,6 +80,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -692,13 +694,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取周期列表
      *  *
+     * @param GetPeriodListRequest $request GetPeriodListRequest
      * @param GetPeriodListHeaders $headers GetPeriodListHeaders
      * @param RuntimeOptions       $runtime runtime options for this request RuntimeOptions
      *
      * @return GetPeriodListResponse GetPeriodListResponse
      */
-    public function getPeriodListWithOptions($headers, $runtime)
+    public function getPeriodListWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -727,14 +731,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取周期列表
      *  *
+     * @param GetPeriodListRequest $request GetPeriodListRequest
+     *
      * @return GetPeriodListResponse GetPeriodListResponse
      */
-    public function getPeriodList()
+    public function getPeriodList($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetPeriodListHeaders([]);
 
-        return $this->getPeriodListWithOptions($headers, $runtime);
+        return $this->getPeriodListWithOptions($request, $headers, $runtime);
     }
 
     /**

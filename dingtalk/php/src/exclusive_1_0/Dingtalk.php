@@ -54,8 +54,10 @@ use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\DataSyncHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\DataSyncRequest;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\DataSyncResponse;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\DeleteAcrossCloudStroageConfigsHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\DeleteAcrossCloudStroageConfigsRequest;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\DeleteAcrossCloudStroageConfigsResponse;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\DeleteCommentHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\DeleteCommentRequest;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\DeleteCommentResponse;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\DeleteTrustedDeviceHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\DeleteTrustedDeviceRequest;
@@ -108,16 +110,19 @@ use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetAccountTransferListHeader
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetAccountTransferListRequest;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetAccountTransferListResponse;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetActiveUserSummaryHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetActiveUserSummaryRequest;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetActiveUserSummaryResponse;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetAgentIdByRelatedAppIdHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetAgentIdByRelatedAppIdRequest;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetAgentIdByRelatedAppIdResponse;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetAllLabelableDeptsHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetAllLabelableDeptsRequest;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetAllLabelableDeptsResponse;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetAppDispatchInfoHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetAppDispatchInfoRequest;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetAppDispatchInfoResponse;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetCalenderSummaryHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetCalenderSummaryRequest;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetCalenderSummaryResponse;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetCidsByBotCodeHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetCidsByBotCodeRequest;
@@ -132,8 +137,10 @@ use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetConfBaseInfoByLogicalIdHe
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetConfBaseInfoByLogicalIdRequest;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetConfBaseInfoByLogicalIdResponse;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetConferenceDetailHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetConferenceDetailRequest;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetConferenceDetailResponse;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetConversationCategoryHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetConversationCategoryRequest;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetConversationCategoryResponse;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetConversationDetailHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetConversationDetailRequest;
@@ -142,11 +149,13 @@ use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetDingReportDeptSummaryHead
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetDingReportDeptSummaryRequest;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetDingReportDeptSummaryResponse;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetDingReportSummaryHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetDingReportSummaryRequest;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetDingReportSummaryResponse;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetDocCreatedDeptSummaryHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetDocCreatedDeptSummaryRequest;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetDocCreatedDeptSummaryResponse;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetDocCreatedSummaryHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetDocCreatedSummaryRequest;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetDocCreatedSummaryResponse;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetExclusiveAccountAllOrgListHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetExclusiveAccountAllOrgListRequest;
@@ -155,6 +164,7 @@ use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetGeneralFormCreatedDeptSum
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetGeneralFormCreatedDeptSummaryRequest;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetGeneralFormCreatedDeptSummaryResponse;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetGeneralFormCreatedSummaryHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetGeneralFormCreatedSummaryRequest;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetGeneralFormCreatedSummaryResponse;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetGroupActiveInfoHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetGroupActiveInfoRequest;
@@ -190,6 +200,7 @@ use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetOutsideAuditGroupMessageB
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetOutsideAuditGroupMessageByPageRequest;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetOutsideAuditGroupMessageByPageResponse;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetPartnerTypeByParentIdHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetPartnerTypeByParentIdRequest;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetPartnerTypeByParentIdResponse;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetPrivateStoreCapacityUsageHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetPrivateStoreCapacityUsageRequest;
@@ -275,6 +286,7 @@ use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\ListMiniAppHistoryVersionHea
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\ListMiniAppHistoryVersionRequest;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\ListMiniAppHistoryVersionResponse;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\ListPartnerRolesHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\ListPartnerRolesRequest;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\ListPartnerRolesResponse;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\ListPrivateStorageOpenAppsHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\ListPrivateStorageOpenAppsRequest;
@@ -317,13 +329,16 @@ use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\QueryConversationPageHeaders
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\QueryConversationPageRequest;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\QueryConversationPageResponse;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\QueryExclusiveBenefitsHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\QueryExclusiveBenefitsRequest;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\QueryExclusiveBenefitsResponse;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\QueryMsgSendRecordsHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\QueryMsgSendRecordsRequest;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\QueryMsgSendRecordsResponse;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\QueryPartnerInfoHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\QueryPartnerInfoRequest;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\QueryPartnerInfoResponse;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\QueryTemplateInfoHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\QueryTemplateInfoRequest;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\QueryTemplateInfoResponse;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\QueryUserBehaviorHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\QueryUserBehaviorRequest;
@@ -448,9 +463,9 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
-        $this->_signatureAlgorithm = 'v2';
         $this->_endpointRule = '';
         if (Utils::empty_($this->_endpoint)) {
             $this->_endpoint = 'api.dingtalk.com';
@@ -1502,13 +1517,15 @@ class Dingtalk extends OpenApiClient
      * @summary 删除跨云存储配置
      *  *
      * @param string                                 $targetCorpId
+     * @param DeleteAcrossCloudStroageConfigsRequest $request      DeleteAcrossCloudStroageConfigsRequest
      * @param DeleteAcrossCloudStroageConfigsHeaders $headers      DeleteAcrossCloudStroageConfigsHeaders
      * @param RuntimeOptions                         $runtime      runtime options for this request RuntimeOptions
      *
      * @return DeleteAcrossCloudStroageConfigsResponse DeleteAcrossCloudStroageConfigsResponse
      */
-    public function deleteAcrossCloudStroageConfigsWithOptions($targetCorpId, $headers, $runtime)
+    public function deleteAcrossCloudStroageConfigsWithOptions($targetCorpId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1537,16 +1554,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 删除跨云存储配置
      *  *
-     * @param string $targetCorpId
+     * @param string                                 $targetCorpId
+     * @param DeleteAcrossCloudStroageConfigsRequest $request      DeleteAcrossCloudStroageConfigsRequest
      *
      * @return DeleteAcrossCloudStroageConfigsResponse DeleteAcrossCloudStroageConfigsResponse
      */
-    public function deleteAcrossCloudStroageConfigs($targetCorpId)
+    public function deleteAcrossCloudStroageConfigs($targetCorpId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new DeleteAcrossCloudStroageConfigsHeaders([]);
 
-        return $this->deleteAcrossCloudStroageConfigsWithOptions($targetCorpId, $headers, $runtime);
+        return $this->deleteAcrossCloudStroageConfigsWithOptions($targetCorpId, $request, $headers, $runtime);
     }
 
     /**
@@ -1554,13 +1572,15 @@ class Dingtalk extends OpenApiClient
      *  *
      * @param string               $publisherId
      * @param string               $commentId
+     * @param DeleteCommentRequest $request     DeleteCommentRequest
      * @param DeleteCommentHeaders $headers     DeleteCommentHeaders
      * @param RuntimeOptions       $runtime     runtime options for this request RuntimeOptions
      *
      * @return DeleteCommentResponse DeleteCommentResponse
      */
-    public function deleteCommentWithOptions($publisherId, $commentId, $headers, $runtime)
+    public function deleteCommentWithOptions($publisherId, $commentId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1589,17 +1609,18 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 删除评论
      *  *
-     * @param string $publisherId
-     * @param string $commentId
+     * @param string               $publisherId
+     * @param string               $commentId
+     * @param DeleteCommentRequest $request     DeleteCommentRequest
      *
      * @return DeleteCommentResponse DeleteCommentResponse
      */
-    public function deleteComment($publisherId, $commentId)
+    public function deleteComment($publisherId, $commentId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new DeleteCommentHeaders([]);
 
-        return $this->deleteCommentWithOptions($publisherId, $commentId, $headers, $runtime);
+        return $this->deleteCommentWithOptions($publisherId, $commentId, $request, $headers, $runtime);
     }
 
     /**
@@ -2697,13 +2718,15 @@ class Dingtalk extends OpenApiClient
      * @summary 获得组织维度的用户dau
      *  *
      * @param string                      $dataId
+     * @param GetActiveUserSummaryRequest $request GetActiveUserSummaryRequest
      * @param GetActiveUserSummaryHeaders $headers GetActiveUserSummaryHeaders
      * @param RuntimeOptions              $runtime runtime options for this request RuntimeOptions
      *
      * @return GetActiveUserSummaryResponse GetActiveUserSummaryResponse
      */
-    public function getActiveUserSummaryWithOptions($dataId, $headers, $runtime)
+    public function getActiveUserSummaryWithOptions($dataId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -2732,16 +2755,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获得组织维度的用户dau
      *  *
-     * @param string $dataId
+     * @param string                      $dataId
+     * @param GetActiveUserSummaryRequest $request GetActiveUserSummaryRequest
      *
      * @return GetActiveUserSummaryResponse GetActiveUserSummaryResponse
      */
-    public function getActiveUserSummary($dataId)
+    public function getActiveUserSummary($dataId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetActiveUserSummaryHeaders([]);
 
-        return $this->getActiveUserSummaryWithOptions($dataId, $headers, $runtime);
+        return $this->getActiveUserSummaryWithOptions($dataId, $request, $headers, $runtime);
     }
 
     /**
@@ -2807,13 +2831,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 伙伴钉可打标签部门查询
      *  *
+     * @param GetAllLabelableDeptsRequest $request GetAllLabelableDeptsRequest
      * @param GetAllLabelableDeptsHeaders $headers GetAllLabelableDeptsHeaders
      * @param RuntimeOptions              $runtime runtime options for this request RuntimeOptions
      *
      * @return GetAllLabelableDeptsResponse GetAllLabelableDeptsResponse
      */
-    public function getAllLabelableDeptsWithOptions($headers, $runtime)
+    public function getAllLabelableDeptsWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -2842,14 +2868,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 伙伴钉可打标签部门查询
      *  *
+     * @param GetAllLabelableDeptsRequest $request GetAllLabelableDeptsRequest
+     *
      * @return GetAllLabelableDeptsResponse GetAllLabelableDeptsResponse
      */
-    public function getAllLabelableDepts()
+    public function getAllLabelableDepts($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetAllLabelableDeptsHeaders([]);
 
-        return $this->getAllLabelableDeptsWithOptions($headers, $runtime);
+        return $this->getAllLabelableDeptsWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -2916,13 +2944,15 @@ class Dingtalk extends OpenApiClient
      * @summary 获得组织维度日程相关信息
      *  *
      * @param string                    $dataId
+     * @param GetCalenderSummaryRequest $request GetCalenderSummaryRequest
      * @param GetCalenderSummaryHeaders $headers GetCalenderSummaryHeaders
      * @param RuntimeOptions            $runtime runtime options for this request RuntimeOptions
      *
      * @return GetCalenderSummaryResponse GetCalenderSummaryResponse
      */
-    public function getCalenderSummaryWithOptions($dataId, $headers, $runtime)
+    public function getCalenderSummaryWithOptions($dataId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -2951,16 +2981,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获得组织维度日程相关信息
      *  *
-     * @param string $dataId
+     * @param string                    $dataId
+     * @param GetCalenderSummaryRequest $request GetCalenderSummaryRequest
      *
      * @return GetCalenderSummaryResponse GetCalenderSummaryResponse
      */
-    public function getCalenderSummary($dataId)
+    public function getCalenderSummary($dataId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetCalenderSummaryHeaders([]);
 
-        return $this->getCalenderSummaryWithOptions($dataId, $headers, $runtime);
+        return $this->getCalenderSummaryWithOptions($dataId, $request, $headers, $runtime);
     }
 
     /**
@@ -3209,13 +3240,15 @@ class Dingtalk extends OpenApiClient
      * @summary 获取视频会议明细
      *  *
      * @param string                     $conferenceId
+     * @param GetConferenceDetailRequest $request      GetConferenceDetailRequest
      * @param GetConferenceDetailHeaders $headers      GetConferenceDetailHeaders
      * @param RuntimeOptions             $runtime      runtime options for this request RuntimeOptions
      *
      * @return GetConferenceDetailResponse GetConferenceDetailResponse
      */
-    public function getConferenceDetailWithOptions($conferenceId, $headers, $runtime)
+    public function getConferenceDetailWithOptions($conferenceId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -3244,28 +3277,31 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取视频会议明细
      *  *
-     * @param string $conferenceId
+     * @param string                     $conferenceId
+     * @param GetConferenceDetailRequest $request      GetConferenceDetailRequest
      *
      * @return GetConferenceDetailResponse GetConferenceDetailResponse
      */
-    public function getConferenceDetail($conferenceId)
+    public function getConferenceDetail($conferenceId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetConferenceDetailHeaders([]);
 
-        return $this->getConferenceDetailWithOptions($conferenceId, $headers, $runtime);
+        return $this->getConferenceDetailWithOptions($conferenceId, $request, $headers, $runtime);
     }
 
     /**
      * @summary 获取会话分组数据
      *  *
+     * @param GetConversationCategoryRequest $request GetConversationCategoryRequest
      * @param GetConversationCategoryHeaders $headers GetConversationCategoryHeaders
      * @param RuntimeOptions                 $runtime runtime options for this request RuntimeOptions
      *
      * @return GetConversationCategoryResponse GetConversationCategoryResponse
      */
-    public function getConversationCategoryWithOptions($headers, $runtime)
+    public function getConversationCategoryWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -3294,14 +3330,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取会话分组数据
      *  *
+     * @param GetConversationCategoryRequest $request GetConversationCategoryRequest
+     *
      * @return GetConversationCategoryResponse GetConversationCategoryResponse
      */
-    public function getConversationCategory()
+    public function getConversationCategory($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetConversationCategoryHeaders([]);
 
-        return $this->getConversationCategoryWithOptions($headers, $runtime);
+        return $this->getConversationCategoryWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -3427,13 +3465,15 @@ class Dingtalk extends OpenApiClient
      * @summary 获取组织维度发布日志信息
      *  *
      * @param string                      $dataId
+     * @param GetDingReportSummaryRequest $request GetDingReportSummaryRequest
      * @param GetDingReportSummaryHeaders $headers GetDingReportSummaryHeaders
      * @param RuntimeOptions              $runtime runtime options for this request RuntimeOptions
      *
      * @return GetDingReportSummaryResponse GetDingReportSummaryResponse
      */
-    public function getDingReportSummaryWithOptions($dataId, $headers, $runtime)
+    public function getDingReportSummaryWithOptions($dataId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -3462,16 +3502,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取组织维度发布日志信息
      *  *
-     * @param string $dataId
+     * @param string                      $dataId
+     * @param GetDingReportSummaryRequest $request GetDingReportSummaryRequest
      *
      * @return GetDingReportSummaryResponse GetDingReportSummaryResponse
      */
-    public function getDingReportSummary($dataId)
+    public function getDingReportSummary($dataId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetDingReportSummaryHeaders([]);
 
-        return $this->getDingReportSummaryWithOptions($dataId, $headers, $runtime);
+        return $this->getDingReportSummaryWithOptions($dataId, $request, $headers, $runtime);
     }
 
     /**
@@ -3540,13 +3581,15 @@ class Dingtalk extends OpenApiClient
      * @summary 获取组织维度用户创建文档数和创建文档人数
      *  *
      * @param string                      $dataId
+     * @param GetDocCreatedSummaryRequest $request GetDocCreatedSummaryRequest
      * @param GetDocCreatedSummaryHeaders $headers GetDocCreatedSummaryHeaders
      * @param RuntimeOptions              $runtime runtime options for this request RuntimeOptions
      *
      * @return GetDocCreatedSummaryResponse GetDocCreatedSummaryResponse
      */
-    public function getDocCreatedSummaryWithOptions($dataId, $headers, $runtime)
+    public function getDocCreatedSummaryWithOptions($dataId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -3575,16 +3618,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取组织维度用户创建文档数和创建文档人数
      *  *
-     * @param string $dataId
+     * @param string                      $dataId
+     * @param GetDocCreatedSummaryRequest $request GetDocCreatedSummaryRequest
      *
      * @return GetDocCreatedSummaryResponse GetDocCreatedSummaryResponse
      */
-    public function getDocCreatedSummary($dataId)
+    public function getDocCreatedSummary($dataId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetDocCreatedSummaryHeaders([]);
 
-        return $this->getDocCreatedSummaryWithOptions($dataId, $headers, $runtime);
+        return $this->getDocCreatedSummaryWithOptions($dataId, $request, $headers, $runtime);
     }
 
     /**
@@ -3710,13 +3754,15 @@ class Dingtalk extends OpenApiClient
      * @summary 获取组织维度发布智能填表数量和使用智能填表人数
      *  *
      * @param string                              $dataId
+     * @param GetGeneralFormCreatedSummaryRequest $request GetGeneralFormCreatedSummaryRequest
      * @param GetGeneralFormCreatedSummaryHeaders $headers GetGeneralFormCreatedSummaryHeaders
      * @param RuntimeOptions                      $runtime runtime options for this request RuntimeOptions
      *
      * @return GetGeneralFormCreatedSummaryResponse GetGeneralFormCreatedSummaryResponse
      */
-    public function getGeneralFormCreatedSummaryWithOptions($dataId, $headers, $runtime)
+    public function getGeneralFormCreatedSummaryWithOptions($dataId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -3745,16 +3791,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取组织维度发布智能填表数量和使用智能填表人数
      *  *
-     * @param string $dataId
+     * @param string                              $dataId
+     * @param GetGeneralFormCreatedSummaryRequest $request GetGeneralFormCreatedSummaryRequest
      *
      * @return GetGeneralFormCreatedSummaryResponse GetGeneralFormCreatedSummaryResponse
      */
-    public function getGeneralFormCreatedSummary($dataId)
+    public function getGeneralFormCreatedSummary($dataId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetGeneralFormCreatedSummaryHeaders([]);
 
-        return $this->getGeneralFormCreatedSummaryWithOptions($dataId, $headers, $runtime);
+        return $this->getGeneralFormCreatedSummaryWithOptions($dataId, $request, $headers, $runtime);
     }
 
     /**
@@ -4472,13 +4519,15 @@ class Dingtalk extends OpenApiClient
      * @summary 伙伴钉根据父标签查询子标签
      *  *
      * @param string                          $parentId
+     * @param GetPartnerTypeByParentIdRequest $request  GetPartnerTypeByParentIdRequest
      * @param GetPartnerTypeByParentIdHeaders $headers  GetPartnerTypeByParentIdHeaders
      * @param RuntimeOptions                  $runtime  runtime options for this request RuntimeOptions
      *
      * @return GetPartnerTypeByParentIdResponse GetPartnerTypeByParentIdResponse
      */
-    public function getPartnerTypeByParentIdWithOptions($parentId, $headers, $runtime)
+    public function getPartnerTypeByParentIdWithOptions($parentId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -4507,16 +4556,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 伙伴钉根据父标签查询子标签
      *  *
-     * @param string $parentId
+     * @param string                          $parentId
+     * @param GetPartnerTypeByParentIdRequest $request  GetPartnerTypeByParentIdRequest
      *
      * @return GetPartnerTypeByParentIdResponse GetPartnerTypeByParentIdResponse
      */
-    public function getPartnerTypeByParentId($parentId)
+    public function getPartnerTypeByParentId($parentId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetPartnerTypeByParentIdHeaders([]);
 
-        return $this->getPartnerTypeByParentIdWithOptions($parentId, $headers, $runtime);
+        return $this->getPartnerTypeByParentIdWithOptions($parentId, $request, $headers, $runtime);
     }
 
     /**
@@ -6299,13 +6349,15 @@ class Dingtalk extends OpenApiClient
      * @summary 查询伙伴角色
      *  *
      * @param string                  $parentId
+     * @param ListPartnerRolesRequest $request  ListPartnerRolesRequest
      * @param ListPartnerRolesHeaders $headers  ListPartnerRolesHeaders
      * @param RuntimeOptions          $runtime  runtime options for this request RuntimeOptions
      *
      * @return ListPartnerRolesResponse ListPartnerRolesResponse
      */
-    public function listPartnerRolesWithOptions($parentId, $headers, $runtime)
+    public function listPartnerRolesWithOptions($parentId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -6334,16 +6386,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询伙伴角色
      *  *
-     * @param string $parentId
+     * @param string                  $parentId
+     * @param ListPartnerRolesRequest $request  ListPartnerRolesRequest
      *
      * @return ListPartnerRolesResponse ListPartnerRolesResponse
      */
-    public function listPartnerRoles($parentId)
+    public function listPartnerRoles($parentId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new ListPartnerRolesHeaders([]);
 
-        return $this->listPartnerRolesWithOptions($parentId, $headers, $runtime);
+        return $this->listPartnerRolesWithOptions($parentId, $request, $headers, $runtime);
     }
 
     /**
@@ -7167,13 +7220,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询专属版权益
      *  *
+     * @param QueryExclusiveBenefitsRequest $request QueryExclusiveBenefitsRequest
      * @param QueryExclusiveBenefitsHeaders $headers QueryExclusiveBenefitsHeaders
      * @param RuntimeOptions                $runtime runtime options for this request RuntimeOptions
      *
      * @return QueryExclusiveBenefitsResponse QueryExclusiveBenefitsResponse
      */
-    public function queryExclusiveBenefitsWithOptions($headers, $runtime)
+    public function queryExclusiveBenefitsWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -7202,14 +7257,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询专属版权益
      *  *
+     * @param QueryExclusiveBenefitsRequest $request QueryExclusiveBenefitsRequest
+     *
      * @return QueryExclusiveBenefitsResponse QueryExclusiveBenefitsResponse
      */
-    public function queryExclusiveBenefits()
+    public function queryExclusiveBenefits($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new QueryExclusiveBenefitsHeaders([]);
 
-        return $this->queryExclusiveBenefitsWithOptions($headers, $runtime);
+        return $this->queryExclusiveBenefitsWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -7294,13 +7351,15 @@ class Dingtalk extends OpenApiClient
      * @summary 伙伴钉根据uid查询人员的标签信息
      *  *
      * @param string                  $userId
+     * @param QueryPartnerInfoRequest $request QueryPartnerInfoRequest
      * @param QueryPartnerInfoHeaders $headers QueryPartnerInfoHeaders
      * @param RuntimeOptions          $runtime runtime options for this request RuntimeOptions
      *
      * @return QueryPartnerInfoResponse QueryPartnerInfoResponse
      */
-    public function queryPartnerInfoWithOptions($userId, $headers, $runtime)
+    public function queryPartnerInfoWithOptions($userId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -7329,29 +7388,32 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 伙伴钉根据uid查询人员的标签信息
      *  *
-     * @param string $userId
+     * @param string                  $userId
+     * @param QueryPartnerInfoRequest $request QueryPartnerInfoRequest
      *
      * @return QueryPartnerInfoResponse QueryPartnerInfoResponse
      */
-    public function queryPartnerInfo($userId)
+    public function queryPartnerInfo($userId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new QueryPartnerInfoHeaders([]);
 
-        return $this->queryPartnerInfoWithOptions($userId, $headers, $runtime);
+        return $this->queryPartnerInfoWithOptions($userId, $request, $headers, $runtime);
     }
 
     /**
      * @summary 根据templateId查询模版信息
      *  *
      * @param string                   $templateId
+     * @param QueryTemplateInfoRequest $request    QueryTemplateInfoRequest
      * @param QueryTemplateInfoHeaders $headers    QueryTemplateInfoHeaders
      * @param RuntimeOptions           $runtime    runtime options for this request RuntimeOptions
      *
      * @return QueryTemplateInfoResponse QueryTemplateInfoResponse
      */
-    public function queryTemplateInfoWithOptions($templateId, $headers, $runtime)
+    public function queryTemplateInfoWithOptions($templateId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -7380,16 +7442,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 根据templateId查询模版信息
      *  *
-     * @param string $templateId
+     * @param string                   $templateId
+     * @param QueryTemplateInfoRequest $request    QueryTemplateInfoRequest
      *
      * @return QueryTemplateInfoResponse QueryTemplateInfoResponse
      */
-    public function queryTemplateInfo($templateId)
+    public function queryTemplateInfo($templateId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new QueryTemplateInfoHeaders([]);
 
-        return $this->queryTemplateInfoWithOptions($templateId, $headers, $runtime);
+        return $this->queryTemplateInfoWithOptions($templateId, $request, $headers, $runtime);
     }
 
     /**

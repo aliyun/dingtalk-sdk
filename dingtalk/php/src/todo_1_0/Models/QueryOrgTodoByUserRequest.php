@@ -24,6 +24,11 @@ class QueryOrgTodoByUserRequest extends Model
     public $maxResults;
 
     /**
+     * @var int
+     */
+    public $modifiedTime;
+
+    /**
      * @var bool
      */
     public $needPersonalTodo;
@@ -68,6 +73,7 @@ class QueryOrgTodoByUserRequest extends Model
         'fromDueTime' => 'fromDueTime',
         'isDone' => 'isDone',
         'maxResults' => 'maxResults',
+        'modifiedTime' => 'modifiedTime',
         'needPersonalTodo' => 'needPersonalTodo',
         'nextToken' => 'nextToken',
         'orderBy' => 'orderBy',
@@ -91,6 +97,9 @@ class QueryOrgTodoByUserRequest extends Model
         }
         if (null !== $this->maxResults) {
             $res['maxResults'] = $this->maxResults;
+        }
+        if (null !== $this->modifiedTime) {
+            $res['modifiedTime'] = $this->modifiedTime;
         }
         if (null !== $this->needPersonalTodo) {
             $res['needPersonalTodo'] = $this->needPersonalTodo;
@@ -136,6 +145,9 @@ class QueryOrgTodoByUserRequest extends Model
         }
         if (isset($map['maxResults'])) {
             $model->maxResults = $map['maxResults'];
+        }
+        if (isset($map['modifiedTime'])) {
+            $model->modifiedTime = $map['modifiedTime'];
         }
         if (isset($map['needPersonalTodo'])) {
             $model->needPersonalTodo = $map['needPersonalTodo'];

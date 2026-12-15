@@ -24,6 +24,7 @@ use AlibabaCloud\SDK\Dingtalk\Vapp_market_1_0\Models\NotifyOnCrmDataChangeHeader
 use AlibabaCloud\SDK\Dingtalk\Vapp_market_1_0\Models\NotifyOnCrmDataChangeRequest;
 use AlibabaCloud\SDK\Dingtalk\Vapp_market_1_0\Models\NotifyOnCrmDataChangeResponse;
 use AlibabaCloud\SDK\Dingtalk\Vapp_market_1_0\Models\QueryMarketOrderHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vapp_market_1_0\Models\QueryMarketOrderRequest;
 use AlibabaCloud\SDK\Dingtalk\Vapp_market_1_0\Models\QueryMarketOrderResponse;
 use AlibabaCloud\SDK\Dingtalk\Vapp_market_1_0\Models\UpdateAppVisibleScopeHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vapp_market_1_0\Models\UpdateAppVisibleScopeRequest;
@@ -43,6 +44,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -424,13 +426,15 @@ class Dingtalk extends OpenApiClient
      * @summary 应用市场订单查询
      *  *
      * @param string                  $orderId
+     * @param QueryMarketOrderRequest $request QueryMarketOrderRequest
      * @param QueryMarketOrderHeaders $headers QueryMarketOrderHeaders
      * @param RuntimeOptions          $runtime runtime options for this request RuntimeOptions
      *
      * @return QueryMarketOrderResponse QueryMarketOrderResponse
      */
-    public function queryMarketOrderWithOptions($orderId, $headers, $runtime)
+    public function queryMarketOrderWithOptions($orderId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -459,16 +463,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 应用市场订单查询
      *  *
-     * @param string $orderId
+     * @param string                  $orderId
+     * @param QueryMarketOrderRequest $request QueryMarketOrderRequest
      *
      * @return QueryMarketOrderResponse QueryMarketOrderResponse
      */
-    public function queryMarketOrder($orderId)
+    public function queryMarketOrder($orderId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new QueryMarketOrderHeaders([]);
 
-        return $this->queryMarketOrderWithOptions($orderId, $headers, $runtime);
+        return $this->queryMarketOrderWithOptions($orderId, $request, $headers, $runtime);
     }
 
     /**

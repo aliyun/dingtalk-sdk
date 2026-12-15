@@ -141,6 +141,7 @@ use AlibabaCloud\SDK\Dingtalk\Vservice_group_1_0\Models\ListTicketOperateRecordH
 use AlibabaCloud\SDK\Dingtalk\Vservice_group_1_0\Models\ListTicketOperateRecordRequest;
 use AlibabaCloud\SDK\Dingtalk\Vservice_group_1_0\Models\ListTicketOperateRecordResponse;
 use AlibabaCloud\SDK\Dingtalk\Vservice_group_1_0\Models\ListUserTeamsHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vservice_group_1_0\Models\ListUserTeamsRequest;
 use AlibabaCloud\SDK\Dingtalk\Vservice_group_1_0\Models\ListUserTeamsResponse;
 use AlibabaCloud\SDK\Dingtalk\Vservice_group_1_0\Models\QueryActiveUsersHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vservice_group_1_0\Models\QueryActiveUsersRequest;
@@ -256,6 +257,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -3406,13 +3408,15 @@ class Dingtalk extends OpenApiClient
      * @summary 查询用户所在团队
      *  *
      * @param string               $userId
+     * @param ListUserTeamsRequest $request ListUserTeamsRequest
      * @param ListUserTeamsHeaders $headers ListUserTeamsHeaders
      * @param RuntimeOptions       $runtime runtime options for this request RuntimeOptions
      *
      * @return ListUserTeamsResponse ListUserTeamsResponse
      */
-    public function listUserTeamsWithOptions($userId, $headers, $runtime)
+    public function listUserTeamsWithOptions($userId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -3441,16 +3445,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询用户所在团队
      *  *
-     * @param string $userId
+     * @param string               $userId
+     * @param ListUserTeamsRequest $request ListUserTeamsRequest
      *
      * @return ListUserTeamsResponse ListUserTeamsResponse
      */
-    public function listUserTeams($userId)
+    public function listUserTeams($userId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new ListUserTeamsHeaders([]);
 
-        return $this->listUserTeamsWithOptions($userId, $headers, $runtime);
+        return $this->listUserTeamsWithOptions($userId, $request, $headers, $runtime);
     }
 
     /**

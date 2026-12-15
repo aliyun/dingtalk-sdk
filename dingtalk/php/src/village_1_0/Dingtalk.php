@@ -21,6 +21,7 @@ use AlibabaCloud\SDK\Dingtalk\Vvillage_1_0\Models\GetUserHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vvillage_1_0\Models\GetUserRequest;
 use AlibabaCloud\SDK\Dingtalk\Vvillage_1_0\Models\GetUserResponse;
 use AlibabaCloud\SDK\Dingtalk\Vvillage_1_0\Models\GetVillageOrgInfoHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vvillage_1_0\Models\GetVillageOrgInfoRequest;
 use AlibabaCloud\SDK\Dingtalk\Vvillage_1_0\Models\GetVillageOrgInfoResponse;
 use AlibabaCloud\SDK\Dingtalk\Vvillage_1_0\Models\ListDeptSimpleUsersHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vvillage_1_0\Models\ListDeptSimpleUsersRequest;
@@ -71,6 +72,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -390,13 +392,15 @@ class Dingtalk extends OpenApiClient
      * @summary 获取对外开放的企业信息
      *  *
      * @param string                   $subCorpId
+     * @param GetVillageOrgInfoRequest $request   GetVillageOrgInfoRequest
      * @param GetVillageOrgInfoHeaders $headers   GetVillageOrgInfoHeaders
      * @param RuntimeOptions           $runtime   runtime options for this request RuntimeOptions
      *
      * @return GetVillageOrgInfoResponse GetVillageOrgInfoResponse
      */
-    public function getVillageOrgInfoWithOptions($subCorpId, $headers, $runtime)
+    public function getVillageOrgInfoWithOptions($subCorpId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -425,16 +429,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取对外开放的企业信息
      *  *
-     * @param string $subCorpId
+     * @param string                   $subCorpId
+     * @param GetVillageOrgInfoRequest $request   GetVillageOrgInfoRequest
      *
      * @return GetVillageOrgInfoResponse GetVillageOrgInfoResponse
      */
-    public function getVillageOrgInfo($subCorpId)
+    public function getVillageOrgInfo($subCorpId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetVillageOrgInfoHeaders([]);
 
-        return $this->getVillageOrgInfoWithOptions($subCorpId, $headers, $runtime);
+        return $this->getVillageOrgInfoWithOptions($subCorpId, $request, $headers, $runtime);
     }
 
     /**

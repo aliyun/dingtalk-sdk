@@ -21,6 +21,7 @@ use AlibabaCloud\SDK\Dingtalk\Vminiapp_1_0\Models\GetMiniAppMetaDataHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vminiapp_1_0\Models\GetMiniAppMetaDataRequest;
 use AlibabaCloud\SDK\Dingtalk\Vminiapp_1_0\Models\GetMiniAppMetaDataResponse;
 use AlibabaCloud\SDK\Dingtalk\Vminiapp_1_0\Models\GetSettingByMiniAppIdHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vminiapp_1_0\Models\GetSettingByMiniAppIdRequest;
 use AlibabaCloud\SDK\Dingtalk\Vminiapp_1_0\Models\GetSettingByMiniAppIdResponse;
 use AlibabaCloud\SDK\Dingtalk\Vminiapp_1_0\Models\InvokeHtmlBundleBuildHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vminiapp_1_0\Models\InvokeHtmlBundleBuildRequest;
@@ -51,9 +52,9 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
-        $this->_signatureAlgorithm = 'v2';
         $this->_endpointRule = '';
         if (Utils::empty_($this->_endpoint)) {
             $this->_endpoint = 'api.dingtalk.com';
@@ -406,13 +407,15 @@ class Dingtalk extends OpenApiClient
      * @summary 查询小程序配置
      *  *
      * @param string                       $miniAppId
+     * @param GetSettingByMiniAppIdRequest $request   GetSettingByMiniAppIdRequest
      * @param GetSettingByMiniAppIdHeaders $headers   GetSettingByMiniAppIdHeaders
      * @param RuntimeOptions               $runtime   runtime options for this request RuntimeOptions
      *
      * @return GetSettingByMiniAppIdResponse GetSettingByMiniAppIdResponse
      */
-    public function getSettingByMiniAppIdWithOptions($miniAppId, $headers, $runtime)
+    public function getSettingByMiniAppIdWithOptions($miniAppId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -441,16 +444,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询小程序配置
      *  *
-     * @param string $miniAppId
+     * @param string                       $miniAppId
+     * @param GetSettingByMiniAppIdRequest $request   GetSettingByMiniAppIdRequest
      *
      * @return GetSettingByMiniAppIdResponse GetSettingByMiniAppIdResponse
      */
-    public function getSettingByMiniAppId($miniAppId)
+    public function getSettingByMiniAppId($miniAppId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetSettingByMiniAppIdHeaders([]);
 
-        return $this->getSettingByMiniAppIdWithOptions($miniAppId, $headers, $runtime);
+        return $this->getSettingByMiniAppIdWithOptions($miniAppId, $request, $headers, $runtime);
     }
 
     /**

@@ -37,6 +37,7 @@ use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\DeleteKanjianTaskHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\DeleteKanjianTaskRequest;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\DeleteKanjianTaskResponse;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\DeleteRecordingScheduleHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\DeleteRecordingScheduleRequest;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\DeleteRecordingScheduleResponse;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\GetA1DeviceBindingHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\GetA1DeviceBindingRequest;
@@ -53,6 +54,9 @@ use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\GetAudioFileDownloadInfoResponse;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\GetAudioFileInfoHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\GetAudioFileInfoRequest;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\GetAudioFileInfoResponse;
+use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\GetAudioTranscriptHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\GetAudioTranscriptRequest;
+use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\GetAudioTranscriptResponse;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\GetCustomerInfoHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\GetCustomerInfoRequest;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\GetCustomerInfoResponse;
@@ -69,6 +73,7 @@ use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\GetKanjianTaskHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\GetKanjianTaskRequest;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\GetKanjianTaskResponse;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\GetRecordingScheduleHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\GetRecordingScheduleRequest;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\GetRecordingScheduleResponse;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\GetServiceChapterSummaryHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\GetServiceChapterSummaryRequest;
@@ -86,10 +91,13 @@ use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\GetServiceRecordTranscriptHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\GetServiceRecordTranscriptRequest;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\GetServiceRecordTranscriptResponse;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\GetSolutionConfigHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\GetSolutionConfigRequest;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\GetSolutionConfigResponse;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\GetTeamHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\GetTeamMemberHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\GetTeamMemberRequest;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\GetTeamMemberResponse;
+use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\GetTeamRequest;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\GetTeamResponse;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\GetTranscriptSummaryHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\GetTranscriptSummaryRequest;
@@ -148,6 +156,9 @@ use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\QueryDeviceStatusResponse;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\QueryFileInfoByMinutesIdHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\QueryFileInfoByMinutesIdRequest;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\QueryFileInfoByMinutesIdResponse;
+use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\QueryRawAudioFileHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\QueryRawAudioFileRequest;
+use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\QueryRawAudioFileResponse;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\QuerySalesInsightsHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\QuerySalesInsightsRequest;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\QuerySalesInsightsResponse;
@@ -213,6 +224,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -626,6 +638,9 @@ class Dingtalk extends OpenApiClient
         if (!Utils::isUnset($request->reportContent)) {
             $body['reportContent'] = $request->reportContent;
         }
+        if (!Utils::isUnset($request->reportFields)) {
+            $body['reportFields'] = $request->reportFields;
+        }
         if (!Utils::isUnset($request->subTasks)) {
             $body['subTasks'] = $request->subTasks;
         }
@@ -869,13 +884,15 @@ class Dingtalk extends OpenApiClient
      * @summary 删除录制计划
      *  *
      * @param string                         $taskId
+     * @param DeleteRecordingScheduleRequest $request DeleteRecordingScheduleRequest
      * @param DeleteRecordingScheduleHeaders $headers DeleteRecordingScheduleHeaders
      * @param RuntimeOptions                 $runtime runtime options for this request RuntimeOptions
      *
      * @return DeleteRecordingScheduleResponse DeleteRecordingScheduleResponse
      */
-    public function deleteRecordingScheduleWithOptions($taskId, $headers, $runtime)
+    public function deleteRecordingScheduleWithOptions($taskId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -904,16 +921,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 删除录制计划
      *  *
-     * @param string $taskId
+     * @param string                         $taskId
+     * @param DeleteRecordingScheduleRequest $request DeleteRecordingScheduleRequest
      *
      * @return DeleteRecordingScheduleResponse DeleteRecordingScheduleResponse
      */
-    public function deleteRecordingSchedule($taskId)
+    public function deleteRecordingSchedule($taskId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new DeleteRecordingScheduleHeaders([]);
 
-        return $this->deleteRecordingScheduleWithOptions($taskId, $headers, $runtime);
+        return $this->deleteRecordingScheduleWithOptions($taskId, $request, $headers, $runtime);
     }
 
     /**
@@ -1214,6 +1232,60 @@ class Dingtalk extends OpenApiClient
     }
 
     /**
+     * @summary 获取音频转写信息
+     *  *
+     * @param string                    $fileId
+     * @param GetAudioTranscriptRequest $request GetAudioTranscriptRequest
+     * @param GetAudioTranscriptHeaders $headers GetAudioTranscriptHeaders
+     * @param RuntimeOptions            $runtime runtime options for this request RuntimeOptions
+     *
+     * @return GetAudioTranscriptResponse GetAudioTranscriptResponse
+     */
+    public function getAudioTranscriptWithOptions($fileId, $request, $headers, $runtime)
+    {
+        Utils::validateModel($request);
+        $realHeaders = [];
+        if (!Utils::isUnset($headers->commonHeaders)) {
+            $realHeaders = $headers->commonHeaders;
+        }
+        if (!Utils::isUnset($headers->xAcsDingtalkAccessToken)) {
+            $realHeaders['x-acs-dingtalk-access-token'] = Utils::toJSONString($headers->xAcsDingtalkAccessToken);
+        }
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+        ]);
+        $params = new Params([
+            'action' => 'GetAudioTranscript',
+            'version' => 'dvi_1.0',
+            'protocol' => 'HTTP',
+            'pathname' => '/v1.0/dvi/audio/raw/files/' . $fileId . '/transcripts',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'none',
+            'bodyType' => 'json',
+        ]);
+
+        return GetAudioTranscriptResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * @summary 获取音频转写信息
+     *  *
+     * @param string                    $fileId
+     * @param GetAudioTranscriptRequest $request GetAudioTranscriptRequest
+     *
+     * @return GetAudioTranscriptResponse GetAudioTranscriptResponse
+     */
+    public function getAudioTranscript($fileId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new GetAudioTranscriptHeaders([]);
+
+        return $this->getAudioTranscriptWithOptions($fileId, $request, $headers, $runtime);
+    }
+
+    /**
      * @summary 查询客户数据
      *  *
      * @param GetCustomerInfoRequest $request GetCustomerInfoRequest
@@ -1502,13 +1574,15 @@ class Dingtalk extends OpenApiClient
      * @summary 获取录制计划
      *  *
      * @param string                      $taskId
+     * @param GetRecordingScheduleRequest $request GetRecordingScheduleRequest
      * @param GetRecordingScheduleHeaders $headers GetRecordingScheduleHeaders
      * @param RuntimeOptions              $runtime runtime options for this request RuntimeOptions
      *
      * @return GetRecordingScheduleResponse GetRecordingScheduleResponse
      */
-    public function getRecordingScheduleWithOptions($taskId, $headers, $runtime)
+    public function getRecordingScheduleWithOptions($taskId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1537,16 +1611,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取录制计划
      *  *
-     * @param string $taskId
+     * @param string                      $taskId
+     * @param GetRecordingScheduleRequest $request GetRecordingScheduleRequest
      *
      * @return GetRecordingScheduleResponse GetRecordingScheduleResponse
      */
-    public function getRecordingSchedule($taskId)
+    public function getRecordingSchedule($taskId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetRecordingScheduleHeaders([]);
 
-        return $this->getRecordingScheduleWithOptions($taskId, $headers, $runtime);
+        return $this->getRecordingScheduleWithOptions($taskId, $request, $headers, $runtime);
     }
 
     /**
@@ -1837,13 +1912,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取分析方案配置
      *  *
+     * @param GetSolutionConfigRequest $request GetSolutionConfigRequest
      * @param GetSolutionConfigHeaders $headers GetSolutionConfigHeaders
      * @param RuntimeOptions           $runtime runtime options for this request RuntimeOptions
      *
      * @return GetSolutionConfigResponse GetSolutionConfigResponse
      */
-    public function getSolutionConfigWithOptions($headers, $runtime)
+    public function getSolutionConfigWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1872,27 +1949,31 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取分析方案配置
      *  *
+     * @param GetSolutionConfigRequest $request GetSolutionConfigRequest
+     *
      * @return GetSolutionConfigResponse GetSolutionConfigResponse
      */
-    public function getSolutionConfig()
+    public function getSolutionConfig($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetSolutionConfigHeaders([]);
 
-        return $this->getSolutionConfigWithOptions($headers, $runtime);
+        return $this->getSolutionConfigWithOptions($request, $headers, $runtime);
     }
 
     /**
      * @summary 获取团队信息
      *  *
      * @param string         $teamCode
+     * @param GetTeamRequest $request  GetTeamRequest
      * @param GetTeamHeaders $headers  GetTeamHeaders
      * @param RuntimeOptions $runtime  runtime options for this request RuntimeOptions
      *
      * @return GetTeamResponse GetTeamResponse
      */
-    public function getTeamWithOptions($teamCode, $headers, $runtime)
+    public function getTeamWithOptions($teamCode, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1921,29 +2002,32 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取团队信息
      *  *
-     * @param string $teamCode
+     * @param string         $teamCode
+     * @param GetTeamRequest $request  GetTeamRequest
      *
      * @return GetTeamResponse GetTeamResponse
      */
-    public function getTeam($teamCode)
+    public function getTeam($teamCode, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetTeamHeaders([]);
 
-        return $this->getTeamWithOptions($teamCode, $headers, $runtime);
+        return $this->getTeamWithOptions($teamCode, $request, $headers, $runtime);
     }
 
     /**
      * @summary 查询团队成员
      *  *
      * @param string               $teamCode
+     * @param GetTeamMemberRequest $request  GetTeamMemberRequest
      * @param GetTeamMemberHeaders $headers  GetTeamMemberHeaders
      * @param RuntimeOptions       $runtime  runtime options for this request RuntimeOptions
      *
      * @return GetTeamMemberResponse GetTeamMemberResponse
      */
-    public function getTeamMemberWithOptions($teamCode, $headers, $runtime)
+    public function getTeamMemberWithOptions($teamCode, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1972,16 +2056,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询团队成员
      *  *
-     * @param string $teamCode
+     * @param string               $teamCode
+     * @param GetTeamMemberRequest $request  GetTeamMemberRequest
      *
      * @return GetTeamMemberResponse GetTeamMemberResponse
      */
-    public function getTeamMember($teamCode)
+    public function getTeamMember($teamCode, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetTeamMemberHeaders([]);
 
-        return $this->getTeamMemberWithOptions($teamCode, $headers, $runtime);
+        return $this->getTeamMemberWithOptions($teamCode, $request, $headers, $runtime);
     }
 
     /**
@@ -3212,6 +3297,75 @@ class Dingtalk extends OpenApiClient
     }
 
     /**
+     * @summary 分页查询指定设备的完整原始录音文件
+     *  *
+     * @param QueryRawAudioFileRequest $request QueryRawAudioFileRequest
+     * @param QueryRawAudioFileHeaders $headers QueryRawAudioFileHeaders
+     * @param RuntimeOptions           $runtime runtime options for this request RuntimeOptions
+     *
+     * @return QueryRawAudioFileResponse QueryRawAudioFileResponse
+     */
+    public function queryRawAudioFileWithOptions($request, $headers, $runtime)
+    {
+        Utils::validateModel($request);
+        $query = [];
+        if (!Utils::isUnset($request->endTimestamp)) {
+            $query['endTimestamp'] = $request->endTimestamp;
+        }
+        if (!Utils::isUnset($request->maxResults)) {
+            $query['maxResults'] = $request->maxResults;
+        }
+        if (!Utils::isUnset($request->nextToken)) {
+            $query['nextToken'] = $request->nextToken;
+        }
+        if (!Utils::isUnset($request->sn)) {
+            $query['sn'] = $request->sn;
+        }
+        if (!Utils::isUnset($request->startTimestamp)) {
+            $query['startTimestamp'] = $request->startTimestamp;
+        }
+        $realHeaders = [];
+        if (!Utils::isUnset($headers->commonHeaders)) {
+            $realHeaders = $headers->commonHeaders;
+        }
+        if (!Utils::isUnset($headers->xAcsDingtalkAccessToken)) {
+            $realHeaders['x-acs-dingtalk-access-token'] = Utils::toJSONString($headers->xAcsDingtalkAccessToken);
+        }
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'query' => OpenApiUtilClient::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'QueryRawAudioFile',
+            'version' => 'dvi_1.0',
+            'protocol' => 'HTTP',
+            'pathname' => '/v1.0/dvi/audio/raw/files',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'none',
+            'bodyType' => 'json',
+        ]);
+
+        return QueryRawAudioFileResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * @summary 分页查询指定设备的完整原始录音文件
+     *  *
+     * @param QueryRawAudioFileRequest $request QueryRawAudioFileRequest
+     *
+     * @return QueryRawAudioFileResponse QueryRawAudioFileResponse
+     */
+    public function queryRawAudioFile($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new QueryRawAudioFileHeaders([]);
+
+        return $this->queryRawAudioFileWithOptions($request, $headers, $runtime);
+    }
+
+    /**
      * @summary 查询销售洞察数据
      *  *
      * @param QuerySalesInsightsRequest $tmpReq  QuerySalesInsightsRequest
@@ -3966,6 +4120,9 @@ class Dingtalk extends OpenApiClient
         }
         if (!Utils::isUnset($request->reportContent)) {
             $body['reportContent'] = $request->reportContent;
+        }
+        if (!Utils::isUnset($request->reportFields)) {
+            $body['reportFields'] = $request->reportFields;
         }
         if (!Utils::isUnset($request->subTasks)) {
             $body['subTasks'] = $request->subTasks;

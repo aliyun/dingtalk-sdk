@@ -17,6 +17,7 @@ use AlibabaCloud\SDK\Dingtalk\Vim_2_0\Models\CreateGroupResponse;
 use AlibabaCloud\SDK\Dingtalk\Vim_2_0\Models\CreateTopboxHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vim_2_0\Models\CreateTopboxRequest;
 use AlibabaCloud\SDK\Dingtalk\Vim_2_0\Models\CreateTopboxResponse;
+use AlibabaCloud\SDK\Dingtalk\Vim_2_0\Models\GroupManagerDeviceMarketRequest;
 use AlibabaCloud\SDK\Dingtalk\Vim_2_0\Models\GroupManagerDeviceMarketResponse;
 use AlibabaCloud\Tea\Utils\Utils;
 use AlibabaCloud\Tea\Utils\Utils\RuntimeOptions;
@@ -30,9 +31,9 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
-        $this->_signatureAlgorithm = 'v2';
         $this->_endpointRule = '';
         if (Utils::empty_($this->_endpoint)) {
             $this->_endpoint = 'api.dingtalk.com';
@@ -360,13 +361,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 群设备市场管理
      *  *
-     * @param string[]       $headers map
-     * @param RuntimeOptions $runtime runtime options for this request RuntimeOptions
+     * @param GroupManagerDeviceMarketRequest $request GroupManagerDeviceMarketRequest
+     * @param string[]                        $headers map
+     * @param RuntimeOptions                  $runtime runtime options for this request RuntimeOptions
      *
      * @return GroupManagerDeviceMarketResponse GroupManagerDeviceMarketResponse
      */
-    public function groupManagerDeviceMarketWithOptions($headers, $runtime)
+    public function groupManagerDeviceMarketWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $req = new OpenApiRequest([
             'headers' => $headers,
         ]);
@@ -388,13 +391,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 群设备市场管理
      *  *
+     * @param GroupManagerDeviceMarketRequest $request GroupManagerDeviceMarketRequest
+     *
      * @return GroupManagerDeviceMarketResponse GroupManagerDeviceMarketResponse
      */
-    public function groupManagerDeviceMarket()
+    public function groupManagerDeviceMarket($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = [];
 
-        return $this->groupManagerDeviceMarketWithOptions($headers, $runtime);
+        return $this->groupManagerDeviceMarketWithOptions($request, $headers, $runtime);
     }
 }

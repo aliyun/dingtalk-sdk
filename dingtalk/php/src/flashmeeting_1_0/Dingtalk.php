@@ -21,6 +21,7 @@ use AlibabaCloud\SDK\Dingtalk\Vflashmeeting_1_0\Models\GetShanhuiByCalendarHeade
 use AlibabaCloud\SDK\Dingtalk\Vflashmeeting_1_0\Models\GetShanhuiByCalendarRequest;
 use AlibabaCloud\SDK\Dingtalk\Vflashmeeting_1_0\Models\GetShanhuiByCalendarResponse;
 use AlibabaCloud\SDK\Dingtalk\Vflashmeeting_1_0\Models\GetShanhuiByShanhuiKeyHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vflashmeeting_1_0\Models\GetShanhuiByShanhuiKeyRequest;
 use AlibabaCloud\SDK\Dingtalk\Vflashmeeting_1_0\Models\GetShanhuiByShanhuiKeyResponse;
 use AlibabaCloud\SDK\Dingtalk\Vflashmeeting_1_0\Models\GetTaskFromShanhuiDocHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vflashmeeting_1_0\Models\GetTaskFromShanhuiDocRequest;
@@ -40,6 +41,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -370,13 +372,15 @@ class Dingtalk extends OpenApiClient
      * @summary 根据闪会key来闪会的信息，包含关联的日程、会议时间、议题等
      *  *
      * @param string                        $flashmeetingKey
+     * @param GetShanhuiByShanhuiKeyRequest $request         GetShanhuiByShanhuiKeyRequest
      * @param GetShanhuiByShanhuiKeyHeaders $headers         GetShanhuiByShanhuiKeyHeaders
      * @param RuntimeOptions                $runtime         runtime options for this request RuntimeOptions
      *
      * @return GetShanhuiByShanhuiKeyResponse GetShanhuiByShanhuiKeyResponse
      */
-    public function getShanhuiByShanhuiKeyWithOptions($flashmeetingKey, $headers, $runtime)
+    public function getShanhuiByShanhuiKeyWithOptions($flashmeetingKey, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -405,16 +409,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 根据闪会key来闪会的信息，包含关联的日程、会议时间、议题等
      *  *
-     * @param string $flashmeetingKey
+     * @param string                        $flashmeetingKey
+     * @param GetShanhuiByShanhuiKeyRequest $request         GetShanhuiByShanhuiKeyRequest
      *
      * @return GetShanhuiByShanhuiKeyResponse GetShanhuiByShanhuiKeyResponse
      */
-    public function getShanhuiByShanhuiKey($flashmeetingKey)
+    public function getShanhuiByShanhuiKey($flashmeetingKey, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetShanhuiByShanhuiKeyHeaders([]);
 
-        return $this->getShanhuiByShanhuiKeyWithOptions($flashmeetingKey, $headers, $runtime);
+        return $this->getShanhuiByShanhuiKeyWithOptions($flashmeetingKey, $request, $headers, $runtime);
     }
 
     /**

@@ -28,7 +28,9 @@ use AlibabaCloud\SDK\Dingtalk\Vlink_1_0\Models\GetUserFollowStatusRequest;
 use AlibabaCloud\SDK\Dingtalk\Vlink_1_0\Models\GetUserFollowStatusResponse;
 use AlibabaCloud\SDK\Dingtalk\Vlink_1_0\Models\ListAccountHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vlink_1_0\Models\ListAccountInfoHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vlink_1_0\Models\ListAccountInfoRequest;
 use AlibabaCloud\SDK\Dingtalk\Vlink_1_0\Models\ListAccountInfoResponse;
+use AlibabaCloud\SDK\Dingtalk\Vlink_1_0\Models\ListAccountRequest;
 use AlibabaCloud\SDK\Dingtalk\Vlink_1_0\Models\ListAccountResponse;
 use AlibabaCloud\SDK\Dingtalk\Vlink_1_0\Models\ListFollowerHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vlink_1_0\Models\ListFollowerRequest;
@@ -63,6 +65,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -509,13 +512,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取企业下服务窗帐号列表
      *  *
+     * @param ListAccountRequest $request ListAccountRequest
      * @param ListAccountHeaders $headers ListAccountHeaders
      * @param RuntimeOptions     $runtime runtime options for this request RuntimeOptions
      *
      * @return ListAccountResponse ListAccountResponse
      */
-    public function listAccountWithOptions($headers, $runtime)
+    public function listAccountWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -544,26 +549,30 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取企业下服务窗帐号列表
      *  *
+     * @param ListAccountRequest $request ListAccountRequest
+     *
      * @return ListAccountResponse ListAccountResponse
      */
-    public function listAccount()
+    public function listAccount($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new ListAccountHeaders([]);
 
-        return $this->listAccountWithOptions($headers, $runtime);
+        return $this->listAccountWithOptions($request, $headers, $runtime);
     }
 
     /**
      * @summary 第三方企业应用查询服务窗帐号列表
      *  *
+     * @param ListAccountInfoRequest $request ListAccountInfoRequest
      * @param ListAccountInfoHeaders $headers ListAccountInfoHeaders
      * @param RuntimeOptions         $runtime runtime options for this request RuntimeOptions
      *
      * @return ListAccountInfoResponse ListAccountInfoResponse
      */
-    public function listAccountInfoWithOptions($headers, $runtime)
+    public function listAccountInfoWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -592,14 +601,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 第三方企业应用查询服务窗帐号列表
      *  *
+     * @param ListAccountInfoRequest $request ListAccountInfoRequest
+     *
      * @return ListAccountInfoResponse ListAccountInfoResponse
      */
-    public function listAccountInfo()
+    public function listAccountInfo($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new ListAccountInfoHeaders([]);
 
-        return $this->listAccountInfoWithOptions($headers, $runtime);
+        return $this->listAccountInfoWithOptions($request, $headers, $runtime);
     }
 
     /**

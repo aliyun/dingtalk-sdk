@@ -34,10 +34,12 @@ use AlibabaCloud\SDK\Dingtalk\Vassistant_1_0\Models\CreateAssistantThreadRequest
 use AlibabaCloud\SDK\Dingtalk\Vassistant_1_0\Models\CreateAssistantThreadResponse;
 use AlibabaCloud\SDK\Dingtalk\Vassistant_1_0\Models\DeleteAssistantHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vassistant_1_0\Models\DeleteAssistantMessageHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vassistant_1_0\Models\DeleteAssistantMessageRequest;
 use AlibabaCloud\SDK\Dingtalk\Vassistant_1_0\Models\DeleteAssistantMessageResponse;
 use AlibabaCloud\SDK\Dingtalk\Vassistant_1_0\Models\DeleteAssistantRequest;
 use AlibabaCloud\SDK\Dingtalk\Vassistant_1_0\Models\DeleteAssistantResponse;
 use AlibabaCloud\SDK\Dingtalk\Vassistant_1_0\Models\DeleteAssistantThreadHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vassistant_1_0\Models\DeleteAssistantThreadRequest;
 use AlibabaCloud\SDK\Dingtalk\Vassistant_1_0\Models\DeleteAssistantThreadResponse;
 use AlibabaCloud\SDK\Dingtalk\Vassistant_1_0\Models\DeleteDomainWordsHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vassistant_1_0\Models\DeleteDomainWordsRequest;
@@ -100,13 +102,16 @@ use AlibabaCloud\SDK\Dingtalk\Vassistant_1_0\Models\RetrieveAssistantBasicInfoHe
 use AlibabaCloud\SDK\Dingtalk\Vassistant_1_0\Models\RetrieveAssistantBasicInfoRequest;
 use AlibabaCloud\SDK\Dingtalk\Vassistant_1_0\Models\RetrieveAssistantBasicInfoResponse;
 use AlibabaCloud\SDK\Dingtalk\Vassistant_1_0\Models\RetrieveAssistantMessageHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vassistant_1_0\Models\RetrieveAssistantMessageRequest;
 use AlibabaCloud\SDK\Dingtalk\Vassistant_1_0\Models\RetrieveAssistantMessageResponse;
 use AlibabaCloud\SDK\Dingtalk\Vassistant_1_0\Models\RetrieveAssistantRunHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vassistant_1_0\Models\RetrieveAssistantRunRequest;
 use AlibabaCloud\SDK\Dingtalk\Vassistant_1_0\Models\RetrieveAssistantRunResponse;
 use AlibabaCloud\SDK\Dingtalk\Vassistant_1_0\Models\RetrieveAssistantScopeHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vassistant_1_0\Models\RetrieveAssistantScopeRequest;
 use AlibabaCloud\SDK\Dingtalk\Vassistant_1_0\Models\RetrieveAssistantScopeResponse;
 use AlibabaCloud\SDK\Dingtalk\Vassistant_1_0\Models\RetrieveAssistantThreadHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vassistant_1_0\Models\RetrieveAssistantThreadRequest;
 use AlibabaCloud\SDK\Dingtalk\Vassistant_1_0\Models\RetrieveAssistantThreadResponse;
 use AlibabaCloud\SDK\Dingtalk\Vassistant_1_0\Models\UpdateAssistantBasicInfoHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vassistant_1_0\Models\UpdateAssistantBasicInfoRequest;
@@ -126,6 +131,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -798,13 +804,15 @@ class Dingtalk extends OpenApiClient
      *  *
      * @param string                        $threadId
      * @param string                        $messageId
+     * @param DeleteAssistantMessageRequest $request   DeleteAssistantMessageRequest
      * @param DeleteAssistantMessageHeaders $headers   DeleteAssistantMessageHeaders
      * @param RuntimeOptions                $runtime   runtime options for this request RuntimeOptions
      *
      * @return DeleteAssistantMessageResponse DeleteAssistantMessageResponse
      */
-    public function deleteAssistantMessageWithOptions($threadId, $messageId, $headers, $runtime)
+    public function deleteAssistantMessageWithOptions($threadId, $messageId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -833,30 +841,33 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 删除AI助理的消息体
      *  *
-     * @param string $threadId
-     * @param string $messageId
+     * @param string                        $threadId
+     * @param string                        $messageId
+     * @param DeleteAssistantMessageRequest $request   DeleteAssistantMessageRequest
      *
      * @return DeleteAssistantMessageResponse DeleteAssistantMessageResponse
      */
-    public function deleteAssistantMessage($threadId, $messageId)
+    public function deleteAssistantMessage($threadId, $messageId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new DeleteAssistantMessageHeaders([]);
 
-        return $this->deleteAssistantMessageWithOptions($threadId, $messageId, $headers, $runtime);
+        return $this->deleteAssistantMessageWithOptions($threadId, $messageId, $request, $headers, $runtime);
     }
 
     /**
      * @summary 删除AI助理线程实例
      *  *
      * @param string                       $threadId
+     * @param DeleteAssistantThreadRequest $request  DeleteAssistantThreadRequest
      * @param DeleteAssistantThreadHeaders $headers  DeleteAssistantThreadHeaders
      * @param RuntimeOptions               $runtime  runtime options for this request RuntimeOptions
      *
      * @return DeleteAssistantThreadResponse DeleteAssistantThreadResponse
      */
-    public function deleteAssistantThreadWithOptions($threadId, $headers, $runtime)
+    public function deleteAssistantThreadWithOptions($threadId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -885,16 +896,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 删除AI助理线程实例
      *  *
-     * @param string $threadId
+     * @param string                       $threadId
+     * @param DeleteAssistantThreadRequest $request  DeleteAssistantThreadRequest
      *
      * @return DeleteAssistantThreadResponse DeleteAssistantThreadResponse
      */
-    public function deleteAssistantThread($threadId)
+    public function deleteAssistantThread($threadId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new DeleteAssistantThreadHeaders([]);
 
-        return $this->deleteAssistantThreadWithOptions($threadId, $headers, $runtime);
+        return $this->deleteAssistantThreadWithOptions($threadId, $request, $headers, $runtime);
     }
 
     /**
@@ -2178,13 +2190,15 @@ class Dingtalk extends OpenApiClient
      *  *
      * @param string                          $threadId
      * @param string                          $messageId
+     * @param RetrieveAssistantMessageRequest $request   RetrieveAssistantMessageRequest
      * @param RetrieveAssistantMessageHeaders $headers   RetrieveAssistantMessageHeaders
      * @param RuntimeOptions                  $runtime   runtime options for this request RuntimeOptions
      *
      * @return RetrieveAssistantMessageResponse RetrieveAssistantMessageResponse
      */
-    public function retrieveAssistantMessageWithOptions($threadId, $messageId, $headers, $runtime)
+    public function retrieveAssistantMessageWithOptions($threadId, $messageId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -2213,17 +2227,18 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取AI助理的消息体
      *  *
-     * @param string $threadId
-     * @param string $messageId
+     * @param string                          $threadId
+     * @param string                          $messageId
+     * @param RetrieveAssistantMessageRequest $request   RetrieveAssistantMessageRequest
      *
      * @return RetrieveAssistantMessageResponse RetrieveAssistantMessageResponse
      */
-    public function retrieveAssistantMessage($threadId, $messageId)
+    public function retrieveAssistantMessage($threadId, $messageId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new RetrieveAssistantMessageHeaders([]);
 
-        return $this->retrieveAssistantMessageWithOptions($threadId, $messageId, $headers, $runtime);
+        return $this->retrieveAssistantMessageWithOptions($threadId, $messageId, $request, $headers, $runtime);
     }
 
     /**
@@ -2231,13 +2246,15 @@ class Dingtalk extends OpenApiClient
      *  *
      * @param string                      $threadId
      * @param string                      $runId
+     * @param RetrieveAssistantRunRequest $request  RetrieveAssistantRunRequest
      * @param RetrieveAssistantRunHeaders $headers  RetrieveAssistantRunHeaders
      * @param RuntimeOptions              $runtime  runtime options for this request RuntimeOptions
      *
      * @return RetrieveAssistantRunResponse RetrieveAssistantRunResponse
      */
-    public function retrieveAssistantRunWithOptions($threadId, $runId, $headers, $runtime)
+    public function retrieveAssistantRunWithOptions($threadId, $runId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -2266,17 +2283,18 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 检索AI助理的运行任务
      *  *
-     * @param string $threadId
-     * @param string $runId
+     * @param string                      $threadId
+     * @param string                      $runId
+     * @param RetrieveAssistantRunRequest $request  RetrieveAssistantRunRequest
      *
      * @return RetrieveAssistantRunResponse RetrieveAssistantRunResponse
      */
-    public function retrieveAssistantRun($threadId, $runId)
+    public function retrieveAssistantRun($threadId, $runId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new RetrieveAssistantRunHeaders([]);
 
-        return $this->retrieveAssistantRunWithOptions($threadId, $runId, $headers, $runtime);
+        return $this->retrieveAssistantRunWithOptions($threadId, $runId, $request, $headers, $runtime);
     }
 
     /**
@@ -2340,13 +2358,15 @@ class Dingtalk extends OpenApiClient
      * @summary 检索AI助理线程实例
      *  *
      * @param string                         $threadId
+     * @param RetrieveAssistantThreadRequest $request  RetrieveAssistantThreadRequest
      * @param RetrieveAssistantThreadHeaders $headers  RetrieveAssistantThreadHeaders
      * @param RuntimeOptions                 $runtime  runtime options for this request RuntimeOptions
      *
      * @return RetrieveAssistantThreadResponse RetrieveAssistantThreadResponse
      */
-    public function retrieveAssistantThreadWithOptions($threadId, $headers, $runtime)
+    public function retrieveAssistantThreadWithOptions($threadId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -2375,16 +2395,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 检索AI助理线程实例
      *  *
-     * @param string $threadId
+     * @param string                         $threadId
+     * @param RetrieveAssistantThreadRequest $request  RetrieveAssistantThreadRequest
      *
      * @return RetrieveAssistantThreadResponse RetrieveAssistantThreadResponse
      */
-    public function retrieveAssistantThread($threadId)
+    public function retrieveAssistantThread($threadId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new RetrieveAssistantThreadHeaders([]);
 
-        return $this->retrieveAssistantThreadWithOptions($threadId, $headers, $runtime);
+        return $this->retrieveAssistantThreadWithOptions($threadId, $request, $headers, $runtime);
     }
 
     /**

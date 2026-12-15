@@ -6,10 +6,13 @@ namespace AlibabaCloud\SDK\Dingtalk\Vchengfeng_1_0;
 
 use AlibabaCloud\OpenApiUtil\OpenApiUtilClient;
 use AlibabaCloud\SDK\Dingtalk\Vchengfeng_1_0\Models\GetAllJobLevelHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vchengfeng_1_0\Models\GetAllJobLevelRequest;
 use AlibabaCloud\SDK\Dingtalk\Vchengfeng_1_0\Models\GetAllJobLevelResponse;
 use AlibabaCloud\SDK\Dingtalk\Vchengfeng_1_0\Models\GetAllJobPositionHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vchengfeng_1_0\Models\GetAllJobPositionRequest;
 use AlibabaCloud\SDK\Dingtalk\Vchengfeng_1_0\Models\GetAllJobPositionResponse;
 use AlibabaCloud\SDK\Dingtalk\Vchengfeng_1_0\Models\GetAllJobPostHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vchengfeng_1_0\Models\GetAllJobPostRequest;
 use AlibabaCloud\SDK\Dingtalk\Vchengfeng_1_0\Models\GetAllJobPostResponse;
 use AlibabaCloud\SDK\Dingtalk\Vchengfeng_1_0\Models\GetAnalyzeDataHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vchengfeng_1_0\Models\GetAnalyzeDataRequest;
@@ -21,6 +24,7 @@ use AlibabaCloud\SDK\Dingtalk\Vchengfeng_1_0\Models\GetEmployeeInfoByWorkNoHeade
 use AlibabaCloud\SDK\Dingtalk\Vchengfeng_1_0\Models\GetEmployeeInfoByWorkNoRequest;
 use AlibabaCloud\SDK\Dingtalk\Vchengfeng_1_0\Models\GetEmployeeInfoByWorkNoResponse;
 use AlibabaCloud\SDK\Dingtalk\Vchengfeng_1_0\Models\GetEmploymentRecordByWorkNoHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vchengfeng_1_0\Models\GetEmploymentRecordByWorkNoRequest;
 use AlibabaCloud\SDK\Dingtalk\Vchengfeng_1_0\Models\GetEmploymentRecordByWorkNoResponse;
 use AlibabaCloud\SDK\Dingtalk\Vchengfeng_1_0\Models\GetJobPositionHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vchengfeng_1_0\Models\GetJobPositionRequest;
@@ -41,6 +45,7 @@ use AlibabaCloud\SDK\Dingtalk\Vchengfeng_1_0\Models\GetUserHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vchengfeng_1_0\Models\GetUserRequest;
 use AlibabaCloud\SDK\Dingtalk\Vchengfeng_1_0\Models\GetUserResponse;
 use AlibabaCloud\SDK\Dingtalk\Vchengfeng_1_0\Models\ListAnalyzePeriodsHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vchengfeng_1_0\Models\ListAnalyzePeriodsRequest;
 use AlibabaCloud\SDK\Dingtalk\Vchengfeng_1_0\Models\ListAnalyzePeriodsResponse;
 use AlibabaCloud\SDK\Dingtalk\Vchengfeng_1_0\Models\ListObjectiveByIdsHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vchengfeng_1_0\Models\ListObjectiveByIdsRequest;
@@ -72,6 +77,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -83,13 +89,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取组织下的全部职级
      *  *
+     * @param GetAllJobLevelRequest $request GetAllJobLevelRequest
      * @param GetAllJobLevelHeaders $headers GetAllJobLevelHeaders
      * @param RuntimeOptions        $runtime runtime options for this request RuntimeOptions
      *
      * @return GetAllJobLevelResponse GetAllJobLevelResponse
      */
-    public function getAllJobLevelWithOptions($headers, $runtime)
+    public function getAllJobLevelWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -118,26 +126,30 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取组织下的全部职级
      *  *
+     * @param GetAllJobLevelRequest $request GetAllJobLevelRequest
+     *
      * @return GetAllJobLevelResponse GetAllJobLevelResponse
      */
-    public function getAllJobLevel()
+    public function getAllJobLevel($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetAllJobLevelHeaders([]);
 
-        return $this->getAllJobLevelWithOptions($headers, $runtime);
+        return $this->getAllJobLevelWithOptions($request, $headers, $runtime);
     }
 
     /**
      * @summary 获取公司全部职位
      *  *
+     * @param GetAllJobPositionRequest $request GetAllJobPositionRequest
      * @param GetAllJobPositionHeaders $headers GetAllJobPositionHeaders
      * @param RuntimeOptions           $runtime runtime options for this request RuntimeOptions
      *
      * @return GetAllJobPositionResponse GetAllJobPositionResponse
      */
-    public function getAllJobPositionWithOptions($headers, $runtime)
+    public function getAllJobPositionWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -166,26 +178,30 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取公司全部职位
      *  *
+     * @param GetAllJobPositionRequest $request GetAllJobPositionRequest
+     *
      * @return GetAllJobPositionResponse GetAllJobPositionResponse
      */
-    public function getAllJobPosition()
+    public function getAllJobPosition($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetAllJobPositionHeaders([]);
 
-        return $this->getAllJobPositionWithOptions($headers, $runtime);
+        return $this->getAllJobPositionWithOptions($request, $headers, $runtime);
     }
 
     /**
      * @summary 获取组织下的所有职务
      *  *
+     * @param GetAllJobPostRequest $request GetAllJobPostRequest
      * @param GetAllJobPostHeaders $headers GetAllJobPostHeaders
      * @param RuntimeOptions       $runtime runtime options for this request RuntimeOptions
      *
      * @return GetAllJobPostResponse GetAllJobPostResponse
      */
-    public function getAllJobPostWithOptions($headers, $runtime)
+    public function getAllJobPostWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -214,14 +230,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取组织下的所有职务
      *  *
+     * @param GetAllJobPostRequest $request GetAllJobPostRequest
+     *
      * @return GetAllJobPostResponse GetAllJobPostResponse
      */
-    public function getAllJobPost()
+    public function getAllJobPost($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetAllJobPostHeaders([]);
 
-        return $this->getAllJobPostWithOptions($headers, $runtime);
+        return $this->getAllJobPostWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -404,13 +422,15 @@ class Dingtalk extends OpenApiClient
      * @summary 根据人员工号查询人员任职记录
      *  *
      * @param string                             $workNumbers
+     * @param GetEmploymentRecordByWorkNoRequest $request     GetEmploymentRecordByWorkNoRequest
      * @param GetEmploymentRecordByWorkNoHeaders $headers     GetEmploymentRecordByWorkNoHeaders
      * @param RuntimeOptions                     $runtime     runtime options for this request RuntimeOptions
      *
      * @return GetEmploymentRecordByWorkNoResponse GetEmploymentRecordByWorkNoResponse
      */
-    public function getEmploymentRecordByWorkNoWithOptions($workNumbers, $headers, $runtime)
+    public function getEmploymentRecordByWorkNoWithOptions($workNumbers, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -439,16 +459,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 根据人员工号查询人员任职记录
      *  *
-     * @param string $workNumbers
+     * @param string                             $workNumbers
+     * @param GetEmploymentRecordByWorkNoRequest $request     GetEmploymentRecordByWorkNoRequest
      *
      * @return GetEmploymentRecordByWorkNoResponse GetEmploymentRecordByWorkNoResponse
      */
-    public function getEmploymentRecordByWorkNo($workNumbers)
+    public function getEmploymentRecordByWorkNo($workNumbers, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetEmploymentRecordByWorkNoHeaders([]);
 
-        return $this->getEmploymentRecordByWorkNoWithOptions($workNumbers, $headers, $runtime);
+        return $this->getEmploymentRecordByWorkNoWithOptions($workNumbers, $request, $headers, $runtime);
     }
 
     /**
@@ -811,13 +832,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 运营数据分析下的周期列表
      *  *
+     * @param ListAnalyzePeriodsRequest $request ListAnalyzePeriodsRequest
      * @param ListAnalyzePeriodsHeaders $headers ListAnalyzePeriodsHeaders
      * @param RuntimeOptions            $runtime runtime options for this request RuntimeOptions
      *
      * @return ListAnalyzePeriodsResponse ListAnalyzePeriodsResponse
      */
-    public function listAnalyzePeriodsWithOptions($headers, $runtime)
+    public function listAnalyzePeriodsWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -846,14 +869,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 运营数据分析下的周期列表
      *  *
+     * @param ListAnalyzePeriodsRequest $request ListAnalyzePeriodsRequest
+     *
      * @return ListAnalyzePeriodsResponse ListAnalyzePeriodsResponse
      */
-    public function listAnalyzePeriods()
+    public function listAnalyzePeriods($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new ListAnalyzePeriodsHeaders([]);
 
-        return $this->listAnalyzePeriodsWithOptions($headers, $runtime);
+        return $this->listAnalyzePeriodsWithOptions($request, $headers, $runtime);
     }
 
     /**

@@ -36,6 +36,7 @@ use AlibabaCloud\SDK\Dingtalk\Vresident_1_0\Models\GetConversationIdHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vresident_1_0\Models\GetConversationIdRequest;
 use AlibabaCloud\SDK\Dingtalk\Vresident_1_0\Models\GetConversationIdResponse;
 use AlibabaCloud\SDK\Dingtalk\Vresident_1_0\Models\GetIndustryTypeHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vresident_1_0\Models\GetIndustryTypeRequest;
 use AlibabaCloud\SDK\Dingtalk\Vresident_1_0\Models\GetIndustryTypeResponse;
 use AlibabaCloud\SDK\Dingtalk\Vresident_1_0\Models\GetPropertyInfoHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vresident_1_0\Models\GetPropertyInfoRequest;
@@ -112,6 +113,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -765,13 +767,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取组织的行业类型
      *  *
+     * @param GetIndustryTypeRequest $request GetIndustryTypeRequest
      * @param GetIndustryTypeHeaders $headers GetIndustryTypeHeaders
      * @param RuntimeOptions         $runtime runtime options for this request RuntimeOptions
      *
      * @return GetIndustryTypeResponse GetIndustryTypeResponse
      */
-    public function getIndustryTypeWithOptions($headers, $runtime)
+    public function getIndustryTypeWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -800,14 +804,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取组织的行业类型
      *  *
+     * @param GetIndustryTypeRequest $request GetIndustryTypeRequest
+     *
      * @return GetIndustryTypeResponse GetIndustryTypeResponse
      */
-    public function getIndustryType()
+    public function getIndustryType($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetIndustryTypeHeaders([]);
 
-        return $this->getIndustryTypeWithOptions($headers, $runtime);
+        return $this->getIndustryTypeWithOptions($request, $headers, $runtime);
     }
 
     /**

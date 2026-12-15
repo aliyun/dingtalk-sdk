@@ -30,6 +30,7 @@ use AlibabaCloud\SDK\Dingtalk\Vsmart_device_1_0\Models\MachineUsersUpdateHeaders
 use AlibabaCloud\SDK\Dingtalk\Vsmart_device_1_0\Models\MachineUsersUpdateRequest;
 use AlibabaCloud\SDK\Dingtalk\Vsmart_device_1_0\Models\MachineUsersUpdateResponse;
 use AlibabaCloud\SDK\Dingtalk\Vsmart_device_1_0\Models\QueryDeviceVideoConferenceBookHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vsmart_device_1_0\Models\QueryDeviceVideoConferenceBookRequest;
 use AlibabaCloud\SDK\Dingtalk\Vsmart_device_1_0\Models\QueryDeviceVideoConferenceBookResponse;
 use AlibabaCloud\SDK\Dingtalk\Vsmart_device_1_0\Models\RemoveUserFaceHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vsmart_device_1_0\Models\RemoveUserFaceRequest;
@@ -55,6 +56,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -582,13 +584,15 @@ class Dingtalk extends OpenApiClient
      *  *
      * @param string                                $deviceId
      * @param string                                $bookId
+     * @param QueryDeviceVideoConferenceBookRequest $request  QueryDeviceVideoConferenceBookRequest
      * @param QueryDeviceVideoConferenceBookHeaders $headers  QueryDeviceVideoConferenceBookHeaders
      * @param RuntimeOptions                        $runtime  runtime options for this request RuntimeOptions
      *
      * @return QueryDeviceVideoConferenceBookResponse QueryDeviceVideoConferenceBookResponse
      */
-    public function queryDeviceVideoConferenceBookWithOptions($deviceId, $bookId, $headers, $runtime)
+    public function queryDeviceVideoConferenceBookWithOptions($deviceId, $bookId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -617,17 +621,18 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询硬件视频会议预约信息
      *  *
-     * @param string $deviceId
-     * @param string $bookId
+     * @param string                                $deviceId
+     * @param string                                $bookId
+     * @param QueryDeviceVideoConferenceBookRequest $request  QueryDeviceVideoConferenceBookRequest
      *
      * @return QueryDeviceVideoConferenceBookResponse QueryDeviceVideoConferenceBookResponse
      */
-    public function queryDeviceVideoConferenceBook($deviceId, $bookId)
+    public function queryDeviceVideoConferenceBook($deviceId, $bookId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new QueryDeviceVideoConferenceBookHeaders([]);
 
-        return $this->queryDeviceVideoConferenceBookWithOptions($deviceId, $bookId, $headers, $runtime);
+        return $this->queryDeviceVideoConferenceBookWithOptions($deviceId, $bookId, $request, $headers, $runtime);
     }
 
     /**

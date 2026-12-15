@@ -12,8 +12,10 @@ use AlibabaCloud\SDK\Dingtalk\Vmcp_1_0\Models\DeleteMcpHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vmcp_1_0\Models\DeleteMcpRequest;
 use AlibabaCloud\SDK\Dingtalk\Vmcp_1_0\Models\DeleteMcpResponse;
 use AlibabaCloud\SDK\Dingtalk\Vmcp_1_0\Models\GetMcpDetailHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vmcp_1_0\Models\GetMcpDetailRequest;
 use AlibabaCloud\SDK\Dingtalk\Vmcp_1_0\Models\GetMcpDetailResponse;
 use AlibabaCloud\SDK\Dingtalk\Vmcp_1_0\Models\GetSkillDetailHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vmcp_1_0\Models\GetSkillDetailRequest;
 use AlibabaCloud\SDK\Dingtalk\Vmcp_1_0\Models\GetSkillDetailResponse;
 use AlibabaCloud\SDK\Dingtalk\Vmcp_1_0\Models\ListMarketMcpsHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vmcp_1_0\Models\ListMarketMcpsRequest;
@@ -33,6 +35,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -162,13 +165,15 @@ class Dingtalk extends OpenApiClient
      * @summary 根据mcpId获取MCP详情
      *  *
      * @param string              $mcpId
+     * @param GetMcpDetailRequest $request GetMcpDetailRequest
      * @param GetMcpDetailHeaders $headers GetMcpDetailHeaders
      * @param RuntimeOptions      $runtime runtime options for this request RuntimeOptions
      *
      * @return GetMcpDetailResponse GetMcpDetailResponse
      */
-    public function getMcpDetailWithOptions($mcpId, $headers, $runtime)
+    public function getMcpDetailWithOptions($mcpId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -197,29 +202,32 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 根据mcpId获取MCP详情
      *  *
-     * @param string $mcpId
+     * @param string              $mcpId
+     * @param GetMcpDetailRequest $request GetMcpDetailRequest
      *
      * @return GetMcpDetailResponse GetMcpDetailResponse
      */
-    public function getMcpDetail($mcpId)
+    public function getMcpDetail($mcpId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetMcpDetailHeaders([]);
 
-        return $this->getMcpDetailWithOptions($mcpId, $headers, $runtime);
+        return $this->getMcpDetailWithOptions($mcpId, $request, $headers, $runtime);
     }
 
     /**
      * @summary 根据skillId查询Skill详情及安装包下载链接
      *  *
      * @param string                $skillId
+     * @param GetSkillDetailRequest $request GetSkillDetailRequest
      * @param GetSkillDetailHeaders $headers GetSkillDetailHeaders
      * @param RuntimeOptions        $runtime runtime options for this request RuntimeOptions
      *
      * @return GetSkillDetailResponse GetSkillDetailResponse
      */
-    public function getSkillDetailWithOptions($skillId, $headers, $runtime)
+    public function getSkillDetailWithOptions($skillId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -248,16 +256,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 根据skillId查询Skill详情及安装包下载链接
      *  *
-     * @param string $skillId
+     * @param string                $skillId
+     * @param GetSkillDetailRequest $request GetSkillDetailRequest
      *
      * @return GetSkillDetailResponse GetSkillDetailResponse
      */
-    public function getSkillDetail($skillId)
+    public function getSkillDetail($skillId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetSkillDetailHeaders([]);
 
-        return $this->getSkillDetailWithOptions($skillId, $headers, $runtime);
+        return $this->getSkillDetailWithOptions($skillId, $request, $headers, $runtime);
     }
 
     /**

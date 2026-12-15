@@ -24,6 +24,7 @@ use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\AddUnfurlingRegisterHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\AddUnfurlingRegisterRequest;
 use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\AddUnfurlingRegisterResponse;
 use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\AutoOpenDingTalkConnectHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\AutoOpenDingTalkConnectRequest;
 use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\AutoOpenDingTalkConnectResponse;
 use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\BatchQueryFamilySchoolMessageHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\BatchQueryFamilySchoolMessageRequest;
@@ -38,6 +39,7 @@ use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\ChangeGroupOwnerHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\ChangeGroupOwnerRequest;
 use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\ChangeGroupOwnerResponse;
 use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\ChatIdToOpenConversationIdHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\ChatIdToOpenConversationIdRequest;
 use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\ChatIdToOpenConversationIdResponse;
 use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\ChatSubAdminUpdateHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\ChatSubAdminUpdateRequest;
@@ -52,8 +54,10 @@ use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\CountOpenMsgSceneGroupsHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\CountOpenMsgSceneGroupsRequest;
 use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\CountOpenMsgSceneGroupsResponse;
 use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\CountOrgMessageOpenSceneGroupsHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\CountOrgMessageOpenSceneGroupsRequest;
 use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\CountOrgMessageOpenSceneGroupsResponse;
 use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\CountSceneGroupsByTemplateIdHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\CountSceneGroupsByTemplateIdRequest;
 use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\CountSceneGroupsByTemplateIdResponse;
 use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\CreateCoupleGroupConversationHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\CreateCoupleGroupConversationRequest;
@@ -134,6 +138,7 @@ use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\GetSceneGroupMembersHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\GetSceneGroupMembersRequest;
 use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\GetSceneGroupMembersResponse;
 use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\GetSceneGroupTemplateMessageOpenStatusHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\GetSceneGroupTemplateMessageOpenStatusRequest;
 use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\GetSceneGroupTemplateMessageOpenStatusResponse;
 use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\GetSingleChatOpenConversationIdHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\GetSingleChatOpenConversationIdRequest;
@@ -181,6 +186,7 @@ use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\ListGroupTemplatesByOrgIdHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\ListGroupTemplatesByOrgIdRequest;
 use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\ListGroupTemplatesByOrgIdResponse;
 use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\ListOrgTextEmotionHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\ListOrgTextEmotionRequest;
 use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\ListOrgTextEmotionResponse;
 use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\ListSceneGroupsByTemplateIdHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\ListSceneGroupsByTemplateIdRequest;
@@ -446,6 +452,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -805,13 +812,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 自动开通钉钉客联微应用
      *  *
+     * @param AutoOpenDingTalkConnectRequest $request AutoOpenDingTalkConnectRequest
      * @param AutoOpenDingTalkConnectHeaders $headers AutoOpenDingTalkConnectHeaders
      * @param RuntimeOptions                 $runtime runtime options for this request RuntimeOptions
      *
      * @return AutoOpenDingTalkConnectResponse AutoOpenDingTalkConnectResponse
      */
-    public function autoOpenDingTalkConnectWithOptions($headers, $runtime)
+    public function autoOpenDingTalkConnectWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -840,14 +849,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 自动开通钉钉客联微应用
      *  *
+     * @param AutoOpenDingTalkConnectRequest $request AutoOpenDingTalkConnectRequest
+     *
      * @return AutoOpenDingTalkConnectResponse AutoOpenDingTalkConnectResponse
      */
-    public function autoOpenDingTalkConnect()
+    public function autoOpenDingTalkConnect($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new AutoOpenDingTalkConnectHeaders([]);
 
-        return $this->autoOpenDingTalkConnectWithOptions($headers, $runtime);
+        return $this->autoOpenDingTalkConnectWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -1106,13 +1117,15 @@ class Dingtalk extends OpenApiClient
      * @summary 会话开放的ChatId转OpenConversationId
      *  *
      * @param string                            $chatId
+     * @param ChatIdToOpenConversationIdRequest $request ChatIdToOpenConversationIdRequest
      * @param ChatIdToOpenConversationIdHeaders $headers ChatIdToOpenConversationIdHeaders
      * @param RuntimeOptions                    $runtime runtime options for this request RuntimeOptions
      *
      * @return ChatIdToOpenConversationIdResponse ChatIdToOpenConversationIdResponse
      */
-    public function chatIdToOpenConversationIdWithOptions($chatId, $headers, $runtime)
+    public function chatIdToOpenConversationIdWithOptions($chatId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1141,16 +1154,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 会话开放的ChatId转OpenConversationId
      *  *
-     * @param string $chatId
+     * @param string                            $chatId
+     * @param ChatIdToOpenConversationIdRequest $request ChatIdToOpenConversationIdRequest
      *
      * @return ChatIdToOpenConversationIdResponse ChatIdToOpenConversationIdResponse
      */
-    public function chatIdToOpenConversationId($chatId)
+    public function chatIdToOpenConversationId($chatId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new ChatIdToOpenConversationIdHeaders([]);
 
-        return $this->chatIdToOpenConversationIdWithOptions($chatId, $headers, $runtime);
+        return $this->chatIdToOpenConversationIdWithOptions($chatId, $request, $headers, $runtime);
     }
 
     /**
@@ -1399,13 +1413,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取企业下消息开放场景群数量
      *  *
+     * @param CountOrgMessageOpenSceneGroupsRequest $request CountOrgMessageOpenSceneGroupsRequest
      * @param CountOrgMessageOpenSceneGroupsHeaders $headers CountOrgMessageOpenSceneGroupsHeaders
      * @param RuntimeOptions                        $runtime runtime options for this request RuntimeOptions
      *
      * @return CountOrgMessageOpenSceneGroupsResponse CountOrgMessageOpenSceneGroupsResponse
      */
-    public function countOrgMessageOpenSceneGroupsWithOptions($headers, $runtime)
+    public function countOrgMessageOpenSceneGroupsWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1434,27 +1450,31 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取企业下消息开放场景群数量
      *  *
+     * @param CountOrgMessageOpenSceneGroupsRequest $request CountOrgMessageOpenSceneGroupsRequest
+     *
      * @return CountOrgMessageOpenSceneGroupsResponse CountOrgMessageOpenSceneGroupsResponse
      */
-    public function countOrgMessageOpenSceneGroups()
+    public function countOrgMessageOpenSceneGroups($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new CountOrgMessageOpenSceneGroupsHeaders([]);
 
-        return $this->countOrgMessageOpenSceneGroupsWithOptions($headers, $runtime);
+        return $this->countOrgMessageOpenSceneGroupsWithOptions($request, $headers, $runtime);
     }
 
     /**
      * @summary 查询群模板关联的群数量
      *  *
      * @param string                              $templateId
+     * @param CountSceneGroupsByTemplateIdRequest $request    CountSceneGroupsByTemplateIdRequest
      * @param CountSceneGroupsByTemplateIdHeaders $headers    CountSceneGroupsByTemplateIdHeaders
      * @param RuntimeOptions                      $runtime    runtime options for this request RuntimeOptions
      *
      * @return CountSceneGroupsByTemplateIdResponse CountSceneGroupsByTemplateIdResponse
      */
-    public function countSceneGroupsByTemplateIdWithOptions($templateId, $headers, $runtime)
+    public function countSceneGroupsByTemplateIdWithOptions($templateId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1483,16 +1503,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询群模板关联的群数量
      *  *
-     * @param string $templateId
+     * @param string                              $templateId
+     * @param CountSceneGroupsByTemplateIdRequest $request    CountSceneGroupsByTemplateIdRequest
      *
      * @return CountSceneGroupsByTemplateIdResponse CountSceneGroupsByTemplateIdResponse
      */
-    public function countSceneGroupsByTemplateId($templateId)
+    public function countSceneGroupsByTemplateId($templateId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new CountSceneGroupsByTemplateIdHeaders([]);
 
-        return $this->countSceneGroupsByTemplateIdWithOptions($templateId, $headers, $runtime);
+        return $this->countSceneGroupsByTemplateIdWithOptions($templateId, $request, $headers, $runtime);
     }
 
     /**
@@ -3236,13 +3257,15 @@ class Dingtalk extends OpenApiClient
      * @summary 查询场景群模板消息存档能力开启状态
      *  *
      * @param string                                        $templateId
+     * @param GetSceneGroupTemplateMessageOpenStatusRequest $request    GetSceneGroupTemplateMessageOpenStatusRequest
      * @param GetSceneGroupTemplateMessageOpenStatusHeaders $headers    GetSceneGroupTemplateMessageOpenStatusHeaders
      * @param RuntimeOptions                                $runtime    runtime options for this request RuntimeOptions
      *
      * @return GetSceneGroupTemplateMessageOpenStatusResponse GetSceneGroupTemplateMessageOpenStatusResponse
      */
-    public function getSceneGroupTemplateMessageOpenStatusWithOptions($templateId, $headers, $runtime)
+    public function getSceneGroupTemplateMessageOpenStatusWithOptions($templateId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -3271,16 +3294,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询场景群模板消息存档能力开启状态
      *  *
-     * @param string $templateId
+     * @param string                                        $templateId
+     * @param GetSceneGroupTemplateMessageOpenStatusRequest $request    GetSceneGroupTemplateMessageOpenStatusRequest
      *
      * @return GetSceneGroupTemplateMessageOpenStatusResponse GetSceneGroupTemplateMessageOpenStatusResponse
      */
-    public function getSceneGroupTemplateMessageOpenStatus($templateId)
+    public function getSceneGroupTemplateMessageOpenStatus($templateId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetSceneGroupTemplateMessageOpenStatusHeaders([]);
 
-        return $this->getSceneGroupTemplateMessageOpenStatusWithOptions($templateId, $headers, $runtime);
+        return $this->getSceneGroupTemplateMessageOpenStatusWithOptions($templateId, $request, $headers, $runtime);
     }
 
     /**
@@ -4351,13 +4375,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 拉取企业的所有文字表情，包含正常使用的、已经删除了的、安全审核不通过的文字表情
      *  *
+     * @param ListOrgTextEmotionRequest $request ListOrgTextEmotionRequest
      * @param ListOrgTextEmotionHeaders $headers ListOrgTextEmotionHeaders
      * @param RuntimeOptions            $runtime runtime options for this request RuntimeOptions
      *
      * @return ListOrgTextEmotionResponse ListOrgTextEmotionResponse
      */
-    public function listOrgTextEmotionWithOptions($headers, $runtime)
+    public function listOrgTextEmotionWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -4386,14 +4412,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 拉取企业的所有文字表情，包含正常使用的、已经删除了的、安全审核不通过的文字表情
      *  *
+     * @param ListOrgTextEmotionRequest $request ListOrgTextEmotionRequest
+     *
      * @return ListOrgTextEmotionResponse ListOrgTextEmotionResponse
      */
-    public function listOrgTextEmotion()
+    public function listOrgTextEmotion($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new ListOrgTextEmotionHeaders([]);
 
-        return $this->listOrgTextEmotionWithOptions($headers, $runtime);
+        return $this->listOrgTextEmotionWithOptions($request, $headers, $runtime);
     }
 
     /**

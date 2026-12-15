@@ -22,6 +22,7 @@ use AlibabaCloud\SDK\Dingtalk\Vagoal_1_0\Models\AgoalFieldUpdateRequest;
 use AlibabaCloud\SDK\Dingtalk\Vagoal_1_0\Models\AgoalFieldUpdateResponse;
 use AlibabaCloud\SDK\Dingtalk\Vagoal_1_0\Models\AgoalFieldUpdateShrinkRequest;
 use AlibabaCloud\SDK\Dingtalk\Vagoal_1_0\Models\AgoalFiscalYearschemeListHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vagoal_1_0\Models\AgoalFiscalYearschemeListRequest;
 use AlibabaCloud\SDK\Dingtalk\Vagoal_1_0\Models\AgoalFiscalYearschemeListResponse;
 use AlibabaCloud\SDK\Dingtalk\Vagoal_1_0\Models\AgoalIndicatorBatchQueryHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vagoal_1_0\Models\AgoalIndicatorBatchQueryRequest;
@@ -49,6 +50,7 @@ use AlibabaCloud\SDK\Dingtalk\Vagoal_1_0\Models\AgoalOrgObjectiveQueryHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vagoal_1_0\Models\AgoalOrgObjectiveQueryRequest;
 use AlibabaCloud\SDK\Dingtalk\Vagoal_1_0\Models\AgoalOrgObjectiveQueryResponse;
 use AlibabaCloud\SDK\Dingtalk\Vagoal_1_0\Models\AgoalOrgObjectiveRuleListHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vagoal_1_0\Models\AgoalOrgObjectiveRuleListRequest;
 use AlibabaCloud\SDK\Dingtalk\Vagoal_1_0\Models\AgoalOrgObjectiveRuleListResponse;
 use AlibabaCloud\SDK\Dingtalk\Vagoal_1_0\Models\AgoalOrgPerfDocQueryHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vagoal_1_0\Models\AgoalOrgPerfDocQueryRequest;
@@ -70,6 +72,7 @@ use AlibabaCloud\SDK\Dingtalk\Vagoal_1_0\Models\AgoalSendMessageHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vagoal_1_0\Models\AgoalSendMessageRequest;
 use AlibabaCloud\SDK\Dingtalk\Vagoal_1_0\Models\AgoalSendMessageResponse;
 use AlibabaCloud\SDK\Dingtalk\Vagoal_1_0\Models\AgoalUserAdminListHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vagoal_1_0\Models\AgoalUserAdminListRequest;
 use AlibabaCloud\SDK\Dingtalk\Vagoal_1_0\Models\AgoalUserAdminListResponse;
 use AlibabaCloud\SDK\Dingtalk\Vagoal_1_0\Models\AgoalUserObjectiveListHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vagoal_1_0\Models\AgoalUserObjectiveListRequest;
@@ -101,6 +104,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -415,13 +419,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary agoal财年方案列表
      *  *
+     * @param AgoalFiscalYearschemeListRequest $request AgoalFiscalYearschemeListRequest
      * @param AgoalFiscalYearschemeListHeaders $headers AgoalFiscalYearschemeListHeaders
      * @param RuntimeOptions                   $runtime runtime options for this request RuntimeOptions
      *
      * @return AgoalFiscalYearschemeListResponse AgoalFiscalYearschemeListResponse
      */
-    public function agoalFiscalYearschemeListWithOptions($headers, $runtime)
+    public function agoalFiscalYearschemeListWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -450,14 +456,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary agoal财年方案列表
      *  *
+     * @param AgoalFiscalYearschemeListRequest $request AgoalFiscalYearschemeListRequest
+     *
      * @return AgoalFiscalYearschemeListResponse AgoalFiscalYearschemeListResponse
      */
-    public function agoalFiscalYearschemeList()
+    public function agoalFiscalYearschemeList($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new AgoalFiscalYearschemeListHeaders([]);
 
-        return $this->agoalFiscalYearschemeListWithOptions($headers, $runtime);
+        return $this->agoalFiscalYearschemeListWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -951,13 +959,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取Agoal目标规则列表
      *  *
+     * @param AgoalOrgObjectiveRuleListRequest $request AgoalOrgObjectiveRuleListRequest
      * @param AgoalOrgObjectiveRuleListHeaders $headers AgoalOrgObjectiveRuleListHeaders
      * @param RuntimeOptions                   $runtime runtime options for this request RuntimeOptions
      *
      * @return AgoalOrgObjectiveRuleListResponse AgoalOrgObjectiveRuleListResponse
      */
-    public function agoalOrgObjectiveRuleListWithOptions($headers, $runtime)
+    public function agoalOrgObjectiveRuleListWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -986,14 +996,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取Agoal目标规则列表
      *  *
+     * @param AgoalOrgObjectiveRuleListRequest $request AgoalOrgObjectiveRuleListRequest
+     *
      * @return AgoalOrgObjectiveRuleListResponse AgoalOrgObjectiveRuleListResponse
      */
-    public function agoalOrgObjectiveRuleList()
+    public function agoalOrgObjectiveRuleList($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new AgoalOrgObjectiveRuleListHeaders([]);
 
-        return $this->agoalOrgObjectiveRuleListWithOptions($headers, $runtime);
+        return $this->agoalOrgObjectiveRuleListWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -1362,13 +1374,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取Agoal管理员列表
      *  *
+     * @param AgoalUserAdminListRequest $request AgoalUserAdminListRequest
      * @param AgoalUserAdminListHeaders $headers AgoalUserAdminListHeaders
      * @param RuntimeOptions            $runtime runtime options for this request RuntimeOptions
      *
      * @return AgoalUserAdminListResponse AgoalUserAdminListResponse
      */
-    public function agoalUserAdminListWithOptions($headers, $runtime)
+    public function agoalUserAdminListWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1397,14 +1411,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取Agoal管理员列表
      *  *
+     * @param AgoalUserAdminListRequest $request AgoalUserAdminListRequest
+     *
      * @return AgoalUserAdminListResponse AgoalUserAdminListResponse
      */
-    public function agoalUserAdminList()
+    public function agoalUserAdminList($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new AgoalUserAdminListHeaders([]);
 
-        return $this->agoalUserAdminListWithOptions($headers, $runtime);
+        return $this->agoalUserAdminListWithOptions($request, $headers, $runtime);
     }
 
     /**

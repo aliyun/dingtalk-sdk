@@ -4,7 +4,6 @@
 
 namespace AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models;
 
-use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryPaymentBenefitClientIdRequest\queryPaymentBenefitRequest;
 use AlibabaCloud\Tea\Model;
 
 class QueryPaymentBenefitClientIdRequest extends Model
@@ -12,11 +11,27 @@ class QueryPaymentBenefitClientIdRequest extends Model
     /**
      * @description This parameter is required.
      *
-     * @var queryPaymentBenefitRequest
+     * @var string
      */
-    public $queryPaymentBenefitRequest;
+    public $clientId;
+
+    /**
+     * @description This parameter is required.
+     *
+     * @var string
+     */
+    public $corpId;
+
+    /**
+     * @description This parameter is required.
+     *
+     * @var string
+     */
+    public $userId;
     protected $_name = [
-        'queryPaymentBenefitRequest' => 'queryPaymentBenefitRequest',
+        'clientId' => 'clientId',
+        'corpId' => 'corpId',
+        'userId' => 'userId',
     ];
 
     public function validate() {}
@@ -24,8 +39,14 @@ class QueryPaymentBenefitClientIdRequest extends Model
     public function toMap()
     {
         $res = [];
-        if (null !== $this->queryPaymentBenefitRequest) {
-            $res['queryPaymentBenefitRequest'] = null !== $this->queryPaymentBenefitRequest ? $this->queryPaymentBenefitRequest->toMap() : null;
+        if (null !== $this->clientId) {
+            $res['clientId'] = $this->clientId;
+        }
+        if (null !== $this->corpId) {
+            $res['corpId'] = $this->corpId;
+        }
+        if (null !== $this->userId) {
+            $res['userId'] = $this->userId;
         }
 
         return $res;
@@ -39,8 +60,14 @@ class QueryPaymentBenefitClientIdRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
-        if (isset($map['queryPaymentBenefitRequest'])) {
-            $model->queryPaymentBenefitRequest = queryPaymentBenefitRequest::fromMap($map['queryPaymentBenefitRequest']);
+        if (isset($map['clientId'])) {
+            $model->clientId = $map['clientId'];
+        }
+        if (isset($map['corpId'])) {
+            $model->corpId = $map['corpId'];
+        }
+        if (isset($map['userId'])) {
+            $model->userId = $map['userId'];
         }
 
         return $model;

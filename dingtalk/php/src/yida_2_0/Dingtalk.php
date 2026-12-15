@@ -23,6 +23,9 @@ use AlibabaCloud\SDK\Dingtalk\Vyida_2_0\Models\CreateOrUpdateFormDataResponse;
 use AlibabaCloud\SDK\Dingtalk\Vyida_2_0\Models\DeleteMatrixDataByRowIdsHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vyida_2_0\Models\DeleteMatrixDataByRowIdsRequest;
 use AlibabaCloud\SDK\Dingtalk\Vyida_2_0\Models\DeleteMatrixDataByRowIdsResponse;
+use AlibabaCloud\SDK\Dingtalk\Vyida_2_0\Models\FileUploadCallbackHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vyida_2_0\Models\FileUploadCallbackRequest;
+use AlibabaCloud\SDK\Dingtalk\Vyida_2_0\Models\FileUploadCallbackResponse;
 use AlibabaCloud\SDK\Dingtalk\Vyida_2_0\Models\GetAgentTasksHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vyida_2_0\Models\GetAgentTasksRequest;
 use AlibabaCloud\SDK\Dingtalk\Vyida_2_0\Models\GetAgentTasksResponse;
@@ -47,6 +50,9 @@ use AlibabaCloud\SDK\Dingtalk\Vyida_2_0\Models\GetMatrixDetailByIdResponse;
 use AlibabaCloud\SDK\Dingtalk\Vyida_2_0\Models\GetRoleDetailByIdHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vyida_2_0\Models\GetRoleDetailByIdRequest;
 use AlibabaCloud\SDK\Dingtalk\Vyida_2_0\Models\GetRoleDetailByIdResponse;
+use AlibabaCloud\SDK\Dingtalk\Vyida_2_0\Models\GetUploadCredentialHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vyida_2_0\Models\GetUploadCredentialRequest;
+use AlibabaCloud\SDK\Dingtalk\Vyida_2_0\Models\GetUploadCredentialResponse;
 use AlibabaCloud\SDK\Dingtalk\Vyida_2_0\Models\RestartInstanceHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vyida_2_0\Models\RestartInstanceRequest;
 use AlibabaCloud\SDK\Dingtalk\Vyida_2_0\Models\RestartInstanceResponse;
@@ -92,6 +98,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -566,6 +573,95 @@ class Dingtalk extends OpenApiClient
         $headers = new DeleteMatrixDataByRowIdsHeaders([]);
 
         return $this->deleteMatrixDataByRowIdsWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * @summary 附件上传callback
+     *  *
+     * @param string                    $appType
+     * @param FileUploadCallbackRequest $request FileUploadCallbackRequest
+     * @param FileUploadCallbackHeaders $headers FileUploadCallbackHeaders
+     * @param RuntimeOptions            $runtime runtime options for this request RuntimeOptions
+     *
+     * @return FileUploadCallbackResponse FileUploadCallbackResponse
+     */
+    public function fileUploadCallbackWithOptions($appType, $request, $headers, $runtime)
+    {
+        Utils::validateModel($request);
+        $query = [];
+        if (!Utils::isUnset($request->businessType)) {
+            $query['businessType'] = $request->businessType;
+        }
+        if (!Utils::isUnset($request->fileName)) {
+            $query['fileName'] = $request->fileName;
+        }
+        if (!Utils::isUnset($request->fileSize)) {
+            $query['fileSize'] = $request->fileSize;
+        }
+        if (!Utils::isUnset($request->fileSource)) {
+            $query['fileSource'] = $request->fileSource;
+        }
+        if (!Utils::isUnset($request->formUuid)) {
+            $query['formUuid'] = $request->formUuid;
+        }
+        if (!Utils::isUnset($request->language)) {
+            $query['language'] = $request->language;
+        }
+        if (!Utils::isUnset($request->objectName)) {
+            $query['objectName'] = $request->objectName;
+        }
+        if (!Utils::isUnset($request->procInstId)) {
+            $query['procInstId'] = $request->procInstId;
+        }
+        if (!Utils::isUnset($request->systemToken)) {
+            $query['systemToken'] = $request->systemToken;
+        }
+        if (!Utils::isUnset($request->uploadToken)) {
+            $query['uploadToken'] = $request->uploadToken;
+        }
+        if (!Utils::isUnset($request->userId)) {
+            $query['userId'] = $request->userId;
+        }
+        $realHeaders = [];
+        if (!Utils::isUnset($headers->commonHeaders)) {
+            $realHeaders = $headers->commonHeaders;
+        }
+        if (!Utils::isUnset($headers->xAcsDingtalkAccessToken)) {
+            $realHeaders['x-acs-dingtalk-access-token'] = Utils::toJSONString($headers->xAcsDingtalkAccessToken);
+        }
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'query' => OpenApiUtilClient::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'FileUploadCallback',
+            'version' => 'yida_2.0',
+            'protocol' => 'HTTP',
+            'pathname' => '/v2.0/yida/app/' . $appType . '/file/uploadCallback',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'none',
+            'bodyType' => 'json',
+        ]);
+
+        return FileUploadCallbackResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * @summary 附件上传callback
+     *  *
+     * @param string                    $appType
+     * @param FileUploadCallbackRequest $request FileUploadCallbackRequest
+     *
+     * @return FileUploadCallbackResponse FileUploadCallbackResponse
+     */
+    public function fileUploadCallback($appType, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new FileUploadCallbackHeaders([]);
+
+        return $this->fileUploadCallbackWithOptions($appType, $request, $headers, $runtime);
     }
 
     /**
@@ -1238,6 +1334,83 @@ class Dingtalk extends OpenApiClient
         $headers = new GetRoleDetailByIdHeaders([]);
 
         return $this->getRoleDetailByIdWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * @summary 获取文件上传的授权链接
+     *  *
+     * @param string                     $appType
+     * @param GetUploadCredentialRequest $request GetUploadCredentialRequest
+     * @param GetUploadCredentialHeaders $headers GetUploadCredentialHeaders
+     * @param RuntimeOptions             $runtime runtime options for this request RuntimeOptions
+     *
+     * @return GetUploadCredentialResponse GetUploadCredentialResponse
+     */
+    public function getUploadCredentialWithOptions($appType, $request, $headers, $runtime)
+    {
+        Utils::validateModel($request);
+        $query = [];
+        if (!Utils::isUnset($request->contentType)) {
+            $query['contentType'] = $request->contentType;
+        }
+        if (!Utils::isUnset($request->fileName)) {
+            $query['fileName'] = $request->fileName;
+        }
+        if (!Utils::isUnset($request->fileSize)) {
+            $query['fileSize'] = $request->fileSize;
+        }
+        if (!Utils::isUnset($request->formUuid)) {
+            $query['formUuid'] = $request->formUuid;
+        }
+        if (!Utils::isUnset($request->procInstId)) {
+            $query['procInstId'] = $request->procInstId;
+        }
+        if (!Utils::isUnset($request->systemToken)) {
+            $query['systemToken'] = $request->systemToken;
+        }
+        if (!Utils::isUnset($request->userId)) {
+            $query['userId'] = $request->userId;
+        }
+        $realHeaders = [];
+        if (!Utils::isUnset($headers->commonHeaders)) {
+            $realHeaders = $headers->commonHeaders;
+        }
+        if (!Utils::isUnset($headers->xAcsDingtalkAccessToken)) {
+            $realHeaders['x-acs-dingtalk-access-token'] = Utils::toJSONString($headers->xAcsDingtalkAccessToken);
+        }
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'query' => OpenApiUtilClient::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetUploadCredential',
+            'version' => 'yida_2.0',
+            'protocol' => 'HTTP',
+            'pathname' => '/v2.0/yida/app/' . $appType . '/file/credential',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'none',
+            'bodyType' => 'json',
+        ]);
+
+        return GetUploadCredentialResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * @summary 获取文件上传的授权链接
+     *  *
+     * @param string                     $appType
+     * @param GetUploadCredentialRequest $request GetUploadCredentialRequest
+     *
+     * @return GetUploadCredentialResponse GetUploadCredentialResponse
+     */
+    public function getUploadCredential($appType, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new GetUploadCredentialHeaders([]);
+
+        return $this->getUploadCredentialWithOptions($appType, $request, $headers, $runtime);
     }
 
     /**

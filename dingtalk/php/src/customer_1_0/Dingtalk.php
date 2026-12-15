@@ -9,6 +9,7 @@ use AlibabaCloud\SDK\Dingtalk\Vcustomer_1_0\Models\CustomeRpcCallHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vcustomer_1_0\Models\CustomeRpcCallRequest;
 use AlibabaCloud\SDK\Dingtalk\Vcustomer_1_0\Models\CustomeRpcCallResponse;
 use AlibabaCloud\SDK\Dingtalk\Vcustomer_1_0\Models\CustomeRpcCallShrinkRequest;
+use AlibabaCloud\SDK\Dingtalk\Vcustomer_1_0\Models\ProjectSetupRequest;
 use AlibabaCloud\SDK\Dingtalk\Vcustomer_1_0\Models\ProjectSetupResponse;
 use AlibabaCloud\Tea\Utils\Utils;
 use AlibabaCloud\Tea\Utils\Utils\RuntimeOptions;
@@ -22,9 +23,9 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
-        $this->_signatureAlgorithm = 'v2';
         $this->_endpointRule = '';
         if (Utils::empty_($this->_endpoint)) {
             $this->_endpoint = 'api.dingtalk.com';
@@ -99,13 +100,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 直签立项审批
      *  *
-     * @param string[]       $headers map
-     * @param RuntimeOptions $runtime runtime options for this request RuntimeOptions
+     * @param ProjectSetupRequest $request ProjectSetupRequest
+     * @param string[]            $headers map
+     * @param RuntimeOptions      $runtime runtime options for this request RuntimeOptions
      *
      * @return ProjectSetupResponse ProjectSetupResponse
      */
-    public function projectSetupWithOptions($headers, $runtime)
+    public function projectSetupWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $req = new OpenApiRequest([
             'headers' => $headers,
         ]);
@@ -127,13 +130,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 直签立项审批
      *  *
+     * @param ProjectSetupRequest $request ProjectSetupRequest
+     *
      * @return ProjectSetupResponse ProjectSetupResponse
      */
-    public function projectSetup()
+    public function projectSetup($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = [];
 
-        return $this->projectSetupWithOptions($headers, $runtime);
+        return $this->projectSetupWithOptions($request, $headers, $runtime);
     }
 }

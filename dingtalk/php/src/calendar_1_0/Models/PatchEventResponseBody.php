@@ -5,8 +5,6 @@
 namespace AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models;
 
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\PatchEventResponseBody\attendees;
-use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\PatchEventResponseBody\cardInstances;
-use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\PatchEventResponseBody\categories;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\PatchEventResponseBody\end;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\PatchEventResponseBody\extendedProperties;
 use AlibabaCloud\SDK\Dingtalk\Vcalendar_1_0\Models\PatchEventResponseBody\location;
@@ -25,16 +23,6 @@ class PatchEventResponseBody extends Model
      * @var attendees[]
      */
     public $attendees;
-
-    /**
-     * @var cardInstances[]
-     */
-    public $cardInstances;
-
-    /**
-     * @var categories[]
-     */
-    public $categories;
 
     /**
      * @description Use the UTC time format: yyyy-MM-ddTHH:mmZ
@@ -57,6 +45,11 @@ class PatchEventResponseBody extends Model
      * @var extendedProperties
      */
     public $extendedProperties;
+
+    /**
+     * @var string
+     */
+    public $freeBusyStatus;
 
     /**
      * @var string
@@ -123,12 +116,11 @@ class PatchEventResponseBody extends Model
     public $updateTime;
     protected $_name = [
         'attendees' => 'attendees',
-        'cardInstances' => 'cardInstances',
-        'categories' => 'categories',
         'createTime' => 'createTime',
         'description' => 'description',
         'end' => 'end',
         'extendedProperties' => 'extendedProperties',
+        'freeBusyStatus' => 'freeBusyStatus',
         'id' => 'id',
         'isAllDay' => 'isAllDay',
         'location' => 'location',
@@ -157,24 +149,6 @@ class PatchEventResponseBody extends Model
                 }
             }
         }
-        if (null !== $this->cardInstances) {
-            $res['cardInstances'] = [];
-            if (null !== $this->cardInstances && \is_array($this->cardInstances)) {
-                $n = 0;
-                foreach ($this->cardInstances as $item) {
-                    $res['cardInstances'][$n++] = null !== $item ? $item->toMap() : $item;
-                }
-            }
-        }
-        if (null !== $this->categories) {
-            $res['categories'] = [];
-            if (null !== $this->categories && \is_array($this->categories)) {
-                $n = 0;
-                foreach ($this->categories as $item) {
-                    $res['categories'][$n++] = null !== $item ? $item->toMap() : $item;
-                }
-            }
-        }
         if (null !== $this->createTime) {
             $res['createTime'] = $this->createTime;
         }
@@ -186,6 +160,9 @@ class PatchEventResponseBody extends Model
         }
         if (null !== $this->extendedProperties) {
             $res['extendedProperties'] = null !== $this->extendedProperties ? $this->extendedProperties->toMap() : null;
+        }
+        if (null !== $this->freeBusyStatus) {
+            $res['freeBusyStatus'] = $this->freeBusyStatus;
         }
         if (null !== $this->id) {
             $res['id'] = $this->id;
@@ -256,24 +233,6 @@ class PatchEventResponseBody extends Model
                 }
             }
         }
-        if (isset($map['cardInstances'])) {
-            if (!empty($map['cardInstances'])) {
-                $model->cardInstances = [];
-                $n = 0;
-                foreach ($map['cardInstances'] as $item) {
-                    $model->cardInstances[$n++] = null !== $item ? cardInstances::fromMap($item) : $item;
-                }
-            }
-        }
-        if (isset($map['categories'])) {
-            if (!empty($map['categories'])) {
-                $model->categories = [];
-                $n = 0;
-                foreach ($map['categories'] as $item) {
-                    $model->categories[$n++] = null !== $item ? categories::fromMap($item) : $item;
-                }
-            }
-        }
         if (isset($map['createTime'])) {
             $model->createTime = $map['createTime'];
         }
@@ -285,6 +244,9 @@ class PatchEventResponseBody extends Model
         }
         if (isset($map['extendedProperties'])) {
             $model->extendedProperties = extendedProperties::fromMap($map['extendedProperties']);
+        }
+        if (isset($map['freeBusyStatus'])) {
+            $model->freeBusyStatus = $map['freeBusyStatus'];
         }
         if (isset($map['id'])) {
             $model->id = $map['id'];

@@ -15,10 +15,13 @@ use AlibabaCloud\SDK\Dingtalk\Vapaas_1_0\Models\BatchUpdateTemplateHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vapaas_1_0\Models\BatchUpdateTemplateRequest;
 use AlibabaCloud\SDK\Dingtalk\Vapaas_1_0\Models\BatchUpdateTemplateResponse;
 use AlibabaCloud\SDK\Dingtalk\Vapaas_1_0\Models\QueryIndustryTagListHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vapaas_1_0\Models\QueryIndustryTagListRequest;
 use AlibabaCloud\SDK\Dingtalk\Vapaas_1_0\Models\QueryIndustryTagListResponse;
 use AlibabaCloud\SDK\Dingtalk\Vapaas_1_0\Models\QueryRoleTagListHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vapaas_1_0\Models\QueryRoleTagListRequest;
 use AlibabaCloud\SDK\Dingtalk\Vapaas_1_0\Models\QueryRoleTagListResponse;
 use AlibabaCloud\SDK\Dingtalk\Vapaas_1_0\Models\QueryTemplateCategorysHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vapaas_1_0\Models\QueryTemplateCategorysRequest;
 use AlibabaCloud\SDK\Dingtalk\Vapaas_1_0\Models\QueryTemplateCategorysResponse;
 use AlibabaCloud\SDK\Dingtalk\Vapaas_1_0\Models\RecallAuditTemplateHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vapaas_1_0\Models\RecallAuditTemplateRequest;
@@ -35,6 +38,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -217,13 +221,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询行业标签
      *  *
+     * @param QueryIndustryTagListRequest $request QueryIndustryTagListRequest
      * @param QueryIndustryTagListHeaders $headers QueryIndustryTagListHeaders
      * @param RuntimeOptions              $runtime runtime options for this request RuntimeOptions
      *
      * @return QueryIndustryTagListResponse QueryIndustryTagListResponse
      */
-    public function queryIndustryTagListWithOptions($headers, $runtime)
+    public function queryIndustryTagListWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -252,26 +258,30 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询行业标签
      *  *
+     * @param QueryIndustryTagListRequest $request QueryIndustryTagListRequest
+     *
      * @return QueryIndustryTagListResponse QueryIndustryTagListResponse
      */
-    public function queryIndustryTagList()
+    public function queryIndustryTagList($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new QueryIndustryTagListHeaders([]);
 
-        return $this->queryIndustryTagListWithOptions($headers, $runtime);
+        return $this->queryIndustryTagListWithOptions($request, $headers, $runtime);
     }
 
     /**
      * @summary 查询角色
      *  *
+     * @param QueryRoleTagListRequest $request QueryRoleTagListRequest
      * @param QueryRoleTagListHeaders $headers QueryRoleTagListHeaders
      * @param RuntimeOptions          $runtime runtime options for this request RuntimeOptions
      *
      * @return QueryRoleTagListResponse QueryRoleTagListResponse
      */
-    public function queryRoleTagListWithOptions($headers, $runtime)
+    public function queryRoleTagListWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -300,26 +310,30 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询角色
      *  *
+     * @param QueryRoleTagListRequest $request QueryRoleTagListRequest
+     *
      * @return QueryRoleTagListResponse QueryRoleTagListResponse
      */
-    public function queryRoleTagList()
+    public function queryRoleTagList($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new QueryRoleTagListHeaders([]);
 
-        return $this->queryRoleTagListWithOptions($headers, $runtime);
+        return $this->queryRoleTagListWithOptions($request, $headers, $runtime);
     }
 
     /**
      * @summary 查询模板分类
      *  *
+     * @param QueryTemplateCategorysRequest $request QueryTemplateCategorysRequest
      * @param QueryTemplateCategorysHeaders $headers QueryTemplateCategorysHeaders
      * @param RuntimeOptions                $runtime runtime options for this request RuntimeOptions
      *
      * @return QueryTemplateCategorysResponse QueryTemplateCategorysResponse
      */
-    public function queryTemplateCategorysWithOptions($headers, $runtime)
+    public function queryTemplateCategorysWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -348,14 +362,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询模板分类
      *  *
+     * @param QueryTemplateCategorysRequest $request QueryTemplateCategorysRequest
+     *
      * @return QueryTemplateCategorysResponse QueryTemplateCategorysResponse
      */
-    public function queryTemplateCategorys()
+    public function queryTemplateCategorys($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new QueryTemplateCategorysHeaders([]);
 
-        return $this->queryTemplateCategorysWithOptions($headers, $runtime);
+        return $this->queryTemplateCategorysWithOptions($request, $headers, $runtime);
     }
 
     /**

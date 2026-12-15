@@ -60,6 +60,7 @@ use AlibabaCloud\SDK\Dingtalk\Vfinance_1_0\Models\QueryBatchTradeOrderHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vfinance_1_0\Models\QueryBatchTradeOrderRequest;
 use AlibabaCloud\SDK\Dingtalk\Vfinance_1_0\Models\QueryBatchTradeOrderResponse;
 use AlibabaCloud\SDK\Dingtalk\Vfinance_1_0\Models\QueryPayAccountListHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vfinance_1_0\Models\QueryPayAccountListRequest;
 use AlibabaCloud\SDK\Dingtalk\Vfinance_1_0\Models\QueryPayAccountListResponse;
 use AlibabaCloud\SDK\Dingtalk\Vfinance_1_0\Models\QueryRegisterOrderHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vfinance_1_0\Models\QueryRegisterOrderRequest;
@@ -68,6 +69,7 @@ use AlibabaCloud\SDK\Dingtalk\Vfinance_1_0\Models\QueryUserAgreementHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vfinance_1_0\Models\QueryUserAgreementRequest;
 use AlibabaCloud\SDK\Dingtalk\Vfinance_1_0\Models\QueryUserAgreementResponse;
 use AlibabaCloud\SDK\Dingtalk\Vfinance_1_0\Models\QueryUserAlipayAccountHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vfinance_1_0\Models\QueryUserAlipayAccountRequest;
 use AlibabaCloud\SDK\Dingtalk\Vfinance_1_0\Models\QueryUserAlipayAccountResponse;
 use AlibabaCloud\SDK\Dingtalk\Vfinance_1_0\Models\QueryWithholdingOrderHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vfinance_1_0\Models\QueryWithholdingOrderRequest;
@@ -111,6 +113,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -1595,13 +1598,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询付款账号列表
      *  *
+     * @param QueryPayAccountListRequest $request QueryPayAccountListRequest
      * @param QueryPayAccountListHeaders $headers QueryPayAccountListHeaders
      * @param RuntimeOptions             $runtime runtime options for this request RuntimeOptions
      *
      * @return QueryPayAccountListResponse QueryPayAccountListResponse
      */
-    public function queryPayAccountListWithOptions($headers, $runtime)
+    public function queryPayAccountListWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1630,14 +1635,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询付款账号列表
      *  *
+     * @param QueryPayAccountListRequest $request QueryPayAccountListRequest
+     *
      * @return QueryPayAccountListResponse QueryPayAccountListResponse
      */
-    public function queryPayAccountList()
+    public function queryPayAccountList($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new QueryPayAccountListHeaders([]);
 
-        return $this->queryPayAccountListWithOptions($headers, $runtime);
+        return $this->queryPayAccountListWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -1778,13 +1785,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取用户绑定支付宝信息
      *  *
+     * @param QueryUserAlipayAccountRequest $request QueryUserAlipayAccountRequest
      * @param QueryUserAlipayAccountHeaders $headers QueryUserAlipayAccountHeaders
      * @param RuntimeOptions                $runtime runtime options for this request RuntimeOptions
      *
      * @return QueryUserAlipayAccountResponse QueryUserAlipayAccountResponse
      */
-    public function queryUserAlipayAccountWithOptions($headers, $runtime)
+    public function queryUserAlipayAccountWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1813,14 +1822,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取用户绑定支付宝信息
      *  *
+     * @param QueryUserAlipayAccountRequest $request QueryUserAlipayAccountRequest
+     *
      * @return QueryUserAlipayAccountResponse QueryUserAlipayAccountResponse
      */
-    public function queryUserAlipayAccount()
+    public function queryUserAlipayAccount($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new QueryUserAlipayAccountHeaders([]);
 
-        return $this->queryUserAlipayAccountWithOptions($headers, $runtime);
+        return $this->queryUserAlipayAccountWithOptions($request, $headers, $runtime);
     }
 
     /**

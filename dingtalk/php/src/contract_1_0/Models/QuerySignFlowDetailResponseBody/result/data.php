@@ -4,11 +4,13 @@
 
 namespace AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\QuerySignFlowDetailResponseBody\result;
 
+use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\QuerySignFlowDetailResponseBody\result\data\fillTasks;
 use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\QuerySignFlowDetailResponseBody\result\data\signDocs;
 use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\QuerySignFlowDetailResponseBody\result\data\signers;
 use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\QuerySignFlowDetailResponseBody\result\data\signFlowConfig;
 use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\QuerySignFlowDetailResponseBody\result\data\signFlowInitiator;
 use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\QuerySignFlowDetailResponseBody\result\data\signTasks;
+use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\QuerySignFlowDetailResponseBody\result\data\templateInfo;
 use AlibabaCloud\Tea\Model;
 
 class data extends Model
@@ -24,9 +26,21 @@ class data extends Model
     public $createTime;
 
     /**
+     * @var fillTasks[]
+     */
+    public $fillTasks;
+
+    /**
      * @var int
      */
     public $finishTime;
+
+    /**
+     * @description 流程类型：TEMPLATE / NORMAL。
+     *
+     * @var string
+     */
+    public $flowType;
 
     /**
      * @var string
@@ -72,10 +86,17 @@ class data extends Model
      * @var int
      */
     public $startTime;
+
+    /**
+     * @var templateInfo
+     */
+    public $templateInfo;
     protected $_name = [
         'bizFlowId' => 'bizFlowId',
         'createTime' => 'createTime',
+        'fillTasks' => 'fillTasks',
         'finishTime' => 'finishTime',
+        'flowType' => 'flowType',
         'initiateUrl' => 'initiateUrl',
         'signDocs' => 'signDocs',
         'signFlowConfig' => 'signFlowConfig',
@@ -85,6 +106,7 @@ class data extends Model
         'signTasks' => 'signTasks',
         'signers' => 'signers',
         'startTime' => 'startTime',
+        'templateInfo' => 'templateInfo',
     ];
 
     public function validate() {}
@@ -98,8 +120,20 @@ class data extends Model
         if (null !== $this->createTime) {
             $res['createTime'] = $this->createTime;
         }
+        if (null !== $this->fillTasks) {
+            $res['fillTasks'] = [];
+            if (null !== $this->fillTasks && \is_array($this->fillTasks)) {
+                $n = 0;
+                foreach ($this->fillTasks as $item) {
+                    $res['fillTasks'][$n++] = null !== $item ? $item->toMap() : $item;
+                }
+            }
+        }
         if (null !== $this->finishTime) {
             $res['finishTime'] = $this->finishTime;
+        }
+        if (null !== $this->flowType) {
+            $res['flowType'] = $this->flowType;
         }
         if (null !== $this->initiateUrl) {
             $res['initiateUrl'] = $this->initiateUrl;
@@ -146,6 +180,9 @@ class data extends Model
         if (null !== $this->startTime) {
             $res['startTime'] = $this->startTime;
         }
+        if (null !== $this->templateInfo) {
+            $res['templateInfo'] = null !== $this->templateInfo ? $this->templateInfo->toMap() : null;
+        }
 
         return $res;
     }
@@ -164,8 +201,20 @@ class data extends Model
         if (isset($map['createTime'])) {
             $model->createTime = $map['createTime'];
         }
+        if (isset($map['fillTasks'])) {
+            if (!empty($map['fillTasks'])) {
+                $model->fillTasks = [];
+                $n = 0;
+                foreach ($map['fillTasks'] as $item) {
+                    $model->fillTasks[$n++] = null !== $item ? fillTasks::fromMap($item) : $item;
+                }
+            }
+        }
         if (isset($map['finishTime'])) {
             $model->finishTime = $map['finishTime'];
+        }
+        if (isset($map['flowType'])) {
+            $model->flowType = $map['flowType'];
         }
         if (isset($map['initiateUrl'])) {
             $model->initiateUrl = $map['initiateUrl'];
@@ -211,6 +260,9 @@ class data extends Model
         }
         if (isset($map['startTime'])) {
             $model->startTime = $map['startTime'];
+        }
+        if (isset($map['templateInfo'])) {
+            $model->templateInfo = templateInfo::fromMap($map['templateInfo']);
         }
 
         return $model;

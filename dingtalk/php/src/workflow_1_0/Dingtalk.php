@@ -54,6 +54,7 @@ use AlibabaCloud\SDK\Dingtalk\Vworkflow_1_0\Models\GetConditionFormComponentHead
 use AlibabaCloud\SDK\Dingtalk\Vworkflow_1_0\Models\GetConditionFormComponentRequest;
 use AlibabaCloud\SDK\Dingtalk\Vworkflow_1_0\Models\GetConditionFormComponentResponse;
 use AlibabaCloud\SDK\Dingtalk\Vworkflow_1_0\Models\GetCrmProcCodesHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vworkflow_1_0\Models\GetCrmProcCodesRequest;
 use AlibabaCloud\SDK\Dingtalk\Vworkflow_1_0\Models\GetCrmProcCodesResponse;
 use AlibabaCloud\SDK\Dingtalk\Vworkflow_1_0\Models\GetFieldModifiedHistoryHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vworkflow_1_0\Models\GetFieldModifiedHistoryRequest;
@@ -266,6 +267,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -1285,13 +1287,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取CRM所有流程code
      *  *
+     * @param GetCrmProcCodesRequest $request GetCrmProcCodesRequest
      * @param GetCrmProcCodesHeaders $headers GetCrmProcCodesHeaders
      * @param RuntimeOptions         $runtime runtime options for this request RuntimeOptions
      *
      * @return GetCrmProcCodesResponse GetCrmProcCodesResponse
      */
-    public function getCrmProcCodesWithOptions($headers, $runtime)
+    public function getCrmProcCodesWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1320,14 +1324,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取CRM所有流程code
      *  *
+     * @param GetCrmProcCodesRequest $request GetCrmProcCodesRequest
+     *
      * @return GetCrmProcCodesResponse GetCrmProcCodesResponse
      */
-    public function getCrmProcCodes()
+    public function getCrmProcCodes($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetCrmProcCodesHeaders([]);
 
-        return $this->getCrmProcCodesWithOptions($headers, $runtime);
+        return $this->getCrmProcCodesWithOptions($request, $headers, $runtime);
     }
 
     /**

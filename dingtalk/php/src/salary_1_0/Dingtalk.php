@@ -9,8 +9,10 @@ use AlibabaCloud\SDK\Dingtalk\Vsalary_1_0\Models\GetSalaryCalculationHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vsalary_1_0\Models\GetSalaryCalculationRequest;
 use AlibabaCloud\SDK\Dingtalk\Vsalary_1_0\Models\GetSalaryCalculationResponse;
 use AlibabaCloud\SDK\Dingtalk\Vsalary_1_0\Models\GetSalaryGroupHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vsalary_1_0\Models\GetSalaryGroupRequest;
 use AlibabaCloud\SDK\Dingtalk\Vsalary_1_0\Models\GetSalaryGroupResponse;
 use AlibabaCloud\SDK\Dingtalk\Vsalary_1_0\Models\GetSalaryItemGroupHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vsalary_1_0\Models\GetSalaryItemGroupRequest;
 use AlibabaCloud\SDK\Dingtalk\Vsalary_1_0\Models\GetSalaryItemGroupResponse;
 use AlibabaCloud\SDK\Dingtalk\Vsalary_1_0\Models\GetSalaryItemHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vsalary_1_0\Models\GetSalaryItemRequest;
@@ -39,6 +41,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -110,13 +113,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 小微薪酬获取薪资组
      *  *
+     * @param GetSalaryGroupRequest $request GetSalaryGroupRequest
      * @param GetSalaryGroupHeaders $headers GetSalaryGroupHeaders
      * @param RuntimeOptions        $runtime runtime options for this request RuntimeOptions
      *
      * @return GetSalaryGroupResponse GetSalaryGroupResponse
      */
-    public function getSalaryGroupWithOptions($headers, $runtime)
+    public function getSalaryGroupWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -145,14 +150,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 小微薪酬获取薪资组
      *  *
+     * @param GetSalaryGroupRequest $request GetSalaryGroupRequest
+     *
      * @return GetSalaryGroupResponse GetSalaryGroupResponse
      */
-    public function getSalaryGroup()
+    public function getSalaryGroup($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetSalaryGroupHeaders([]);
 
-        return $this->getSalaryGroupWithOptions($headers, $runtime);
+        return $this->getSalaryGroupWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -215,13 +222,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 小微薪酬获取薪资项目大类
      *  *
+     * @param GetSalaryItemGroupRequest $request GetSalaryItemGroupRequest
      * @param GetSalaryItemGroupHeaders $headers GetSalaryItemGroupHeaders
      * @param RuntimeOptions            $runtime runtime options for this request RuntimeOptions
      *
      * @return GetSalaryItemGroupResponse GetSalaryItemGroupResponse
      */
-    public function getSalaryItemGroupWithOptions($headers, $runtime)
+    public function getSalaryItemGroupWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -250,14 +259,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 小微薪酬获取薪资项目大类
      *  *
+     * @param GetSalaryItemGroupRequest $request GetSalaryItemGroupRequest
+     *
      * @return GetSalaryItemGroupResponse GetSalaryItemGroupResponse
      */
-    public function getSalaryItemGroup()
+    public function getSalaryItemGroup($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetSalaryItemGroupHeaders([]);
 
-        return $this->getSalaryItemGroupWithOptions($headers, $runtime);
+        return $this->getSalaryItemGroupWithOptions($request, $headers, $runtime);
     }
 
     /**

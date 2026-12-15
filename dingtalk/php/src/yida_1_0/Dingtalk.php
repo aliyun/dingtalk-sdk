@@ -317,6 +317,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -3311,6 +3312,9 @@ class Dingtalk extends OpenApiClient
     {
         Utils::validateModel($request);
         $query = [];
+        if (!Utils::isUnset($request->env)) {
+            $query['env'] = $request->env;
+        }
         if (!Utils::isUnset($request->fileUrl)) {
             $query['fileUrl'] = $request->fileUrl;
         }

@@ -99,6 +99,7 @@ use AlibabaCloud\SDK\Dingtalk\Vdatacenter_1_0\Models\OperateChartConfigHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vdatacenter_1_0\Models\OperateChartConfigRequest;
 use AlibabaCloud\SDK\Dingtalk\Vdatacenter_1_0\Models\OperateChartConfigResponse;
 use AlibabaCloud\SDK\Dingtalk\Vdatacenter_1_0\Models\PostCorpAuthInfoHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vdatacenter_1_0\Models\PostCorpAuthInfoRequest;
 use AlibabaCloud\SDK\Dingtalk\Vdatacenter_1_0\Models\PostCorpAuthInfoResponse;
 use AlibabaCloud\SDK\Dingtalk\Vdatacenter_1_0\Models\QueryActiveUserStatisticalDataHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vdatacenter_1_0\Models\QueryActiveUserStatisticalDataRequest;
@@ -143,6 +144,7 @@ use AlibabaCloud\SDK\Dingtalk\Vdatacenter_1_0\Models\QueryDocumentStatisticalDat
 use AlibabaCloud\SDK\Dingtalk\Vdatacenter_1_0\Models\QueryDocumentStatisticalDataRequest;
 use AlibabaCloud\SDK\Dingtalk\Vdatacenter_1_0\Models\QueryDocumentStatisticalDataResponse;
 use AlibabaCloud\SDK\Dingtalk\Vdatacenter_1_0\Models\QueryDpaasDataPackageHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vdatacenter_1_0\Models\QueryDpaasDataPackageRequest;
 use AlibabaCloud\SDK\Dingtalk\Vdatacenter_1_0\Models\QueryDpaasDataPackageResponse;
 use AlibabaCloud\SDK\Dingtalk\Vdatacenter_1_0\Models\QueryDriveStatisticalDataHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vdatacenter_1_0\Models\QueryDriveStatisticalDataRequest;
@@ -354,6 +356,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -2320,13 +2323,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 企业授权信息
      *  *
+     * @param PostCorpAuthInfoRequest $request PostCorpAuthInfoRequest
      * @param PostCorpAuthInfoHeaders $headers PostCorpAuthInfoHeaders
      * @param RuntimeOptions          $runtime runtime options for this request RuntimeOptions
      *
      * @return PostCorpAuthInfoResponse PostCorpAuthInfoResponse
      */
-    public function postCorpAuthInfoWithOptions($headers, $runtime)
+    public function postCorpAuthInfoWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -2355,14 +2360,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 企业授权信息
      *  *
+     * @param PostCorpAuthInfoRequest $request PostCorpAuthInfoRequest
+     *
      * @return PostCorpAuthInfoResponse PostCorpAuthInfoResponse
      */
-    public function postCorpAuthInfo()
+    public function postCorpAuthInfo($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new PostCorpAuthInfoHeaders([]);
 
-        return $this->postCorpAuthInfoWithOptions($headers, $runtime);
+        return $this->postCorpAuthInfoWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -3184,13 +3191,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询数据资产平台增购包购买信息
      *  *
+     * @param QueryDpaasDataPackageRequest $request QueryDpaasDataPackageRequest
      * @param QueryDpaasDataPackageHeaders $headers QueryDpaasDataPackageHeaders
      * @param RuntimeOptions               $runtime runtime options for this request RuntimeOptions
      *
      * @return QueryDpaasDataPackageResponse QueryDpaasDataPackageResponse
      */
-    public function queryDpaasDataPackageWithOptions($headers, $runtime)
+    public function queryDpaasDataPackageWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -3219,14 +3228,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询数据资产平台增购包购买信息
      *  *
+     * @param QueryDpaasDataPackageRequest $request QueryDpaasDataPackageRequest
+     *
      * @return QueryDpaasDataPackageResponse QueryDpaasDataPackageResponse
      */
-    public function queryDpaasDataPackage()
+    public function queryDpaasDataPackage($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new QueryDpaasDataPackageHeaders([]);
 
-        return $this->queryDpaasDataPackageWithOptions($headers, $runtime);
+        return $this->queryDpaasDataPackageWithOptions($request, $headers, $runtime);
     }
 
     /**

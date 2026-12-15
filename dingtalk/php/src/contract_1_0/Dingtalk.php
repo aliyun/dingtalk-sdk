@@ -68,9 +68,14 @@ use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\CreateSignFlowResponse;
 use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\CreateTemplateProcessTaskHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\CreateTemplateProcessTaskRequest;
 use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\CreateTemplateProcessTaskResponse;
+use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\CreateTemplateSignFlowHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\CreateTemplateSignFlowRequest;
+use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\CreateTemplateSignFlowResponse;
 use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\DeleteChecklistRuleHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\DeleteChecklistRuleRequest;
 use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\DeleteChecklistRuleResponse;
 use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\DeleteReviewChecklistHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\DeleteReviewChecklistRequest;
 use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\DeleteReviewChecklistResponse;
 use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\EsignQueryApprovalInfoHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\EsignQueryApprovalInfoRequest;
@@ -116,8 +121,10 @@ use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\GetFileDownloadUrlHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\GetFileDownloadUrlRequest;
 use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\GetFileDownloadUrlResponse;
 use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\GetReviewChecklistHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\GetReviewChecklistRequest;
 use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\GetReviewChecklistResponse;
 use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\ListReviewChecklistsHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\ListReviewChecklistsRequest;
 use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\ListReviewChecklistsResponse;
 use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\OpenEsignFreeTrailHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\OpenEsignFreeTrailRequest;
@@ -163,6 +170,12 @@ use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\QuerySignTaskRequest;
 use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\QuerySignTaskResponse;
 use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\QuerySubjectPublicRiskRequest;
 use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\QuerySubjectPublicRiskResponse;
+use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\QueryTemplateDetailHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\QueryTemplateDetailRequest;
+use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\QueryTemplateDetailResponse;
+use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\QueryTemplatesHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\QueryTemplatesRequest;
+use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\QueryTemplatesResponse;
 use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\SearchFileKeywordPositionsHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\SearchFileKeywordPositionsRequest;
 use AlibabaCloud\SDK\Dingtalk\Vcontract_1_0\Models\SearchFileKeywordPositionsResponse;
@@ -195,9 +208,9 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
-        $this->_signatureAlgorithm = 'v2';
         $this->_endpointRule = '';
         if (Utils::empty_($this->_endpoint)) {
             $this->_endpoint = 'api.dingtalk.com';
@@ -1659,17 +1672,106 @@ class Dingtalk extends OpenApiClient
     }
 
     /**
+     * @summary 通过模板发起电子签署流程
+     *  *
+     * @param CreateTemplateSignFlowRequest $request CreateTemplateSignFlowRequest
+     * @param CreateTemplateSignFlowHeaders $headers CreateTemplateSignFlowHeaders
+     * @param RuntimeOptions                $runtime runtime options for this request RuntimeOptions
+     *
+     * @return CreateTemplateSignFlowResponse CreateTemplateSignFlowResponse
+     */
+    public function createTemplateSignFlowWithOptions($request, $headers, $runtime)
+    {
+        Utils::validateModel($request);
+        $body = [];
+        if (!Utils::isUnset($request->bizFlowId)) {
+            $body['bizFlowId'] = $request->bizFlowId;
+        }
+        if (!Utils::isUnset($request->corpId)) {
+            $body['corpId'] = $request->corpId;
+        }
+        if (!Utils::isUnset($request->fillerAssignments)) {
+            $body['fillerAssignments'] = $request->fillerAssignments;
+        }
+        if (!Utils::isUnset($request->prefillData)) {
+            $body['prefillData'] = $request->prefillData;
+        }
+        if (!Utils::isUnset($request->requestId)) {
+            $body['requestId'] = $request->requestId;
+        }
+        if (!Utils::isUnset($request->signFlowConfig)) {
+            $body['signFlowConfig'] = $request->signFlowConfig;
+        }
+        if (!Utils::isUnset($request->signFlowInitiator)) {
+            $body['signFlowInitiator'] = $request->signFlowInitiator;
+        }
+        if (!Utils::isUnset($request->signerAssignments)) {
+            $body['signerAssignments'] = $request->signerAssignments;
+        }
+        if (!Utils::isUnset($request->templateId)) {
+            $body['templateId'] = $request->templateId;
+        }
+        if (!Utils::isUnset($request->userId)) {
+            $body['userId'] = $request->userId;
+        }
+        if (!Utils::isUnset($request->versionId)) {
+            $body['versionId'] = $request->versionId;
+        }
+        $realHeaders = [];
+        if (!Utils::isUnset($headers->commonHeaders)) {
+            $realHeaders = $headers->commonHeaders;
+        }
+        if (!Utils::isUnset($headers->xAcsDingtalkAccessToken)) {
+            $realHeaders['x-acs-dingtalk-access-token'] = Utils::toJSONString($headers->xAcsDingtalkAccessToken);
+        }
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'body' => OpenApiUtilClient::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CreateTemplateSignFlow',
+            'version' => 'contract_1.0',
+            'protocol' => 'HTTP',
+            'pathname' => '/v1.0/contract/dingEsign/templateSignFlow',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'none',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateTemplateSignFlowResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * @summary 通过模板发起电子签署流程
+     *  *
+     * @param CreateTemplateSignFlowRequest $request CreateTemplateSignFlowRequest
+     *
+     * @return CreateTemplateSignFlowResponse CreateTemplateSignFlowResponse
+     */
+    public function createTemplateSignFlow($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new CreateTemplateSignFlowHeaders([]);
+
+        return $this->createTemplateSignFlowWithOptions($request, $headers, $runtime);
+    }
+
+    /**
      * @summary 删除审查清单里的自定义规则
      *  *
      * @param string                     $ruleId
      * @param string                     $checklistId
+     * @param DeleteChecklistRuleRequest $request     DeleteChecklistRuleRequest
      * @param DeleteChecklistRuleHeaders $headers     DeleteChecklistRuleHeaders
      * @param RuntimeOptions             $runtime     runtime options for this request RuntimeOptions
      *
      * @return DeleteChecklistRuleResponse DeleteChecklistRuleResponse
      */
-    public function deleteChecklistRuleWithOptions($ruleId, $checklistId, $headers, $runtime)
+    public function deleteChecklistRuleWithOptions($ruleId, $checklistId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1698,30 +1800,33 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 删除审查清单里的自定义规则
      *  *
-     * @param string $ruleId
-     * @param string $checklistId
+     * @param string                     $ruleId
+     * @param string                     $checklistId
+     * @param DeleteChecklistRuleRequest $request     DeleteChecklistRuleRequest
      *
      * @return DeleteChecklistRuleResponse DeleteChecklistRuleResponse
      */
-    public function deleteChecklistRule($ruleId, $checklistId)
+    public function deleteChecklistRule($ruleId, $checklistId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new DeleteChecklistRuleHeaders([]);
 
-        return $this->deleteChecklistRuleWithOptions($ruleId, $checklistId, $headers, $runtime);
+        return $this->deleteChecklistRuleWithOptions($ruleId, $checklistId, $request, $headers, $runtime);
     }
 
     /**
      * @summary 删除自定义审查清单
      *  *
      * @param string                       $checklistId
+     * @param DeleteReviewChecklistRequest $request     DeleteReviewChecklistRequest
      * @param DeleteReviewChecklistHeaders $headers     DeleteReviewChecklistHeaders
      * @param RuntimeOptions               $runtime     runtime options for this request RuntimeOptions
      *
      * @return DeleteReviewChecklistResponse DeleteReviewChecklistResponse
      */
-    public function deleteReviewChecklistWithOptions($checklistId, $headers, $runtime)
+    public function deleteReviewChecklistWithOptions($checklistId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1750,16 +1855,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 删除自定义审查清单
      *  *
-     * @param string $checklistId
+     * @param string                       $checklistId
+     * @param DeleteReviewChecklistRequest $request     DeleteReviewChecklistRequest
      *
      * @return DeleteReviewChecklistResponse DeleteReviewChecklistResponse
      */
-    public function deleteReviewChecklist($checklistId)
+    public function deleteReviewChecklist($checklistId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new DeleteReviewChecklistHeaders([]);
 
-        return $this->deleteReviewChecklistWithOptions($checklistId, $headers, $runtime);
+        return $this->deleteReviewChecklistWithOptions($checklistId, $request, $headers, $runtime);
     }
 
     /**
@@ -2635,13 +2741,15 @@ class Dingtalk extends OpenApiClient
      * @summary 获取自定义审查清单
      *  *
      * @param string                    $checklistId
+     * @param GetReviewChecklistRequest $request     GetReviewChecklistRequest
      * @param GetReviewChecklistHeaders $headers     GetReviewChecklistHeaders
      * @param RuntimeOptions            $runtime     runtime options for this request RuntimeOptions
      *
      * @return GetReviewChecklistResponse GetReviewChecklistResponse
      */
-    public function getReviewChecklistWithOptions($checklistId, $headers, $runtime)
+    public function getReviewChecklistWithOptions($checklistId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -2670,28 +2778,31 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取自定义审查清单
      *  *
-     * @param string $checklistId
+     * @param string                    $checklistId
+     * @param GetReviewChecklistRequest $request     GetReviewChecklistRequest
      *
      * @return GetReviewChecklistResponse GetReviewChecklistResponse
      */
-    public function getReviewChecklist($checklistId)
+    public function getReviewChecklist($checklistId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetReviewChecklistHeaders([]);
 
-        return $this->getReviewChecklistWithOptions($checklistId, $headers, $runtime);
+        return $this->getReviewChecklistWithOptions($checklistId, $request, $headers, $runtime);
     }
 
     /**
      * @summary 列出企业审查清单
      *  *
+     * @param ListReviewChecklistsRequest $request ListReviewChecklistsRequest
      * @param ListReviewChecklistsHeaders $headers ListReviewChecklistsHeaders
      * @param RuntimeOptions              $runtime runtime options for this request RuntimeOptions
      *
      * @return ListReviewChecklistsResponse ListReviewChecklistsResponse
      */
-    public function listReviewChecklistsWithOptions($headers, $runtime)
+    public function listReviewChecklistsWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -2720,14 +2831,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 列出企业审查清单
      *  *
+     * @param ListReviewChecklistsRequest $request ListReviewChecklistsRequest
+     *
      * @return ListReviewChecklistsResponse ListReviewChecklistsResponse
      */
-    public function listReviewChecklists()
+    public function listReviewChecklists($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new ListReviewChecklistsHeaders([]);
 
-        return $this->listReviewChecklistsWithOptions($headers, $runtime);
+        return $this->listReviewChecklistsWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -3678,6 +3791,147 @@ class Dingtalk extends OpenApiClient
         $headers = [];
 
         return $this->querySubjectPublicRiskWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * @summary 查询电子签模板详情
+     *  *
+     * @param QueryTemplateDetailRequest $request QueryTemplateDetailRequest
+     * @param QueryTemplateDetailHeaders $headers QueryTemplateDetailHeaders
+     * @param RuntimeOptions             $runtime runtime options for this request RuntimeOptions
+     *
+     * @return QueryTemplateDetailResponse QueryTemplateDetailResponse
+     */
+    public function queryTemplateDetailWithOptions($request, $headers, $runtime)
+    {
+        Utils::validateModel($request);
+        $body = [];
+        if (!Utils::isUnset($request->corpId)) {
+            $body['corpId'] = $request->corpId;
+        }
+        if (!Utils::isUnset($request->requestId)) {
+            $body['requestId'] = $request->requestId;
+        }
+        if (!Utils::isUnset($request->templateId)) {
+            $body['templateId'] = $request->templateId;
+        }
+        if (!Utils::isUnset($request->userId)) {
+            $body['userId'] = $request->userId;
+        }
+        $realHeaders = [];
+        if (!Utils::isUnset($headers->commonHeaders)) {
+            $realHeaders = $headers->commonHeaders;
+        }
+        if (!Utils::isUnset($headers->xAcsDingtalkAccessToken)) {
+            $realHeaders['x-acs-dingtalk-access-token'] = Utils::toJSONString($headers->xAcsDingtalkAccessToken);
+        }
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'body' => OpenApiUtilClient::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'QueryTemplateDetail',
+            'version' => 'contract_1.0',
+            'protocol' => 'HTTP',
+            'pathname' => '/v1.0/contract/dingEsign/templates/detail',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'none',
+            'bodyType' => 'json',
+        ]);
+
+        return QueryTemplateDetailResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * @summary 查询电子签模板详情
+     *  *
+     * @param QueryTemplateDetailRequest $request QueryTemplateDetailRequest
+     *
+     * @return QueryTemplateDetailResponse QueryTemplateDetailResponse
+     */
+    public function queryTemplateDetail($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new QueryTemplateDetailHeaders([]);
+
+        return $this->queryTemplateDetailWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * @summary 查询电子签模板列表
+     *  *
+     * @param QueryTemplatesRequest $request QueryTemplatesRequest
+     * @param QueryTemplatesHeaders $headers QueryTemplatesHeaders
+     * @param RuntimeOptions        $runtime runtime options for this request RuntimeOptions
+     *
+     * @return QueryTemplatesResponse QueryTemplatesResponse
+     */
+    public function queryTemplatesWithOptions($request, $headers, $runtime)
+    {
+        Utils::validateModel($request);
+        $body = [];
+        if (!Utils::isUnset($request->companyId)) {
+            $body['companyId'] = $request->companyId;
+        }
+        if (!Utils::isUnset($request->companyName)) {
+            $body['companyName'] = $request->companyName;
+        }
+        if (!Utils::isUnset($request->corpId)) {
+            $body['corpId'] = $request->corpId;
+        }
+        if (!Utils::isUnset($request->pageNumber)) {
+            $body['pageNumber'] = $request->pageNumber;
+        }
+        if (!Utils::isUnset($request->pageSize)) {
+            $body['pageSize'] = $request->pageSize;
+        }
+        if (!Utils::isUnset($request->requestId)) {
+            $body['requestId'] = $request->requestId;
+        }
+        if (!Utils::isUnset($request->userId)) {
+            $body['userId'] = $request->userId;
+        }
+        $realHeaders = [];
+        if (!Utils::isUnset($headers->commonHeaders)) {
+            $realHeaders = $headers->commonHeaders;
+        }
+        if (!Utils::isUnset($headers->xAcsDingtalkAccessToken)) {
+            $realHeaders['x-acs-dingtalk-access-token'] = Utils::toJSONString($headers->xAcsDingtalkAccessToken);
+        }
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'body' => OpenApiUtilClient::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'QueryTemplates',
+            'version' => 'contract_1.0',
+            'protocol' => 'HTTP',
+            'pathname' => '/v1.0/contract/dingEsign/templates/query',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'none',
+            'bodyType' => 'json',
+        ]);
+
+        return QueryTemplatesResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * @summary 查询电子签模板列表
+     *  *
+     * @param QueryTemplatesRequest $request QueryTemplatesRequest
+     *
+     * @return QueryTemplatesResponse QueryTemplatesResponse
+     */
+    public function queryTemplates($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new QueryTemplatesHeaders([]);
+
+        return $this->queryTemplatesWithOptions($request, $headers, $runtime);
     }
 
     /**

@@ -4,6 +4,7 @@
 
 namespace AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\GetKanjianRecordResponseBody;
 
+use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\GetKanjianRecordResponseBody\result\fields;
 use AlibabaCloud\Tea\Model;
 
 class result extends Model
@@ -42,6 +43,11 @@ class result extends Model
      * @var string
      */
     public $executionId;
+
+    /**
+     * @var fields[]
+     */
+    public $fields;
 
     /**
      * @example task0001
@@ -132,6 +138,7 @@ class result extends Model
         'duration' => 'duration',
         'endTime' => 'endTime',
         'executionId' => 'executionId',
+        'fields' => 'fields',
         'mainTaskId' => 'mainTaskId',
         'mainTaskTitle' => 'mainTaskTitle',
         'mediaUrl' => 'mediaUrl',
@@ -165,6 +172,15 @@ class result extends Model
         }
         if (null !== $this->executionId) {
             $res['executionId'] = $this->executionId;
+        }
+        if (null !== $this->fields) {
+            $res['fields'] = [];
+            if (null !== $this->fields && \is_array($this->fields)) {
+                $n = 0;
+                foreach ($this->fields as $item) {
+                    $res['fields'][$n++] = null !== $item ? $item->toMap() : $item;
+                }
+            }
         }
         if (null !== $this->mainTaskId) {
             $res['mainTaskId'] = $this->mainTaskId;
@@ -228,6 +244,15 @@ class result extends Model
         }
         if (isset($map['executionId'])) {
             $model->executionId = $map['executionId'];
+        }
+        if (isset($map['fields'])) {
+            if (!empty($map['fields'])) {
+                $model->fields = [];
+                $n = 0;
+                foreach ($map['fields'] as $item) {
+                    $model->fields[$n++] = null !== $item ? fields::fromMap($item) : $item;
+                }
+            }
         }
         if (isset($map['mainTaskId'])) {
             $model->mainTaskId = $map['mainTaskId'];

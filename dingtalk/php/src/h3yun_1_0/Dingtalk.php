@@ -33,6 +33,7 @@ use AlibabaCloud\SDK\Dingtalk\Vh3yun_1_0\Models\GetOrganizationsHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vh3yun_1_0\Models\GetOrganizationsRequest;
 use AlibabaCloud\SDK\Dingtalk\Vh3yun_1_0\Models\GetOrganizationsResponse;
 use AlibabaCloud\SDK\Dingtalk\Vh3yun_1_0\Models\GetRolesHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vh3yun_1_0\Models\GetRolesRequest;
 use AlibabaCloud\SDK\Dingtalk\Vh3yun_1_0\Models\GetRolesResponse;
 use AlibabaCloud\SDK\Dingtalk\Vh3yun_1_0\Models\GetRoleUsersHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vh3yun_1_0\Models\GetRoleUsersRequest;
@@ -76,6 +77,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -690,13 +692,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取角色数据
      *  *
+     * @param GetRolesRequest $request GetRolesRequest
      * @param GetRolesHeaders $headers GetRolesHeaders
      * @param RuntimeOptions  $runtime runtime options for this request RuntimeOptions
      *
      * @return GetRolesResponse GetRolesResponse
      */
-    public function getRolesWithOptions($headers, $runtime)
+    public function getRolesWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -725,14 +729,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取角色数据
      *  *
+     * @param GetRolesRequest $request GetRolesRequest
+     *
      * @return GetRolesResponse GetRolesResponse
      */
-    public function getRoles()
+    public function getRoles($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetRolesHeaders([]);
 
-        return $this->getRolesWithOptions($headers, $runtime);
+        return $this->getRolesWithOptions($request, $headers, $runtime);
     }
 
     /**

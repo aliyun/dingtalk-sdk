@@ -35,6 +35,9 @@ use AlibabaCloud\SDK\Dingtalk\Vdoc_2_0\Models\CopyWorkspaceResponse;
 use AlibabaCloud\SDK\Dingtalk\Vdoc_2_0\Models\CreateDentryHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vdoc_2_0\Models\CreateDentryRequest;
 use AlibabaCloud\SDK\Dingtalk\Vdoc_2_0\Models\CreateDentryResponse;
+use AlibabaCloud\SDK\Dingtalk\Vdoc_2_0\Models\CreateShortcutAPIHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vdoc_2_0\Models\CreateShortcutAPIRequest;
+use AlibabaCloud\SDK\Dingtalk\Vdoc_2_0\Models\CreateShortcutAPIResponse;
 use AlibabaCloud\SDK\Dingtalk\Vdoc_2_0\Models\CreateShortcutForMigrateHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vdoc_2_0\Models\CreateShortcutForMigrateRequest;
 use AlibabaCloud\SDK\Dingtalk\Vdoc_2_0\Models\CreateShortcutForMigrateResponse;
@@ -90,6 +93,7 @@ use AlibabaCloud\SDK\Dingtalk\Vdoc_2_0\Models\GetStarInfoHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vdoc_2_0\Models\GetStarInfoRequest;
 use AlibabaCloud\SDK\Dingtalk\Vdoc_2_0\Models\GetStarInfoResponse;
 use AlibabaCloud\SDK\Dingtalk\Vdoc_2_0\Models\GetTaskInfoHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vdoc_2_0\Models\GetTaskInfoRequest;
 use AlibabaCloud\SDK\Dingtalk\Vdoc_2_0\Models\GetTaskInfoResponse;
 use AlibabaCloud\SDK\Dingtalk\Vdoc_2_0\Models\GetTeamHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vdoc_2_0\Models\GetTeamRequest;
@@ -124,6 +128,10 @@ use AlibabaCloud\SDK\Dingtalk\Vdoc_2_0\Models\ListFeedsResponse;
 use AlibabaCloud\SDK\Dingtalk\Vdoc_2_0\Models\ListHotDocsHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vdoc_2_0\Models\ListHotDocsRequest;
 use AlibabaCloud\SDK\Dingtalk\Vdoc_2_0\Models\ListHotDocsResponse;
+use AlibabaCloud\SDK\Dingtalk\Vdoc_2_0\Models\ListOrgOuterMembersHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vdoc_2_0\Models\ListOrgOuterMembersRequest;
+use AlibabaCloud\SDK\Dingtalk\Vdoc_2_0\Models\ListOrgOuterMembersResponse;
+use AlibabaCloud\SDK\Dingtalk\Vdoc_2_0\Models\ListOrgOuterMembersShrinkRequest;
 use AlibabaCloud\SDK\Dingtalk\Vdoc_2_0\Models\ListPinSpacesHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vdoc_2_0\Models\ListPinSpacesRequest;
 use AlibabaCloud\SDK\Dingtalk\Vdoc_2_0\Models\ListPinSpacesResponse;
@@ -176,6 +184,7 @@ use AlibabaCloud\SDK\Dingtalk\Vdoc_2_0\Models\QueryItemByUrlHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vdoc_2_0\Models\QueryItemByUrlRequest;
 use AlibabaCloud\SDK\Dingtalk\Vdoc_2_0\Models\QueryItemByUrlResponse;
 use AlibabaCloud\SDK\Dingtalk\Vdoc_2_0\Models\QueryMineSpaceHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vdoc_2_0\Models\QueryMineSpaceRequest;
 use AlibabaCloud\SDK\Dingtalk\Vdoc_2_0\Models\QueryMineSpaceResponse;
 use AlibabaCloud\SDK\Dingtalk\Vdoc_2_0\Models\QueryRecentListHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vdoc_2_0\Models\QueryRecentListRequest;
@@ -246,6 +255,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -947,6 +957,78 @@ class Dingtalk extends OpenApiClient
         $headers = new CreateShortcutHeaders([]);
 
         return $this->createShortcutWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * @summary 创建快捷方式（企业应用授权）
+     *  *
+     * @param CreateShortcutAPIRequest $request CreateShortcutAPIRequest
+     * @param CreateShortcutAPIHeaders $headers CreateShortcutAPIHeaders
+     * @param RuntimeOptions           $runtime runtime options for this request RuntimeOptions
+     *
+     * @return CreateShortcutAPIResponse CreateShortcutAPIResponse
+     */
+    public function createShortcutAPIWithOptions($request, $headers, $runtime)
+    {
+        Utils::validateModel($request);
+        $body = [];
+        if (!Utils::isUnset($request->operatorId)) {
+            $body['operatorId'] = $request->operatorId;
+        }
+        if (!Utils::isUnset($request->sourceResourceId)) {
+            $body['sourceResourceId'] = $request->sourceResourceId;
+        }
+        if (!Utils::isUnset($request->sourceResourceType)) {
+            $body['sourceResourceType'] = $request->sourceResourceType;
+        }
+        if (!Utils::isUnset($request->targetResourceId)) {
+            $body['targetResourceId'] = $request->targetResourceId;
+        }
+        if (!Utils::isUnset($request->targetResourceName)) {
+            $body['targetResourceName'] = $request->targetResourceName;
+        }
+        if (!Utils::isUnset($request->targetResourceType)) {
+            $body['targetResourceType'] = $request->targetResourceType;
+        }
+        $realHeaders = [];
+        if (!Utils::isUnset($headers->commonHeaders)) {
+            $realHeaders = $headers->commonHeaders;
+        }
+        if (!Utils::isUnset($headers->xAcsDingtalkAccessToken)) {
+            $realHeaders['x-acs-dingtalk-access-token'] = Utils::toJSONString($headers->xAcsDingtalkAccessToken);
+        }
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'body' => OpenApiUtilClient::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CreateShortcutAPI',
+            'version' => 'doc_2.0',
+            'protocol' => 'HTTP',
+            'pathname' => '/v2.0/doc/app/resource/shortcut/createV3',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'none',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateShortcutAPIResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * @summary 创建快捷方式（企业应用授权）
+     *  *
+     * @param CreateShortcutAPIRequest $request CreateShortcutAPIRequest
+     *
+     * @return CreateShortcutAPIResponse CreateShortcutAPIResponse
+     */
+    public function createShortcutAPI($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new CreateShortcutAPIHeaders([]);
+
+        return $this->createShortcutAPIWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -2032,13 +2114,15 @@ class Dingtalk extends OpenApiClient
      * @summary 获取任务信息
      *  *
      * @param string             $taskId
+     * @param GetTaskInfoRequest $request GetTaskInfoRequest
      * @param GetTaskInfoHeaders $headers GetTaskInfoHeaders
      * @param RuntimeOptions     $runtime runtime options for this request RuntimeOptions
      *
      * @return GetTaskInfoResponse GetTaskInfoResponse
      */
-    public function getTaskInfoWithOptions($taskId, $headers, $runtime)
+    public function getTaskInfoWithOptions($taskId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -2067,16 +2151,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取任务信息
      *  *
-     * @param string $taskId
+     * @param string             $taskId
+     * @param GetTaskInfoRequest $request GetTaskInfoRequest
      *
      * @return GetTaskInfoResponse GetTaskInfoResponse
      */
-    public function getTaskInfo($taskId)
+    public function getTaskInfo($taskId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetTaskInfoHeaders([]);
 
-        return $this->getTaskInfoWithOptions($taskId, $headers, $runtime);
+        return $this->getTaskInfoWithOptions($taskId, $request, $headers, $runtime);
     }
 
     /**
@@ -2738,6 +2823,83 @@ class Dingtalk extends OpenApiClient
         $headers = new ListHotDocsHeaders([]);
 
         return $this->listHotDocsWithOptions($teamId, $request, $headers, $runtime);
+    }
+
+    /**
+     * @summary 查询企业外部成员列表
+     *  *
+     * @param ListOrgOuterMembersRequest $tmpReq  ListOrgOuterMembersRequest
+     * @param ListOrgOuterMembersHeaders $headers ListOrgOuterMembersHeaders
+     * @param RuntimeOptions             $runtime runtime options for this request RuntimeOptions
+     *
+     * @return ListOrgOuterMembersResponse ListOrgOuterMembersResponse
+     */
+    public function listOrgOuterMembersWithOptions($tmpReq, $headers, $runtime)
+    {
+        Utils::validateModel($tmpReq);
+        $request = new ListOrgOuterMembersShrinkRequest([]);
+        OpenApiUtilClient::convert($tmpReq, $request);
+        if (!Utils::isUnset($tmpReq->dentryUuids)) {
+            $request->dentryUuidsShrink = OpenApiUtilClient::arrayToStringWithSpecifiedStyle($tmpReq->dentryUuids, 'dentryUuids', 'json');
+        }
+        if (!Utils::isUnset($tmpReq->memberTypes)) {
+            $request->memberTypesShrink = OpenApiUtilClient::arrayToStringWithSpecifiedStyle($tmpReq->memberTypes, 'memberTypes', 'json');
+        }
+        $body = [];
+        if (!Utils::isUnset($request->dentryUuidsShrink)) {
+            $body['dentryUuids'] = $request->dentryUuidsShrink;
+        }
+        if (!Utils::isUnset($request->maxResults)) {
+            $body['maxResults'] = $request->maxResults;
+        }
+        if (!Utils::isUnset($request->memberTypesShrink)) {
+            $body['memberTypes'] = $request->memberTypesShrink;
+        }
+        if (!Utils::isUnset($request->nextToken)) {
+            $body['nextToken'] = $request->nextToken;
+        }
+        if (!Utils::isUnset($request->operatorId)) {
+            $body['operatorId'] = $request->operatorId;
+        }
+        $realHeaders = [];
+        if (!Utils::isUnset($headers->commonHeaders)) {
+            $realHeaders = $headers->commonHeaders;
+        }
+        if (!Utils::isUnset($headers->xAcsDingtalkAccessToken)) {
+            $realHeaders['x-acs-dingtalk-access-token'] = Utils::toJSONString($headers->xAcsDingtalkAccessToken);
+        }
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'body' => OpenApiUtilClient::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'ListOrgOuterMembers',
+            'version' => 'doc_2.0',
+            'protocol' => 'HTTP',
+            'pathname' => '/v2.0/doc/org/outerMembers',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'none',
+            'bodyType' => 'json',
+        ]);
+
+        return ListOrgOuterMembersResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * @summary 查询企业外部成员列表
+     *  *
+     * @param ListOrgOuterMembersRequest $request ListOrgOuterMembersRequest
+     *
+     * @return ListOrgOuterMembersResponse ListOrgOuterMembersResponse
+     */
+    public function listOrgOuterMembers($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new ListOrgOuterMembersHeaders([]);
+
+        return $this->listOrgOuterMembersWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -3785,13 +3947,15 @@ class Dingtalk extends OpenApiClient
      * @summary 查询用户的「我的文档」
      *  *
      * @param string                $unionId
+     * @param QueryMineSpaceRequest $request QueryMineSpaceRequest
      * @param QueryMineSpaceHeaders $headers QueryMineSpaceHeaders
      * @param RuntimeOptions        $runtime runtime options for this request RuntimeOptions
      *
      * @return QueryMineSpaceResponse QueryMineSpaceResponse
      */
-    public function queryMineSpaceWithOptions($unionId, $headers, $runtime)
+    public function queryMineSpaceWithOptions($unionId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -3820,16 +3984,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询用户的「我的文档」
      *  *
-     * @param string $unionId
+     * @param string                $unionId
+     * @param QueryMineSpaceRequest $request QueryMineSpaceRequest
      *
      * @return QueryMineSpaceResponse QueryMineSpaceResponse
      */
-    public function queryMineSpace($unionId)
+    public function queryMineSpace($unionId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new QueryMineSpaceHeaders([]);
 
-        return $this->queryMineSpaceWithOptions($unionId, $headers, $runtime);
+        return $this->queryMineSpaceWithOptions($unionId, $request, $headers, $runtime);
     }
 
     /**

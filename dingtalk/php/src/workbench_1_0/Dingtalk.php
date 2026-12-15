@@ -9,6 +9,7 @@ use AlibabaCloud\SDK\Dingtalk\Vworkbench_1_0\Models\AddRecentUserAppListHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vworkbench_1_0\Models\AddRecentUserAppListRequest;
 use AlibabaCloud\SDK\Dingtalk\Vworkbench_1_0\Models\AddRecentUserAppListResponse;
 use AlibabaCloud\SDK\Dingtalk\Vworkbench_1_0\Models\GetDingPortalDetailHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vworkbench_1_0\Models\GetDingPortalDetailRequest;
 use AlibabaCloud\SDK\Dingtalk\Vworkbench_1_0\Models\GetDingPortalDetailResponse;
 use AlibabaCloud\SDK\Dingtalk\Vworkbench_1_0\Models\GetPluginPermissionPointHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vworkbench_1_0\Models\GetPluginPermissionPointRequest;
@@ -23,8 +24,10 @@ use AlibabaCloud\SDK\Dingtalk\Vworkbench_1_0\Models\ModifyWorkbenchBadgeHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vworkbench_1_0\Models\ModifyWorkbenchBadgeRequest;
 use AlibabaCloud\SDK\Dingtalk\Vworkbench_1_0\Models\ModifyWorkbenchBadgeResponse;
 use AlibabaCloud\SDK\Dingtalk\Vworkbench_1_0\Models\QueryComponentScopesHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vworkbench_1_0\Models\QueryComponentScopesRequest;
 use AlibabaCloud\SDK\Dingtalk\Vworkbench_1_0\Models\QueryComponentScopesResponse;
 use AlibabaCloud\SDK\Dingtalk\Vworkbench_1_0\Models\QueryShortcutScopesHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vworkbench_1_0\Models\QueryShortcutScopesRequest;
 use AlibabaCloud\SDK\Dingtalk\Vworkbench_1_0\Models\QueryShortcutScopesResponse;
 use AlibabaCloud\SDK\Dingtalk\Vworkbench_1_0\Models\UndoDeletionHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vworkbench_1_0\Models\UndoDeletionRequest;
@@ -44,6 +47,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -119,13 +123,15 @@ class Dingtalk extends OpenApiClient
      * @summary 查询自定义工作台
      *  *
      * @param string                     $appUuid
+     * @param GetDingPortalDetailRequest $request GetDingPortalDetailRequest
      * @param GetDingPortalDetailHeaders $headers GetDingPortalDetailHeaders
      * @param RuntimeOptions             $runtime runtime options for this request RuntimeOptions
      *
      * @return GetDingPortalDetailResponse GetDingPortalDetailResponse
      */
-    public function getDingPortalDetailWithOptions($appUuid, $headers, $runtime)
+    public function getDingPortalDetailWithOptions($appUuid, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -154,16 +160,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询自定义工作台
      *  *
-     * @param string $appUuid
+     * @param string                     $appUuid
+     * @param GetDingPortalDetailRequest $request GetDingPortalDetailRequest
      *
      * @return GetDingPortalDetailResponse GetDingPortalDetailResponse
      */
-    public function getDingPortalDetail($appUuid)
+    public function getDingPortalDetail($appUuid, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetDingPortalDetailHeaders([]);
 
-        return $this->getDingPortalDetailWithOptions($appUuid, $headers, $runtime);
+        return $this->getDingPortalDetailWithOptions($appUuid, $request, $headers, $runtime);
     }
 
     /**
@@ -419,13 +426,15 @@ class Dingtalk extends OpenApiClient
      * @summary 工作台组件授权范围查询
      *  *
      * @param string                      $componentId
+     * @param QueryComponentScopesRequest $request     QueryComponentScopesRequest
      * @param QueryComponentScopesHeaders $headers     QueryComponentScopesHeaders
      * @param RuntimeOptions              $runtime     runtime options for this request RuntimeOptions
      *
      * @return QueryComponentScopesResponse QueryComponentScopesResponse
      */
-    public function queryComponentScopesWithOptions($componentId, $headers, $runtime)
+    public function queryComponentScopesWithOptions($componentId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -454,29 +463,32 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 工作台组件授权范围查询
      *  *
-     * @param string $componentId
+     * @param string                      $componentId
+     * @param QueryComponentScopesRequest $request     QueryComponentScopesRequest
      *
      * @return QueryComponentScopesResponse QueryComponentScopesResponse
      */
-    public function queryComponentScopes($componentId)
+    public function queryComponentScopes($componentId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new QueryComponentScopesHeaders([]);
 
-        return $this->queryComponentScopesWithOptions($componentId, $headers, $runtime);
+        return $this->queryComponentScopesWithOptions($componentId, $request, $headers, $runtime);
     }
 
     /**
      * @summary 查询快捷方式可见范围
      *  *
      * @param string                     $shortcutKey
+     * @param QueryShortcutScopesRequest $request     QueryShortcutScopesRequest
      * @param QueryShortcutScopesHeaders $headers     QueryShortcutScopesHeaders
      * @param RuntimeOptions             $runtime     runtime options for this request RuntimeOptions
      *
      * @return QueryShortcutScopesResponse QueryShortcutScopesResponse
      */
-    public function queryShortcutScopesWithOptions($shortcutKey, $headers, $runtime)
+    public function queryShortcutScopesWithOptions($shortcutKey, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -505,16 +517,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询快捷方式可见范围
      *  *
-     * @param string $shortcutKey
+     * @param string                     $shortcutKey
+     * @param QueryShortcutScopesRequest $request     QueryShortcutScopesRequest
      *
      * @return QueryShortcutScopesResponse QueryShortcutScopesResponse
      */
-    public function queryShortcutScopes($shortcutKey)
+    public function queryShortcutScopes($shortcutKey, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new QueryShortcutScopesHeaders([]);
 
-        return $this->queryShortcutScopesWithOptions($shortcutKey, $headers, $runtime);
+        return $this->queryShortcutScopesWithOptions($shortcutKey, $request, $headers, $runtime);
     }
 
     /**

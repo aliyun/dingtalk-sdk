@@ -54,6 +54,7 @@ use AlibabaCloud\SDK\Dingtalk\Vattendance_1_0\Models\GetCheckInSchemaTemplateHea
 use AlibabaCloud\SDK\Dingtalk\Vattendance_1_0\Models\GetCheckInSchemaTemplateRequest;
 use AlibabaCloud\SDK\Dingtalk\Vattendance_1_0\Models\GetCheckInSchemaTemplateResponse;
 use AlibabaCloud\SDK\Dingtalk\Vattendance_1_0\Models\GetClassWithDeletedHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vattendance_1_0\Models\GetClassWithDeletedRequest;
 use AlibabaCloud\SDK\Dingtalk\Vattendance_1_0\Models\GetClassWithDeletedResponse;
 use AlibabaCloud\SDK\Dingtalk\Vattendance_1_0\Models\GetClosingAccountsHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vattendance_1_0\Models\GetClosingAccountsRequest;
@@ -68,6 +69,7 @@ use AlibabaCloud\SDK\Dingtalk\Vattendance_1_0\Models\GetLeaveTypeHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vattendance_1_0\Models\GetLeaveTypeRequest;
 use AlibabaCloud\SDK\Dingtalk\Vattendance_1_0\Models\GetLeaveTypeResponse;
 use AlibabaCloud\SDK\Dingtalk\Vattendance_1_0\Models\GetMachineHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vattendance_1_0\Models\GetMachineRequest;
 use AlibabaCloud\SDK\Dingtalk\Vattendance_1_0\Models\GetMachineResponse;
 use AlibabaCloud\SDK\Dingtalk\Vattendance_1_0\Models\GetMachineUserHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vattendance_1_0\Models\GetMachineUserRequest;
@@ -153,6 +155,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -1262,13 +1265,15 @@ class Dingtalk extends OpenApiClient
      * @summary 班次查询（包含已删除班次）
      *  *
      * @param string                     $classId
+     * @param GetClassWithDeletedRequest $request GetClassWithDeletedRequest
      * @param GetClassWithDeletedHeaders $headers GetClassWithDeletedHeaders
      * @param RuntimeOptions             $runtime runtime options for this request RuntimeOptions
      *
      * @return GetClassWithDeletedResponse GetClassWithDeletedResponse
      */
-    public function getClassWithDeletedWithOptions($classId, $headers, $runtime)
+    public function getClassWithDeletedWithOptions($classId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1297,16 +1302,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 班次查询（包含已删除班次）
      *  *
-     * @param string $classId
+     * @param string                     $classId
+     * @param GetClassWithDeletedRequest $request GetClassWithDeletedRequest
      *
      * @return GetClassWithDeletedResponse GetClassWithDeletedResponse
      */
-    public function getClassWithDeleted($classId)
+    public function getClassWithDeleted($classId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetClassWithDeletedHeaders([]);
 
-        return $this->getClassWithDeletedWithOptions($classId, $headers, $runtime);
+        return $this->getClassWithDeletedWithOptions($classId, $request, $headers, $runtime);
     }
 
     /**
@@ -1565,13 +1571,15 @@ class Dingtalk extends OpenApiClient
      * @summary 根据设备id获取考勤机信息
      *  *
      * @param string            $devId
+     * @param GetMachineRequest $request GetMachineRequest
      * @param GetMachineHeaders $headers GetMachineHeaders
      * @param RuntimeOptions    $runtime runtime options for this request RuntimeOptions
      *
      * @return GetMachineResponse GetMachineResponse
      */
-    public function getMachineWithOptions($devId, $headers, $runtime)
+    public function getMachineWithOptions($devId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1600,16 +1608,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 根据设备id获取考勤机信息
      *  *
-     * @param string $devId
+     * @param string            $devId
+     * @param GetMachineRequest $request GetMachineRequest
      *
      * @return GetMachineResponse GetMachineResponse
      */
-    public function getMachine($devId)
+    public function getMachine($devId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetMachineHeaders([]);
 
-        return $this->getMachineWithOptions($devId, $headers, $runtime);
+        return $this->getMachineWithOptions($devId, $request, $headers, $runtime);
     }
 
     /**

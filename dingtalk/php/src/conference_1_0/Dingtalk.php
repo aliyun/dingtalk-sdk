@@ -88,6 +88,7 @@ use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\QueryConferenceInfoByRoomCo
 use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\QueryConferenceInfoByRoomCodeRequest;
 use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\QueryConferenceInfoByRoomCodeResponse;
 use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\QueryConferenceInfoHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\QueryConferenceInfoRequest;
 use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\QueryConferenceInfoResponse;
 use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\QueryConferenceMembersHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\QueryConferenceMembersRequest;
@@ -156,6 +157,7 @@ use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\UpdateScheduleConfSettingsH
 use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\UpdateScheduleConfSettingsRequest;
 use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\UpdateScheduleConfSettingsResponse;
 use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\UpdateVideoConferenceExtInfoHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\UpdateVideoConferenceExtInfoRequest;
 use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\UpdateVideoConferenceExtInfoResponse;
 use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\UpdateVideoConferenceSettingHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\UpdateVideoConferenceSettingRequest;
@@ -172,6 +174,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -1786,13 +1789,15 @@ class Dingtalk extends OpenApiClient
      * @summary 查询视频会议信息
      *  *
      * @param string                     $conferenceId
+     * @param QueryConferenceInfoRequest $request      QueryConferenceInfoRequest
      * @param QueryConferenceInfoHeaders $headers      QueryConferenceInfoHeaders
      * @param RuntimeOptions             $runtime      runtime options for this request RuntimeOptions
      *
      * @return QueryConferenceInfoResponse QueryConferenceInfoResponse
      */
-    public function queryConferenceInfoWithOptions($conferenceId, $headers, $runtime)
+    public function queryConferenceInfoWithOptions($conferenceId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1821,16 +1826,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询视频会议信息
      *  *
-     * @param string $conferenceId
+     * @param string                     $conferenceId
+     * @param QueryConferenceInfoRequest $request      QueryConferenceInfoRequest
      *
      * @return QueryConferenceInfoResponse QueryConferenceInfoResponse
      */
-    public function queryConferenceInfo($conferenceId)
+    public function queryConferenceInfo($conferenceId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new QueryConferenceInfoHeaders([]);
 
-        return $this->queryConferenceInfoWithOptions($conferenceId, $headers, $runtime);
+        return $this->queryConferenceInfoWithOptions($conferenceId, $request, $headers, $runtime);
     }
 
     /**
@@ -3325,13 +3331,15 @@ class Dingtalk extends OpenApiClient
      * @summary 更新会议额外信息
      *  *
      * @param string                              $conferenceId
+     * @param UpdateVideoConferenceExtInfoRequest $request      UpdateVideoConferenceExtInfoRequest
      * @param UpdateVideoConferenceExtInfoHeaders $headers      UpdateVideoConferenceExtInfoHeaders
      * @param RuntimeOptions                      $runtime      runtime options for this request RuntimeOptions
      *
      * @return UpdateVideoConferenceExtInfoResponse UpdateVideoConferenceExtInfoResponse
      */
-    public function updateVideoConferenceExtInfoWithOptions($conferenceId, $headers, $runtime)
+    public function updateVideoConferenceExtInfoWithOptions($conferenceId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -3360,16 +3368,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 更新会议额外信息
      *  *
-     * @param string $conferenceId
+     * @param string                              $conferenceId
+     * @param UpdateVideoConferenceExtInfoRequest $request      UpdateVideoConferenceExtInfoRequest
      *
      * @return UpdateVideoConferenceExtInfoResponse UpdateVideoConferenceExtInfoResponse
      */
-    public function updateVideoConferenceExtInfo($conferenceId)
+    public function updateVideoConferenceExtInfo($conferenceId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new UpdateVideoConferenceExtInfoHeaders([]);
 
-        return $this->updateVideoConferenceExtInfoWithOptions($conferenceId, $headers, $runtime);
+        return $this->updateVideoConferenceExtInfoWithOptions($conferenceId, $request, $headers, $runtime);
     }
 
     /**

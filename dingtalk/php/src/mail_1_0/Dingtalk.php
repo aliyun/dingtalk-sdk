@@ -15,6 +15,7 @@ use AlibabaCloud\SDK\Dingtalk\Vmail_1_0\Models\CreateUserHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vmail_1_0\Models\CreateUserRequest;
 use AlibabaCloud\SDK\Dingtalk\Vmail_1_0\Models\CreateUserResponse;
 use AlibabaCloud\SDK\Dingtalk\Vmail_1_0\Models\DeleteMailFolderHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vmail_1_0\Models\DeleteMailFolderRequest;
 use AlibabaCloud\SDK\Dingtalk\Vmail_1_0\Models\DeleteMailFolderResponse;
 use AlibabaCloud\SDK\Dingtalk\Vmail_1_0\Models\DeleteMessagesHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vmail_1_0\Models\DeleteMessagesRequest;
@@ -52,6 +53,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -255,13 +257,15 @@ class Dingtalk extends OpenApiClient
      *  *
      * @param string                  $email
      * @param string                  $id
+     * @param DeleteMailFolderRequest $request DeleteMailFolderRequest
      * @param DeleteMailFolderHeaders $headers DeleteMailFolderHeaders
      * @param RuntimeOptions          $runtime runtime options for this request RuntimeOptions
      *
      * @return DeleteMailFolderResponse DeleteMailFolderResponse
      */
-    public function deleteMailFolderWithOptions($email, $id, $headers, $runtime)
+    public function deleteMailFolderWithOptions($email, $id, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -290,17 +294,18 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 删除文件夹
      *  *
-     * @param string $email
-     * @param string $id
+     * @param string                  $email
+     * @param string                  $id
+     * @param DeleteMailFolderRequest $request DeleteMailFolderRequest
      *
      * @return DeleteMailFolderResponse DeleteMailFolderResponse
      */
-    public function deleteMailFolder($email, $id)
+    public function deleteMailFolder($email, $id, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new DeleteMailFolderHeaders([]);
 
-        return $this->deleteMailFolderWithOptions($email, $id, $headers, $runtime);
+        return $this->deleteMailFolderWithOptions($email, $id, $request, $headers, $runtime);
     }
 
     /**

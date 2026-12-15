@@ -4,6 +4,7 @@
 
 namespace AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\GetKanjianTaskResponseBody;
 
+use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\GetKanjianTaskResponseBody\result\reportFields;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\GetKanjianTaskResponseBody\result\subTasks;
 use AlibabaCloud\Tea\Model;
 
@@ -62,6 +63,11 @@ class result extends Model
     public $reportContent;
 
     /**
+     * @var reportFields[]
+     */
+    public $reportFields;
+
+    /**
      * @example RUNNING
      *
      * @var string
@@ -88,6 +94,7 @@ class result extends Model
         'gmtModification' => 'gmtModification',
         'name' => 'name',
         'reportContent' => 'reportContent',
+        'reportFields' => 'reportFields',
         'status' => 'status',
         'subTasks' => 'subTasks',
         'taskId' => 'taskId',
@@ -121,6 +128,15 @@ class result extends Model
         }
         if (null !== $this->reportContent) {
             $res['reportContent'] = $this->reportContent;
+        }
+        if (null !== $this->reportFields) {
+            $res['reportFields'] = [];
+            if (null !== $this->reportFields && \is_array($this->reportFields)) {
+                $n = 0;
+                foreach ($this->reportFields as $item) {
+                    $res['reportFields'][$n++] = null !== $item ? $item->toMap() : $item;
+                }
+            }
         }
         if (null !== $this->status) {
             $res['status'] = $this->status;
@@ -176,6 +192,15 @@ class result extends Model
         }
         if (isset($map['reportContent'])) {
             $model->reportContent = $map['reportContent'];
+        }
+        if (isset($map['reportFields'])) {
+            if (!empty($map['reportFields'])) {
+                $model->reportFields = [];
+                $n = 0;
+                foreach ($map['reportFields'] as $item) {
+                    $model->reportFields[$n++] = null !== $item ? reportFields::fromMap($item) : $item;
+                }
+            }
         }
         if (isset($map['status'])) {
             $model->status = $map['status'];

@@ -69,6 +69,7 @@ use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\CampusGetRenterMemberResponse
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\CampusGetRenterRequest;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\CampusGetRenterResponse;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\CampusListCampusGroupHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\CampusListCampusGroupRequest;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\CampusListCampusGroupResponse;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\CampusListCampusHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\CampusListCampusRequest;
@@ -77,6 +78,7 @@ use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\CampusListRenterHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\CampusListRenterMembersHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\CampusListRenterMembersRequest;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\CampusListRenterMembersResponse;
+use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\CampusListRenterRequest;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\CampusListRenterResponse;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\CampusUpdateCampusGroupHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\CampusUpdateCampusGroupRequest;
@@ -262,6 +264,7 @@ use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\CustomizeContactEmpListHeader
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\CustomizeContactEmpListRequest;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\CustomizeContactEmpListResponse;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\CustomizeContactListHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\CustomizeContactListRequest;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\CustomizeContactListResponse;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\CustomizeContactUpdateHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\CustomizeContactUpdateRequest;
@@ -270,6 +273,7 @@ use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\DigitalStoreCardRecordHeaders
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\DigitalStoreCardRecordRequest;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\DigitalStoreCardRecordResponse;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\DigitalStoreContactInfoHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\DigitalStoreContactInfoRequest;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\DigitalStoreContactInfoResponse;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\DigitalStoreConversationsHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\DigitalStoreConversationsRequest;
@@ -284,6 +288,7 @@ use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\DigitalStoreGroupInfoHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\DigitalStoreGroupInfoRequest;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\DigitalStoreGroupInfoResponse;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\DigitalStoreGroupsHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\DigitalStoreGroupsRequest;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\DigitalStoreGroupsResponse;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\DigitalStorelistExportTaskRecordHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\DigitalStorelistExportTaskRecordRequest;
@@ -299,8 +304,10 @@ use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\DigitalStoreQueryConversation
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\DigitalStoreQueryConversationRequest;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\DigitalStoreQueryConversationResponse;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\DigitalStoreRightsInfoHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\DigitalStoreRightsInfoRequest;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\DigitalStoreRightsInfoResponse;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\DigitalStoreRolesHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\DigitalStoreRolesRequest;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\DigitalStoreRolesResponse;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\DigitalStoreSceneScopeHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\DigitalStoreSceneScopeRequest;
@@ -423,25 +430,31 @@ use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryDepartmentExtendInfoHead
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryDepartmentExtendInfoRequest;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryDepartmentExtendInfoResponse;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryDepartmentInfoHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryDepartmentInfoRequest;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryDepartmentInfoResponse;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryDoctorDetailsByJobNumberHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryDoctorDetailsByJobNumberRequest;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryDoctorDetailsByJobNumberResponse;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryGroupInfoHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryGroupInfoRequest;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryGroupInfoResponse;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryHospitalDistrictInfoHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryHospitalDistrictInfoRequest;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryHospitalDistrictInfoResponse;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryHospitalRolesHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryHospitalRolesRequest;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryHospitalRolesResponse;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryHospitalRoleUserInfoHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryHospitalRoleUserInfoRequest;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryHospitalRoleUserInfoResponse;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryJobCodeDictionaryHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryJobCodeDictionaryRequest;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryJobCodeDictionaryResponse;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryJobStatusCodeDictionaryHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryJobStatusCodeDictionaryRequest;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryJobStatusCodeDictionaryResponse;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryMedicalEventsHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryMedicalEventsRequest;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryMedicalEventsResponse;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryOrderConvertResultHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryOrderConvertResultRequest;
@@ -453,13 +466,16 @@ use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryUserExtendValuesHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryUserExtendValuesRequest;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryUserExtendValuesResponse;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryUserExtInfoHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryUserExtInfoRequest;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryUserExtInfoResponse;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryUserInfoHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryUserInfoRequest;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryUserInfoResponse;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryUserProbCodeDictionaryHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryUserProbCodeDictionaryRequest;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryUserProbCodeDictionaryResponse;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryUserRolesHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryUserRolesRequest;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\QueryUserRolesResponse;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\SaveUserExtendValuesHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vindustry_1_0\Models\SaveUserExtendValuesRequest;
@@ -560,6 +576,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -2029,13 +2046,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询园区项目组列表
      *  *
+     * @param CampusListCampusGroupRequest $request CampusListCampusGroupRequest
      * @param CampusListCampusGroupHeaders $headers CampusListCampusGroupHeaders
      * @param RuntimeOptions               $runtime runtime options for this request RuntimeOptions
      *
      * @return CampusListCampusGroupResponse CampusListCampusGroupResponse
      */
-    public function campusListCampusGroupWithOptions($headers, $runtime)
+    public function campusListCampusGroupWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -2064,26 +2083,30 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询园区项目组列表
      *  *
+     * @param CampusListCampusGroupRequest $request CampusListCampusGroupRequest
+     *
      * @return CampusListCampusGroupResponse CampusListCampusGroupResponse
      */
-    public function campusListCampusGroup()
+    public function campusListCampusGroup($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new CampusListCampusGroupHeaders([]);
 
-        return $this->campusListCampusGroupWithOptions($headers, $runtime);
+        return $this->campusListCampusGroupWithOptions($request, $headers, $runtime);
     }
 
     /**
      * @summary 获取租客列表
      *  *
+     * @param CampusListRenterRequest $request CampusListRenterRequest
      * @param CampusListRenterHeaders $headers CampusListRenterHeaders
      * @param RuntimeOptions          $runtime runtime options for this request RuntimeOptions
      *
      * @return CampusListRenterResponse CampusListRenterResponse
      */
-    public function campusListRenterWithOptions($headers, $runtime)
+    public function campusListRenterWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -2112,14 +2135,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取租客列表
      *  *
+     * @param CampusListRenterRequest $request CampusListRenterRequest
+     *
      * @return CampusListRenterResponse CampusListRenterResponse
      */
-    public function campusListRenter()
+    public function campusListRenter($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new CampusListRenterHeaders([]);
 
-        return $this->campusListRenterWithOptions($headers, $runtime);
+        return $this->campusListRenterWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -6061,13 +6086,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取自定义通讯录列表
      *  *
+     * @param CustomizeContactListRequest $request CustomizeContactListRequest
      * @param CustomizeContactListHeaders $headers CustomizeContactListHeaders
      * @param RuntimeOptions              $runtime runtime options for this request RuntimeOptions
      *
      * @return CustomizeContactListResponse CustomizeContactListResponse
      */
-    public function customizeContactListWithOptions($headers, $runtime)
+    public function customizeContactListWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -6096,14 +6123,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取自定义通讯录列表
      *  *
+     * @param CustomizeContactListRequest $request CustomizeContactListRequest
+     *
      * @return CustomizeContactListResponse CustomizeContactListResponse
      */
-    public function customizeContactList()
+    public function customizeContactList($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new CustomizeContactListHeaders([]);
 
-        return $this->customizeContactListWithOptions($headers, $runtime);
+        return $this->customizeContactListWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -6309,13 +6338,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询组织中门店通通讯录基础信息
      *  *
+     * @param DigitalStoreContactInfoRequest $request DigitalStoreContactInfoRequest
      * @param DigitalStoreContactInfoHeaders $headers DigitalStoreContactInfoHeaders
      * @param RuntimeOptions                 $runtime runtime options for this request RuntimeOptions
      *
      * @return DigitalStoreContactInfoResponse DigitalStoreContactInfoResponse
      */
-    public function digitalStoreContactInfoWithOptions($headers, $runtime)
+    public function digitalStoreContactInfoWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -6344,14 +6375,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询组织中门店通通讯录基础信息
      *  *
+     * @param DigitalStoreContactInfoRequest $request DigitalStoreContactInfoRequest
+     *
      * @return DigitalStoreContactInfoResponse DigitalStoreContactInfoResponse
      */
-    public function digitalStoreContactInfo()
+    public function digitalStoreContactInfo($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new DigitalStoreContactInfoHeaders([]);
 
-        return $this->digitalStoreContactInfoWithOptions($headers, $runtime);
+        return $this->digitalStoreContactInfoWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -6606,13 +6639,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询门店通中的分组列表
      *  *
+     * @param DigitalStoreGroupsRequest $request DigitalStoreGroupsRequest
      * @param DigitalStoreGroupsHeaders $headers DigitalStoreGroupsHeaders
      * @param RuntimeOptions            $runtime runtime options for this request RuntimeOptions
      *
      * @return DigitalStoreGroupsResponse DigitalStoreGroupsResponse
      */
-    public function digitalStoreGroupsWithOptions($headers, $runtime)
+    public function digitalStoreGroupsWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -6641,14 +6676,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询门店通中的分组列表
      *  *
+     * @param DigitalStoreGroupsRequest $request DigitalStoreGroupsRequest
+     *
      * @return DigitalStoreGroupsResponse DigitalStoreGroupsResponse
      */
-    public function digitalStoreGroups()
+    public function digitalStoreGroups($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new DigitalStoreGroupsHeaders([]);
 
-        return $this->digitalStoreGroupsWithOptions($headers, $runtime);
+        return $this->digitalStoreGroupsWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -6771,13 +6808,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 门店通权益信息查询
      *  *
+     * @param DigitalStoreRightsInfoRequest $request DigitalStoreRightsInfoRequest
      * @param DigitalStoreRightsInfoHeaders $headers DigitalStoreRightsInfoHeaders
      * @param RuntimeOptions                $runtime runtime options for this request RuntimeOptions
      *
      * @return DigitalStoreRightsInfoResponse DigitalStoreRightsInfoResponse
      */
-    public function digitalStoreRightsInfoWithOptions($headers, $runtime)
+    public function digitalStoreRightsInfoWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -6806,26 +6845,30 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 门店通权益信息查询
      *  *
+     * @param DigitalStoreRightsInfoRequest $request DigitalStoreRightsInfoRequest
+     *
      * @return DigitalStoreRightsInfoResponse DigitalStoreRightsInfoResponse
      */
-    public function digitalStoreRightsInfo()
+    public function digitalStoreRightsInfo($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new DigitalStoreRightsInfoHeaders([]);
 
-        return $this->digitalStoreRightsInfoWithOptions($headers, $runtime);
+        return $this->digitalStoreRightsInfoWithOptions($request, $headers, $runtime);
     }
 
     /**
      * @summary 查询门店通中的角色列表
      *  *
+     * @param DigitalStoreRolesRequest $request DigitalStoreRolesRequest
      * @param DigitalStoreRolesHeaders $headers DigitalStoreRolesHeaders
      * @param RuntimeOptions           $runtime runtime options for this request RuntimeOptions
      *
      * @return DigitalStoreRolesResponse DigitalStoreRolesResponse
      */
-    public function digitalStoreRolesWithOptions($headers, $runtime)
+    public function digitalStoreRolesWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -6854,14 +6897,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询门店通中的角色列表
      *  *
+     * @param DigitalStoreRolesRequest $request DigitalStoreRolesRequest
+     *
      * @return DigitalStoreRolesResponse DigitalStoreRolesResponse
      */
-    public function digitalStoreRoles()
+    public function digitalStoreRoles($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new DigitalStoreRolesHeaders([]);
 
-        return $this->digitalStoreRolesWithOptions($headers, $runtime);
+        return $this->digitalStoreRolesWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -9997,13 +10042,15 @@ class Dingtalk extends OpenApiClient
      * @summary 查询部门详情
      *  *
      * @param string                     $deptId
+     * @param QueryDepartmentInfoRequest $request QueryDepartmentInfoRequest
      * @param QueryDepartmentInfoHeaders $headers QueryDepartmentInfoHeaders
      * @param RuntimeOptions             $runtime runtime options for this request RuntimeOptions
      *
      * @return QueryDepartmentInfoResponse QueryDepartmentInfoResponse
      */
-    public function queryDepartmentInfoWithOptions($deptId, $headers, $runtime)
+    public function queryDepartmentInfoWithOptions($deptId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -10032,16 +10079,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询部门详情
      *  *
-     * @param string $deptId
+     * @param string                     $deptId
+     * @param QueryDepartmentInfoRequest $request QueryDepartmentInfoRequest
      *
      * @return QueryDepartmentInfoResponse QueryDepartmentInfoResponse
      */
-    public function queryDepartmentInfo($deptId)
+    public function queryDepartmentInfo($deptId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new QueryDepartmentInfoHeaders([]);
 
-        return $this->queryDepartmentInfoWithOptions($deptId, $headers, $runtime);
+        return $this->queryDepartmentInfoWithOptions($deptId, $request, $headers, $runtime);
     }
 
     /**
@@ -10107,13 +10155,15 @@ class Dingtalk extends OpenApiClient
      * @summary 获取医疗组详情
      *  *
      * @param string                $groupId
+     * @param QueryGroupInfoRequest $request QueryGroupInfoRequest
      * @param QueryGroupInfoHeaders $headers QueryGroupInfoHeaders
      * @param RuntimeOptions        $runtime runtime options for this request RuntimeOptions
      *
      * @return QueryGroupInfoResponse QueryGroupInfoResponse
      */
-    public function queryGroupInfoWithOptions($groupId, $headers, $runtime)
+    public function queryGroupInfoWithOptions($groupId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -10142,16 +10192,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取医疗组详情
      *  *
-     * @param string $groupId
+     * @param string                $groupId
+     * @param QueryGroupInfoRequest $request QueryGroupInfoRequest
      *
      * @return QueryGroupInfoResponse QueryGroupInfoResponse
      */
-    public function queryGroupInfo($groupId)
+    public function queryGroupInfo($groupId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new QueryGroupInfoHeaders([]);
 
-        return $this->queryGroupInfoWithOptions($groupId, $headers, $runtime);
+        return $this->queryGroupInfoWithOptions($groupId, $request, $headers, $runtime);
     }
 
     /**
@@ -10277,13 +10328,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询医院的角色
      *  *
+     * @param QueryHospitalRolesRequest $request QueryHospitalRolesRequest
      * @param QueryHospitalRolesHeaders $headers QueryHospitalRolesHeaders
      * @param RuntimeOptions            $runtime runtime options for this request RuntimeOptions
      *
      * @return QueryHospitalRolesResponse QueryHospitalRolesResponse
      */
-    public function queryHospitalRolesWithOptions($headers, $runtime)
+    public function queryHospitalRolesWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -10312,26 +10365,30 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询医院的角色
      *  *
+     * @param QueryHospitalRolesRequest $request QueryHospitalRolesRequest
+     *
      * @return QueryHospitalRolesResponse QueryHospitalRolesResponse
      */
-    public function queryHospitalRoles()
+    public function queryHospitalRoles($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new QueryHospitalRolesHeaders([]);
 
-        return $this->queryHospitalRolesWithOptions($headers, $runtime);
+        return $this->queryHospitalRolesWithOptions($request, $headers, $runtime);
     }
 
     /**
      * @summary 查询职称字典表
      *  *
+     * @param QueryJobCodeDictionaryRequest $request QueryJobCodeDictionaryRequest
      * @param QueryJobCodeDictionaryHeaders $headers QueryJobCodeDictionaryHeaders
      * @param RuntimeOptions                $runtime runtime options for this request RuntimeOptions
      *
      * @return QueryJobCodeDictionaryResponse QueryJobCodeDictionaryResponse
      */
-    public function queryJobCodeDictionaryWithOptions($headers, $runtime)
+    public function queryJobCodeDictionaryWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -10360,26 +10417,30 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询职称字典表
      *  *
+     * @param QueryJobCodeDictionaryRequest $request QueryJobCodeDictionaryRequest
+     *
      * @return QueryJobCodeDictionaryResponse QueryJobCodeDictionaryResponse
      */
-    public function queryJobCodeDictionary()
+    public function queryJobCodeDictionary($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new QueryJobCodeDictionaryHeaders([]);
 
-        return $this->queryJobCodeDictionaryWithOptions($headers, $runtime);
+        return $this->queryJobCodeDictionaryWithOptions($request, $headers, $runtime);
     }
 
     /**
      * @summary 查询工作状态字典表
      *  *
+     * @param QueryJobStatusCodeDictionaryRequest $request QueryJobStatusCodeDictionaryRequest
      * @param QueryJobStatusCodeDictionaryHeaders $headers QueryJobStatusCodeDictionaryHeaders
      * @param RuntimeOptions                      $runtime runtime options for this request RuntimeOptions
      *
      * @return QueryJobStatusCodeDictionaryResponse QueryJobStatusCodeDictionaryResponse
      */
-    public function queryJobStatusCodeDictionaryWithOptions($headers, $runtime)
+    public function queryJobStatusCodeDictionaryWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -10408,26 +10469,30 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询工作状态字典表
      *  *
+     * @param QueryJobStatusCodeDictionaryRequest $request QueryJobStatusCodeDictionaryRequest
+     *
      * @return QueryJobStatusCodeDictionaryResponse QueryJobStatusCodeDictionaryResponse
      */
-    public function queryJobStatusCodeDictionary()
+    public function queryJobStatusCodeDictionary($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new QueryJobStatusCodeDictionaryHeaders([]);
 
-        return $this->queryJobStatusCodeDictionaryWithOptions($headers, $runtime);
+        return $this->queryJobStatusCodeDictionaryWithOptions($request, $headers, $runtime);
     }
 
     /**
      * @summary 查询医疗行业事件
      *  *
+     * @param QueryMedicalEventsRequest $request QueryMedicalEventsRequest
      * @param QueryMedicalEventsHeaders $headers QueryMedicalEventsHeaders
      * @param RuntimeOptions            $runtime runtime options for this request RuntimeOptions
      *
      * @return QueryMedicalEventsResponse QueryMedicalEventsResponse
      */
-    public function queryMedicalEventsWithOptions($headers, $runtime)
+    public function queryMedicalEventsWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -10456,14 +10521,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询医疗行业事件
      *  *
+     * @param QueryMedicalEventsRequest $request QueryMedicalEventsRequest
+     *
      * @return QueryMedicalEventsResponse QueryMedicalEventsResponse
      */
-    public function queryMedicalEvents()
+    public function queryMedicalEvents($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new QueryMedicalEventsHeaders([]);
 
-        return $this->queryMedicalEventsWithOptions($headers, $runtime);
+        return $this->queryMedicalEventsWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -10605,13 +10672,15 @@ class Dingtalk extends OpenApiClient
      * @summary 查询人员的扩展信息
      *  *
      * @param string                  $userId
+     * @param QueryUserExtInfoRequest $request QueryUserExtInfoRequest
      * @param QueryUserExtInfoHeaders $headers QueryUserExtInfoHeaders
      * @param RuntimeOptions          $runtime runtime options for this request RuntimeOptions
      *
      * @return QueryUserExtInfoResponse QueryUserExtInfoResponse
      */
-    public function queryUserExtInfoWithOptions($userId, $headers, $runtime)
+    public function queryUserExtInfoWithOptions($userId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -10640,16 +10709,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询人员的扩展信息
      *  *
-     * @param string $userId
+     * @param string                  $userId
+     * @param QueryUserExtInfoRequest $request QueryUserExtInfoRequest
      *
      * @return QueryUserExtInfoResponse QueryUserExtInfoResponse
      */
-    public function queryUserExtInfo($userId)
+    public function queryUserExtInfo($userId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new QueryUserExtInfoHeaders([]);
 
-        return $this->queryUserExtInfoWithOptions($userId, $headers, $runtime);
+        return $this->queryUserExtInfoWithOptions($userId, $request, $headers, $runtime);
     }
 
     /**
@@ -10774,13 +10844,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询人员属性字典表
      *  *
+     * @param QueryUserProbCodeDictionaryRequest $request QueryUserProbCodeDictionaryRequest
      * @param QueryUserProbCodeDictionaryHeaders $headers QueryUserProbCodeDictionaryHeaders
      * @param RuntimeOptions                     $runtime runtime options for this request RuntimeOptions
      *
      * @return QueryUserProbCodeDictionaryResponse QueryUserProbCodeDictionaryResponse
      */
-    public function queryUserProbCodeDictionaryWithOptions($headers, $runtime)
+    public function queryUserProbCodeDictionaryWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -10809,27 +10881,31 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询人员属性字典表
      *  *
+     * @param QueryUserProbCodeDictionaryRequest $request QueryUserProbCodeDictionaryRequest
+     *
      * @return QueryUserProbCodeDictionaryResponse QueryUserProbCodeDictionaryResponse
      */
-    public function queryUserProbCodeDictionary()
+    public function queryUserProbCodeDictionary($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new QueryUserProbCodeDictionaryHeaders([]);
 
-        return $this->queryUserProbCodeDictionaryWithOptions($headers, $runtime);
+        return $this->queryUserProbCodeDictionaryWithOptions($request, $headers, $runtime);
     }
 
     /**
      * @summary 查询人员权限
      *  *
      * @param string                $userId
+     * @param QueryUserRolesRequest $request QueryUserRolesRequest
      * @param QueryUserRolesHeaders $headers QueryUserRolesHeaders
      * @param RuntimeOptions        $runtime runtime options for this request RuntimeOptions
      *
      * @return QueryUserRolesResponse QueryUserRolesResponse
      */
-    public function queryUserRolesWithOptions($userId, $headers, $runtime)
+    public function queryUserRolesWithOptions($userId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -10858,16 +10934,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询人员权限
      *  *
-     * @param string $userId
+     * @param string                $userId
+     * @param QueryUserRolesRequest $request QueryUserRolesRequest
      *
      * @return QueryUserRolesResponse QueryUserRolesResponse
      */
-    public function queryUserRoles($userId)
+    public function queryUserRoles($userId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new QueryUserRolesHeaders([]);
 
-        return $this->queryUserRolesWithOptions($userId, $headers, $runtime);
+        return $this->queryUserRolesWithOptions($userId, $request, $headers, $runtime);
     }
 
     /**

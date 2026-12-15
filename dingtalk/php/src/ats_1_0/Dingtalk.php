@@ -39,6 +39,7 @@ use AlibabaCloud\SDK\Dingtalk\Vats_1_0\Models\GetFileUploadInfoHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vats_1_0\Models\GetFileUploadInfoRequest;
 use AlibabaCloud\SDK\Dingtalk\Vats_1_0\Models\GetFileUploadInfoResponse;
 use AlibabaCloud\SDK\Dingtalk\Vats_1_0\Models\GetFlowByIdHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vats_1_0\Models\GetFlowByIdRequest;
 use AlibabaCloud\SDK\Dingtalk\Vats_1_0\Models\GetFlowByIdResponse;
 use AlibabaCloud\SDK\Dingtalk\Vats_1_0\Models\GetFlowIdByRelationEntityIdHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vats_1_0\Models\GetFlowIdByRelationEntityIdRequest;
@@ -47,6 +48,7 @@ use AlibabaCloud\SDK\Dingtalk\Vats_1_0\Models\GetJobAuthHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vats_1_0\Models\GetJobAuthRequest;
 use AlibabaCloud\SDK\Dingtalk\Vats_1_0\Models\GetJobAuthResponse;
 use AlibabaCloud\SDK\Dingtalk\Vats_1_0\Models\GetJobInfoByJobIdHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vats_1_0\Models\GetJobInfoByJobIdRequest;
 use AlibabaCloud\SDK\Dingtalk\Vats_1_0\Models\GetJobInfoByJobIdResponse;
 use AlibabaCloud\SDK\Dingtalk\Vats_1_0\Models\ImportCandidateByResumeHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vats_1_0\Models\ImportCandidateByResumeRequest;
@@ -96,6 +98,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -888,13 +891,15 @@ class Dingtalk extends OpenApiClient
      * @summary 根据流程id获取流程详情
      *  *
      * @param string             $flowId
+     * @param GetFlowByIdRequest $request GetFlowByIdRequest
      * @param GetFlowByIdHeaders $headers GetFlowByIdHeaders
      * @param RuntimeOptions     $runtime runtime options for this request RuntimeOptions
      *
      * @return GetFlowByIdResponse GetFlowByIdResponse
      */
-    public function getFlowByIdWithOptions($flowId, $headers, $runtime)
+    public function getFlowByIdWithOptions($flowId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -923,16 +928,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 根据流程id获取流程详情
      *  *
-     * @param string $flowId
+     * @param string             $flowId
+     * @param GetFlowByIdRequest $request GetFlowByIdRequest
      *
      * @return GetFlowByIdResponse GetFlowByIdResponse
      */
-    public function getFlowById($flowId)
+    public function getFlowById($flowId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetFlowByIdHeaders([]);
 
-        return $this->getFlowByIdWithOptions($flowId, $headers, $runtime);
+        return $this->getFlowByIdWithOptions($flowId, $request, $headers, $runtime);
     }
 
     /**
@@ -1061,13 +1067,15 @@ class Dingtalk extends OpenApiClient
      * @summary 根据职位id获取职位信息
      *  *
      * @param string                   $jobId
+     * @param GetJobInfoByJobIdRequest $request GetJobInfoByJobIdRequest
      * @param GetJobInfoByJobIdHeaders $headers GetJobInfoByJobIdHeaders
      * @param RuntimeOptions           $runtime runtime options for this request RuntimeOptions
      *
      * @return GetJobInfoByJobIdResponse GetJobInfoByJobIdResponse
      */
-    public function getJobInfoByJobIdWithOptions($jobId, $headers, $runtime)
+    public function getJobInfoByJobIdWithOptions($jobId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1096,16 +1104,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 根据职位id获取职位信息
      *  *
-     * @param string $jobId
+     * @param string                   $jobId
+     * @param GetJobInfoByJobIdRequest $request GetJobInfoByJobIdRequest
      *
      * @return GetJobInfoByJobIdResponse GetJobInfoByJobIdResponse
      */
-    public function getJobInfoByJobId($jobId)
+    public function getJobInfoByJobId($jobId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetJobInfoByJobIdHeaders([]);
 
-        return $this->getJobInfoByJobIdWithOptions($jobId, $headers, $runtime);
+        return $this->getJobInfoByJobIdWithOptions($jobId, $request, $headers, $runtime);
     }
 
     /**

@@ -6,6 +6,7 @@ namespace AlibabaCloud\SDK\Dingtalk\Voauth2_1_0;
 
 use AlibabaCloud\OpenApiUtil\OpenApiUtilClient;
 use AlibabaCloud\SDK\Dingtalk\Voauth2_1_0\Models\CreateJsapiTicketHeaders;
+use AlibabaCloud\SDK\Dingtalk\Voauth2_1_0\Models\CreateJsapiTicketRequest;
 use AlibabaCloud\SDK\Dingtalk\Voauth2_1_0\Models\CreateJsapiTicketResponse;
 use AlibabaCloud\SDK\Dingtalk\Voauth2_1_0\Models\GetAccessTokenRequest;
 use AlibabaCloud\SDK\Dingtalk\Voauth2_1_0\Models\GetAccessTokenResponse;
@@ -15,6 +16,7 @@ use AlibabaCloud\SDK\Dingtalk\Voauth2_1_0\Models\GetAuthInfoResponse;
 use AlibabaCloud\SDK\Dingtalk\Voauth2_1_0\Models\GetCorpAccessTokenRequest;
 use AlibabaCloud\SDK\Dingtalk\Voauth2_1_0\Models\GetCorpAccessTokenResponse;
 use AlibabaCloud\SDK\Dingtalk\Voauth2_1_0\Models\GetPersonalAuthRuleHeaders;
+use AlibabaCloud\SDK\Dingtalk\Voauth2_1_0\Models\GetPersonalAuthRuleRequest;
 use AlibabaCloud\SDK\Dingtalk\Voauth2_1_0\Models\GetPersonalAuthRuleResponse;
 use AlibabaCloud\SDK\Dingtalk\Voauth2_1_0\Models\GetSsoAccessTokenRequest;
 use AlibabaCloud\SDK\Dingtalk\Voauth2_1_0\Models\GetSsoAccessTokenResponse;
@@ -42,9 +44,9 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
-        $this->_signatureAlgorithm = 'v2';
         $this->_endpointRule = '';
         if (Utils::empty_($this->_endpoint)) {
             $this->_endpoint = 'api.dingtalk.com';
@@ -54,13 +56,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 生成jsapi ticket
      *  *
+     * @param CreateJsapiTicketRequest $request CreateJsapiTicketRequest
      * @param CreateJsapiTicketHeaders $headers CreateJsapiTicketHeaders
      * @param RuntimeOptions           $runtime runtime options for this request RuntimeOptions
      *
      * @return CreateJsapiTicketResponse CreateJsapiTicketResponse
      */
-    public function createJsapiTicketWithOptions($headers, $runtime)
+    public function createJsapiTicketWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -89,14 +93,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 生成jsapi ticket
      *  *
+     * @param CreateJsapiTicketRequest $request CreateJsapiTicketRequest
+     *
      * @return CreateJsapiTicketResponse CreateJsapiTicketResponse
      */
-    public function createJsapiTicket()
+    public function createJsapiTicket($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new CreateJsapiTicketHeaders([]);
 
-        return $this->createJsapiTicketWithOptions($headers, $runtime);
+        return $this->createJsapiTicketWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -271,13 +277,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询个人授权记录
      *  *
+     * @param GetPersonalAuthRuleRequest $request GetPersonalAuthRuleRequest
      * @param GetPersonalAuthRuleHeaders $headers GetPersonalAuthRuleHeaders
      * @param RuntimeOptions             $runtime runtime options for this request RuntimeOptions
      *
      * @return GetPersonalAuthRuleResponse GetPersonalAuthRuleResponse
      */
-    public function getPersonalAuthRuleWithOptions($headers, $runtime)
+    public function getPersonalAuthRuleWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -306,14 +314,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询个人授权记录
      *  *
+     * @param GetPersonalAuthRuleRequest $request GetPersonalAuthRuleRequest
+     *
      * @return GetPersonalAuthRuleResponse GetPersonalAuthRuleResponse
      */
-    public function getPersonalAuthRule()
+    public function getPersonalAuthRule($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetPersonalAuthRuleHeaders([]);
 
-        return $this->getPersonalAuthRuleWithOptions($headers, $runtime);
+        return $this->getPersonalAuthRuleWithOptions($request, $headers, $runtime);
     }
 
     /**

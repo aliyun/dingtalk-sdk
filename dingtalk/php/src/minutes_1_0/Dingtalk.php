@@ -29,6 +29,9 @@ use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\DeleteMinutesMediaRequest;
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\DeleteMinutesMediaResponse;
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\DeleteMinutesRequest;
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\DeleteMinutesResponse;
+use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\EndMinutesHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\EndMinutesRequest;
+use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\EndMinutesResponse;
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\ExportMinutesTaskResultHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\ExportMinutesTaskResultRequest;
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\ExportMinutesTaskResultResponse;
@@ -38,6 +41,9 @@ use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\GenerateSummaryResponse;
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\ListMinutesAttachmentsHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\ListMinutesAttachmentsRequest;
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\ListMinutesAttachmentsResponse;
+use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\ListMinutesCollaboratorsHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\ListMinutesCollaboratorsRequest;
+use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\ListMinutesCollaboratorsResponse;
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\MoveOutTempStorageHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\MoveOutTempStorageRequest;
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\MoveOutTempStorageResponse;
@@ -50,6 +56,9 @@ use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\QueryBizMinutesResponse;
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\QueryCreateMinutesListHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\QueryCreateMinutesListRequest;
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\QueryCreateMinutesListResponse;
+use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\QueryDingTalkAoneDeviceStatusHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\QueryDingTalkAoneDeviceStatusRequest;
+use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\QueryDingTalkAoneDeviceStatusResponse;
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\QueryMinutesBasicInfoHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\QueryMinutesBasicInfoRequest;
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\QueryMinutesBasicInfoResponse;
@@ -99,10 +108,14 @@ use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\QueryUserAvailableDiyTemplates
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\QueryUserAvailableDiyTemplatesRequest;
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\QueryUserAvailableDiyTemplatesResponse;
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\QueryUserMinutesPermissionHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\QueryUserMinutesPermissionRequest;
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\QueryUserMinutesPermissionResponse;
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\RegenerateChaptersHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\RegenerateChaptersRequest;
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\RegenerateChaptersResponse;
+use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\SendSmartDeviceRecordCommandHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\SendSmartDeviceRecordCommandRequest;
+use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\SendSmartDeviceRecordCommandResponse;
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\SetA1DetailPageCustomTabHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\SetA1DetailPageCustomTabRequest;
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\SetA1DetailPageCustomTabResponse;
@@ -118,6 +131,9 @@ use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\SetMinutesTodosVisibleResponse
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\UpdateMinutesTitleHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\UpdateMinutesTitleRequest;
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\UpdateMinutesTitleResponse;
+use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\UpdateNextDeviceRecordTaskAttributesHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\UpdateNextDeviceRecordTaskAttributesRequest;
+use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\UpdateNextDeviceRecordTaskAttributesResponse;
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\UpdatePermissionHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\UpdatePermissionRequest;
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\UpdatePermissionResponse;
@@ -133,6 +149,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -672,6 +689,65 @@ class Dingtalk extends OpenApiClient
     }
 
     /**
+     * @summary 结束听记
+     *  *
+     * @param string            $taskUuid
+     * @param EndMinutesRequest $request  EndMinutesRequest
+     * @param EndMinutesHeaders $headers  EndMinutesHeaders
+     * @param RuntimeOptions    $runtime  runtime options for this request RuntimeOptions
+     *
+     * @return EndMinutesResponse EndMinutesResponse
+     */
+    public function endMinutesWithOptions($taskUuid, $request, $headers, $runtime)
+    {
+        Utils::validateModel($request);
+        $query = [];
+        if (!Utils::isUnset($request->unionId)) {
+            $query['unionId'] = $request->unionId;
+        }
+        $realHeaders = [];
+        if (!Utils::isUnset($headers->commonHeaders)) {
+            $realHeaders = $headers->commonHeaders;
+        }
+        if (!Utils::isUnset($headers->xAcsDingtalkAccessToken)) {
+            $realHeaders['x-acs-dingtalk-access-token'] = Utils::toJSONString($headers->xAcsDingtalkAccessToken);
+        }
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'query' => OpenApiUtilClient::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'EndMinutes',
+            'version' => 'minutes_1.0',
+            'protocol' => 'HTTP',
+            'pathname' => '/v1.0/minutes/flashMinutes/tasks/' . $taskUuid . '/end',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'none',
+            'bodyType' => 'json',
+        ]);
+
+        return EndMinutesResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * @summary 结束听记
+     *  *
+     * @param string            $taskUuid
+     * @param EndMinutesRequest $request  EndMinutesRequest
+     *
+     * @return EndMinutesResponse EndMinutesResponse
+     */
+    public function endMinutes($taskUuid, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new EndMinutesHeaders([]);
+
+        return $this->endMinutesWithOptions($taskUuid, $request, $headers, $runtime);
+    }
+
+    /**
      * @summary 导出闪记任务结果
      *  *
      * @param ExportMinutesTaskResultRequest $request ExportMinutesTaskResultRequest
@@ -890,6 +966,65 @@ class Dingtalk extends OpenApiClient
         $headers = new ListMinutesAttachmentsHeaders([]);
 
         return $this->listMinutesAttachmentsWithOptions($taskUuid, $request, $headers, $runtime);
+    }
+
+    /**
+     * @summary 查询听记协作者列表
+     *  *
+     * @param string                          $taskUuid
+     * @param ListMinutesCollaboratorsRequest $request  ListMinutesCollaboratorsRequest
+     * @param ListMinutesCollaboratorsHeaders $headers  ListMinutesCollaboratorsHeaders
+     * @param RuntimeOptions                  $runtime  runtime options for this request RuntimeOptions
+     *
+     * @return ListMinutesCollaboratorsResponse ListMinutesCollaboratorsResponse
+     */
+    public function listMinutesCollaboratorsWithOptions($taskUuid, $request, $headers, $runtime)
+    {
+        Utils::validateModel($request);
+        $query = [];
+        if (!Utils::isUnset($request->unionId)) {
+            $query['unionId'] = $request->unionId;
+        }
+        $realHeaders = [];
+        if (!Utils::isUnset($headers->commonHeaders)) {
+            $realHeaders = $headers->commonHeaders;
+        }
+        if (!Utils::isUnset($headers->xAcsDingtalkAccessToken)) {
+            $realHeaders['x-acs-dingtalk-access-token'] = Utils::toJSONString($headers->xAcsDingtalkAccessToken);
+        }
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'query' => OpenApiUtilClient::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListMinutesCollaborators',
+            'version' => 'minutes_1.0',
+            'protocol' => 'HTTP',
+            'pathname' => '/v1.0/minutes/' . $taskUuid . '/collaborators',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'none',
+            'bodyType' => 'json',
+        ]);
+
+        return ListMinutesCollaboratorsResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * @summary 查询听记协作者列表
+     *  *
+     * @param string                          $taskUuid
+     * @param ListMinutesCollaboratorsRequest $request  ListMinutesCollaboratorsRequest
+     *
+     * @return ListMinutesCollaboratorsResponse ListMinutesCollaboratorsResponse
+     */
+    public function listMinutesCollaborators($taskUuid, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new ListMinutesCollaboratorsHeaders([]);
+
+        return $this->listMinutesCollaboratorsWithOptions($taskUuid, $request, $headers, $runtime);
     }
 
     /**
@@ -1145,6 +1280,63 @@ class Dingtalk extends OpenApiClient
     }
 
     /**
+     * @summary 查询A1设备状态
+     *  *
+     * @param QueryDingTalkAoneDeviceStatusRequest $request QueryDingTalkAoneDeviceStatusRequest
+     * @param QueryDingTalkAoneDeviceStatusHeaders $headers QueryDingTalkAoneDeviceStatusHeaders
+     * @param RuntimeOptions                       $runtime runtime options for this request RuntimeOptions
+     *
+     * @return QueryDingTalkAoneDeviceStatusResponse QueryDingTalkAoneDeviceStatusResponse
+     */
+    public function queryDingTalkAoneDeviceStatusWithOptions($request, $headers, $runtime)
+    {
+        Utils::validateModel($request);
+        $body = [];
+        if (!Utils::isUnset($request->sn)) {
+            $body['sn'] = $request->sn;
+        }
+        $realHeaders = [];
+        if (!Utils::isUnset($headers->commonHeaders)) {
+            $realHeaders = $headers->commonHeaders;
+        }
+        if (!Utils::isUnset($headers->xAcsDingtalkAccessToken)) {
+            $realHeaders['x-acs-dingtalk-access-token'] = Utils::toJSONString($headers->xAcsDingtalkAccessToken);
+        }
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'body' => OpenApiUtilClient::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'QueryDingTalkAoneDeviceStatus',
+            'version' => 'minutes_1.0',
+            'protocol' => 'HTTP',
+            'pathname' => '/v1.0/minutes/smartdevice/device/status',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'none',
+            'bodyType' => 'json',
+        ]);
+
+        return QueryDingTalkAoneDeviceStatusResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * @summary 查询A1设备状态
+     *  *
+     * @param QueryDingTalkAoneDeviceStatusRequest $request QueryDingTalkAoneDeviceStatusRequest
+     *
+     * @return QueryDingTalkAoneDeviceStatusResponse QueryDingTalkAoneDeviceStatusResponse
+     */
+    public function queryDingTalkAoneDeviceStatus($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new QueryDingTalkAoneDeviceStatusHeaders([]);
+
+        return $this->queryDingTalkAoneDeviceStatusWithOptions($request, $headers, $runtime);
+    }
+
+    /**
      * @summary 查询闪记基本信息
      *  *
      * @param QueryMinutesBasicInfoRequest $request QueryMinutesBasicInfoRequest
@@ -1394,6 +1586,12 @@ class Dingtalk extends OpenApiClient
     {
         Utils::validateModel($request);
         $query = [];
+        if (!Utils::isUnset($request->gmtCreateEnd)) {
+            $query['gmtCreateEnd'] = $request->gmtCreateEnd;
+        }
+        if (!Utils::isUnset($request->gmtCreateStart)) {
+            $query['gmtCreateStart'] = $request->gmtCreateStart;
+        }
         if (!Utils::isUnset($request->maxResults)) {
             $query['maxResults'] = $request->maxResults;
         }
@@ -2130,13 +2328,15 @@ class Dingtalk extends OpenApiClient
      *  *
      * @param string                            $taskUuid
      * @param string                            $unionId
+     * @param QueryUserMinutesPermissionRequest $request  QueryUserMinutesPermissionRequest
      * @param QueryUserMinutesPermissionHeaders $headers  QueryUserMinutesPermissionHeaders
      * @param RuntimeOptions                    $runtime  runtime options for this request RuntimeOptions
      *
      * @return QueryUserMinutesPermissionResponse QueryUserMinutesPermissionResponse
      */
-    public function queryUserMinutesPermissionWithOptions($taskUuid, $unionId, $headers, $runtime)
+    public function queryUserMinutesPermissionWithOptions($taskUuid, $unionId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -2165,17 +2365,18 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询指定用户对某篇听记的权限
      *  *
-     * @param string $taskUuid
-     * @param string $unionId
+     * @param string                            $taskUuid
+     * @param string                            $unionId
+     * @param QueryUserMinutesPermissionRequest $request  QueryUserMinutesPermissionRequest
      *
      * @return QueryUserMinutesPermissionResponse QueryUserMinutesPermissionResponse
      */
-    public function queryUserMinutesPermission($taskUuid, $unionId)
+    public function queryUserMinutesPermission($taskUuid, $unionId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new QueryUserMinutesPermissionHeaders([]);
 
-        return $this->queryUserMinutesPermissionWithOptions($taskUuid, $unionId, $headers, $runtime);
+        return $this->queryUserMinutesPermissionWithOptions($taskUuid, $unionId, $request, $headers, $runtime);
     }
 
     /**
@@ -2241,6 +2442,75 @@ class Dingtalk extends OpenApiClient
         $headers = new RegenerateChaptersHeaders([]);
 
         return $this->regenerateChaptersWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * @summary 发送智能硬件录音指令
+     *  *
+     * @param SendSmartDeviceRecordCommandRequest $request SendSmartDeviceRecordCommandRequest
+     * @param SendSmartDeviceRecordCommandHeaders $headers SendSmartDeviceRecordCommandHeaders
+     * @param RuntimeOptions                      $runtime runtime options for this request RuntimeOptions
+     *
+     * @return SendSmartDeviceRecordCommandResponse SendSmartDeviceRecordCommandResponse
+     */
+    public function sendSmartDeviceRecordCommandWithOptions($request, $headers, $runtime)
+    {
+        Utils::validateModel($request);
+        $body = [];
+        if (!Utils::isUnset($request->action)) {
+            $body['action'] = $request->action;
+        }
+        if (!Utils::isUnset($request->attributes)) {
+            $body['attributes'] = $request->attributes;
+        }
+        if (!Utils::isUnset($request->expireTime)) {
+            $body['expireTime'] = $request->expireTime;
+        }
+        if (!Utils::isUnset($request->sn)) {
+            $body['sn'] = $request->sn;
+        }
+        if (!Utils::isUnset($request->taskType)) {
+            $body['taskType'] = $request->taskType;
+        }
+        $realHeaders = [];
+        if (!Utils::isUnset($headers->commonHeaders)) {
+            $realHeaders = $headers->commonHeaders;
+        }
+        if (!Utils::isUnset($headers->xAcsDingtalkAccessToken)) {
+            $realHeaders['x-acs-dingtalk-access-token'] = Utils::toJSONString($headers->xAcsDingtalkAccessToken);
+        }
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'body' => OpenApiUtilClient::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'SendSmartDeviceRecordCommand',
+            'version' => 'minutes_1.0',
+            'protocol' => 'HTTP',
+            'pathname' => '/v1.0/minutes/smartdevice/record/command',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'none',
+            'bodyType' => 'json',
+        ]);
+
+        return SendSmartDeviceRecordCommandResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * @summary 发送智能硬件录音指令
+     *  *
+     * @param SendSmartDeviceRecordCommandRequest $request SendSmartDeviceRecordCommandRequest
+     *
+     * @return SendSmartDeviceRecordCommandResponse SendSmartDeviceRecordCommandResponse
+     */
+    public function sendSmartDeviceRecordCommand($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new SendSmartDeviceRecordCommandHeaders([]);
+
+        return $this->sendSmartDeviceRecordCommandWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -2557,6 +2827,66 @@ class Dingtalk extends OpenApiClient
         $headers = new UpdateMinutesTitleHeaders([]);
 
         return $this->updateMinutesTitleWithOptions($taskUuid, $request, $headers, $runtime);
+    }
+
+    /**
+     * @summary 更新下次设备录音属性
+     *  *
+     * @param UpdateNextDeviceRecordTaskAttributesRequest $request UpdateNextDeviceRecordTaskAttributesRequest
+     * @param UpdateNextDeviceRecordTaskAttributesHeaders $headers UpdateNextDeviceRecordTaskAttributesHeaders
+     * @param RuntimeOptions                              $runtime runtime options for this request RuntimeOptions
+     *
+     * @return UpdateNextDeviceRecordTaskAttributesResponse UpdateNextDeviceRecordTaskAttributesResponse
+     */
+    public function updateNextDeviceRecordTaskAttributesWithOptions($request, $headers, $runtime)
+    {
+        Utils::validateModel($request);
+        $body = [];
+        if (!Utils::isUnset($request->attributes)) {
+            $body['attributes'] = $request->attributes;
+        }
+        if (!Utils::isUnset($request->sn)) {
+            $body['sn'] = $request->sn;
+        }
+        $realHeaders = [];
+        if (!Utils::isUnset($headers->commonHeaders)) {
+            $realHeaders = $headers->commonHeaders;
+        }
+        if (!Utils::isUnset($headers->xAcsDingtalkAccessToken)) {
+            $realHeaders['x-acs-dingtalk-access-token'] = Utils::toJSONString($headers->xAcsDingtalkAccessToken);
+        }
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'body' => OpenApiUtilClient::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateNextDeviceRecordTaskAttributes',
+            'version' => 'minutes_1.0',
+            'protocol' => 'HTTP',
+            'pathname' => '/v1.0/minutes/smartdevice/task/record/attributes',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'none',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateNextDeviceRecordTaskAttributesResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * @summary 更新下次设备录音属性
+     *  *
+     * @param UpdateNextDeviceRecordTaskAttributesRequest $request UpdateNextDeviceRecordTaskAttributesRequest
+     *
+     * @return UpdateNextDeviceRecordTaskAttributesResponse UpdateNextDeviceRecordTaskAttributesResponse
+     */
+    public function updateNextDeviceRecordTaskAttributes($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new UpdateNextDeviceRecordTaskAttributesHeaders([]);
+
+        return $this->updateNextDeviceRecordTaskAttributesWithOptions($request, $headers, $runtime);
     }
 
     /**

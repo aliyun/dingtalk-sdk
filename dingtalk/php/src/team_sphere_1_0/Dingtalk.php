@@ -24,8 +24,10 @@ use AlibabaCloud\SDK\Dingtalk\Vteam_sphere_1_0\Models\DeleteProjectMembersV3Head
 use AlibabaCloud\SDK\Dingtalk\Vteam_sphere_1_0\Models\DeleteProjectMembersV3Request;
 use AlibabaCloud\SDK\Dingtalk\Vteam_sphere_1_0\Models\DeleteProjectMembersV3Response;
 use AlibabaCloud\SDK\Dingtalk\Vteam_sphere_1_0\Models\GetFootprintProjectHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vteam_sphere_1_0\Models\GetFootprintProjectRequest;
 use AlibabaCloud\SDK\Dingtalk\Vteam_sphere_1_0\Models\GetFootprintProjectResponse;
 use AlibabaCloud\SDK\Dingtalk\Vteam_sphere_1_0\Models\GetFootprintTaskHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vteam_sphere_1_0\Models\GetFootprintTaskRequest;
 use AlibabaCloud\SDK\Dingtalk\Vteam_sphere_1_0\Models\GetFootprintTaskResponse;
 use AlibabaCloud\SDK\Dingtalk\Vteam_sphere_1_0\Models\GetFreeTaskHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vteam_sphere_1_0\Models\GetFreeTaskRequest;
@@ -43,11 +45,13 @@ use AlibabaCloud\SDK\Dingtalk\Vteam_sphere_1_0\Models\GetTbUserIdByDingUserIdHea
 use AlibabaCloud\SDK\Dingtalk\Vteam_sphere_1_0\Models\GetTbUserIdByDingUserIdRequest;
 use AlibabaCloud\SDK\Dingtalk\Vteam_sphere_1_0\Models\GetTbUserIdByDingUserIdResponse;
 use AlibabaCloud\SDK\Dingtalk\Vteam_sphere_1_0\Models\GetThingOrgIdByDingOrgIdHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vteam_sphere_1_0\Models\GetThingOrgIdByDingOrgIdRequest;
 use AlibabaCloud\SDK\Dingtalk\Vteam_sphere_1_0\Models\GetThingOrgIdByDingOrgIdResponse;
 use AlibabaCloud\SDK\Dingtalk\Vteam_sphere_1_0\Models\GetUserJoinedProjectsV3Headers;
 use AlibabaCloud\SDK\Dingtalk\Vteam_sphere_1_0\Models\GetUserJoinedProjectsV3Request;
 use AlibabaCloud\SDK\Dingtalk\Vteam_sphere_1_0\Models\GetUserJoinedProjectsV3Response;
 use AlibabaCloud\SDK\Dingtalk\Vteam_sphere_1_0\Models\ListAllTaskViewHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vteam_sphere_1_0\Models\ListAllTaskViewRequest;
 use AlibabaCloud\SDK\Dingtalk\Vteam_sphere_1_0\Models\ListAllTaskViewResponse;
 use AlibabaCloud\SDK\Dingtalk\Vteam_sphere_1_0\Models\ListMyShortcutViewsHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vteam_sphere_1_0\Models\ListMyShortcutViewsRequest;
@@ -88,6 +92,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -508,13 +513,15 @@ class Dingtalk extends OpenApiClient
      * @summary 获取最近访问的项目
      *  *
      * @param string                     $userId
+     * @param GetFootprintProjectRequest $request GetFootprintProjectRequest
      * @param GetFootprintProjectHeaders $headers GetFootprintProjectHeaders
      * @param RuntimeOptions             $runtime runtime options for this request RuntimeOptions
      *
      * @return GetFootprintProjectResponse GetFootprintProjectResponse
      */
-    public function getFootprintProjectWithOptions($userId, $headers, $runtime)
+    public function getFootprintProjectWithOptions($userId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -543,29 +550,32 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取最近访问的项目
      *  *
-     * @param string $userId
+     * @param string                     $userId
+     * @param GetFootprintProjectRequest $request GetFootprintProjectRequest
      *
      * @return GetFootprintProjectResponse GetFootprintProjectResponse
      */
-    public function getFootprintProject($userId)
+    public function getFootprintProject($userId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetFootprintProjectHeaders([]);
 
-        return $this->getFootprintProjectWithOptions($userId, $headers, $runtime);
+        return $this->getFootprintProjectWithOptions($userId, $request, $headers, $runtime);
     }
 
     /**
      * @summary 获取最近访问的任务
      *  *
      * @param string                  $userId
+     * @param GetFootprintTaskRequest $request GetFootprintTaskRequest
      * @param GetFootprintTaskHeaders $headers GetFootprintTaskHeaders
      * @param RuntimeOptions          $runtime runtime options for this request RuntimeOptions
      *
      * @return GetFootprintTaskResponse GetFootprintTaskResponse
      */
-    public function getFootprintTaskWithOptions($userId, $headers, $runtime)
+    public function getFootprintTaskWithOptions($userId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -594,16 +604,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取最近访问的任务
      *  *
-     * @param string $userId
+     * @param string                  $userId
+     * @param GetFootprintTaskRequest $request GetFootprintTaskRequest
      *
      * @return GetFootprintTaskResponse GetFootprintTaskResponse
      */
-    public function getFootprintTask($userId)
+    public function getFootprintTask($userId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetFootprintTaskHeaders([]);
 
-        return $this->getFootprintTaskWithOptions($userId, $headers, $runtime);
+        return $this->getFootprintTaskWithOptions($userId, $request, $headers, $runtime);
     }
 
     /**
@@ -933,13 +944,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取快办企业ID
      *  *
+     * @param GetThingOrgIdByDingOrgIdRequest $request GetThingOrgIdByDingOrgIdRequest
      * @param GetThingOrgIdByDingOrgIdHeaders $headers GetThingOrgIdByDingOrgIdHeaders
      * @param RuntimeOptions                  $runtime runtime options for this request RuntimeOptions
      *
      * @return GetThingOrgIdByDingOrgIdResponse GetThingOrgIdByDingOrgIdResponse
      */
-    public function getThingOrgIdByDingOrgIdWithOptions($headers, $runtime)
+    public function getThingOrgIdByDingOrgIdWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -968,14 +981,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取快办企业ID
      *  *
+     * @param GetThingOrgIdByDingOrgIdRequest $request GetThingOrgIdByDingOrgIdRequest
+     *
      * @return GetThingOrgIdByDingOrgIdResponse GetThingOrgIdByDingOrgIdResponse
      */
-    public function getThingOrgIdByDingOrgId()
+    public function getThingOrgIdByDingOrgId($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetThingOrgIdByDingOrgIdHeaders([]);
 
-        return $this->getThingOrgIdByDingOrgIdWithOptions($headers, $runtime);
+        return $this->getThingOrgIdByDingOrgIdWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -1053,13 +1068,15 @@ class Dingtalk extends OpenApiClient
      * @summary 获取全部任务
      *  *
      * @param string                 $userId
+     * @param ListAllTaskViewRequest $request ListAllTaskViewRequest
      * @param ListAllTaskViewHeaders $headers ListAllTaskViewHeaders
      * @param RuntimeOptions         $runtime runtime options for this request RuntimeOptions
      *
      * @return ListAllTaskViewResponse ListAllTaskViewResponse
      */
-    public function listAllTaskViewWithOptions($userId, $headers, $runtime)
+    public function listAllTaskViewWithOptions($userId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1088,16 +1105,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取全部任务
      *  *
-     * @param string $userId
+     * @param string                 $userId
+     * @param ListAllTaskViewRequest $request ListAllTaskViewRequest
      *
      * @return ListAllTaskViewResponse ListAllTaskViewResponse
      */
-    public function listAllTaskView($userId)
+    public function listAllTaskView($userId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new ListAllTaskViewHeaders([]);
 
-        return $this->listAllTaskViewWithOptions($userId, $headers, $runtime);
+        return $this->listAllTaskViewWithOptions($userId, $request, $headers, $runtime);
     }
 
     /**

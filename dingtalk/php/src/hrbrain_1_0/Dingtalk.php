@@ -126,6 +126,7 @@ use AlibabaCloud\SDK\Dingtalk\Vhrbrain_1_0\Models\HrbrainImportWorkExpHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vhrbrain_1_0\Models\HrbrainImportWorkExpRequest;
 use AlibabaCloud\SDK\Dingtalk\Vhrbrain_1_0\Models\HrbrainImportWorkExpResponse;
 use AlibabaCloud\SDK\Dingtalk\Vhrbrain_1_0\Models\HrbrainLabelCategoryTreeHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vhrbrain_1_0\Models\HrbrainLabelCategoryTreeRequest;
 use AlibabaCloud\SDK\Dingtalk\Vhrbrain_1_0\Models\HrbrainLabelCategoryTreeResponse;
 use AlibabaCloud\SDK\Dingtalk\Vhrbrain_1_0\Models\HrbrainLabelCategoryUpdateHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vhrbrain_1_0\Models\HrbrainLabelCategoryUpdateRequest;
@@ -187,6 +188,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -2533,13 +2535,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 标签分类树查询
      *  *
+     * @param HrbrainLabelCategoryTreeRequest $request HrbrainLabelCategoryTreeRequest
      * @param HrbrainLabelCategoryTreeHeaders $headers HrbrainLabelCategoryTreeHeaders
      * @param RuntimeOptions                  $runtime runtime options for this request RuntimeOptions
      *
      * @return HrbrainLabelCategoryTreeResponse HrbrainLabelCategoryTreeResponse
      */
-    public function hrbrainLabelCategoryTreeWithOptions($headers, $runtime)
+    public function hrbrainLabelCategoryTreeWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -2568,14 +2572,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 标签分类树查询
      *  *
+     * @param HrbrainLabelCategoryTreeRequest $request HrbrainLabelCategoryTreeRequest
+     *
      * @return HrbrainLabelCategoryTreeResponse HrbrainLabelCategoryTreeResponse
      */
-    public function hrbrainLabelCategoryTree()
+    public function hrbrainLabelCategoryTree($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new HrbrainLabelCategoryTreeHeaders([]);
 
-        return $this->hrbrainLabelCategoryTreeWithOptions($headers, $runtime);
+        return $this->hrbrainLabelCategoryTreeWithOptions($request, $headers, $runtime);
     }
 
     /**

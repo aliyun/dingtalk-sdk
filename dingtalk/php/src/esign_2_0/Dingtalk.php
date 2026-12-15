@@ -6,6 +6,7 @@ namespace AlibabaCloud\SDK\Dingtalk\Vesign_2_0;
 
 use AlibabaCloud\OpenApiUtil\OpenApiUtilClient;
 use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\ApprovalListHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\ApprovalListRequest;
 use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\ApprovalListResponse;
 use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\CancelCorpAuthHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\CancelCorpAuthRequest;
@@ -23,33 +24,43 @@ use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\CreateProcessHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\CreateProcessRequest;
 use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\CreateProcessResponse;
 use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\GetAttachsApprovalHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\GetAttachsApprovalRequest;
 use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\GetAttachsApprovalResponse;
 use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\GetAuthUrlHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\GetAuthUrlRequest;
 use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\GetAuthUrlResponse;
 use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\GetContractMarginHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\GetContractMarginRequest;
 use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\GetContractMarginResponse;
 use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\GetCorpConsoleHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\GetCorpConsoleRequest;
 use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\GetCorpConsoleResponse;
 use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\GetCorpInfoHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\GetCorpInfoRequest;
 use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\GetCorpInfoResponse;
 use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\GetExecuteUrlHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\GetExecuteUrlRequest;
 use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\GetExecuteUrlResponse;
 use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\GetFileInfoHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\GetFileInfoRequest;
 use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\GetFileInfoResponse;
 use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\GetFileUploadUrlHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\GetFileUploadUrlRequest;
 use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\GetFileUploadUrlResponse;
 use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\GetFlowDetailHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\GetFlowDetailRequest;
 use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\GetFlowDetailResponse;
 use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\GetFlowDocsHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\GetFlowDocsRequest;
 use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\GetFlowDocsResponse;
 use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\GetIsvStatusHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\GetIsvStatusRequest;
 use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\GetIsvStatusResponse;
 use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\GetSignDetailHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\GetSignDetailRequest;
 use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\GetSignDetailResponse;
 use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\GetUserInfoHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\GetUserInfoRequest;
 use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\GetUserInfoResponse;
 use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\ProcessStartHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vesign_2_0\Models\ProcessStartRequest;
@@ -72,6 +83,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -84,13 +96,15 @@ class Dingtalk extends OpenApiClient
      * @summary 获取流程任务用印审批列表
      *  *
      * @param string              $taskId
+     * @param ApprovalListRequest $request ApprovalListRequest
      * @param ApprovalListHeaders $headers ApprovalListHeaders
      * @param RuntimeOptions      $runtime runtime options for this request RuntimeOptions
      *
      * @return ApprovalListResponse ApprovalListResponse
      */
-    public function approvalListWithOptions($taskId, $headers, $runtime)
+    public function approvalListWithOptions($taskId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -122,16 +136,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取流程任务用印审批列表
      *  *
-     * @param string $taskId
+     * @param string              $taskId
+     * @param ApprovalListRequest $request ApprovalListRequest
      *
      * @return ApprovalListResponse ApprovalListResponse
      */
-    public function approvalList($taskId)
+    public function approvalList($taskId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new ApprovalListHeaders([]);
 
-        return $this->approvalListWithOptions($taskId, $headers, $runtime);
+        return $this->approvalListWithOptions($taskId, $request, $headers, $runtime);
     }
 
     /**
@@ -469,13 +484,15 @@ class Dingtalk extends OpenApiClient
      * @summary 获取钉钉审批实例-电子附件信息
      *  *
      * @param string                    $instanceId
+     * @param GetAttachsApprovalRequest $request    GetAttachsApprovalRequest
      * @param GetAttachsApprovalHeaders $headers    GetAttachsApprovalHeaders
      * @param RuntimeOptions            $runtime    runtime options for this request RuntimeOptions
      *
      * @return GetAttachsApprovalResponse GetAttachsApprovalResponse
      */
-    public function getAttachsApprovalWithOptions($instanceId, $headers, $runtime)
+    public function getAttachsApprovalWithOptions($instanceId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -510,16 +527,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取钉钉审批实例-电子附件信息
      *  *
-     * @param string $instanceId
+     * @param string                    $instanceId
+     * @param GetAttachsApprovalRequest $request    GetAttachsApprovalRequest
      *
      * @return GetAttachsApprovalResponse GetAttachsApprovalResponse
      */
-    public function getAttachsApproval($instanceId)
+    public function getAttachsApproval($instanceId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetAttachsApprovalHeaders([]);
 
-        return $this->getAttachsApprovalWithOptions($instanceId, $headers, $runtime);
+        return $this->getAttachsApprovalWithOptions($instanceId, $request, $headers, $runtime);
     }
 
     /**
@@ -585,13 +603,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询套餐余量
      *  *
+     * @param GetContractMarginRequest $request GetContractMarginRequest
      * @param GetContractMarginHeaders $headers GetContractMarginHeaders
      * @param RuntimeOptions           $runtime runtime options for this request RuntimeOptions
      *
      * @return GetContractMarginResponse GetContractMarginResponse
      */
-    public function getContractMarginWithOptions($headers, $runtime)
+    public function getContractMarginWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -623,26 +643,30 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询套餐余量
      *  *
+     * @param GetContractMarginRequest $request GetContractMarginRequest
+     *
      * @return GetContractMarginResponse GetContractMarginResponse
      */
-    public function getContractMargin()
+    public function getContractMargin($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetContractMarginHeaders([]);
 
-        return $this->getContractMarginWithOptions($headers, $runtime);
+        return $this->getContractMarginWithOptions($request, $headers, $runtime);
     }
 
     /**
      * @summary 获取企业控制台地址
      *  *
+     * @param GetCorpConsoleRequest $request GetCorpConsoleRequest
      * @param GetCorpConsoleHeaders $headers GetCorpConsoleHeaders
      * @param RuntimeOptions        $runtime runtime options for this request RuntimeOptions
      *
      * @return GetCorpConsoleResponse GetCorpConsoleResponse
      */
-    public function getCorpConsoleWithOptions($headers, $runtime)
+    public function getCorpConsoleWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -674,26 +698,30 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取企业控制台地址
      *  *
+     * @param GetCorpConsoleRequest $request GetCorpConsoleRequest
+     *
      * @return GetCorpConsoleResponse GetCorpConsoleResponse
      */
-    public function getCorpConsole()
+    public function getCorpConsole($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetCorpConsoleHeaders([]);
 
-        return $this->getCorpConsoleWithOptions($headers, $runtime);
+        return $this->getCorpConsoleWithOptions($request, $headers, $runtime);
     }
 
     /**
      * @summary 查询企业信息
      *  *
+     * @param GetCorpInfoRequest $request GetCorpInfoRequest
      * @param GetCorpInfoHeaders $headers GetCorpInfoHeaders
      * @param RuntimeOptions     $runtime runtime options for this request RuntimeOptions
      *
      * @return GetCorpInfoResponse GetCorpInfoResponse
      */
-    public function getCorpInfoWithOptions($headers, $runtime)
+    public function getCorpInfoWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -725,14 +753,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询企业信息
      *  *
+     * @param GetCorpInfoRequest $request GetCorpInfoRequest
+     *
      * @return GetCorpInfoResponse GetCorpInfoResponse
      */
-    public function getCorpInfo()
+    public function getCorpInfo($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetCorpInfoHeaders([]);
 
-        return $this->getCorpInfoWithOptions($headers, $runtime);
+        return $this->getCorpInfoWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -805,13 +835,15 @@ class Dingtalk extends OpenApiClient
      * @summary 获取文件详情
      *  *
      * @param string             $fileId
+     * @param GetFileInfoRequest $request GetFileInfoRequest
      * @param GetFileInfoHeaders $headers GetFileInfoHeaders
      * @param RuntimeOptions     $runtime runtime options for this request RuntimeOptions
      *
      * @return GetFileInfoResponse GetFileInfoResponse
      */
-    public function getFileInfoWithOptions($fileId, $headers, $runtime)
+    public function getFileInfoWithOptions($fileId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -843,16 +875,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取文件详情
      *  *
-     * @param string $fileId
+     * @param string             $fileId
+     * @param GetFileInfoRequest $request GetFileInfoRequest
      *
      * @return GetFileInfoResponse GetFileInfoResponse
      */
-    public function getFileInfo($fileId)
+    public function getFileInfo($fileId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetFileInfoHeaders([]);
 
-        return $this->getFileInfoWithOptions($fileId, $headers, $runtime);
+        return $this->getFileInfoWithOptions($fileId, $request, $headers, $runtime);
     }
 
     /**
@@ -931,13 +964,15 @@ class Dingtalk extends OpenApiClient
      * @summary 获取流程详细信息及操作记录
      *  *
      * @param string               $taskId
+     * @param GetFlowDetailRequest $request GetFlowDetailRequest
      * @param GetFlowDetailHeaders $headers GetFlowDetailHeaders
      * @param RuntimeOptions       $runtime runtime options for this request RuntimeOptions
      *
      * @return GetFlowDetailResponse GetFlowDetailResponse
      */
-    public function getFlowDetailWithOptions($taskId, $headers, $runtime)
+    public function getFlowDetailWithOptions($taskId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -969,29 +1004,32 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取流程详细信息及操作记录
      *  *
-     * @param string $taskId
+     * @param string               $taskId
+     * @param GetFlowDetailRequest $request GetFlowDetailRequest
      *
      * @return GetFlowDetailResponse GetFlowDetailResponse
      */
-    public function getFlowDetail($taskId)
+    public function getFlowDetail($taskId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetFlowDetailHeaders([]);
 
-        return $this->getFlowDetailWithOptions($taskId, $headers, $runtime);
+        return $this->getFlowDetailWithOptions($taskId, $request, $headers, $runtime);
     }
 
     /**
      * @summary 获取流程任务的所有合同列表，收到签署完成消息后查询
      *  *
      * @param string             $taskId
+     * @param GetFlowDocsRequest $request GetFlowDocsRequest
      * @param GetFlowDocsHeaders $headers GetFlowDocsHeaders
      * @param RuntimeOptions     $runtime runtime options for this request RuntimeOptions
      *
      * @return GetFlowDocsResponse GetFlowDocsResponse
      */
-    public function getFlowDocsWithOptions($taskId, $headers, $runtime)
+    public function getFlowDocsWithOptions($taskId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1023,28 +1061,31 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取流程任务的所有合同列表，收到签署完成消息后查询
      *  *
-     * @param string $taskId
+     * @param string             $taskId
+     * @param GetFlowDocsRequest $request GetFlowDocsRequest
      *
      * @return GetFlowDocsResponse GetFlowDocsResponse
      */
-    public function getFlowDocs($taskId)
+    public function getFlowDocs($taskId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetFlowDocsHeaders([]);
 
-        return $this->getFlowDocsWithOptions($taskId, $headers, $runtime);
+        return $this->getFlowDocsWithOptions($taskId, $request, $headers, $runtime);
     }
 
     /**
      * @summary 获取企业的e签宝微应用当前状态
      *  *
+     * @param GetIsvStatusRequest $request GetIsvStatusRequest
      * @param GetIsvStatusHeaders $headers GetIsvStatusHeaders
      * @param RuntimeOptions      $runtime runtime options for this request RuntimeOptions
      *
      * @return GetIsvStatusResponse GetIsvStatusResponse
      */
-    public function getIsvStatusWithOptions($headers, $runtime)
+    public function getIsvStatusWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1076,27 +1117,31 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取企业的e签宝微应用当前状态
      *  *
+     * @param GetIsvStatusRequest $request GetIsvStatusRequest
+     *
      * @return GetIsvStatusResponse GetIsvStatusResponse
      */
-    public function getIsvStatus()
+    public function getIsvStatus($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetIsvStatusHeaders([]);
 
-        return $this->getIsvStatusWithOptions($headers, $runtime);
+        return $this->getIsvStatusWithOptions($request, $headers, $runtime);
     }
 
     /**
      * @summary 获取流程签署的详细信息
      *  *
      * @param string               $taskId
+     * @param GetSignDetailRequest $request GetSignDetailRequest
      * @param GetSignDetailHeaders $headers GetSignDetailHeaders
      * @param RuntimeOptions       $runtime runtime options for this request RuntimeOptions
      *
      * @return GetSignDetailResponse GetSignDetailResponse
      */
-    public function getSignDetailWithOptions($taskId, $headers, $runtime)
+    public function getSignDetailWithOptions($taskId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1128,29 +1173,32 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取流程签署的详细信息
      *  *
-     * @param string $taskId
+     * @param string               $taskId
+     * @param GetSignDetailRequest $request GetSignDetailRequest
      *
      * @return GetSignDetailResponse GetSignDetailResponse
      */
-    public function getSignDetail($taskId)
+    public function getSignDetail($taskId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetSignDetailHeaders([]);
 
-        return $this->getSignDetailWithOptions($taskId, $headers, $runtime);
+        return $this->getSignDetailWithOptions($taskId, $request, $headers, $runtime);
     }
 
     /**
      * @summary 查询个人信息
      *  *
      * @param string             $userId
+     * @param GetUserInfoRequest $request GetUserInfoRequest
      * @param GetUserInfoHeaders $headers GetUserInfoHeaders
      * @param RuntimeOptions     $runtime runtime options for this request RuntimeOptions
      *
      * @return GetUserInfoResponse GetUserInfoResponse
      */
-    public function getUserInfoWithOptions($userId, $headers, $runtime)
+    public function getUserInfoWithOptions($userId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1182,16 +1230,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询个人信息
      *  *
-     * @param string $userId
+     * @param string             $userId
+     * @param GetUserInfoRequest $request GetUserInfoRequest
      *
      * @return GetUserInfoResponse GetUserInfoResponse
      */
-    public function getUserInfo($userId)
+    public function getUserInfo($userId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetUserInfoHeaders([]);
 
-        return $this->getUserInfoWithOptions($userId, $headers, $runtime);
+        return $this->getUserInfoWithOptions($userId, $request, $headers, $runtime);
     }
 
     /**

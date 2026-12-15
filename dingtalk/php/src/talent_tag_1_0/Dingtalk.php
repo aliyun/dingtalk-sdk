@@ -33,6 +33,7 @@ use AlibabaCloud\SDK\Dingtalk\Vtalent_tag_1_0\Models\TalentV2QueryObjectiveTagHe
 use AlibabaCloud\SDK\Dingtalk\Vtalent_tag_1_0\Models\TalentV2QueryObjectiveTagRequest;
 use AlibabaCloud\SDK\Dingtalk\Vtalent_tag_1_0\Models\TalentV2QueryObjectiveTagResponse;
 use AlibabaCloud\SDK\Dingtalk\Vtalent_tag_1_0\Models\TalentV2QueryPersonalityTagHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vtalent_tag_1_0\Models\TalentV2QueryPersonalityTagRequest;
 use AlibabaCloud\SDK\Dingtalk\Vtalent_tag_1_0\Models\TalentV2QueryPersonalityTagResponse;
 use AlibabaCloud\SDK\Dingtalk\Vtalent_tag_1_0\Models\TalentV2QueryTagLikeDetailListHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vtalent_tag_1_0\Models\TalentV2QueryTagLikeDetailListRequest;
@@ -52,6 +53,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -624,13 +626,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 人才标签：查询企业个性标签
      *  *
+     * @param TalentV2QueryPersonalityTagRequest $request TalentV2QueryPersonalityTagRequest
      * @param TalentV2QueryPersonalityTagHeaders $headers TalentV2QueryPersonalityTagHeaders
      * @param RuntimeOptions                     $runtime runtime options for this request RuntimeOptions
      *
      * @return TalentV2QueryPersonalityTagResponse TalentV2QueryPersonalityTagResponse
      */
-    public function talentV2QueryPersonalityTagWithOptions($headers, $runtime)
+    public function talentV2QueryPersonalityTagWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -659,14 +663,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 人才标签：查询企业个性标签
      *  *
+     * @param TalentV2QueryPersonalityTagRequest $request TalentV2QueryPersonalityTagRequest
+     *
      * @return TalentV2QueryPersonalityTagResponse TalentV2QueryPersonalityTagResponse
      */
-    public function talentV2QueryPersonalityTag()
+    public function talentV2QueryPersonalityTag($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new TalentV2QueryPersonalityTagHeaders([]);
 
-        return $this->talentV2QueryPersonalityTagWithOptions($headers, $runtime);
+        return $this->talentV2QueryPersonalityTagWithOptions($request, $headers, $runtime);
     }
 
     /**

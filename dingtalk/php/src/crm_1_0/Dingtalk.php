@@ -105,6 +105,7 @@ use AlibabaCloud\SDK\Dingtalk\Vcrm_1_0\Models\GetCrmGroupChatHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vcrm_1_0\Models\GetCrmGroupChatMultiHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vcrm_1_0\Models\GetCrmGroupChatMultiRequest;
 use AlibabaCloud\SDK\Dingtalk\Vcrm_1_0\Models\GetCrmGroupChatMultiResponse;
+use AlibabaCloud\SDK\Dingtalk\Vcrm_1_0\Models\GetCrmGroupChatRequest;
 use AlibabaCloud\SDK\Dingtalk\Vcrm_1_0\Models\GetCrmGroupChatResponse;
 use AlibabaCloud\SDK\Dingtalk\Vcrm_1_0\Models\GetCrmGroupChatSingleHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vcrm_1_0\Models\GetCrmGroupChatSingleRequest;
@@ -128,6 +129,7 @@ use AlibabaCloud\SDK\Dingtalk\Vcrm_1_0\Models\GetObjectDataHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vcrm_1_0\Models\GetObjectDataRequest;
 use AlibabaCloud\SDK\Dingtalk\Vcrm_1_0\Models\GetObjectDataResponse;
 use AlibabaCloud\SDK\Dingtalk\Vcrm_1_0\Models\GetOfficialAccountContactInfoHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vcrm_1_0\Models\GetOfficialAccountContactInfoRequest;
 use AlibabaCloud\SDK\Dingtalk\Vcrm_1_0\Models\GetOfficialAccountContactInfoResponse;
 use AlibabaCloud\SDK\Dingtalk\Vcrm_1_0\Models\GetOfficialAccountContactsHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vcrm_1_0\Models\GetOfficialAccountContactsRequest;
@@ -154,6 +156,7 @@ use AlibabaCloud\SDK\Dingtalk\Vcrm_1_0\Models\ListBenefitLicenseHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vcrm_1_0\Models\ListBenefitLicenseRequest;
 use AlibabaCloud\SDK\Dingtalk\Vcrm_1_0\Models\ListBenefitLicenseResponse;
 use AlibabaCloud\SDK\Dingtalk\Vcrm_1_0\Models\ListClueTagHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vcrm_1_0\Models\ListClueTagRequest;
 use AlibabaCloud\SDK\Dingtalk\Vcrm_1_0\Models\ListClueTagResponse;
 use AlibabaCloud\SDK\Dingtalk\Vcrm_1_0\Models\ListCrmPersonalCustomersHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vcrm_1_0\Models\ListCrmPersonalCustomersRequest;
@@ -251,6 +254,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -2363,13 +2367,15 @@ class Dingtalk extends OpenApiClient
      * @summary 获取单个客户群
      *  *
      * @param string                 $openConversationId
+     * @param GetCrmGroupChatRequest $request            GetCrmGroupChatRequest
      * @param GetCrmGroupChatHeaders $headers            GetCrmGroupChatHeaders
      * @param RuntimeOptions         $runtime            runtime options for this request RuntimeOptions
      *
      * @return GetCrmGroupChatResponse GetCrmGroupChatResponse
      */
-    public function getCrmGroupChatWithOptions($openConversationId, $headers, $runtime)
+    public function getCrmGroupChatWithOptions($openConversationId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -2398,16 +2404,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取单个客户群
      *  *
-     * @param string $openConversationId
+     * @param string                 $openConversationId
+     * @param GetCrmGroupChatRequest $request            GetCrmGroupChatRequest
      *
      * @return GetCrmGroupChatResponse GetCrmGroupChatResponse
      */
-    public function getCrmGroupChat($openConversationId)
+    public function getCrmGroupChat($openConversationId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetCrmGroupChatHeaders([]);
 
-        return $this->getCrmGroupChatWithOptions($openConversationId, $headers, $runtime);
+        return $this->getCrmGroupChatWithOptions($openConversationId, $request, $headers, $runtime);
     }
 
     /**
@@ -2900,13 +2907,15 @@ class Dingtalk extends OpenApiClient
      * @summary 获取关注服务窗的联系人信息，包括手机号、主企业等字段，调用前先进行用户授权
      *  *
      * @param string                               $userId
+     * @param GetOfficialAccountContactInfoRequest $request GetOfficialAccountContactInfoRequest
      * @param GetOfficialAccountContactInfoHeaders $headers GetOfficialAccountContactInfoHeaders
      * @param RuntimeOptions                       $runtime runtime options for this request RuntimeOptions
      *
      * @return GetOfficialAccountContactInfoResponse GetOfficialAccountContactInfoResponse
      */
-    public function getOfficialAccountContactInfoWithOptions($userId, $headers, $runtime)
+    public function getOfficialAccountContactInfoWithOptions($userId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -2935,16 +2944,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取关注服务窗的联系人信息，包括手机号、主企业等字段，调用前先进行用户授权
      *  *
-     * @param string $userId
+     * @param string                               $userId
+     * @param GetOfficialAccountContactInfoRequest $request GetOfficialAccountContactInfoRequest
      *
      * @return GetOfficialAccountContactInfoResponse GetOfficialAccountContactInfoResponse
      */
-    public function getOfficialAccountContactInfo($userId)
+    public function getOfficialAccountContactInfo($userId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetOfficialAccountContactInfoHeaders([]);
 
-        return $this->getOfficialAccountContactInfoWithOptions($userId, $headers, $runtime);
+        return $this->getOfficialAccountContactInfoWithOptions($userId, $request, $headers, $runtime);
     }
 
     /**
@@ -3439,13 +3449,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取线索标签列表
      *  *
+     * @param ListClueTagRequest $request ListClueTagRequest
      * @param ListClueTagHeaders $headers ListClueTagHeaders
      * @param RuntimeOptions     $runtime runtime options for this request RuntimeOptions
      *
      * @return ListClueTagResponse ListClueTagResponse
      */
-    public function listClueTagWithOptions($headers, $runtime)
+    public function listClueTagWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -3474,14 +3486,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取线索标签列表
      *  *
+     * @param ListClueTagRequest $request ListClueTagRequest
+     *
      * @return ListClueTagResponse ListClueTagResponse
      */
-    public function listClueTag()
+    public function listClueTag($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new ListClueTagHeaders([]);
 
-        return $this->listClueTagWithOptions($headers, $runtime);
+        return $this->listClueTagWithOptions($request, $headers, $runtime);
     }
 
     /**

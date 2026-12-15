@@ -33,6 +33,7 @@ use AlibabaCloud\SDK\Dingtalk\Vdevicemng_1_0\Models\GetDeviceGroupInfoHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vdevicemng_1_0\Models\GetDeviceGroupInfoRequest;
 use AlibabaCloud\SDK\Dingtalk\Vdevicemng_1_0\Models\GetDeviceGroupInfoResponse;
 use AlibabaCloud\SDK\Dingtalk\Vdevicemng_1_0\Models\GetWholeDeviceGroupHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vdevicemng_1_0\Models\GetWholeDeviceGroupRequest;
 use AlibabaCloud\SDK\Dingtalk\Vdevicemng_1_0\Models\GetWholeDeviceGroupResponse;
 use AlibabaCloud\SDK\Dingtalk\Vdevicemng_1_0\Models\ListActivateDevicesHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vdevicemng_1_0\Models\ListActivateDevicesRequest;
@@ -91,6 +92,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -687,13 +689,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取设备全员群标识
      *  *
+     * @param GetWholeDeviceGroupRequest $request GetWholeDeviceGroupRequest
      * @param GetWholeDeviceGroupHeaders $headers GetWholeDeviceGroupHeaders
      * @param RuntimeOptions             $runtime runtime options for this request RuntimeOptions
      *
      * @return GetWholeDeviceGroupResponse GetWholeDeviceGroupResponse
      */
-    public function getWholeDeviceGroupWithOptions($headers, $runtime)
+    public function getWholeDeviceGroupWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -722,14 +726,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取设备全员群标识
      *  *
+     * @param GetWholeDeviceGroupRequest $request GetWholeDeviceGroupRequest
+     *
      * @return GetWholeDeviceGroupResponse GetWholeDeviceGroupResponse
      */
-    public function getWholeDeviceGroup()
+    public function getWholeDeviceGroup($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetWholeDeviceGroupHeaders([]);
 
-        return $this->getWholeDeviceGroupWithOptions($headers, $runtime);
+        return $this->getWholeDeviceGroupWithOptions($request, $headers, $runtime);
     }
 
     /**

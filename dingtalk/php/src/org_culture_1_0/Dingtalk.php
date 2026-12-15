@@ -36,13 +36,16 @@ use AlibabaCloud\SDK\Dingtalk\Vorg_culture_1_0\Models\QueryOrgPointDetailsHeader
 use AlibabaCloud\SDK\Dingtalk\Vorg_culture_1_0\Models\QueryOrgPointDetailsRequest;
 use AlibabaCloud\SDK\Dingtalk\Vorg_culture_1_0\Models\QueryOrgPointDetailsResponse;
 use AlibabaCloud\SDK\Dingtalk\Vorg_culture_1_0\Models\QueryPointActionAutoAssignRuleHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vorg_culture_1_0\Models\QueryPointActionAutoAssignRuleRequest;
 use AlibabaCloud\SDK\Dingtalk\Vorg_culture_1_0\Models\QueryPointActionAutoAssignRuleResponse;
 use AlibabaCloud\SDK\Dingtalk\Vorg_culture_1_0\Models\QueryPointAutoIssueSettingHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vorg_culture_1_0\Models\QueryPointAutoIssueSettingRequest;
 use AlibabaCloud\SDK\Dingtalk\Vorg_culture_1_0\Models\QueryPointAutoIssueSettingResponse;
 use AlibabaCloud\SDK\Dingtalk\Vorg_culture_1_0\Models\QueryUserHonorsHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vorg_culture_1_0\Models\QueryUserHonorsRequest;
 use AlibabaCloud\SDK\Dingtalk\Vorg_culture_1_0\Models\QueryUserHonorsResponse;
 use AlibabaCloud\SDK\Dingtalk\Vorg_culture_1_0\Models\QueryUserPointsHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vorg_culture_1_0\Models\QueryUserPointsRequest;
 use AlibabaCloud\SDK\Dingtalk\Vorg_culture_1_0\Models\QueryUserPointsResponse;
 use AlibabaCloud\SDK\Dingtalk\Vorg_culture_1_0\Models\RecallHonorHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vorg_culture_1_0\Models\RecallHonorRequest;
@@ -68,6 +71,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -749,13 +753,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询积分自动发放行为规则
      *  *
+     * @param QueryPointActionAutoAssignRuleRequest $request QueryPointActionAutoAssignRuleRequest
      * @param QueryPointActionAutoAssignRuleHeaders $headers QueryPointActionAutoAssignRuleHeaders
      * @param RuntimeOptions                        $runtime runtime options for this request RuntimeOptions
      *
      * @return QueryPointActionAutoAssignRuleResponse QueryPointActionAutoAssignRuleResponse
      */
-    public function queryPointActionAutoAssignRuleWithOptions($headers, $runtime)
+    public function queryPointActionAutoAssignRuleWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -784,26 +790,30 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询积分自动发放行为规则
      *  *
+     * @param QueryPointActionAutoAssignRuleRequest $request QueryPointActionAutoAssignRuleRequest
+     *
      * @return QueryPointActionAutoAssignRuleResponse QueryPointActionAutoAssignRuleResponse
      */
-    public function queryPointActionAutoAssignRule()
+    public function queryPointActionAutoAssignRule($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new QueryPointActionAutoAssignRuleHeaders([]);
 
-        return $this->queryPointActionAutoAssignRuleWithOptions($headers, $runtime);
+        return $this->queryPointActionAutoAssignRuleWithOptions($request, $headers, $runtime);
     }
 
     /**
      * @summary 每月自动发放额度查询
      *  *
+     * @param QueryPointAutoIssueSettingRequest $request QueryPointAutoIssueSettingRequest
      * @param QueryPointAutoIssueSettingHeaders $headers QueryPointAutoIssueSettingHeaders
      * @param RuntimeOptions                    $runtime runtime options for this request RuntimeOptions
      *
      * @return QueryPointAutoIssueSettingResponse QueryPointAutoIssueSettingResponse
      */
-    public function queryPointAutoIssueSettingWithOptions($headers, $runtime)
+    public function queryPointAutoIssueSettingWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -832,14 +842,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 每月自动发放额度查询
      *  *
+     * @param QueryPointAutoIssueSettingRequest $request QueryPointAutoIssueSettingRequest
+     *
      * @return QueryPointAutoIssueSettingResponse QueryPointAutoIssueSettingResponse
      */
-    public function queryPointAutoIssueSetting()
+    public function queryPointAutoIssueSetting($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new QueryPointAutoIssueSettingHeaders([]);
 
-        return $this->queryPointAutoIssueSettingWithOptions($headers, $runtime);
+        return $this->queryPointAutoIssueSettingWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -908,13 +920,15 @@ class Dingtalk extends OpenApiClient
      * @summary 查询员工已获得的积分
      *  *
      * @param string                 $userId
+     * @param QueryUserPointsRequest $request QueryUserPointsRequest
      * @param QueryUserPointsHeaders $headers QueryUserPointsHeaders
      * @param RuntimeOptions         $runtime runtime options for this request RuntimeOptions
      *
      * @return QueryUserPointsResponse QueryUserPointsResponse
      */
-    public function queryUserPointsWithOptions($userId, $headers, $runtime)
+    public function queryUserPointsWithOptions($userId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -943,16 +957,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询员工已获得的积分
      *  *
-     * @param string $userId
+     * @param string                 $userId
+     * @param QueryUserPointsRequest $request QueryUserPointsRequest
      *
      * @return QueryUserPointsResponse QueryUserPointsResponse
      */
-    public function queryUserPoints($userId)
+    public function queryUserPoints($userId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new QueryUserPointsHeaders([]);
 
-        return $this->queryUserPointsWithOptions($userId, $headers, $runtime);
+        return $this->queryUserPointsWithOptions($userId, $request, $headers, $runtime);
     }
 
     /**

@@ -37,7 +37,9 @@ use AlibabaCloud\SDK\Dingtalk\Vrooms_1_0\Models\DeleteMeetingRoomRequest;
 use AlibabaCloud\SDK\Dingtalk\Vrooms_1_0\Models\DeleteMeetingRoomResponse;
 use AlibabaCloud\SDK\Dingtalk\Vrooms_1_0\Models\QueryDeviceCustomTemplateHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vrooms_1_0\Models\QueryDeviceCustomTemplateListHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vrooms_1_0\Models\QueryDeviceCustomTemplateListRequest;
 use AlibabaCloud\SDK\Dingtalk\Vrooms_1_0\Models\QueryDeviceCustomTemplateListResponse;
+use AlibabaCloud\SDK\Dingtalk\Vrooms_1_0\Models\QueryDeviceCustomTemplateRequest;
 use AlibabaCloud\SDK\Dingtalk\Vrooms_1_0\Models\QueryDeviceCustomTemplateResponse;
 use AlibabaCloud\SDK\Dingtalk\Vrooms_1_0\Models\QueryDeviceIpByCodeHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vrooms_1_0\Models\QueryDeviceIpByCodeRequest;
@@ -96,6 +98,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -805,13 +808,15 @@ class Dingtalk extends OpenApiClient
      * @summary 查询自定义屏幕模板
      *  *
      * @param string                           $templateId
+     * @param QueryDeviceCustomTemplateRequest $request    QueryDeviceCustomTemplateRequest
      * @param QueryDeviceCustomTemplateHeaders $headers    QueryDeviceCustomTemplateHeaders
      * @param RuntimeOptions                   $runtime    runtime options for this request RuntimeOptions
      *
      * @return QueryDeviceCustomTemplateResponse QueryDeviceCustomTemplateResponse
      */
-    public function queryDeviceCustomTemplateWithOptions($templateId, $headers, $runtime)
+    public function queryDeviceCustomTemplateWithOptions($templateId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -840,28 +845,31 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询自定义屏幕模板
      *  *
-     * @param string $templateId
+     * @param string                           $templateId
+     * @param QueryDeviceCustomTemplateRequest $request    QueryDeviceCustomTemplateRequest
      *
      * @return QueryDeviceCustomTemplateResponse QueryDeviceCustomTemplateResponse
      */
-    public function queryDeviceCustomTemplate($templateId)
+    public function queryDeviceCustomTemplate($templateId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new QueryDeviceCustomTemplateHeaders([]);
 
-        return $this->queryDeviceCustomTemplateWithOptions($templateId, $headers, $runtime);
+        return $this->queryDeviceCustomTemplateWithOptions($templateId, $request, $headers, $runtime);
     }
 
     /**
      * @summary 查询自定义屏幕模板列表
      *  *
+     * @param QueryDeviceCustomTemplateListRequest $request QueryDeviceCustomTemplateListRequest
      * @param QueryDeviceCustomTemplateListHeaders $headers QueryDeviceCustomTemplateListHeaders
      * @param RuntimeOptions                       $runtime runtime options for this request RuntimeOptions
      *
      * @return QueryDeviceCustomTemplateListResponse QueryDeviceCustomTemplateListResponse
      */
-    public function queryDeviceCustomTemplateListWithOptions($headers, $runtime)
+    public function queryDeviceCustomTemplateListWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -890,14 +898,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询自定义屏幕模板列表
      *  *
+     * @param QueryDeviceCustomTemplateListRequest $request QueryDeviceCustomTemplateListRequest
+     *
      * @return QueryDeviceCustomTemplateListResponse QueryDeviceCustomTemplateListResponse
      */
-    public function queryDeviceCustomTemplateList()
+    public function queryDeviceCustomTemplateList($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new QueryDeviceCustomTemplateListHeaders([]);
 
-        return $this->queryDeviceCustomTemplateListWithOptions($headers, $runtime);
+        return $this->queryDeviceCustomTemplateListWithOptions($request, $headers, $runtime);
     }
 
     /**

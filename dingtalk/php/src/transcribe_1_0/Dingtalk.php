@@ -6,6 +6,7 @@ namespace AlibabaCloud\SDK\Dingtalk\Vtranscribe_1_0;
 
 use AlibabaCloud\OpenApiUtil\OpenApiUtilClient;
 use AlibabaCloud\SDK\Dingtalk\Vtranscribe_1_0\Models\GetTranscribeBriefHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vtranscribe_1_0\Models\GetTranscribeBriefRequest;
 use AlibabaCloud\SDK\Dingtalk\Vtranscribe_1_0\Models\GetTranscribeBriefResponse;
 use AlibabaCloud\SDK\Dingtalk\Vtranscribe_1_0\Models\RemovePermissionHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vtranscribe_1_0\Models\RemovePermissionRequest;
@@ -25,6 +26,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -37,13 +39,15 @@ class Dingtalk extends OpenApiClient
      * @summary 获取闪记任务的概要信息
      *  *
      * @param string                    $taskUuid
+     * @param GetTranscribeBriefRequest $request  GetTranscribeBriefRequest
      * @param GetTranscribeBriefHeaders $headers  GetTranscribeBriefHeaders
      * @param RuntimeOptions            $runtime  runtime options for this request RuntimeOptions
      *
      * @return GetTranscribeBriefResponse GetTranscribeBriefResponse
      */
-    public function getTranscribeBriefWithOptions($taskUuid, $headers, $runtime)
+    public function getTranscribeBriefWithOptions($taskUuid, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -72,16 +76,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取闪记任务的概要信息
      *  *
-     * @param string $taskUuid
+     * @param string                    $taskUuid
+     * @param GetTranscribeBriefRequest $request  GetTranscribeBriefRequest
      *
      * @return GetTranscribeBriefResponse GetTranscribeBriefResponse
      */
-    public function getTranscribeBrief($taskUuid)
+    public function getTranscribeBrief($taskUuid, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetTranscribeBriefHeaders([]);
 
-        return $this->getTranscribeBriefWithOptions($taskUuid, $headers, $runtime);
+        return $this->getTranscribeBriefWithOptions($taskUuid, $request, $headers, $runtime);
     }
 
     /**

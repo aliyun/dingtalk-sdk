@@ -306,6 +306,7 @@ use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\GetBindChildInfoHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\GetBindChildInfoRequest;
 use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\GetBindChildInfoResponse;
 use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\GetChildrenHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\GetChildrenRequest;
 use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\GetChildrenResponse;
 use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\GetCollegeAlumniDeptsHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\GetCollegeAlumniDeptsRequest;
@@ -323,6 +324,7 @@ use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\GetCorrectStyleHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\GetCorrectStyleRequest;
 use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\GetCorrectStyleResponse;
 use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\GetDefaultChildHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\GetDefaultChildRequest;
 use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\GetDefaultChildResponse;
 use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\GetEduUserIdentityHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\GetEduUserIdentityRequest;
@@ -337,6 +339,7 @@ use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\GetImageTempDownloadUrlHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\GetImageTempDownloadUrlRequest;
 use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\GetImageTempDownloadUrlResponse;
 use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\GetOpenCourseDetailHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\GetOpenCourseDetailRequest;
 use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\GetOpenCourseDetailResponse;
 use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\GetOpenCoursesHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\GetOpenCoursesRequest;
@@ -352,8 +355,10 @@ use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\GetRemoteClassCourseHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\GetRemoteClassCourseRequest;
 use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\GetRemoteClassCourseResponse;
 use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\GetShareRoleMembersHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\GetShareRoleMembersRequest;
 use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\GetShareRoleMembersResponse;
 use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\GetShareRolesHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\GetShareRolesRequest;
 use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\GetShareRolesResponse;
 use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\GetTaskListHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\GetTaskListRequest;
@@ -500,6 +505,7 @@ use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\QueryOrgSecretKeyHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\QueryOrgSecretKeyRequest;
 use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\QueryOrgSecretKeyResponse;
 use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\QueryOrgTypeHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\QueryOrgTypeRequest;
 use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\QueryOrgTypeResponse;
 use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\QueryPayResultHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\QueryPayResultRequest;
@@ -513,6 +519,7 @@ use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\QueryPurchaseInfoResponse;
 use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\QueryRemoteClassCourseHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\QueryRemoteClassCourseRequest;
 use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\QueryRemoteClassCourseResponse;
+use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\QueryRequest;
 use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\QueryResponse;
 use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\QuerySchoolUserFaceHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vedu_1_0\Models\QuerySchoolUserFaceRequest;
@@ -697,6 +704,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -8126,13 +8134,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询用户的孩子列表
      *  *
+     * @param GetChildrenRequest $request GetChildrenRequest
      * @param GetChildrenHeaders $headers GetChildrenHeaders
      * @param RuntimeOptions     $runtime runtime options for this request RuntimeOptions
      *
      * @return GetChildrenResponse GetChildrenResponse
      */
-    public function getChildrenWithOptions($headers, $runtime)
+    public function getChildrenWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -8161,14 +8171,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询用户的孩子列表
      *  *
+     * @param GetChildrenRequest $request GetChildrenRequest
+     *
      * @return GetChildrenResponse GetChildrenResponse
      */
-    public function getChildren()
+    public function getChildren($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetChildrenHeaders([]);
 
-        return $this->getChildrenWithOptions($headers, $runtime);
+        return $this->getChildrenWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -8471,13 +8483,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取默认孩子信息
      *  *
+     * @param GetDefaultChildRequest $request GetDefaultChildRequest
      * @param GetDefaultChildHeaders $headers GetDefaultChildHeaders
      * @param RuntimeOptions         $runtime runtime options for this request RuntimeOptions
      *
      * @return GetDefaultChildResponse GetDefaultChildResponse
      */
-    public function getDefaultChildWithOptions($headers, $runtime)
+    public function getDefaultChildWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -8506,14 +8520,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取默认孩子信息
      *  *
+     * @param GetDefaultChildRequest $request GetDefaultChildRequest
+     *
      * @return GetDefaultChildResponse GetDefaultChildResponse
      */
-    public function getDefaultChild()
+    public function getDefaultChild($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetDefaultChildHeaders([]);
 
-        return $this->getDefaultChildWithOptions($headers, $runtime);
+        return $this->getDefaultChildWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -8754,13 +8770,15 @@ class Dingtalk extends OpenApiClient
      * @summary 获取公开课的课程详情
      *  *
      * @param string                     $courseId
+     * @param GetOpenCourseDetailRequest $request  GetOpenCourseDetailRequest
      * @param GetOpenCourseDetailHeaders $headers  GetOpenCourseDetailHeaders
      * @param RuntimeOptions             $runtime  runtime options for this request RuntimeOptions
      *
      * @return GetOpenCourseDetailResponse GetOpenCourseDetailResponse
      */
-    public function getOpenCourseDetailWithOptions($courseId, $headers, $runtime)
+    public function getOpenCourseDetailWithOptions($courseId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -8789,16 +8807,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取公开课的课程详情
      *  *
-     * @param string $courseId
+     * @param string                     $courseId
+     * @param GetOpenCourseDetailRequest $request  GetOpenCourseDetailRequest
      *
      * @return GetOpenCourseDetailResponse GetOpenCourseDetailResponse
      */
-    public function getOpenCourseDetail($courseId)
+    public function getOpenCourseDetail($courseId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetOpenCourseDetailHeaders([]);
 
-        return $this->getOpenCourseDetailWithOptions($courseId, $headers, $runtime);
+        return $this->getOpenCourseDetailWithOptions($courseId, $request, $headers, $runtime);
     }
 
     /**
@@ -9043,13 +9062,15 @@ class Dingtalk extends OpenApiClient
      * @summary 获取共享角色成员
      *  *
      * @param string                     $shareRoleCode
+     * @param GetShareRoleMembersRequest $request       GetShareRoleMembersRequest
      * @param GetShareRoleMembersHeaders $headers       GetShareRoleMembersHeaders
      * @param RuntimeOptions             $runtime       runtime options for this request RuntimeOptions
      *
      * @return GetShareRoleMembersResponse GetShareRoleMembersResponse
      */
-    public function getShareRoleMembersWithOptions($shareRoleCode, $headers, $runtime)
+    public function getShareRoleMembersWithOptions($shareRoleCode, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -9078,28 +9099,31 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取共享角色成员
      *  *
-     * @param string $shareRoleCode
+     * @param string                     $shareRoleCode
+     * @param GetShareRoleMembersRequest $request       GetShareRoleMembersRequest
      *
      * @return GetShareRoleMembersResponse GetShareRoleMembersResponse
      */
-    public function getShareRoleMembers($shareRoleCode)
+    public function getShareRoleMembers($shareRoleCode, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetShareRoleMembersHeaders([]);
 
-        return $this->getShareRoleMembersWithOptions($shareRoleCode, $headers, $runtime);
+        return $this->getShareRoleMembersWithOptions($shareRoleCode, $request, $headers, $runtime);
     }
 
     /**
      * @summary 获取教育局的共享角色列表
      *  *
+     * @param GetShareRolesRequest $request GetShareRolesRequest
      * @param GetShareRolesHeaders $headers GetShareRolesHeaders
      * @param RuntimeOptions       $runtime runtime options for this request RuntimeOptions
      *
      * @return GetShareRolesResponse GetShareRolesResponse
      */
-    public function getShareRolesWithOptions($headers, $runtime)
+    public function getShareRolesWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -9128,14 +9152,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取教育局的共享角色列表
      *  *
+     * @param GetShareRolesRequest $request GetShareRolesRequest
+     *
      * @return GetShareRolesResponse GetShareRolesResponse
      */
-    public function getShareRoles()
+    public function getShareRoles($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetShareRolesHeaders([]);
 
-        return $this->getShareRolesWithOptions($headers, $runtime);
+        return $this->getShareRolesWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -11091,13 +11117,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 错题本-查询错题本
      *  *
+     * @param QueryRequest   $request QueryRequest
      * @param QueryHeaders   $headers QueryHeaders
      * @param RuntimeOptions $runtime runtime options for this request RuntimeOptions
      *
      * @return QueryResponse QueryResponse
      */
-    public function queryWithOptions($headers, $runtime)
+    public function queryWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -11126,14 +11154,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 错题本-查询错题本
      *  *
+     * @param QueryRequest $request QueryRequest
+     *
      * @return QueryResponse QueryResponse
      */
-    public function query()
+    public function query($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new QueryHeaders([]);
 
-        return $this->queryWithOptions($headers, $runtime);
+        return $this->queryWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -12219,13 +12249,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询教育组织类型
      *  *
+     * @param QueryOrgTypeRequest $request QueryOrgTypeRequest
      * @param QueryOrgTypeHeaders $headers QueryOrgTypeHeaders
      * @param RuntimeOptions      $runtime runtime options for this request RuntimeOptions
      *
      * @return QueryOrgTypeResponse QueryOrgTypeResponse
      */
-    public function queryOrgTypeWithOptions($headers, $runtime)
+    public function queryOrgTypeWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -12254,14 +12286,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询教育组织类型
      *  *
+     * @param QueryOrgTypeRequest $request QueryOrgTypeRequest
+     *
      * @return QueryOrgTypeResponse QueryOrgTypeResponse
      */
-    public function queryOrgType()
+    public function queryOrgType($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new QueryOrgTypeHeaders([]);
 
-        return $this->queryOrgTypeWithOptions($headers, $runtime);
+        return $this->queryOrgTypeWithOptions($request, $headers, $runtime);
     }
 
     /**

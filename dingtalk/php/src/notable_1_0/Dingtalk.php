@@ -8,12 +8,18 @@ use AlibabaCloud\OpenApiUtil\OpenApiUtilClient;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_1_0\Models\AddRoleMemberHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_1_0\Models\AddRoleMemberRequest;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_1_0\Models\AddRoleMemberResponse;
+use AlibabaCloud\SDK\Dingtalk\Vnotable_1_0\Models\AddRoleMemberVersionTwoHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vnotable_1_0\Models\AddRoleMemberVersionTwoRequest;
+use AlibabaCloud\SDK\Dingtalk\Vnotable_1_0\Models\AddRoleMemberVersionTwoResponse;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_1_0\Models\ChangeSwitchHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_1_0\Models\ChangeSwitchRequest;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_1_0\Models\ChangeSwitchResponse;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_1_0\Models\CopyWorkflowHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_1_0\Models\CopyWorkflowRequest;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_1_0\Models\CopyWorkflowResponse;
+use AlibabaCloud\SDK\Dingtalk\Vnotable_1_0\Models\CreateExportTaskHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vnotable_1_0\Models\CreateExportTaskRequest;
+use AlibabaCloud\SDK\Dingtalk\Vnotable_1_0\Models\CreateExportTaskResponse;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_1_0\Models\CreateFieldHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_1_0\Models\CreateFieldRequest;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_1_0\Models\CreateFieldResponse;
@@ -83,6 +89,9 @@ use AlibabaCloud\SDK\Dingtalk\Vnotable_1_0\Models\ListWorkflowsResponse;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_1_0\Models\MarkExternalAuthControlledSheetHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_1_0\Models\MarkExternalAuthControlledSheetRequest;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_1_0\Models\MarkExternalAuthControlledSheetResponse;
+use AlibabaCloud\SDK\Dingtalk\Vnotable_1_0\Models\NotableQueryExportTaskHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vnotable_1_0\Models\NotableQueryExportTaskRequest;
+use AlibabaCloud\SDK\Dingtalk\Vnotable_1_0\Models\NotableQueryExportTaskResponse;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_1_0\Models\PrepareImportUploadHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_1_0\Models\PrepareImportUploadRequest;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_1_0\Models\PrepareImportUploadResponse;
@@ -95,6 +104,9 @@ use AlibabaCloud\SDK\Dingtalk\Vnotable_1_0\Models\QueryChangedRecordIdsByClientT
 use AlibabaCloud\SDK\Dingtalk\Vnotable_1_0\Models\QueryDocAllRolesHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_1_0\Models\QueryDocAllRolesRequest;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_1_0\Models\QueryDocAllRolesResponse;
+use AlibabaCloud\SDK\Dingtalk\Vnotable_1_0\Models\QueryExportTaskHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vnotable_1_0\Models\QueryExportTaskRequest;
+use AlibabaCloud\SDK\Dingtalk\Vnotable_1_0\Models\QueryExportTaskResponse;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_1_0\Models\QueryExternalAuthControlledSheetsHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_1_0\Models\QueryExternalAuthControlledSheetsRequest;
 use AlibabaCloud\SDK\Dingtalk\Vnotable_1_0\Models\QueryExternalAuthControlledSheetsResponse;
@@ -134,6 +146,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -204,6 +217,70 @@ class Dingtalk extends OpenApiClient
         $headers = new AddRoleMemberHeaders([]);
 
         return $this->addRoleMemberWithOptions($baseId, $request, $headers, $runtime);
+    }
+
+    /**
+     * @summary 添加角色成员V2
+     *  *
+     * @param string                         $baseId
+     * @param AddRoleMemberVersionTwoRequest $request AddRoleMemberVersionTwoRequest
+     * @param AddRoleMemberVersionTwoHeaders $headers AddRoleMemberVersionTwoHeaders
+     * @param RuntimeOptions                 $runtime runtime options for this request RuntimeOptions
+     *
+     * @return AddRoleMemberVersionTwoResponse AddRoleMemberVersionTwoResponse
+     */
+    public function addRoleMemberVersionTwoWithOptions($baseId, $request, $headers, $runtime)
+    {
+        Utils::validateModel($request);
+        $query = [];
+        if (!Utils::isUnset($request->operatorId)) {
+            $query['operatorId'] = $request->operatorId;
+        }
+        $body = [];
+        if (!Utils::isUnset($request->roleMemberList)) {
+            $body['roleMemberList'] = $request->roleMemberList;
+        }
+        $realHeaders = [];
+        if (!Utils::isUnset($headers->commonHeaders)) {
+            $realHeaders = $headers->commonHeaders;
+        }
+        if (!Utils::isUnset($headers->xAcsDingtalkAccessToken)) {
+            $realHeaders['x-acs-dingtalk-access-token'] = Utils::toJSONString($headers->xAcsDingtalkAccessToken);
+        }
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'query' => OpenApiUtilClient::query($query),
+            'body' => OpenApiUtilClient::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'AddRoleMemberVersionTwo',
+            'version' => 'notable_1.0',
+            'protocol' => 'HTTP',
+            'pathname' => '/v1.0/notable/auth/role/member/v2/' . $baseId . '',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'none',
+            'bodyType' => 'json',
+        ]);
+
+        return AddRoleMemberVersionTwoResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * @summary 添加角色成员V2
+     *  *
+     * @param string                         $baseId
+     * @param AddRoleMemberVersionTwoRequest $request AddRoleMemberVersionTwoRequest
+     *
+     * @return AddRoleMemberVersionTwoResponse AddRoleMemberVersionTwoResponse
+     */
+    public function addRoleMemberVersionTwo($baseId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new AddRoleMemberVersionTwoHeaders([]);
+
+        return $this->addRoleMemberVersionTwoWithOptions($baseId, $request, $headers, $runtime);
     }
 
     /**
@@ -341,6 +418,79 @@ class Dingtalk extends OpenApiClient
         $headers = new CopyWorkflowHeaders([]);
 
         return $this->copyWorkflowWithOptions($baseId, $request, $headers, $runtime);
+    }
+
+    /**
+     * @summary 创建导出任务
+     *  *
+     * @param string                  $baseId
+     * @param CreateExportTaskRequest $request CreateExportTaskRequest
+     * @param CreateExportTaskHeaders $headers CreateExportTaskHeaders
+     * @param RuntimeOptions          $runtime runtime options for this request RuntimeOptions
+     *
+     * @return CreateExportTaskResponse CreateExportTaskResponse
+     */
+    public function createExportTaskWithOptions($baseId, $request, $headers, $runtime)
+    {
+        Utils::validateModel($request);
+        $query = [];
+        if (!Utils::isUnset($request->operatorId)) {
+            $query['operatorId'] = $request->operatorId;
+        }
+        $body = [];
+        if (!Utils::isUnset($request->format)) {
+            $body['format'] = $request->format;
+        }
+        if (!Utils::isUnset($request->scope)) {
+            $body['scope'] = $request->scope;
+        }
+        if (!Utils::isUnset($request->tableId)) {
+            $body['tableId'] = $request->tableId;
+        }
+        if (!Utils::isUnset($request->viewId)) {
+            $body['viewId'] = $request->viewId;
+        }
+        $realHeaders = [];
+        if (!Utils::isUnset($headers->commonHeaders)) {
+            $realHeaders = $headers->commonHeaders;
+        }
+        if (!Utils::isUnset($headers->xAcsDingtalkAccessToken)) {
+            $realHeaders['x-acs-dingtalk-access-token'] = Utils::toJSONString($headers->xAcsDingtalkAccessToken);
+        }
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'query' => OpenApiUtilClient::query($query),
+            'body' => OpenApiUtilClient::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CreateExportTask',
+            'version' => 'notable_1.0',
+            'protocol' => 'HTTP',
+            'pathname' => '/v1.0/notable/bases/' . $baseId . '/export/tasks',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'none',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateExportTaskResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * @summary 创建导出任务
+     *  *
+     * @param string                  $baseId
+     * @param CreateExportTaskRequest $request CreateExportTaskRequest
+     *
+     * @return CreateExportTaskResponse CreateExportTaskResponse
+     */
+    public function createExportTask($baseId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new CreateExportTaskHeaders([]);
+
+        return $this->createExportTaskWithOptions($baseId, $request, $headers, $runtime);
     }
 
     /**
@@ -1847,6 +1997,68 @@ class Dingtalk extends OpenApiClient
     }
 
     /**
+     * @summary 查询导出任务
+     *  *
+     * @param string                        $baseId
+     * @param NotableQueryExportTaskRequest $request NotableQueryExportTaskRequest
+     * @param NotableQueryExportTaskHeaders $headers NotableQueryExportTaskHeaders
+     * @param RuntimeOptions                $runtime runtime options for this request RuntimeOptions
+     *
+     * @return NotableQueryExportTaskResponse NotableQueryExportTaskResponse
+     */
+    public function notableQueryExportTaskWithOptions($baseId, $request, $headers, $runtime)
+    {
+        Utils::validateModel($request);
+        $query = [];
+        if (!Utils::isUnset($request->operatorId)) {
+            $query['operatorId'] = $request->operatorId;
+        }
+        if (!Utils::isUnset($request->taskId)) {
+            $query['taskId'] = $request->taskId;
+        }
+        $realHeaders = [];
+        if (!Utils::isUnset($headers->commonHeaders)) {
+            $realHeaders = $headers->commonHeaders;
+        }
+        if (!Utils::isUnset($headers->xAcsDingtalkAccessToken)) {
+            $realHeaders['x-acs-dingtalk-access-token'] = Utils::toJSONString($headers->xAcsDingtalkAccessToken);
+        }
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'query' => OpenApiUtilClient::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'NotableQueryExportTask',
+            'version' => 'notable_1.0',
+            'protocol' => 'HTTP',
+            'pathname' => '/v1.0/notable/bases/' . $baseId . '/export/task',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'none',
+            'bodyType' => 'json',
+        ]);
+
+        return NotableQueryExportTaskResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * @summary 查询导出任务
+     *  *
+     * @param string                        $baseId
+     * @param NotableQueryExportTaskRequest $request NotableQueryExportTaskRequest
+     *
+     * @return NotableQueryExportTaskResponse NotableQueryExportTaskResponse
+     */
+    public function notableQueryExportTask($baseId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new NotableQueryExportTaskHeaders([]);
+
+        return $this->notableQueryExportTaskWithOptions($baseId, $request, $headers, $runtime);
+    }
+
+    /**
      * @summary 申请加密导入上传链接
      *  *
      * @param string                     $baseId
@@ -2104,6 +2316,68 @@ class Dingtalk extends OpenApiClient
         $headers = new QueryDocAllRolesHeaders([]);
 
         return $this->queryDocAllRolesWithOptions($baseId, $request, $headers, $runtime);
+    }
+
+    /**
+     * @summary 查询导出任务
+     *  *
+     * @param string                 $baseId
+     * @param QueryExportTaskRequest $request QueryExportTaskRequest
+     * @param QueryExportTaskHeaders $headers QueryExportTaskHeaders
+     * @param RuntimeOptions         $runtime runtime options for this request RuntimeOptions
+     *
+     * @return QueryExportTaskResponse QueryExportTaskResponse
+     */
+    public function queryExportTaskWithOptions($baseId, $request, $headers, $runtime)
+    {
+        Utils::validateModel($request);
+        $query = [];
+        if (!Utils::isUnset($request->operatorId)) {
+            $query['operatorId'] = $request->operatorId;
+        }
+        if (!Utils::isUnset($request->taskId)) {
+            $query['taskId'] = $request->taskId;
+        }
+        $realHeaders = [];
+        if (!Utils::isUnset($headers->commonHeaders)) {
+            $realHeaders = $headers->commonHeaders;
+        }
+        if (!Utils::isUnset($headers->xAcsDingtalkAccessToken)) {
+            $realHeaders['x-acs-dingtalk-access-token'] = Utils::toJSONString($headers->xAcsDingtalkAccessToken);
+        }
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'query' => OpenApiUtilClient::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'QueryExportTask',
+            'version' => 'notable_1.0',
+            'protocol' => 'HTTP',
+            'pathname' => '/v1.0/notable/bases/' . $baseId . '/export/tasks',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'none',
+            'bodyType' => 'json',
+        ]);
+
+        return QueryExportTaskResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * @summary 查询导出任务
+     *  *
+     * @param string                 $baseId
+     * @param QueryExportTaskRequest $request QueryExportTaskRequest
+     *
+     * @return QueryExportTaskResponse QueryExportTaskResponse
+     */
+    public function queryExportTask($baseId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new QueryExportTaskHeaders([]);
+
+        return $this->queryExportTaskWithOptions($baseId, $request, $headers, $runtime);
     }
 
     /**

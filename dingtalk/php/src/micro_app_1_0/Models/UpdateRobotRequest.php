@@ -46,6 +46,11 @@ class UpdateRobotRequest extends Model
     /**
      * @var string
      */
+    public $previewMediaId;
+
+    /**
+     * @var string
+     */
     public $unifiedAppId;
 
     /**
@@ -60,6 +65,7 @@ class UpdateRobotRequest extends Model
         'mode' => 'mode',
         'name' => 'name',
         'outgoingUrl' => 'outgoingUrl',
+        'previewMediaId' => 'previewMediaId',
         'unifiedAppId' => 'unifiedAppId',
         'userId' => 'userId',
     ];
@@ -89,6 +95,9 @@ class UpdateRobotRequest extends Model
         }
         if (null !== $this->outgoingUrl) {
             $res['outgoingUrl'] = $this->outgoingUrl;
+        }
+        if (null !== $this->previewMediaId) {
+            $res['previewMediaId'] = $this->previewMediaId;
         }
         if (null !== $this->unifiedAppId) {
             $res['unifiedAppId'] = $this->unifiedAppId;
@@ -128,6 +137,9 @@ class UpdateRobotRequest extends Model
         }
         if (isset($map['outgoingUrl'])) {
             $model->outgoingUrl = $map['outgoingUrl'];
+        }
+        if (isset($map['previewMediaId'])) {
+            $model->previewMediaId = $map['previewMediaId'];
         }
         if (isset($map['unifiedAppId'])) {
             $model->unifiedAppId = $map['unifiedAppId'];

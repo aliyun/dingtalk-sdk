@@ -14,13 +14,19 @@ use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\AddAppToWorkBenchGroupRespon
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\AddMemberToAppRoleHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\AddMemberToAppRoleRequest;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\AddMemberToAppRoleResponse;
+use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\AnheiPRequest;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\AnheiPResponse;
+use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\AnheiTest888Request;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\AnheiTest888Response;
+use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\AnheiTestBRequest;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\AnheiTestBResponse;
+use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\AnheiTestNineRequest;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\AnheiTestNineResponse;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\AppStatusManagerTestRequest;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\AppStatusManagerTestResponse;
+use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\AyunTestOnlineRequest;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\AyunTestOnlineResponse;
+use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\AyunTestRequest;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\AyunTestResponse;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\CreateAgentHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\CreateAgentRequest;
@@ -44,24 +50,31 @@ use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\EnableRobotHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\EnableRobotRequest;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\EnableRobotResponse;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\GetApaasAppHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\GetApaasAppRequest;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\GetApaasAppResponse;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\GetAppResourceUseInfoHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\GetAppResourceUseInfoRequest;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\GetAppResourceUseInfoResponse;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\GetAppRoleScopeByRoleIdHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\GetAppRoleScopeByRoleIdRequest;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\GetAppRoleScopeByRoleIdResponse;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\GetInnerAppHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\GetInnerAppInfoHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\GetInnerAppInfoRequest;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\GetInnerAppInfoResponse;
+use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\GetInnerAppRequest;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\GetInnerAppResponse;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\GetMicroAppScopeHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\GetMicroAppScopeRequest;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\GetMicroAppScopeResponse;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\GetMicroAppUserAccessHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\GetMicroAppUserAccessRequest;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\GetMicroAppUserAccessResponse;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\GetPublishAuditHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\GetPublishAuditRequest;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\GetPublishAuditResponse;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\GetUserAppDevAccessHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\GetUserAppDevAccessRequest;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\GetUserAppDevAccessResponse;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\GetVersionInfoRequest;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\GetVersionInfoResponse;
@@ -72,11 +85,17 @@ use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\IsOrgMicroAppVisibleByUserId
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\IsOrgMicroAppVisibleByUserIdRequest;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\IsOrgMicroAppVisibleByUserIdResponse;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\ListAllAppHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\ListAllAppRequest;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\ListAllAppResponse;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\ListAllInnerAppsHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\ListAllInnerAppsRequest;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\ListAllInnerAppsResponse;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\ListAppByClientIdHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\ListAppByClientIdRequest;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\ListAppByClientIdResponse;
+use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\ListAppPermissionsHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\ListAppPermissionsRequest;
+use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\ListAppPermissionsResponse;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\ListAppRoleScopesHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\ListAppRoleScopesRequest;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\ListAppRoleScopesResponse;
@@ -84,6 +103,7 @@ use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\ListInnerAppHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\ListInnerAppRequest;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\ListInnerAppResponse;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\ListInnerAppVersionHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\ListInnerAppVersionRequest;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\ListInnerAppVersionResponse;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\ListInnerWebAppsHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\ListInnerWebAppsRequest;
@@ -92,8 +112,10 @@ use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\ListPendingPublishAuditsHead
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\ListPendingPublishAuditsRequest;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\ListPendingPublishAuditsResponse;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\ListRoleInfoByUserHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\ListRoleInfoByUserRequest;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\ListRoleInfoByUserResponse;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\ListUserVilebleAppHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\ListUserVilebleAppRequest;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\ListUserVilebleAppResponse;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\OfflineRobotHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vmicro_app_1_0\Models\OfflineRobotRequest;
@@ -155,9 +177,9 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
-        $this->_signatureAlgorithm = 'v2';
         $this->_endpointRule = '';
         if (Utils::empty_($this->_endpoint)) {
             $this->_endpoint = 'api.dingtalk.com';
@@ -370,13 +392,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary AnheiP
      *  *
+     * @param AnheiPRequest  $request AnheiPRequest
      * @param string[]       $headers map
      * @param RuntimeOptions $runtime runtime options for this request RuntimeOptions
      *
      * @return AnheiPResponse AnheiPResponse
      */
-    public function anheiPWithOptions($headers, $runtime)
+    public function anheiPWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $req = new OpenApiRequest([
             'headers' => $headers,
         ]);
@@ -398,26 +422,30 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary AnheiP
      *  *
+     * @param AnheiPRequest $request AnheiPRequest
+     *
      * @return AnheiPResponse AnheiPResponse
      */
-    public function anheiP()
+    public function anheiP($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = [];
 
-        return $this->anheiPWithOptions($headers, $runtime);
+        return $this->anheiPWithOptions($request, $headers, $runtime);
     }
 
     /**
      * @summary AnheiTest888
      *  *
-     * @param string[]       $headers map
-     * @param RuntimeOptions $runtime runtime options for this request RuntimeOptions
+     * @param AnheiTest888Request $request AnheiTest888Request
+     * @param string[]            $headers map
+     * @param RuntimeOptions      $runtime runtime options for this request RuntimeOptions
      *
      * @return AnheiTest888Response AnheiTest888Response
      */
-    public function anheiTest888WithOptions($headers, $runtime)
+    public function anheiTest888WithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $req = new OpenApiRequest([
             'headers' => $headers,
         ]);
@@ -439,26 +467,30 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary AnheiTest888
      *  *
+     * @param AnheiTest888Request $request AnheiTest888Request
+     *
      * @return AnheiTest888Response AnheiTest888Response
      */
-    public function anheiTest888()
+    public function anheiTest888($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = [];
 
-        return $this->anheiTest888WithOptions($headers, $runtime);
+        return $this->anheiTest888WithOptions($request, $headers, $runtime);
     }
 
     /**
      * @summary AnheiTestB
      *  *
-     * @param string[]       $headers map
-     * @param RuntimeOptions $runtime runtime options for this request RuntimeOptions
+     * @param AnheiTestBRequest $request AnheiTestBRequest
+     * @param string[]          $headers map
+     * @param RuntimeOptions    $runtime runtime options for this request RuntimeOptions
      *
      * @return AnheiTestBResponse AnheiTestBResponse
      */
-    public function anheiTestBWithOptions($headers, $runtime)
+    public function anheiTestBWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $req = new OpenApiRequest([
             'headers' => $headers,
         ]);
@@ -480,26 +512,30 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary AnheiTestB
      *  *
+     * @param AnheiTestBRequest $request AnheiTestBRequest
+     *
      * @return AnheiTestBResponse AnheiTestBResponse
      */
-    public function anheiTestB()
+    public function anheiTestB($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = [];
 
-        return $this->anheiTestBWithOptions($headers, $runtime);
+        return $this->anheiTestBWithOptions($request, $headers, $runtime);
     }
 
     /**
      * @summary 暗黑测试
      *  *
-     * @param string[]       $headers map
-     * @param RuntimeOptions $runtime runtime options for this request RuntimeOptions
+     * @param AnheiTestNineRequest $request AnheiTestNineRequest
+     * @param string[]             $headers map
+     * @param RuntimeOptions       $runtime runtime options for this request RuntimeOptions
      *
      * @return AnheiTestNineResponse AnheiTestNineResponse
      */
-    public function anheiTestNineWithOptions($headers, $runtime)
+    public function anheiTestNineWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $req = new OpenApiRequest([
             'headers' => $headers,
         ]);
@@ -521,14 +557,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 暗黑测试
      *  *
+     * @param AnheiTestNineRequest $request AnheiTestNineRequest
+     *
      * @return AnheiTestNineResponse AnheiTestNineResponse
      */
-    public function anheiTestNine()
+    public function anheiTestNine($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = [];
 
-        return $this->anheiTestNineWithOptions($headers, $runtime);
+        return $this->anheiTestNineWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -584,13 +622,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 能力开放中心录入测试数据
      *  *
-     * @param string[]       $headers map
-     * @param RuntimeOptions $runtime runtime options for this request RuntimeOptions
+     * @param AyunTestRequest $request AyunTestRequest
+     * @param string[]        $headers map
+     * @param RuntimeOptions  $runtime runtime options for this request RuntimeOptions
      *
      * @return AyunTestResponse AyunTestResponse
      */
-    public function ayunTestWithOptions($headers, $runtime)
+    public function ayunTestWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $req = new OpenApiRequest([
             'headers' => $headers,
         ]);
@@ -612,26 +652,30 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 能力开放中心录入测试数据
      *  *
+     * @param AyunTestRequest $request AyunTestRequest
+     *
      * @return AyunTestResponse AyunTestResponse
      */
-    public function ayunTest()
+    public function ayunTest($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = [];
 
-        return $this->ayunTestWithOptions($headers, $runtime);
+        return $this->ayunTestWithOptions($request, $headers, $runtime);
     }
 
     /**
      * @summary openAPI录入上线后的测试
      *  *
-     * @param string[]       $headers map
-     * @param RuntimeOptions $runtime runtime options for this request RuntimeOptions
+     * @param AyunTestOnlineRequest $request AyunTestOnlineRequest
+     * @param string[]              $headers map
+     * @param RuntimeOptions        $runtime runtime options for this request RuntimeOptions
      *
      * @return AyunTestOnlineResponse AyunTestOnlineResponse
      */
-    public function ayunTestOnlineWithOptions($headers, $runtime)
+    public function ayunTestOnlineWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $req = new OpenApiRequest([
             'headers' => $headers,
         ]);
@@ -653,14 +697,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary openAPI录入上线后的测试
      *  *
+     * @param AyunTestOnlineRequest $request AyunTestOnlineRequest
+     *
      * @return AyunTestOnlineResponse AyunTestOnlineResponse
      */
-    public function ayunTestOnline()
+    public function ayunTestOnline($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = [];
 
-        return $this->ayunTestOnlineWithOptions($headers, $runtime);
+        return $this->ayunTestOnlineWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -1153,13 +1199,15 @@ class Dingtalk extends OpenApiClient
      * @summary 查询Apaas应用
      *  *
      * @param string             $bizAppId
+     * @param GetApaasAppRequest $request  GetApaasAppRequest
      * @param GetApaasAppHeaders $headers  GetApaasAppHeaders
      * @param RuntimeOptions     $runtime  runtime options for this request RuntimeOptions
      *
      * @return GetApaasAppResponse GetApaasAppResponse
      */
-    public function getApaasAppWithOptions($bizAppId, $headers, $runtime)
+    public function getApaasAppWithOptions($bizAppId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1188,16 +1236,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询Apaas应用
      *  *
-     * @param string $bizAppId
+     * @param string             $bizAppId
+     * @param GetApaasAppRequest $request  GetApaasAppRequest
      *
      * @return GetApaasAppResponse GetApaasAppResponse
      */
-    public function getApaasApp($bizAppId)
+    public function getApaasApp($bizAppId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetApaasAppHeaders([]);
 
-        return $this->getApaasAppWithOptions($bizAppId, $headers, $runtime);
+        return $this->getApaasAppWithOptions($bizAppId, $request, $headers, $runtime);
     }
 
     /**
@@ -1271,13 +1320,15 @@ class Dingtalk extends OpenApiClient
      *  *
      * @param string                         $agentId
      * @param string                         $roleId
+     * @param GetAppRoleScopeByRoleIdRequest $request GetAppRoleScopeByRoleIdRequest
      * @param GetAppRoleScopeByRoleIdHeaders $headers GetAppRoleScopeByRoleIdHeaders
      * @param RuntimeOptions                 $runtime runtime options for this request RuntimeOptions
      *
      * @return GetAppRoleScopeByRoleIdResponse GetAppRoleScopeByRoleIdResponse
      */
-    public function getAppRoleScopeByRoleIdWithOptions($agentId, $roleId, $headers, $runtime)
+    public function getAppRoleScopeByRoleIdWithOptions($agentId, $roleId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1306,30 +1357,33 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询指定角色的角色范围
      *  *
-     * @param string $agentId
-     * @param string $roleId
+     * @param string                         $agentId
+     * @param string                         $roleId
+     * @param GetAppRoleScopeByRoleIdRequest $request GetAppRoleScopeByRoleIdRequest
      *
      * @return GetAppRoleScopeByRoleIdResponse GetAppRoleScopeByRoleIdResponse
      */
-    public function getAppRoleScopeByRoleId($agentId, $roleId)
+    public function getAppRoleScopeByRoleId($agentId, $roleId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetAppRoleScopeByRoleIdHeaders([]);
 
-        return $this->getAppRoleScopeByRoleIdWithOptions($agentId, $roleId, $headers, $runtime);
+        return $this->getAppRoleScopeByRoleIdWithOptions($agentId, $roleId, $request, $headers, $runtime);
     }
 
     /**
      * @summary 获取企业内部应用
      *  *
      * @param string             $agentId
+     * @param GetInnerAppRequest $request GetInnerAppRequest
      * @param GetInnerAppHeaders $headers GetInnerAppHeaders
      * @param RuntimeOptions     $runtime runtime options for this request RuntimeOptions
      *
      * @return GetInnerAppResponse GetInnerAppResponse
      */
-    public function getInnerAppWithOptions($agentId, $headers, $runtime)
+    public function getInnerAppWithOptions($agentId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1358,29 +1412,32 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取企业内部应用
      *  *
-     * @param string $agentId
+     * @param string             $agentId
+     * @param GetInnerAppRequest $request GetInnerAppRequest
      *
      * @return GetInnerAppResponse GetInnerAppResponse
      */
-    public function getInnerApp($agentId)
+    public function getInnerApp($agentId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetInnerAppHeaders([]);
 
-        return $this->getInnerAppWithOptions($agentId, $headers, $runtime);
+        return $this->getInnerAppWithOptions($agentId, $request, $headers, $runtime);
     }
 
     /**
      * @summary 获取企业内部应用信息
      *  *
      * @param string                 $agentId
+     * @param GetInnerAppInfoRequest $request GetInnerAppInfoRequest
      * @param GetInnerAppInfoHeaders $headers GetInnerAppInfoHeaders
      * @param RuntimeOptions         $runtime runtime options for this request RuntimeOptions
      *
      * @return GetInnerAppInfoResponse GetInnerAppInfoResponse
      */
-    public function getInnerAppInfoWithOptions($agentId, $headers, $runtime)
+    public function getInnerAppInfoWithOptions($agentId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1409,29 +1466,32 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取企业内部应用信息
      *  *
-     * @param string $agentId
+     * @param string                 $agentId
+     * @param GetInnerAppInfoRequest $request GetInnerAppInfoRequest
      *
      * @return GetInnerAppInfoResponse GetInnerAppInfoResponse
      */
-    public function getInnerAppInfo($agentId)
+    public function getInnerAppInfo($agentId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetInnerAppInfoHeaders([]);
 
-        return $this->getInnerAppInfoWithOptions($agentId, $headers, $runtime);
+        return $this->getInnerAppInfoWithOptions($agentId, $request, $headers, $runtime);
     }
 
     /**
      * @summary 获取企业应用的可使用范围
      *  *
      * @param string                  $agentId
+     * @param GetMicroAppScopeRequest $request GetMicroAppScopeRequest
      * @param GetMicroAppScopeHeaders $headers GetMicroAppScopeHeaders
      * @param RuntimeOptions          $runtime runtime options for this request RuntimeOptions
      *
      * @return GetMicroAppScopeResponse GetMicroAppScopeResponse
      */
-    public function getMicroAppScopeWithOptions($agentId, $headers, $runtime)
+    public function getMicroAppScopeWithOptions($agentId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1460,16 +1520,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取企业应用的可使用范围
      *  *
-     * @param string $agentId
+     * @param string                  $agentId
+     * @param GetMicroAppScopeRequest $request GetMicroAppScopeRequest
      *
      * @return GetMicroAppScopeResponse GetMicroAppScopeResponse
      */
-    public function getMicroAppScope($agentId)
+    public function getMicroAppScope($agentId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetMicroAppScopeHeaders([]);
 
-        return $this->getMicroAppScopeWithOptions($agentId, $headers, $runtime);
+        return $this->getMicroAppScopeWithOptions($agentId, $request, $headers, $runtime);
     }
 
     /**
@@ -1477,13 +1538,15 @@ class Dingtalk extends OpenApiClient
      *  *
      * @param string                       $agentId
      * @param string                       $userId
+     * @param GetMicroAppUserAccessRequest $request GetMicroAppUserAccessRequest
      * @param GetMicroAppUserAccessHeaders $headers GetMicroAppUserAccessHeaders
      * @param RuntimeOptions               $runtime runtime options for this request RuntimeOptions
      *
      * @return GetMicroAppUserAccessResponse GetMicroAppUserAccessResponse
      */
-    public function getMicroAppUserAccessWithOptions($agentId, $userId, $headers, $runtime)
+    public function getMicroAppUserAccessWithOptions($agentId, $userId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1512,17 +1575,18 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取用户对应用的管理权限
      *  *
-     * @param string $agentId
-     * @param string $userId
+     * @param string                       $agentId
+     * @param string                       $userId
+     * @param GetMicroAppUserAccessRequest $request GetMicroAppUserAccessRequest
      *
      * @return GetMicroAppUserAccessResponse GetMicroAppUserAccessResponse
      */
-    public function getMicroAppUserAccess($agentId, $userId)
+    public function getMicroAppUserAccess($agentId, $userId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetMicroAppUserAccessHeaders([]);
 
-        return $this->getMicroAppUserAccessWithOptions($agentId, $userId, $headers, $runtime);
+        return $this->getMicroAppUserAccessWithOptions($agentId, $userId, $request, $headers, $runtime);
     }
 
     /**
@@ -1586,13 +1650,15 @@ class Dingtalk extends OpenApiClient
      * @summary 用户是否拥有开发者权限
      *  *
      * @param string                     $userId
+     * @param GetUserAppDevAccessRequest $request GetUserAppDevAccessRequest
      * @param GetUserAppDevAccessHeaders $headers GetUserAppDevAccessHeaders
      * @param RuntimeOptions             $runtime runtime options for this request RuntimeOptions
      *
      * @return GetUserAppDevAccessResponse GetUserAppDevAccessResponse
      */
-    public function getUserAppDevAccessWithOptions($userId, $headers, $runtime)
+    public function getUserAppDevAccessWithOptions($userId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1621,16 +1687,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 用户是否拥有开发者权限
      *  *
-     * @param string $userId
+     * @param string                     $userId
+     * @param GetUserAppDevAccessRequest $request GetUserAppDevAccessRequest
      *
      * @return GetUserAppDevAccessResponse GetUserAppDevAccessResponse
      */
-    public function getUserAppDevAccess($userId)
+    public function getUserAppDevAccess($userId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetUserAppDevAccessHeaders([]);
 
-        return $this->getUserAppDevAccessWithOptions($userId, $headers, $runtime);
+        return $this->getUserAppDevAccessWithOptions($userId, $request, $headers, $runtime);
     }
 
     /**
@@ -1812,13 +1879,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取企业所有应用列表
      *  *
+     * @param ListAllAppRequest $request ListAllAppRequest
      * @param ListAllAppHeaders $headers ListAllAppHeaders
      * @param RuntimeOptions    $runtime runtime options for this request RuntimeOptions
      *
      * @return ListAllAppResponse ListAllAppResponse
      */
-    public function listAllAppWithOptions($headers, $runtime)
+    public function listAllAppWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1847,26 +1916,30 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取企业所有应用列表
      *  *
+     * @param ListAllAppRequest $request ListAllAppRequest
+     *
      * @return ListAllAppResponse ListAllAppResponse
      */
-    public function listAllApp()
+    public function listAllApp($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new ListAllAppHeaders([]);
 
-        return $this->listAllAppWithOptions($headers, $runtime);
+        return $this->listAllAppWithOptions($request, $headers, $runtime);
     }
 
     /**
      * @summary 获取企业所有内部应用列表
      *  *
+     * @param ListAllInnerAppsRequest $request ListAllInnerAppsRequest
      * @param ListAllInnerAppsHeaders $headers ListAllInnerAppsHeaders
      * @param RuntimeOptions          $runtime runtime options for this request RuntimeOptions
      *
      * @return ListAllInnerAppsResponse ListAllInnerAppsResponse
      */
-    public function listAllInnerAppsWithOptions($headers, $runtime)
+    public function listAllInnerAppsWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1895,26 +1968,30 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取企业所有内部应用列表
      *  *
+     * @param ListAllInnerAppsRequest $request ListAllInnerAppsRequest
+     *
      * @return ListAllInnerAppsResponse ListAllInnerAppsResponse
      */
-    public function listAllInnerApps()
+    public function listAllInnerApps($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new ListAllInnerAppsHeaders([]);
 
-        return $this->listAllInnerAppsWithOptions($headers, $runtime);
+        return $this->listAllInnerAppsWithOptions($request, $headers, $runtime);
     }
 
     /**
      * @summary 获取单个企业应用信息
      *  *
+     * @param ListAppByClientIdRequest $request ListAppByClientIdRequest
      * @param ListAppByClientIdHeaders $headers ListAppByClientIdHeaders
      * @param RuntimeOptions           $runtime runtime options for this request RuntimeOptions
      *
      * @return ListAppByClientIdResponse ListAppByClientIdResponse
      */
-    public function listAppByClientIdWithOptions($headers, $runtime)
+    public function listAppByClientIdWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1943,14 +2020,68 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取单个企业应用信息
      *  *
+     * @param ListAppByClientIdRequest $request ListAppByClientIdRequest
+     *
      * @return ListAppByClientIdResponse ListAppByClientIdResponse
      */
-    public function listAppByClientId()
+    public function listAppByClientId($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new ListAppByClientIdHeaders([]);
 
-        return $this->listAppByClientIdWithOptions($headers, $runtime);
+        return $this->listAppByClientIdWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * @summary 查询应用已开通的权限
+     *  *
+     * @param ListAppPermissionsRequest $request ListAppPermissionsRequest
+     * @param ListAppPermissionsHeaders $headers ListAppPermissionsHeaders
+     * @param RuntimeOptions            $runtime runtime options for this request RuntimeOptions
+     *
+     * @return ListAppPermissionsResponse ListAppPermissionsResponse
+     */
+    public function listAppPermissionsWithOptions($request, $headers, $runtime)
+    {
+        Utils::validateModel($request);
+        $realHeaders = [];
+        if (!Utils::isUnset($headers->commonHeaders)) {
+            $realHeaders = $headers->commonHeaders;
+        }
+        if (!Utils::isUnset($headers->xAcsDingtalkAccessToken)) {
+            $realHeaders['x-acs-dingtalk-access-token'] = Utils::toJSONString($headers->xAcsDingtalkAccessToken);
+        }
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+        ]);
+        $params = new Params([
+            'action' => 'ListAppPermissions',
+            'version' => 'microApp_1.0',
+            'protocol' => 'HTTP',
+            'pathname' => '/v1.0/microApp/selfPermissions',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'none',
+            'bodyType' => 'json',
+        ]);
+
+        return ListAppPermissionsResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * @summary 查询应用已开通的权限
+     *  *
+     * @param ListAppPermissionsRequest $request ListAppPermissionsRequest
+     *
+     * @return ListAppPermissionsResponse ListAppPermissionsResponse
+     */
+    public function listAppPermissions($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new ListAppPermissionsHeaders([]);
+
+        return $this->listAppPermissionsWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -2076,13 +2207,15 @@ class Dingtalk extends OpenApiClient
      * @summary 获取企业内部小程序的版本列表
      *  *
      * @param string                     $agentId
+     * @param ListInnerAppVersionRequest $request ListInnerAppVersionRequest
      * @param ListInnerAppVersionHeaders $headers ListInnerAppVersionHeaders
      * @param RuntimeOptions             $runtime runtime options for this request RuntimeOptions
      *
      * @return ListInnerAppVersionResponse ListInnerAppVersionResponse
      */
-    public function listInnerAppVersionWithOptions($agentId, $headers, $runtime)
+    public function listInnerAppVersionWithOptions($agentId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -2111,16 +2244,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取企业内部小程序的版本列表
      *  *
-     * @param string $agentId
+     * @param string                     $agentId
+     * @param ListInnerAppVersionRequest $request ListInnerAppVersionRequest
      *
      * @return ListInnerAppVersionResponse ListInnerAppVersionResponse
      */
-    public function listInnerAppVersion($agentId)
+    public function listInnerAppVersion($agentId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new ListInnerAppVersionHeaders([]);
 
-        return $this->listInnerAppVersionWithOptions($agentId, $headers, $runtime);
+        return $this->listInnerAppVersionWithOptions($agentId, $request, $headers, $runtime);
     }
 
     /**
@@ -2251,13 +2385,15 @@ class Dingtalk extends OpenApiClient
      *  *
      * @param string                    $agentId
      * @param string                    $userId
+     * @param ListRoleInfoByUserRequest $request ListRoleInfoByUserRequest
      * @param ListRoleInfoByUserHeaders $headers ListRoleInfoByUserHeaders
      * @param RuntimeOptions            $runtime runtime options for this request RuntimeOptions
      *
      * @return ListRoleInfoByUserResponse ListRoleInfoByUserResponse
      */
-    public function listRoleInfoByUserWithOptions($agentId, $userId, $headers, $runtime)
+    public function listRoleInfoByUserWithOptions($agentId, $userId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -2286,30 +2422,33 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取用户在应用中的角色信息列表
      *  *
-     * @param string $agentId
-     * @param string $userId
+     * @param string                    $agentId
+     * @param string                    $userId
+     * @param ListRoleInfoByUserRequest $request ListRoleInfoByUserRequest
      *
      * @return ListRoleInfoByUserResponse ListRoleInfoByUserResponse
      */
-    public function listRoleInfoByUser($agentId, $userId)
+    public function listRoleInfoByUser($agentId, $userId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new ListRoleInfoByUserHeaders([]);
 
-        return $this->listRoleInfoByUserWithOptions($agentId, $userId, $headers, $runtime);
+        return $this->listRoleInfoByUserWithOptions($agentId, $userId, $request, $headers, $runtime);
     }
 
     /**
      * @summary 列出用户可见的企业应用
      *  *
      * @param string                    $userId
+     * @param ListUserVilebleAppRequest $request ListUserVilebleAppRequest
      * @param ListUserVilebleAppHeaders $headers ListUserVilebleAppHeaders
      * @param RuntimeOptions            $runtime runtime options for this request RuntimeOptions
      *
      * @return ListUserVilebleAppResponse ListUserVilebleAppResponse
      */
-    public function listUserVilebleAppWithOptions($userId, $headers, $runtime)
+    public function listUserVilebleAppWithOptions($userId, $request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -2338,16 +2477,17 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 列出用户可见的企业应用
      *  *
-     * @param string $userId
+     * @param string                    $userId
+     * @param ListUserVilebleAppRequest $request ListUserVilebleAppRequest
      *
      * @return ListUserVilebleAppResponse ListUserVilebleAppResponse
      */
-    public function listUserVilebleApp($userId)
+    public function listUserVilebleApp($userId, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new ListUserVilebleAppHeaders([]);
 
-        return $this->listUserVilebleAppWithOptions($userId, $headers, $runtime);
+        return $this->listUserVilebleAppWithOptions($userId, $request, $headers, $runtime);
     }
 
     /**
@@ -3403,6 +3543,9 @@ class Dingtalk extends OpenApiClient
         }
         if (!Utils::isUnset($request->outgoingUrl)) {
             $body['outgoingUrl'] = $request->outgoingUrl;
+        }
+        if (!Utils::isUnset($request->previewMediaId)) {
+            $body['previewMediaId'] = $request->previewMediaId;
         }
         if (!Utils::isUnset($request->unifiedAppId)) {
             $body['unifiedAppId'] = $request->unifiedAppId;

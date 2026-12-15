@@ -59,7 +59,9 @@ use AlibabaCloud\SDK\Dingtalk\Vhrm_1_0\Models\DeleteCustomRosterFieldResponse;
 use AlibabaCloud\SDK\Dingtalk\Vhrm_1_0\Models\DeleteRosterFieldFormHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vhrm_1_0\Models\DeleteRosterFieldFormRequest;
 use AlibabaCloud\SDK\Dingtalk\Vhrm_1_0\Models\DeleteRosterFieldFormResponse;
+use AlibabaCloud\SDK\Dingtalk\Vhrm_1_0\Models\DeviceMarketManagerRequest;
 use AlibabaCloud\SDK\Dingtalk\Vhrm_1_0\Models\DeviceMarketManagerResponse;
+use AlibabaCloud\SDK\Dingtalk\Vhrm_1_0\Models\DeviceMarketOrderManagerRequest;
 use AlibabaCloud\SDK\Dingtalk\Vhrm_1_0\Models\DeviceMarketOrderManagerResponse;
 use AlibabaCloud\SDK\Dingtalk\Vhrm_1_0\Models\ECertQueryHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vhrm_1_0\Models\ECertQueryRequest;
@@ -74,6 +76,7 @@ use AlibabaCloud\SDK\Dingtalk\Vhrm_1_0\Models\EsignRollbackHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vhrm_1_0\Models\EsignRollbackRequest;
 use AlibabaCloud\SDK\Dingtalk\Vhrm_1_0\Models\EsignRollbackResponse;
 use AlibabaCloud\SDK\Dingtalk\Vhrm_1_0\Models\GetAllDismissionReasonsHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vhrm_1_0\Models\GetAllDismissionReasonsRequest;
 use AlibabaCloud\SDK\Dingtalk\Vhrm_1_0\Models\GetAllDismissionReasonsResponse;
 use AlibabaCloud\SDK\Dingtalk\Vhrm_1_0\Models\GetDismissionRecordHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vhrm_1_0\Models\GetDismissionRecordRequest;
@@ -176,6 +179,7 @@ use AlibabaCloud\SDK\Dingtalk\Vhrm_1_0\Models\QueryPositionsHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vhrm_1_0\Models\QueryPositionsRequest;
 use AlibabaCloud\SDK\Dingtalk\Vhrm_1_0\Models\QueryPositionsResponse;
 use AlibabaCloud\SDK\Dingtalk\Vhrm_1_0\Models\QueryPositionVersionHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vhrm_1_0\Models\QueryPositionVersionRequest;
 use AlibabaCloud\SDK\Dingtalk\Vhrm_1_0\Models\QueryPositionVersionResponse;
 use AlibabaCloud\SDK\Dingtalk\Vhrm_1_0\Models\RevokeSignRecordsHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vhrm_1_0\Models\RevokeSignRecordsRequest;
@@ -243,9 +247,9 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
-        $this->_signatureAlgorithm = 'v2';
         $this->_endpointRule = '';
         if (Utils::empty_($this->_endpoint)) {
             $this->_endpoint = 'api.dingtalk.com';
@@ -1496,13 +1500,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 智能人事设备市场管理
      *  *
-     * @param string[]       $headers map
-     * @param RuntimeOptions $runtime runtime options for this request RuntimeOptions
+     * @param DeviceMarketManagerRequest $request DeviceMarketManagerRequest
+     * @param string[]                   $headers map
+     * @param RuntimeOptions             $runtime runtime options for this request RuntimeOptions
      *
      * @return DeviceMarketManagerResponse DeviceMarketManagerResponse
      */
-    public function deviceMarketManagerWithOptions($headers, $runtime)
+    public function deviceMarketManagerWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $req = new OpenApiRequest([
             'headers' => $headers,
         ]);
@@ -1524,26 +1530,30 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 智能人事设备市场管理
      *  *
+     * @param DeviceMarketManagerRequest $request DeviceMarketManagerRequest
+     *
      * @return DeviceMarketManagerResponse DeviceMarketManagerResponse
      */
-    public function deviceMarketManager()
+    public function deviceMarketManager($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = [];
 
-        return $this->deviceMarketManagerWithOptions($headers, $runtime);
+        return $this->deviceMarketManagerWithOptions($request, $headers, $runtime);
     }
 
     /**
      * @summary 智能人事设备定向管理接口
      *  *
-     * @param string[]       $headers map
-     * @param RuntimeOptions $runtime runtime options for this request RuntimeOptions
+     * @param DeviceMarketOrderManagerRequest $request DeviceMarketOrderManagerRequest
+     * @param string[]                        $headers map
+     * @param RuntimeOptions                  $runtime runtime options for this request RuntimeOptions
      *
      * @return DeviceMarketOrderManagerResponse DeviceMarketOrderManagerResponse
      */
-    public function deviceMarketOrderManagerWithOptions($headers, $runtime)
+    public function deviceMarketOrderManagerWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $req = new OpenApiRequest([
             'headers' => $headers,
         ]);
@@ -1565,14 +1575,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 智能人事设备定向管理接口
      *  *
+     * @param DeviceMarketOrderManagerRequest $request DeviceMarketOrderManagerRequest
+     *
      * @return DeviceMarketOrderManagerResponse DeviceMarketOrderManagerResponse
      */
-    public function deviceMarketOrderManager()
+    public function deviceMarketOrderManager($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = [];
 
-        return $this->deviceMarketOrderManagerWithOptions($headers, $runtime);
+        return $this->deviceMarketOrderManagerWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -1844,13 +1856,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取所有离职原因
      *  *
+     * @param GetAllDismissionReasonsRequest $request GetAllDismissionReasonsRequest
      * @param GetAllDismissionReasonsHeaders $headers GetAllDismissionReasonsHeaders
      * @param RuntimeOptions                 $runtime runtime options for this request RuntimeOptions
      *
      * @return GetAllDismissionReasonsResponse GetAllDismissionReasonsResponse
      */
-    public function getAllDismissionReasonsWithOptions($headers, $runtime)
+    public function getAllDismissionReasonsWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1879,14 +1893,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取所有离职原因
      *  *
+     * @param GetAllDismissionReasonsRequest $request GetAllDismissionReasonsRequest
+     *
      * @return GetAllDismissionReasonsResponse GetAllDismissionReasonsResponse
      */
-    public function getAllDismissionReasons()
+    public function getAllDismissionReasons($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new GetAllDismissionReasonsHeaders([]);
 
-        return $this->getAllDismissionReasonsWithOptions($headers, $runtime);
+        return $this->getAllDismissionReasonsWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -3943,13 +3959,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询企业职位版本
      *  *
+     * @param QueryPositionVersionRequest $request QueryPositionVersionRequest
      * @param QueryPositionVersionHeaders $headers QueryPositionVersionHeaders
      * @param RuntimeOptions              $runtime runtime options for this request RuntimeOptions
      *
      * @return QueryPositionVersionResponse QueryPositionVersionResponse
      */
-    public function queryPositionVersionWithOptions($headers, $runtime)
+    public function queryPositionVersionWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -3978,14 +3996,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询企业职位版本
      *  *
+     * @param QueryPositionVersionRequest $request QueryPositionVersionRequest
+     *
      * @return QueryPositionVersionResponse QueryPositionVersionResponse
      */
-    public function queryPositionVersion()
+    public function queryPositionVersion($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new QueryPositionVersionHeaders([]);
 
-        return $this->queryPositionVersionWithOptions($headers, $runtime);
+        return $this->queryPositionVersionWithOptions($request, $headers, $runtime);
     }
 
     /**

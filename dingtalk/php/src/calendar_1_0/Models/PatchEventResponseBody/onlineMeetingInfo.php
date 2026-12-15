@@ -14,6 +14,11 @@ class onlineMeetingInfo extends Model
     public $conferenceId;
 
     /**
+     * @var mixed[]
+     */
+    public $extraInfo;
+
+    /**
      * @var string
      */
     public $type;
@@ -24,6 +29,7 @@ class onlineMeetingInfo extends Model
     public $url;
     protected $_name = [
         'conferenceId' => 'conferenceId',
+        'extraInfo' => 'extraInfo',
         'type' => 'type',
         'url' => 'url',
     ];
@@ -35,6 +41,9 @@ class onlineMeetingInfo extends Model
         $res = [];
         if (null !== $this->conferenceId) {
             $res['conferenceId'] = $this->conferenceId;
+        }
+        if (null !== $this->extraInfo) {
+            $res['extraInfo'] = $this->extraInfo;
         }
         if (null !== $this->type) {
             $res['type'] = $this->type;
@@ -56,6 +65,9 @@ class onlineMeetingInfo extends Model
         $model = new self();
         if (isset($map['conferenceId'])) {
             $model->conferenceId = $map['conferenceId'];
+        }
+        if (isset($map['extraInfo'])) {
+            $model->extraInfo = $map['extraInfo'];
         }
         if (isset($map['type'])) {
             $model->type = $map['type'];

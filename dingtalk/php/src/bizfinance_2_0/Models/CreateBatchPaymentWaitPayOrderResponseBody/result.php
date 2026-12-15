@@ -30,7 +30,7 @@ class result extends Model
     public $status;
 
     /**
-     * @var subOrderList
+     * @var subOrderList[]
      */
     public $subOrderList;
 
@@ -65,7 +65,13 @@ class result extends Model
             $res['status'] = $this->status;
         }
         if (null !== $this->subOrderList) {
-            $res['subOrderList'] = null !== $this->subOrderList ? $this->subOrderList->toMap() : null;
+            $res['subOrderList'] = [];
+            if (null !== $this->subOrderList && \is_array($this->subOrderList)) {
+                $n = 0;
+                foreach ($this->subOrderList as $item) {
+                    $res['subOrderList'][$n++] = null !== $item ? $item->toMap() : $item;
+                }
+            }
         }
         if (null !== $this->totalCount) {
             $res['totalCount'] = $this->totalCount;
@@ -95,7 +101,13 @@ class result extends Model
             $model->status = $map['status'];
         }
         if (isset($map['subOrderList'])) {
-            $model->subOrderList = subOrderList::fromMap($map['subOrderList']);
+            if (!empty($map['subOrderList'])) {
+                $model->subOrderList = [];
+                $n = 0;
+                foreach ($map['subOrderList'] as $item) {
+                    $model->subOrderList[$n++] = null !== $item ? subOrderList::fromMap($item) : $item;
+                }
+            }
         }
         if (isset($map['totalCount'])) {
             $model->totalCount = $map['totalCount'];

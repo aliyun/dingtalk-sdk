@@ -4,6 +4,7 @@
 
 namespace AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models;
 
+use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\CreateKanjianTaskRequest\reportFields;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\CreateKanjianTaskRequest\subTasks;
 use AlibabaCloud\Tea\Model;
 
@@ -58,6 +59,11 @@ class CreateKanjianTaskRequest extends Model
     public $reportContent;
 
     /**
+     * @var reportFields[]
+     */
+    public $reportFields;
+
+    /**
      * @var subTasks[]
      */
     public $subTasks;
@@ -68,6 +74,7 @@ class CreateKanjianTaskRequest extends Model
         'name' => 'name',
         'operatorUserId' => 'operatorUserId',
         'reportContent' => 'reportContent',
+        'reportFields' => 'reportFields',
         'subTasks' => 'subTasks',
     ];
 
@@ -93,6 +100,15 @@ class CreateKanjianTaskRequest extends Model
         }
         if (null !== $this->reportContent) {
             $res['reportContent'] = $this->reportContent;
+        }
+        if (null !== $this->reportFields) {
+            $res['reportFields'] = [];
+            if (null !== $this->reportFields && \is_array($this->reportFields)) {
+                $n = 0;
+                foreach ($this->reportFields as $item) {
+                    $res['reportFields'][$n++] = null !== $item ? $item->toMap() : $item;
+                }
+            }
         }
         if (null !== $this->subTasks) {
             $res['subTasks'] = [];
@@ -136,6 +152,15 @@ class CreateKanjianTaskRequest extends Model
         }
         if (isset($map['reportContent'])) {
             $model->reportContent = $map['reportContent'];
+        }
+        if (isset($map['reportFields'])) {
+            if (!empty($map['reportFields'])) {
+                $model->reportFields = [];
+                $n = 0;
+                foreach ($map['reportFields'] as $item) {
+                    $model->reportFields[$n++] = null !== $item ? reportFields::fromMap($item) : $item;
+                }
+            }
         }
         if (isset($map['subTasks'])) {
             if (!empty($map['subTasks'])) {

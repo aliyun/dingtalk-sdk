@@ -25,9 +25,13 @@ use AlibabaCloud\SDK\Dingtalk\Vdiot_1_0\Models\BindSystemResponse;
 use AlibabaCloud\SDK\Dingtalk\Vdiot_1_0\Models\DeviceConferenceHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vdiot_1_0\Models\DeviceConferenceRequest;
 use AlibabaCloud\SDK\Dingtalk\Vdiot_1_0\Models\DeviceConferenceResponse;
+use AlibabaCloud\SDK\Dingtalk\Vdiot_1_0\Models\DiotMamaRequest;
 use AlibabaCloud\SDK\Dingtalk\Vdiot_1_0\Models\DiotMamaResponse;
+use AlibabaCloud\SDK\Dingtalk\Vdiot_1_0\Models\DiotMarketManagerRequest;
 use AlibabaCloud\SDK\Dingtalk\Vdiot_1_0\Models\DiotMarketManagerResponse;
+use AlibabaCloud\SDK\Dingtalk\Vdiot_1_0\Models\DiotMarketManagerTestRequest;
 use AlibabaCloud\SDK\Dingtalk\Vdiot_1_0\Models\DiotMarketManagerTestResponse;
+use AlibabaCloud\SDK\Dingtalk\Vdiot_1_0\Models\DiotSystemMarkTestRequest;
 use AlibabaCloud\SDK\Dingtalk\Vdiot_1_0\Models\DiotSystemMarkTestResponse;
 use AlibabaCloud\SDK\Dingtalk\Vdiot_1_0\Models\PushEventHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vdiot_1_0\Models\PushEventRequest;
@@ -44,7 +48,9 @@ use AlibabaCloud\SDK\Dingtalk\Vdiot_1_0\Models\QueryEventResponse;
 use AlibabaCloud\SDK\Dingtalk\Vdiot_1_0\Models\RegisterDeviceHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vdiot_1_0\Models\RegisterDeviceRequest;
 use AlibabaCloud\SDK\Dingtalk\Vdiot_1_0\Models\RegisterDeviceResponse;
+use AlibabaCloud\SDK\Dingtalk\Vdiot_1_0\Models\UpgradeDeviceRequest;
 use AlibabaCloud\SDK\Dingtalk\Vdiot_1_0\Models\UpgradeDeviceResponse;
+use AlibabaCloud\SDK\Dingtalk\Vdiot_1_0\Models\WorkbenchTransformInfoRequest;
 use AlibabaCloud\SDK\Dingtalk\Vdiot_1_0\Models\WorkbenchTransformInfoResponse;
 use AlibabaCloud\Tea\Utils\Utils;
 use AlibabaCloud\Tea\Utils\Utils\RuntimeOptions;
@@ -58,9 +64,9 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
-        $this->_signatureAlgorithm = 'v2';
         $this->_endpointRule = '';
         if (Utils::empty_($this->_endpoint)) {
             $this->_endpoint = 'api.dingtalk.com';
@@ -495,13 +501,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 钉钉物联Mama接口
      *  *
-     * @param string[]       $headers map
-     * @param RuntimeOptions $runtime runtime options for this request RuntimeOptions
+     * @param DiotMamaRequest $request DiotMamaRequest
+     * @param string[]        $headers map
+     * @param RuntimeOptions  $runtime runtime options for this request RuntimeOptions
      *
      * @return DiotMamaResponse DiotMamaResponse
      */
-    public function diotMamaWithOptions($headers, $runtime)
+    public function diotMamaWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $req = new OpenApiRequest([
             'headers' => $headers,
         ]);
@@ -523,26 +531,30 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 钉钉物联Mama接口
      *  *
+     * @param DiotMamaRequest $request DiotMamaRequest
+     *
      * @return DiotMamaResponse DiotMamaResponse
      */
-    public function diotMama()
+    public function diotMama($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = [];
 
-        return $this->diotMamaWithOptions($headers, $runtime);
+        return $this->diotMamaWithOptions($request, $headers, $runtime);
     }
 
     /**
      * @summary diot官方市场处理
      *  *
-     * @param string[]       $headers map
-     * @param RuntimeOptions $runtime runtime options for this request RuntimeOptions
+     * @param DiotMarketManagerTestRequest $request DiotMarketManagerTestRequest
+     * @param string[]                     $headers map
+     * @param RuntimeOptions               $runtime runtime options for this request RuntimeOptions
      *
      * @return DiotMarketManagerTestResponse DiotMarketManagerTestResponse
      */
-    public function diotMarketManagerTestWithOptions($headers, $runtime)
+    public function diotMarketManagerTestWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $req = new OpenApiRequest([
             'headers' => $headers,
         ]);
@@ -564,26 +576,30 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary diot官方市场处理
      *  *
+     * @param DiotMarketManagerTestRequest $request DiotMarketManagerTestRequest
+     *
      * @return DiotMarketManagerTestResponse DiotMarketManagerTestResponse
      */
-    public function diotMarketManagerTest()
+    public function diotMarketManagerTest($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = [];
 
-        return $this->diotMarketManagerTestWithOptions($headers, $runtime);
+        return $this->diotMarketManagerTestWithOptions($request, $headers, $runtime);
     }
 
     /**
      * @summary 钉钉物联系统测试
      *  *
-     * @param string[]       $headers map
-     * @param RuntimeOptions $runtime runtime options for this request RuntimeOptions
+     * @param DiotSystemMarkTestRequest $request DiotSystemMarkTestRequest
+     * @param string[]                  $headers map
+     * @param RuntimeOptions            $runtime runtime options for this request RuntimeOptions
      *
      * @return DiotSystemMarkTestResponse DiotSystemMarkTestResponse
      */
-    public function diotSystemMarkTestWithOptions($headers, $runtime)
+    public function diotSystemMarkTestWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $req = new OpenApiRequest([
             'headers' => $headers,
         ]);
@@ -605,26 +621,30 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 钉钉物联系统测试
      *  *
+     * @param DiotSystemMarkTestRequest $request DiotSystemMarkTestRequest
+     *
      * @return DiotSystemMarkTestResponse DiotSystemMarkTestResponse
      */
-    public function diotSystemMarkTest()
+    public function diotSystemMarkTest($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = [];
 
-        return $this->diotSystemMarkTestWithOptions($headers, $runtime);
+        return $this->diotSystemMarkTestWithOptions($request, $headers, $runtime);
     }
 
     /**
      * @summary 钉钉物联市场管理
      *  *
-     * @param string[]       $headers map
-     * @param RuntimeOptions $runtime runtime options for this request RuntimeOptions
+     * @param DiotMarketManagerRequest $request DiotMarketManagerRequest
+     * @param string[]                 $headers map
+     * @param RuntimeOptions           $runtime runtime options for this request RuntimeOptions
      *
      * @return DiotMarketManagerResponse DiotMarketManagerResponse
      */
-    public function diot_Market_ManagerWithOptions($headers, $runtime)
+    public function diot_Market_ManagerWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $req = new OpenApiRequest([
             'headers' => $headers,
         ]);
@@ -646,14 +666,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 钉钉物联市场管理
      *  *
+     * @param DiotMarketManagerRequest $request DiotMarketManagerRequest
+     *
      * @return DiotMarketManagerResponse DiotMarketManagerResponse
      */
-    public function diot_Market_Manager()
+    public function diot_Market_Manager($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = [];
 
-        return $this->diot_Market_ManagerWithOptions($headers, $runtime);
+        return $this->diot_Market_ManagerWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -1031,13 +1053,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 升级设备
      *  *
-     * @param string[]       $headers map
-     * @param RuntimeOptions $runtime runtime options for this request RuntimeOptions
+     * @param UpgradeDeviceRequest $request UpgradeDeviceRequest
+     * @param string[]             $headers map
+     * @param RuntimeOptions       $runtime runtime options for this request RuntimeOptions
      *
      * @return UpgradeDeviceResponse UpgradeDeviceResponse
      */
-    public function upgradeDeviceWithOptions($headers, $runtime)
+    public function upgradeDeviceWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $req = new OpenApiRequest([
             'headers' => $headers,
         ]);
@@ -1059,26 +1083,30 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 升级设备
      *  *
+     * @param UpgradeDeviceRequest $request UpgradeDeviceRequest
+     *
      * @return UpgradeDeviceResponse UpgradeDeviceResponse
      */
-    public function upgradeDevice()
+    public function upgradeDevice($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = [];
 
-        return $this->upgradeDeviceWithOptions($headers, $runtime);
+        return $this->upgradeDeviceWithOptions($request, $headers, $runtime);
     }
 
     /**
      * @summary 获取工作台流转物联信息
      *  *
-     * @param string[]       $headers map
-     * @param RuntimeOptions $runtime runtime options for this request RuntimeOptions
+     * @param WorkbenchTransformInfoRequest $request WorkbenchTransformInfoRequest
+     * @param string[]                      $headers map
+     * @param RuntimeOptions                $runtime runtime options for this request RuntimeOptions
      *
      * @return WorkbenchTransformInfoResponse WorkbenchTransformInfoResponse
      */
-    public function workbenchTransformInfoWithOptions($headers, $runtime)
+    public function workbenchTransformInfoWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $req = new OpenApiRequest([
             'headers' => $headers,
         ]);
@@ -1100,13 +1128,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取工作台流转物联信息
      *  *
+     * @param WorkbenchTransformInfoRequest $request WorkbenchTransformInfoRequest
+     *
      * @return WorkbenchTransformInfoResponse WorkbenchTransformInfoResponse
      */
-    public function workbenchTransformInfo()
+    public function workbenchTransformInfo($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = [];
 
-        return $this->workbenchTransformInfoWithOptions($headers, $runtime);
+        return $this->workbenchTransformInfoWithOptions($request, $headers, $runtime);
     }
 }

@@ -102,6 +102,7 @@ use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\OrderBillingHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\OrderBillingRequest;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\OrderBillingResponse;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\PageQueryCorpPayAccountsHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\PageQueryCorpPayAccountsRequest;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\PageQueryCorpPayAccountsResponse;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryAccountTradeByPageHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryAccountTradeByPageRequest;
@@ -113,6 +114,7 @@ use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryAttachmentHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryAttachmentRequest;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryAttachmentResponse;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryBankHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryBankRequest;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryBankResponse;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryBranchHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryBranchRequest;
@@ -143,6 +145,7 @@ use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryEnterpriseAccountSignU
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryEnterpriseAccountSignUrlRequest;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryEnterpriseAccountSignUrlResponse;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryEnterpriseCodeOpenDetailHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryEnterpriseCodeOpenDetailRequest;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryEnterpriseCodeOpenDetailResponse;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryInstancePaymentOrderDetailHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryInstancePaymentOrderDetailRequest;
@@ -154,7 +157,6 @@ use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryInvoiceTransferDataShr
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryPaymentBenefitClientIdHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryPaymentBenefitClientIdRequest;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryPaymentBenefitClientIdResponse;
-use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryPaymentBenefitClientIdShrinkRequest;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryPaymentBenefitHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryPaymentBenefitRequest;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryPaymentBenefitResponse;
@@ -172,6 +174,7 @@ use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryPaymentStatusHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryPaymentStatusRequest;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryPaymentStatusResponse;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryPermissionUserIdsHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryPermissionUserIdsRequest;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryPermissionUserIdsResponse;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryProductByPageHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryProductByPageRequest;
@@ -180,6 +183,7 @@ use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryProjectByPageHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryProjectByPageRequest;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryProjectByPageResponse;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryProvinceHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryProvinceRequest;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryProvinceResponse;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryReceiptForInvoiceHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryReceiptForInvoiceRequest;
@@ -192,6 +196,7 @@ use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QuerySupplierByPageHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QuerySupplierByPageRequest;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QuerySupplierByPageResponse;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryUseNewInvoiceAppHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryUseNewInvoiceAppRequest;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryUseNewInvoiceAppResponse;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryUserRoleListHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryUserRoleListRequest;
@@ -216,6 +221,7 @@ use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\UpdateInstanceOrderInfoRequ
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\UpdateInstanceOrderInfoResponse;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\UpdateInstanceOrderInfoShrinkRequest;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\UpdateInvoiceDataTransferDoneHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\UpdateInvoiceDataTransferDoneRequest;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\UpdateInvoiceDataTransferDoneResponse;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\UpdateInvoiceUrlHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\UpdateInvoiceUrlRequest;
@@ -233,6 +239,7 @@ class Dingtalk extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dingtalk';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
@@ -2340,13 +2347,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询企业支付绑定的付款账户列表
      *  *
+     * @param PageQueryCorpPayAccountsRequest $request PageQueryCorpPayAccountsRequest
      * @param PageQueryCorpPayAccountsHeaders $headers PageQueryCorpPayAccountsHeaders
      * @param RuntimeOptions                  $runtime runtime options for this request RuntimeOptions
      *
      * @return PageQueryCorpPayAccountsResponse PageQueryCorpPayAccountsResponse
      */
-    public function pageQueryCorpPayAccountsWithOptions($headers, $runtime)
+    public function pageQueryCorpPayAccountsWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -2375,14 +2384,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询企业支付绑定的付款账户列表
      *  *
+     * @param PageQueryCorpPayAccountsRequest $request PageQueryCorpPayAccountsRequest
+     *
      * @return PageQueryCorpPayAccountsResponse PageQueryCorpPayAccountsResponse
      */
-    public function pageQueryCorpPayAccounts()
+    public function pageQueryCorpPayAccounts($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new PageQueryCorpPayAccountsHeaders([]);
 
-        return $this->pageQueryCorpPayAccountsWithOptions($headers, $runtime);
+        return $this->pageQueryCorpPayAccountsWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -2583,13 +2594,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询银行列表
      *  *
+     * @param QueryBankRequest $request QueryBankRequest
      * @param QueryBankHeaders $headers QueryBankHeaders
      * @param RuntimeOptions   $runtime runtime options for this request RuntimeOptions
      *
      * @return QueryBankResponse QueryBankResponse
      */
-    public function queryBankWithOptions($headers, $runtime)
+    public function queryBankWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -2618,14 +2631,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询银行列表
      *  *
+     * @param QueryBankRequest $request QueryBankRequest
+     *
      * @return QueryBankResponse QueryBankResponse
      */
-    public function queryBank()
+    public function queryBank($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new QueryBankHeaders([]);
 
-        return $this->queryBankWithOptions($headers, $runtime);
+        return $this->queryBankWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -3173,13 +3188,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询组织的企业码开通情况
      *  *
+     * @param QueryEnterpriseCodeOpenDetailRequest $request QueryEnterpriseCodeOpenDetailRequest
      * @param QueryEnterpriseCodeOpenDetailHeaders $headers QueryEnterpriseCodeOpenDetailHeaders
      * @param RuntimeOptions                       $runtime runtime options for this request RuntimeOptions
      *
      * @return QueryEnterpriseCodeOpenDetailResponse QueryEnterpriseCodeOpenDetailResponse
      */
-    public function queryEnterpriseCodeOpenDetailWithOptions($headers, $runtime)
+    public function queryEnterpriseCodeOpenDetailWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -3208,14 +3225,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询组织的企业码开通情况
      *  *
+     * @param QueryEnterpriseCodeOpenDetailRequest $request QueryEnterpriseCodeOpenDetailRequest
+     *
      * @return QueryEnterpriseCodeOpenDetailResponse QueryEnterpriseCodeOpenDetailResponse
      */
-    public function queryEnterpriseCodeOpenDetail()
+    public function queryEnterpriseCodeOpenDetail($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new QueryEnterpriseCodeOpenDetailHeaders([]);
 
-        return $this->queryEnterpriseCodeOpenDetailWithOptions($headers, $runtime);
+        return $this->queryEnterpriseCodeOpenDetailWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -3399,23 +3418,24 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 支付笔数/主体权益查询
      *  *
-     * @param QueryPaymentBenefitClientIdRequest $tmpReq  QueryPaymentBenefitClientIdRequest
+     * @param QueryPaymentBenefitClientIdRequest $request QueryPaymentBenefitClientIdRequest
      * @param QueryPaymentBenefitClientIdHeaders $headers QueryPaymentBenefitClientIdHeaders
      * @param RuntimeOptions                     $runtime runtime options for this request RuntimeOptions
      *
      * @return QueryPaymentBenefitClientIdResponse QueryPaymentBenefitClientIdResponse
      */
-    public function queryPaymentBenefitClientIdWithOptions($tmpReq, $headers, $runtime)
+    public function queryPaymentBenefitClientIdWithOptions($request, $headers, $runtime)
     {
-        Utils::validateModel($tmpReq);
-        $request = new QueryPaymentBenefitClientIdShrinkRequest([]);
-        OpenApiUtilClient::convert($tmpReq, $request);
-        if (!Utils::isUnset($tmpReq->queryPaymentBenefitRequest)) {
-            $request->queryPaymentBenefitRequestShrink = OpenApiUtilClient::arrayToStringWithSpecifiedStyle($tmpReq->queryPaymentBenefitRequest, 'queryPaymentBenefitRequest', 'json');
-        }
+        Utils::validateModel($request);
         $query = [];
-        if (!Utils::isUnset($request->queryPaymentBenefitRequestShrink)) {
-            $query['queryPaymentBenefitRequest'] = $request->queryPaymentBenefitRequestShrink;
+        if (!Utils::isUnset($request->clientId)) {
+            $query['clientId'] = $request->clientId;
+        }
+        if (!Utils::isUnset($request->corpId)) {
+            $query['corpId'] = $request->corpId;
+        }
+        if (!Utils::isUnset($request->userId)) {
+            $query['userId'] = $request->userId;
         }
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
@@ -3707,13 +3727,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询对应权限点的人员staffId
      *  *
+     * @param QueryPermissionUserIdsRequest $request QueryPermissionUserIdsRequest
      * @param QueryPermissionUserIdsHeaders $headers QueryPermissionUserIdsHeaders
      * @param RuntimeOptions                $runtime runtime options for this request RuntimeOptions
      *
      * @return QueryPermissionUserIdsResponse QueryPermissionUserIdsResponse
      */
-    public function queryPermissionUserIdsWithOptions($headers, $runtime)
+    public function queryPermissionUserIdsWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -3742,14 +3764,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询对应权限点的人员staffId
      *  *
+     * @param QueryPermissionUserIdsRequest $request QueryPermissionUserIdsRequest
+     *
      * @return QueryPermissionUserIdsResponse QueryPermissionUserIdsResponse
      */
-    public function queryPermissionUserIds()
+    public function queryPermissionUserIds($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new QueryPermissionUserIdsHeaders([]);
 
-        return $this->queryPermissionUserIdsWithOptions($headers, $runtime);
+        return $this->queryPermissionUserIdsWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -3875,13 +3899,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询省份列表
      *  *
+     * @param QueryProvinceRequest $request QueryProvinceRequest
      * @param QueryProvinceHeaders $headers QueryProvinceHeaders
      * @param RuntimeOptions       $runtime runtime options for this request RuntimeOptions
      *
      * @return QueryProvinceResponse QueryProvinceResponse
      */
-    public function queryProvinceWithOptions($headers, $runtime)
+    public function queryProvinceWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -3910,14 +3936,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询省份列表
      *  *
+     * @param QueryProvinceRequest $request QueryProvinceRequest
+     *
      * @return QueryProvinceResponse QueryProvinceResponse
      */
-    public function queryProvince()
+    public function queryProvince($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new QueryProvinceHeaders([]);
 
-        return $this->queryProvinceWithOptions($headers, $runtime);
+        return $this->queryProvinceWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -4147,13 +4175,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询组织是否命中走新发票应用
      *  *
+     * @param QueryUseNewInvoiceAppRequest $request QueryUseNewInvoiceAppRequest
      * @param QueryUseNewInvoiceAppHeaders $headers QueryUseNewInvoiceAppHeaders
      * @param RuntimeOptions               $runtime runtime options for this request RuntimeOptions
      *
      * @return QueryUseNewInvoiceAppResponse QueryUseNewInvoiceAppResponse
      */
-    public function queryUseNewInvoiceAppWithOptions($headers, $runtime)
+    public function queryUseNewInvoiceAppWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -4182,14 +4212,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 查询组织是否命中走新发票应用
      *  *
+     * @param QueryUseNewInvoiceAppRequest $request QueryUseNewInvoiceAppRequest
+     *
      * @return QueryUseNewInvoiceAppResponse QueryUseNewInvoiceAppResponse
      */
-    public function queryUseNewInvoiceApp()
+    public function queryUseNewInvoiceApp($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new QueryUseNewInvoiceAppHeaders([]);
 
-        return $this->queryUseNewInvoiceAppWithOptions($headers, $runtime);
+        return $this->queryUseNewInvoiceAppWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -4703,13 +4735,15 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 发票数据迁移，新发票应用上报已成功搬移数据
      *  *
+     * @param UpdateInvoiceDataTransferDoneRequest $request UpdateInvoiceDataTransferDoneRequest
      * @param UpdateInvoiceDataTransferDoneHeaders $headers UpdateInvoiceDataTransferDoneHeaders
      * @param RuntimeOptions                       $runtime runtime options for this request RuntimeOptions
      *
      * @return UpdateInvoiceDataTransferDoneResponse UpdateInvoiceDataTransferDoneResponse
      */
-    public function updateInvoiceDataTransferDoneWithOptions($headers, $runtime)
+    public function updateInvoiceDataTransferDoneWithOptions($request, $headers, $runtime)
     {
+        Utils::validateModel($request);
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -4738,14 +4772,16 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 发票数据迁移，新发票应用上报已成功搬移数据
      *  *
+     * @param UpdateInvoiceDataTransferDoneRequest $request UpdateInvoiceDataTransferDoneRequest
+     *
      * @return UpdateInvoiceDataTransferDoneResponse UpdateInvoiceDataTransferDoneResponse
      */
-    public function updateInvoiceDataTransferDone()
+    public function updateInvoiceDataTransferDone($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = new UpdateInvoiceDataTransferDoneHeaders([]);
 
-        return $this->updateInvoiceDataTransferDoneWithOptions($headers, $runtime);
+        return $this->updateInvoiceDataTransferDoneWithOptions($request, $headers, $runtime);
     }
 
     /**
