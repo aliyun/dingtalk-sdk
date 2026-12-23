@@ -1280,28 +1280,34 @@ class Client(OpenApiClient):
 
     def list_recents_with_options(
         self,
-        request: dingtalkstorage__2__0_models.ListRecentsRequest,
+        tmp_req: dingtalkstorage__2__0_models.ListRecentsRequest,
         headers: dingtalkstorage__2__0_models.ListRecentsHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkstorage__2__0_models.ListRecentsResponse:
         """
         @summary 获取用户最近访问列表
         
-        @param request: ListRecentsRequest
+        @param tmp_req: ListRecentsRequest
         @param headers: ListRecentsHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ListRecentsResponse
         """
-        UtilClient.validate_model(request)
+        UtilClient.validate_model(tmp_req)
+        request = dingtalkstorage__2__0_models.ListRecentsShrinkRequest()
+        OpenApiUtilClient.convert(tmp_req, request)
+        if not UtilClient.is_unset(tmp_req.file_types):
+            request.file_types_shrink = OpenApiUtilClient.array_to_string_with_specified_style(tmp_req.file_types, 'fileTypes', 'json')
+        if not UtilClient.is_unset(tmp_req.operate_types):
+            request.operate_types_shrink = OpenApiUtilClient.array_to_string_with_specified_style(tmp_req.operate_types, 'operateTypes', 'json')
         query = {}
-        if not UtilClient.is_unset(request.file_types):
-            query['fileTypes'] = request.file_types
+        if not UtilClient.is_unset(request.file_types_shrink):
+            query['fileTypes'] = request.file_types_shrink
         if not UtilClient.is_unset(request.max_results):
             query['maxResults'] = request.max_results
         if not UtilClient.is_unset(request.next_token):
             query['nextToken'] = request.next_token
-        if not UtilClient.is_unset(request.operate_types):
-            query['operateTypes'] = request.operate_types
+        if not UtilClient.is_unset(request.operate_types_shrink):
+            query['operateTypes'] = request.operate_types_shrink
         if not UtilClient.is_unset(request.operator_id):
             query['operatorId'] = request.operator_id
         real_headers = {}
@@ -1331,28 +1337,34 @@ class Client(OpenApiClient):
 
     async def list_recents_with_options_async(
         self,
-        request: dingtalkstorage__2__0_models.ListRecentsRequest,
+        tmp_req: dingtalkstorage__2__0_models.ListRecentsRequest,
         headers: dingtalkstorage__2__0_models.ListRecentsHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkstorage__2__0_models.ListRecentsResponse:
         """
         @summary 获取用户最近访问列表
         
-        @param request: ListRecentsRequest
+        @param tmp_req: ListRecentsRequest
         @param headers: ListRecentsHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ListRecentsResponse
         """
-        UtilClient.validate_model(request)
+        UtilClient.validate_model(tmp_req)
+        request = dingtalkstorage__2__0_models.ListRecentsShrinkRequest()
+        OpenApiUtilClient.convert(tmp_req, request)
+        if not UtilClient.is_unset(tmp_req.file_types):
+            request.file_types_shrink = OpenApiUtilClient.array_to_string_with_specified_style(tmp_req.file_types, 'fileTypes', 'json')
+        if not UtilClient.is_unset(tmp_req.operate_types):
+            request.operate_types_shrink = OpenApiUtilClient.array_to_string_with_specified_style(tmp_req.operate_types, 'operateTypes', 'json')
         query = {}
-        if not UtilClient.is_unset(request.file_types):
-            query['fileTypes'] = request.file_types
+        if not UtilClient.is_unset(request.file_types_shrink):
+            query['fileTypes'] = request.file_types_shrink
         if not UtilClient.is_unset(request.max_results):
             query['maxResults'] = request.max_results
         if not UtilClient.is_unset(request.next_token):
             query['nextToken'] = request.next_token
-        if not UtilClient.is_unset(request.operate_types):
-            query['operateTypes'] = request.operate_types
+        if not UtilClient.is_unset(request.operate_types_shrink):
+            query['operateTypes'] = request.operate_types_shrink
         if not UtilClient.is_unset(request.operator_id):
             query['operatorId'] = request.operator_id
         real_headers = {}
@@ -1410,19 +1422,23 @@ class Client(OpenApiClient):
 
     def list_stars_with_options(
         self,
-        request: dingtalkstorage__2__0_models.ListStarsRequest,
+        tmp_req: dingtalkstorage__2__0_models.ListStarsRequest,
         headers: dingtalkstorage__2__0_models.ListStarsHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkstorage__2__0_models.ListStarsResponse:
         """
         @summary 获取用户收藏列表
         
-        @param request: ListStarsRequest
+        @param tmp_req: ListStarsRequest
         @param headers: ListStarsHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ListStarsResponse
         """
-        UtilClient.validate_model(request)
+        UtilClient.validate_model(tmp_req)
+        request = dingtalkstorage__2__0_models.ListStarsShrinkRequest()
+        OpenApiUtilClient.convert(tmp_req, request)
+        if not UtilClient.is_unset(tmp_req.support_resource_types):
+            request.support_resource_types_shrink = OpenApiUtilClient.array_to_string_with_specified_style(tmp_req.support_resource_types, 'supportResourceTypes', 'json')
         query = {}
         if not UtilClient.is_unset(request.max_results):
             query['maxResults'] = request.max_results
@@ -1434,8 +1450,8 @@ class Client(OpenApiClient):
             query['orderBy'] = request.order_by
         if not UtilClient.is_unset(request.sort_type):
             query['sortType'] = request.sort_type
-        if not UtilClient.is_unset(request.support_resource_types):
-            query['supportResourceTypes'] = request.support_resource_types
+        if not UtilClient.is_unset(request.support_resource_types_shrink):
+            query['supportResourceTypes'] = request.support_resource_types_shrink
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
@@ -1463,19 +1479,23 @@ class Client(OpenApiClient):
 
     async def list_stars_with_options_async(
         self,
-        request: dingtalkstorage__2__0_models.ListStarsRequest,
+        tmp_req: dingtalkstorage__2__0_models.ListStarsRequest,
         headers: dingtalkstorage__2__0_models.ListStarsHeaders,
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkstorage__2__0_models.ListStarsResponse:
         """
         @summary 获取用户收藏列表
         
-        @param request: ListStarsRequest
+        @param tmp_req: ListStarsRequest
         @param headers: ListStarsHeaders
         @param runtime: runtime options for this request RuntimeOptions
         @return: ListStarsResponse
         """
-        UtilClient.validate_model(request)
+        UtilClient.validate_model(tmp_req)
+        request = dingtalkstorage__2__0_models.ListStarsShrinkRequest()
+        OpenApiUtilClient.convert(tmp_req, request)
+        if not UtilClient.is_unset(tmp_req.support_resource_types):
+            request.support_resource_types_shrink = OpenApiUtilClient.array_to_string_with_specified_style(tmp_req.support_resource_types, 'supportResourceTypes', 'json')
         query = {}
         if not UtilClient.is_unset(request.max_results):
             query['maxResults'] = request.max_results
@@ -1487,8 +1507,8 @@ class Client(OpenApiClient):
             query['orderBy'] = request.order_by
         if not UtilClient.is_unset(request.sort_type):
             query['sortType'] = request.sort_type
-        if not UtilClient.is_unset(request.support_resource_types):
-            query['supportResourceTypes'] = request.support_resource_types
+        if not UtilClient.is_unset(request.support_resource_types_shrink):
+            query['supportResourceTypes'] = request.support_resource_types_shrink
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers

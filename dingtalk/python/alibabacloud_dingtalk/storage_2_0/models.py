@@ -2527,6 +2527,57 @@ class ListRecentsRequest(TeaModel):
         return self
 
 
+class ListRecentsShrinkRequest(TeaModel):
+    def __init__(
+        self,
+        file_types_shrink: str = None,
+        max_results: int = None,
+        next_token: str = None,
+        operate_types_shrink: str = None,
+        operator_id: str = None,
+    ):
+        self.file_types_shrink = file_types_shrink
+        self.max_results = max_results
+        self.next_token = next_token
+        self.operate_types_shrink = operate_types_shrink
+        self.operator_id = operator_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.file_types_shrink is not None:
+            result['fileTypes'] = self.file_types_shrink
+        if self.max_results is not None:
+            result['maxResults'] = self.max_results
+        if self.next_token is not None:
+            result['nextToken'] = self.next_token
+        if self.operate_types_shrink is not None:
+            result['operateTypes'] = self.operate_types_shrink
+        if self.operator_id is not None:
+            result['operatorId'] = self.operator_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('fileTypes') is not None:
+            self.file_types_shrink = m.get('fileTypes')
+        if m.get('maxResults') is not None:
+            self.max_results = m.get('maxResults')
+        if m.get('nextToken') is not None:
+            self.next_token = m.get('nextToken')
+        if m.get('operateTypes') is not None:
+            self.operate_types_shrink = m.get('operateTypes')
+        if m.get('operatorId') is not None:
+            self.operator_id = m.get('operatorId')
+        return self
+
+
 class ListRecentsResponseBodyRecentDentryListResourceSpaceInfo(TeaModel):
     def __init__(
         self,
@@ -2847,6 +2898,63 @@ class ListStarsRequest(TeaModel):
             self.sort_type = m.get('sortType')
         if m.get('supportResourceTypes') is not None:
             self.support_resource_types = m.get('supportResourceTypes')
+        return self
+
+
+class ListStarsShrinkRequest(TeaModel):
+    def __init__(
+        self,
+        max_results: int = None,
+        next_token: str = None,
+        operator_id: str = None,
+        order_by: str = None,
+        sort_type: str = None,
+        support_resource_types_shrink: str = None,
+    ):
+        self.max_results = max_results
+        self.next_token = next_token
+        self.operator_id = operator_id
+        self.order_by = order_by
+        self.sort_type = sort_type
+        self.support_resource_types_shrink = support_resource_types_shrink
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.max_results is not None:
+            result['maxResults'] = self.max_results
+        if self.next_token is not None:
+            result['nextToken'] = self.next_token
+        if self.operator_id is not None:
+            result['operatorId'] = self.operator_id
+        if self.order_by is not None:
+            result['orderBy'] = self.order_by
+        if self.sort_type is not None:
+            result['sortType'] = self.sort_type
+        if self.support_resource_types_shrink is not None:
+            result['supportResourceTypes'] = self.support_resource_types_shrink
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('maxResults') is not None:
+            self.max_results = m.get('maxResults')
+        if m.get('nextToken') is not None:
+            self.next_token = m.get('nextToken')
+        if m.get('operatorId') is not None:
+            self.operator_id = m.get('operatorId')
+        if m.get('orderBy') is not None:
+            self.order_by = m.get('orderBy')
+        if m.get('sortType') is not None:
+            self.sort_type = m.get('sortType')
+        if m.get('supportResourceTypes') is not None:
+            self.support_resource_types_shrink = m.get('supportResourceTypes')
         return self
 
 

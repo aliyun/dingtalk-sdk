@@ -10824,6 +10824,235 @@ class ListGroupTemplatesByOrgIdResponse(TeaModel):
         return self
 
 
+class ListOrgMessageOpenSceneGroupsArchiveDetailsHeaders(TeaModel):
+    def __init__(
+        self,
+        common_headers: Dict[str, str] = None,
+        x_acs_dingtalk_access_token: str = None,
+    ):
+        self.common_headers = common_headers
+        self.x_acs_dingtalk_access_token = x_acs_dingtalk_access_token
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.common_headers is not None:
+            result['commonHeaders'] = self.common_headers
+        if self.x_acs_dingtalk_access_token is not None:
+            result['x-acs-dingtalk-access-token'] = self.x_acs_dingtalk_access_token
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('commonHeaders') is not None:
+            self.common_headers = m.get('commonHeaders')
+        if m.get('x-acs-dingtalk-access-token') is not None:
+            self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class ListOrgMessageOpenSceneGroupsArchiveDetailsRequest(TeaModel):
+    def __init__(
+        self,
+        max_results: int = None,
+        next_token: str = None,
+        start_time: int = None,
+        template_id: str = None,
+    ):
+        self.max_results = max_results
+        self.next_token = next_token
+        self.start_time = start_time
+        self.template_id = template_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.max_results is not None:
+            result['maxResults'] = self.max_results
+        if self.next_token is not None:
+            result['nextToken'] = self.next_token
+        if self.start_time is not None:
+            result['startTime'] = self.start_time
+        if self.template_id is not None:
+            result['templateId'] = self.template_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('maxResults') is not None:
+            self.max_results = m.get('maxResults')
+        if m.get('nextToken') is not None:
+            self.next_token = m.get('nextToken')
+        if m.get('startTime') is not None:
+            self.start_time = m.get('startTime')
+        if m.get('templateId') is not None:
+            self.template_id = m.get('templateId')
+        return self
+
+
+class ListOrgMessageOpenSceneGroupsArchiveDetailsResponseBodyGroupList(TeaModel):
+    def __init__(
+        self,
+        archive_open_time: int = None,
+        create_time: int = None,
+        group_type: str = None,
+        open_conversation_id: str = None,
+        owner_user_id: str = None,
+        title: str = None,
+    ):
+        self.archive_open_time = archive_open_time
+        self.create_time = create_time
+        self.group_type = group_type
+        self.open_conversation_id = open_conversation_id
+        self.owner_user_id = owner_user_id
+        self.title = title
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.archive_open_time is not None:
+            result['archiveOpenTime'] = self.archive_open_time
+        if self.create_time is not None:
+            result['createTime'] = self.create_time
+        if self.group_type is not None:
+            result['groupType'] = self.group_type
+        if self.open_conversation_id is not None:
+            result['openConversationId'] = self.open_conversation_id
+        if self.owner_user_id is not None:
+            result['ownerUserId'] = self.owner_user_id
+        if self.title is not None:
+            result['title'] = self.title
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('archiveOpenTime') is not None:
+            self.archive_open_time = m.get('archiveOpenTime')
+        if m.get('createTime') is not None:
+            self.create_time = m.get('createTime')
+        if m.get('groupType') is not None:
+            self.group_type = m.get('groupType')
+        if m.get('openConversationId') is not None:
+            self.open_conversation_id = m.get('openConversationId')
+        if m.get('ownerUserId') is not None:
+            self.owner_user_id = m.get('ownerUserId')
+        if m.get('title') is not None:
+            self.title = m.get('title')
+        return self
+
+
+class ListOrgMessageOpenSceneGroupsArchiveDetailsResponseBody(TeaModel):
+    def __init__(
+        self,
+        group_list: List[ListOrgMessageOpenSceneGroupsArchiveDetailsResponseBodyGroupList] = None,
+        has_more: bool = None,
+        next_token: str = None,
+        success: bool = None,
+    ):
+        self.group_list = group_list
+        self.has_more = has_more
+        self.next_token = next_token
+        self.success = success
+
+    def validate(self):
+        if self.group_list:
+            for k in self.group_list:
+                if k:
+                    k.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        result['groupList'] = []
+        if self.group_list is not None:
+            for k in self.group_list:
+                result['groupList'].append(k.to_map() if k else None)
+        if self.has_more is not None:
+            result['hasMore'] = self.has_more
+        if self.next_token is not None:
+            result['nextToken'] = self.next_token
+        if self.success is not None:
+            result['success'] = self.success
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        self.group_list = []
+        if m.get('groupList') is not None:
+            for k in m.get('groupList'):
+                temp_model = ListOrgMessageOpenSceneGroupsArchiveDetailsResponseBodyGroupList()
+                self.group_list.append(temp_model.from_map(k))
+        if m.get('hasMore') is not None:
+            self.has_more = m.get('hasMore')
+        if m.get('nextToken') is not None:
+            self.next_token = m.get('nextToken')
+        if m.get('success') is not None:
+            self.success = m.get('success')
+        return self
+
+
+class ListOrgMessageOpenSceneGroupsArchiveDetailsResponse(TeaModel):
+    def __init__(
+        self,
+        headers: Dict[str, str] = None,
+        status_code: int = None,
+        body: ListOrgMessageOpenSceneGroupsArchiveDetailsResponseBody = None,
+    ):
+        self.headers = headers
+        self.status_code = status_code
+        self.body = body
+
+    def validate(self):
+        if self.body:
+            self.body.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.headers is not None:
+            result['headers'] = self.headers
+        if self.status_code is not None:
+            result['statusCode'] = self.status_code
+        if self.body is not None:
+            result['body'] = self.body.to_map()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('headers') is not None:
+            self.headers = m.get('headers')
+        if m.get('statusCode') is not None:
+            self.status_code = m.get('statusCode')
+        if m.get('body') is not None:
+            temp_model = ListOrgMessageOpenSceneGroupsArchiveDetailsResponseBody()
+            self.body = temp_model.from_map(m['body'])
+        return self
+
+
 class ListOrgTextEmotionHeaders(TeaModel):
     def __init__(
         self,

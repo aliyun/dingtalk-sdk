@@ -10354,6 +10354,228 @@ class GetInActiveUserListResponse(TeaModel):
         return self
 
 
+class GetIosCertificateExpiryHeaders(TeaModel):
+    def __init__(
+        self,
+        common_headers: Dict[str, str] = None,
+        x_acs_dingtalk_access_token: str = None,
+    ):
+        self.common_headers = common_headers
+        self.x_acs_dingtalk_access_token = x_acs_dingtalk_access_token
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.common_headers is not None:
+            result['commonHeaders'] = self.common_headers
+        if self.x_acs_dingtalk_access_token is not None:
+            result['x-acs-dingtalk-access-token'] = self.x_acs_dingtalk_access_token
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('commonHeaders') is not None:
+            self.common_headers = m.get('commonHeaders')
+        if m.get('x-acs-dingtalk-access-token') is not None:
+            self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class GetIosCertificateExpiryRequest(TeaModel):
+    def __init__(
+        self,
+        type: int = None,
+    ):
+        self.type = type
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.type is not None:
+            result['type'] = self.type
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('type') is not None:
+            self.type = m.get('type')
+        return self
+
+
+class GetIosCertificateExpiryResponseBodyResultCertificates(TeaModel):
+    def __init__(
+        self,
+        certificate_key: str = None,
+        expires_at_millis: int = None,
+    ):
+        self.certificate_key = certificate_key
+        self.expires_at_millis = expires_at_millis
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.certificate_key is not None:
+            result['certificateKey'] = self.certificate_key
+        if self.expires_at_millis is not None:
+            result['expiresAtMillis'] = self.expires_at_millis
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('certificateKey') is not None:
+            self.certificate_key = m.get('certificateKey')
+        if m.get('expiresAtMillis') is not None:
+            self.expires_at_millis = m.get('expiresAtMillis')
+        return self
+
+
+class GetIosCertificateExpiryResponseBodyResult(TeaModel):
+    def __init__(
+        self,
+        certificates: List[GetIosCertificateExpiryResponseBodyResultCertificates] = None,
+        refreshed_at_millis: int = None,
+    ):
+        self.certificates = certificates
+        self.refreshed_at_millis = refreshed_at_millis
+
+    def validate(self):
+        if self.certificates:
+            for k in self.certificates:
+                if k:
+                    k.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        result['certificates'] = []
+        if self.certificates is not None:
+            for k in self.certificates:
+                result['certificates'].append(k.to_map() if k else None)
+        if self.refreshed_at_millis is not None:
+            result['refreshedAtMillis'] = self.refreshed_at_millis
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        self.certificates = []
+        if m.get('certificates') is not None:
+            for k in m.get('certificates'):
+                temp_model = GetIosCertificateExpiryResponseBodyResultCertificates()
+                self.certificates.append(temp_model.from_map(k))
+        if m.get('refreshedAtMillis') is not None:
+            self.refreshed_at_millis = m.get('refreshedAtMillis')
+        return self
+
+
+class GetIosCertificateExpiryResponseBody(TeaModel):
+    def __init__(
+        self,
+        ding_open_errcode: int = None,
+        error_msg: str = None,
+        result: GetIosCertificateExpiryResponseBodyResult = None,
+        success: bool = None,
+    ):
+        self.ding_open_errcode = ding_open_errcode
+        self.error_msg = error_msg
+        self.result = result
+        self.success = success
+
+    def validate(self):
+        if self.result:
+            self.result.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.ding_open_errcode is not None:
+            result['dingOpenErrcode'] = self.ding_open_errcode
+        if self.error_msg is not None:
+            result['errorMsg'] = self.error_msg
+        if self.result is not None:
+            result['result'] = self.result.to_map()
+        if self.success is not None:
+            result['success'] = self.success
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('dingOpenErrcode') is not None:
+            self.ding_open_errcode = m.get('dingOpenErrcode')
+        if m.get('errorMsg') is not None:
+            self.error_msg = m.get('errorMsg')
+        if m.get('result') is not None:
+            temp_model = GetIosCertificateExpiryResponseBodyResult()
+            self.result = temp_model.from_map(m['result'])
+        if m.get('success') is not None:
+            self.success = m.get('success')
+        return self
+
+
+class GetIosCertificateExpiryResponse(TeaModel):
+    def __init__(
+        self,
+        headers: Dict[str, str] = None,
+        status_code: int = None,
+        body: GetIosCertificateExpiryResponseBody = None,
+    ):
+        self.headers = headers
+        self.status_code = status_code
+        self.body = body
+
+    def validate(self):
+        if self.body:
+            self.body.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.headers is not None:
+            result['headers'] = self.headers
+        if self.status_code is not None:
+            result['statusCode'] = self.status_code
+        if self.body is not None:
+            result['body'] = self.body.to_map()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('headers') is not None:
+            self.headers = m.get('headers')
+        if m.get('statusCode') is not None:
+            self.status_code = m.get('statusCode')
+        if m.get('body') is not None:
+            temp_model = GetIosCertificateExpiryResponseBody()
+            self.body = temp_model.from_map(m['body'])
+        return self
+
+
 class GetLastOrgAuthDataHeaders(TeaModel):
     def __init__(
         self,

@@ -7481,6 +7481,132 @@ class Client(OpenApiClient):
         headers = dingtalkim__1__0_models.ListGroupTemplatesByOrgIdHeaders()
         return await self.list_group_templates_by_org_id_with_options_async(request, headers, runtime)
 
+    def list_org_message_open_scene_groups_archive_details_with_options(
+        self,
+        request: dingtalkim__1__0_models.ListOrgMessageOpenSceneGroupsArchiveDetailsRequest,
+        headers: dingtalkim__1__0_models.ListOrgMessageOpenSceneGroupsArchiveDetailsHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkim__1__0_models.ListOrgMessageOpenSceneGroupsArchiveDetailsResponse:
+        """
+        @summary 获取企业下消息开放场景群明细
+        
+        @param request: ListOrgMessageOpenSceneGroupsArchiveDetailsRequest
+        @param headers: ListOrgMessageOpenSceneGroupsArchiveDetailsHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: ListOrgMessageOpenSceneGroupsArchiveDetailsResponse
+        """
+        UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.max_results):
+            query['maxResults'] = request.max_results
+        if not UtilClient.is_unset(request.next_token):
+            query['nextToken'] = request.next_token
+        if not UtilClient.is_unset(request.start_time):
+            query['startTime'] = request.start_time
+        if not UtilClient.is_unset(request.template_id):
+            query['templateId'] = request.template_id
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query)
+        )
+        params = open_api_models.Params(
+            action='ListOrgMessageOpenSceneGroupsArchiveDetails',
+            version='im_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/im/chats/sceneGroups/archiveDetails',
+            method='GET',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkim__1__0_models.ListOrgMessageOpenSceneGroupsArchiveDetailsResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def list_org_message_open_scene_groups_archive_details_with_options_async(
+        self,
+        request: dingtalkim__1__0_models.ListOrgMessageOpenSceneGroupsArchiveDetailsRequest,
+        headers: dingtalkim__1__0_models.ListOrgMessageOpenSceneGroupsArchiveDetailsHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkim__1__0_models.ListOrgMessageOpenSceneGroupsArchiveDetailsResponse:
+        """
+        @summary 获取企业下消息开放场景群明细
+        
+        @param request: ListOrgMessageOpenSceneGroupsArchiveDetailsRequest
+        @param headers: ListOrgMessageOpenSceneGroupsArchiveDetailsHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: ListOrgMessageOpenSceneGroupsArchiveDetailsResponse
+        """
+        UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.max_results):
+            query['maxResults'] = request.max_results
+        if not UtilClient.is_unset(request.next_token):
+            query['nextToken'] = request.next_token
+        if not UtilClient.is_unset(request.start_time):
+            query['startTime'] = request.start_time
+        if not UtilClient.is_unset(request.template_id):
+            query['templateId'] = request.template_id
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query)
+        )
+        params = open_api_models.Params(
+            action='ListOrgMessageOpenSceneGroupsArchiveDetails',
+            version='im_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/im/chats/sceneGroups/archiveDetails',
+            method='GET',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkim__1__0_models.ListOrgMessageOpenSceneGroupsArchiveDetailsResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def list_org_message_open_scene_groups_archive_details(
+        self,
+        request: dingtalkim__1__0_models.ListOrgMessageOpenSceneGroupsArchiveDetailsRequest,
+    ) -> dingtalkim__1__0_models.ListOrgMessageOpenSceneGroupsArchiveDetailsResponse:
+        """
+        @summary 获取企业下消息开放场景群明细
+        
+        @param request: ListOrgMessageOpenSceneGroupsArchiveDetailsRequest
+        @return: ListOrgMessageOpenSceneGroupsArchiveDetailsResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkim__1__0_models.ListOrgMessageOpenSceneGroupsArchiveDetailsHeaders()
+        return self.list_org_message_open_scene_groups_archive_details_with_options(request, headers, runtime)
+
+    async def list_org_message_open_scene_groups_archive_details_async(
+        self,
+        request: dingtalkim__1__0_models.ListOrgMessageOpenSceneGroupsArchiveDetailsRequest,
+    ) -> dingtalkim__1__0_models.ListOrgMessageOpenSceneGroupsArchiveDetailsResponse:
+        """
+        @summary 获取企业下消息开放场景群明细
+        
+        @param request: ListOrgMessageOpenSceneGroupsArchiveDetailsRequest
+        @return: ListOrgMessageOpenSceneGroupsArchiveDetailsResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkim__1__0_models.ListOrgMessageOpenSceneGroupsArchiveDetailsHeaders()
+        return await self.list_org_message_open_scene_groups_archive_details_with_options_async(request, headers, runtime)
+
     def list_org_text_emotion_with_options(
         self,
         request: dingtalkim__1__0_models.ListOrgTextEmotionRequest,

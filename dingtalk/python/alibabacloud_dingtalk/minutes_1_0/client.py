@@ -2295,6 +2295,120 @@ class Client(OpenApiClient):
         headers = dingtalkminutes__1__0_models.QueryDingTalkAoneDeviceStatusHeaders()
         return await self.query_ding_talk_aone_device_status_with_options_async(request, headers, runtime)
 
+    def query_ding_talk_atwo_device_location_with_options(
+        self,
+        request: dingtalkminutes__1__0_models.QueryDingTalkAtwoDeviceLocationRequest,
+        headers: dingtalkminutes__1__0_models.QueryDingTalkAtwoDeviceLocationHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkminutes__1__0_models.QueryDingTalkAtwoDeviceLocationResponse:
+        """
+        @summary 查询A2企业版设备位置
+        
+        @param request: QueryDingTalkAtwoDeviceLocationRequest
+        @param headers: QueryDingTalkAtwoDeviceLocationHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: QueryDingTalkAtwoDeviceLocationResponse
+        """
+        UtilClient.validate_model(request)
+        body = {}
+        if not UtilClient.is_unset(request.sn):
+            body['sn'] = request.sn
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            body=OpenApiUtilClient.parse_to_map(body)
+        )
+        params = open_api_models.Params(
+            action='QueryDingTalkAtwoDeviceLocation',
+            version='minutes_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/minutes/smartdevice/device/location',
+            method='POST',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkminutes__1__0_models.QueryDingTalkAtwoDeviceLocationResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def query_ding_talk_atwo_device_location_with_options_async(
+        self,
+        request: dingtalkminutes__1__0_models.QueryDingTalkAtwoDeviceLocationRequest,
+        headers: dingtalkminutes__1__0_models.QueryDingTalkAtwoDeviceLocationHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkminutes__1__0_models.QueryDingTalkAtwoDeviceLocationResponse:
+        """
+        @summary 查询A2企业版设备位置
+        
+        @param request: QueryDingTalkAtwoDeviceLocationRequest
+        @param headers: QueryDingTalkAtwoDeviceLocationHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: QueryDingTalkAtwoDeviceLocationResponse
+        """
+        UtilClient.validate_model(request)
+        body = {}
+        if not UtilClient.is_unset(request.sn):
+            body['sn'] = request.sn
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            body=OpenApiUtilClient.parse_to_map(body)
+        )
+        params = open_api_models.Params(
+            action='QueryDingTalkAtwoDeviceLocation',
+            version='minutes_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/minutes/smartdevice/device/location',
+            method='POST',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkminutes__1__0_models.QueryDingTalkAtwoDeviceLocationResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def query_ding_talk_atwo_device_location(
+        self,
+        request: dingtalkminutes__1__0_models.QueryDingTalkAtwoDeviceLocationRequest,
+    ) -> dingtalkminutes__1__0_models.QueryDingTalkAtwoDeviceLocationResponse:
+        """
+        @summary 查询A2企业版设备位置
+        
+        @param request: QueryDingTalkAtwoDeviceLocationRequest
+        @return: QueryDingTalkAtwoDeviceLocationResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkminutes__1__0_models.QueryDingTalkAtwoDeviceLocationHeaders()
+        return self.query_ding_talk_atwo_device_location_with_options(request, headers, runtime)
+
+    async def query_ding_talk_atwo_device_location_async(
+        self,
+        request: dingtalkminutes__1__0_models.QueryDingTalkAtwoDeviceLocationRequest,
+    ) -> dingtalkminutes__1__0_models.QueryDingTalkAtwoDeviceLocationResponse:
+        """
+        @summary 查询A2企业版设备位置
+        
+        @param request: QueryDingTalkAtwoDeviceLocationRequest
+        @return: QueryDingTalkAtwoDeviceLocationResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkminutes__1__0_models.QueryDingTalkAtwoDeviceLocationHeaders()
+        return await self.query_ding_talk_atwo_device_location_with_options_async(request, headers, runtime)
+
     def query_minutes_basic_info_with_options(
         self,
         request: dingtalkminutes__1__0_models.QueryMinutesBasicInfoRequest,

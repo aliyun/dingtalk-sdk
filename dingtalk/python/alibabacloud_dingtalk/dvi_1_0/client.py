@@ -3889,6 +3889,128 @@ class Client(OpenApiClient):
         headers = dingtalkdvi__1__0_models.ListA1DeviceHeaders()
         return await self.list_a1device_with_options_async(request, headers, runtime)
 
+    def list_a1industry_user_devices_with_options(
+        self,
+        request: dingtalkdvi__1__0_models.ListA1IndustryUserDevicesRequest,
+        headers: dingtalkdvi__1__0_models.ListA1IndustryUserDevicesHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkdvi__1__0_models.ListA1IndustryUserDevicesResponse:
+        """
+        @summary 查询指定绑定人在授权企业中的 A1、A2 企业版设备
+        
+        @param request: ListA1IndustryUserDevicesRequest
+        @param headers: ListA1IndustryUserDevicesHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: ListA1IndustryUserDevicesResponse
+        """
+        UtilClient.validate_model(request)
+        body = {}
+        if not UtilClient.is_unset(request.max_results):
+            body['maxResults'] = request.max_results
+        if not UtilClient.is_unset(request.next_token):
+            body['nextToken'] = request.next_token
+        if not UtilClient.is_unset(request.union_id):
+            body['unionId'] = request.union_id
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            body=OpenApiUtilClient.parse_to_map(body)
+        )
+        params = open_api_models.Params(
+            action='ListA1IndustryUserDevices',
+            version='dvi_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/dvi/a1/industry/users/devices/query',
+            method='POST',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkdvi__1__0_models.ListA1IndustryUserDevicesResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def list_a1industry_user_devices_with_options_async(
+        self,
+        request: dingtalkdvi__1__0_models.ListA1IndustryUserDevicesRequest,
+        headers: dingtalkdvi__1__0_models.ListA1IndustryUserDevicesHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkdvi__1__0_models.ListA1IndustryUserDevicesResponse:
+        """
+        @summary 查询指定绑定人在授权企业中的 A1、A2 企业版设备
+        
+        @param request: ListA1IndustryUserDevicesRequest
+        @param headers: ListA1IndustryUserDevicesHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: ListA1IndustryUserDevicesResponse
+        """
+        UtilClient.validate_model(request)
+        body = {}
+        if not UtilClient.is_unset(request.max_results):
+            body['maxResults'] = request.max_results
+        if not UtilClient.is_unset(request.next_token):
+            body['nextToken'] = request.next_token
+        if not UtilClient.is_unset(request.union_id):
+            body['unionId'] = request.union_id
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            body=OpenApiUtilClient.parse_to_map(body)
+        )
+        params = open_api_models.Params(
+            action='ListA1IndustryUserDevices',
+            version='dvi_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/dvi/a1/industry/users/devices/query',
+            method='POST',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkdvi__1__0_models.ListA1IndustryUserDevicesResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def list_a1industry_user_devices(
+        self,
+        request: dingtalkdvi__1__0_models.ListA1IndustryUserDevicesRequest,
+    ) -> dingtalkdvi__1__0_models.ListA1IndustryUserDevicesResponse:
+        """
+        @summary 查询指定绑定人在授权企业中的 A1、A2 企业版设备
+        
+        @param request: ListA1IndustryUserDevicesRequest
+        @return: ListA1IndustryUserDevicesResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkdvi__1__0_models.ListA1IndustryUserDevicesHeaders()
+        return self.list_a1industry_user_devices_with_options(request, headers, runtime)
+
+    async def list_a1industry_user_devices_async(
+        self,
+        request: dingtalkdvi__1__0_models.ListA1IndustryUserDevicesRequest,
+    ) -> dingtalkdvi__1__0_models.ListA1IndustryUserDevicesResponse:
+        """
+        @summary 查询指定绑定人在授权企业中的 A1、A2 企业版设备
+        
+        @param request: ListA1IndustryUserDevicesRequest
+        @return: ListA1IndustryUserDevicesResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkdvi__1__0_models.ListA1IndustryUserDevicesHeaders()
+        return await self.list_a1industry_user_devices_with_options_async(request, headers, runtime)
+
     def list_customer_with_options(
         self,
         request: dingtalkdvi__1__0_models.ListCustomerRequest,

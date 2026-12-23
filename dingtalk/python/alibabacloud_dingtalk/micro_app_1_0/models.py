@@ -5011,8 +5011,12 @@ class ListAppPermissionsHeaders(TeaModel):
 
 
 class ListAppPermissionsRequest(TeaModel):
-    def __init__(self):
-        pass
+    def __init__(
+        self,
+        unified_app_id: str = None,
+    ):
+        # This parameter is required.
+        self.unified_app_id = unified_app_id
 
     def validate(self):
         pass
@@ -5023,10 +5027,14 @@ class ListAppPermissionsRequest(TeaModel):
             return _map
 
         result = dict()
+        if self.unified_app_id is not None:
+            result['unifiedAppId'] = self.unified_app_id
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('unifiedAppId') is not None:
+            self.unified_app_id = m.get('unifiedAppId')
         return self
 
 

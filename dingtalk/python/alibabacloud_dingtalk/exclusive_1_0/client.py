@@ -7010,6 +7010,120 @@ class Client(OpenApiClient):
         headers = dingtalkexclusive__1__0_models.GetInActiveUserListHeaders()
         return await self.get_in_active_user_list_with_options_async(request, headers, runtime)
 
+    def get_ios_certificate_expiry_with_options(
+        self,
+        request: dingtalkexclusive__1__0_models.GetIosCertificateExpiryRequest,
+        headers: dingtalkexclusive__1__0_models.GetIosCertificateExpiryHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkexclusive__1__0_models.GetIosCertificateExpiryResponse:
+        """
+        @summary 查询当前调用企业已保存的 iOS 证书有效期
+        
+        @param request: GetIosCertificateExpiryRequest
+        @param headers: GetIosCertificateExpiryHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: GetIosCertificateExpiryResponse
+        """
+        UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.type):
+            query['type'] = request.type
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query)
+        )
+        params = open_api_models.Params(
+            action='GetIosCertificateExpiry',
+            version='exclusive_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/exclusive/app/getIosCertificateExpiry',
+            method='GET',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkexclusive__1__0_models.GetIosCertificateExpiryResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def get_ios_certificate_expiry_with_options_async(
+        self,
+        request: dingtalkexclusive__1__0_models.GetIosCertificateExpiryRequest,
+        headers: dingtalkexclusive__1__0_models.GetIosCertificateExpiryHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkexclusive__1__0_models.GetIosCertificateExpiryResponse:
+        """
+        @summary 查询当前调用企业已保存的 iOS 证书有效期
+        
+        @param request: GetIosCertificateExpiryRequest
+        @param headers: GetIosCertificateExpiryHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: GetIosCertificateExpiryResponse
+        """
+        UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.type):
+            query['type'] = request.type
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query)
+        )
+        params = open_api_models.Params(
+            action='GetIosCertificateExpiry',
+            version='exclusive_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/exclusive/app/getIosCertificateExpiry',
+            method='GET',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkexclusive__1__0_models.GetIosCertificateExpiryResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def get_ios_certificate_expiry(
+        self,
+        request: dingtalkexclusive__1__0_models.GetIosCertificateExpiryRequest,
+    ) -> dingtalkexclusive__1__0_models.GetIosCertificateExpiryResponse:
+        """
+        @summary 查询当前调用企业已保存的 iOS 证书有效期
+        
+        @param request: GetIosCertificateExpiryRequest
+        @return: GetIosCertificateExpiryResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkexclusive__1__0_models.GetIosCertificateExpiryHeaders()
+        return self.get_ios_certificate_expiry_with_options(request, headers, runtime)
+
+    async def get_ios_certificate_expiry_async(
+        self,
+        request: dingtalkexclusive__1__0_models.GetIosCertificateExpiryRequest,
+    ) -> dingtalkexclusive__1__0_models.GetIosCertificateExpiryResponse:
+        """
+        @summary 查询当前调用企业已保存的 iOS 证书有效期
+        
+        @param request: GetIosCertificateExpiryRequest
+        @return: GetIosCertificateExpiryResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkexclusive__1__0_models.GetIosCertificateExpiryHeaders()
+        return await self.get_ios_certificate_expiry_with_options_async(request, headers, runtime)
+
     def get_last_org_auth_data_with_options(
         self,
         request: dingtalkexclusive__1__0_models.GetLastOrgAuthDataRequest,
