@@ -185,6 +185,9 @@ use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\ListConvNavTabResponse;
 use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\ListGroupTemplatesByOrgIdHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\ListGroupTemplatesByOrgIdRequest;
 use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\ListGroupTemplatesByOrgIdResponse;
+use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\ListOrgMessageOpenSceneGroupsArchiveDetailsHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\ListOrgMessageOpenSceneGroupsArchiveDetailsRequest;
+use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\ListOrgMessageOpenSceneGroupsArchiveDetailsResponse;
 use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\ListOrgTextEmotionHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\ListOrgTextEmotionRequest;
 use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\ListOrgTextEmotionResponse;
@@ -4370,6 +4373,72 @@ class Dingtalk extends OpenApiClient
         $headers = new ListGroupTemplatesByOrgIdHeaders([]);
 
         return $this->listGroupTemplatesByOrgIdWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * @summary 获取企业下消息开放场景群明细
+     *  *
+     * @param ListOrgMessageOpenSceneGroupsArchiveDetailsRequest $request ListOrgMessageOpenSceneGroupsArchiveDetailsRequest
+     * @param ListOrgMessageOpenSceneGroupsArchiveDetailsHeaders $headers ListOrgMessageOpenSceneGroupsArchiveDetailsHeaders
+     * @param RuntimeOptions                                     $runtime runtime options for this request RuntimeOptions
+     *
+     * @return ListOrgMessageOpenSceneGroupsArchiveDetailsResponse ListOrgMessageOpenSceneGroupsArchiveDetailsResponse
+     */
+    public function listOrgMessageOpenSceneGroupsArchiveDetailsWithOptions($request, $headers, $runtime)
+    {
+        Utils::validateModel($request);
+        $query = [];
+        if (!Utils::isUnset($request->maxResults)) {
+            $query['maxResults'] = $request->maxResults;
+        }
+        if (!Utils::isUnset($request->nextToken)) {
+            $query['nextToken'] = $request->nextToken;
+        }
+        if (!Utils::isUnset($request->startTime)) {
+            $query['startTime'] = $request->startTime;
+        }
+        if (!Utils::isUnset($request->templateId)) {
+            $query['templateId'] = $request->templateId;
+        }
+        $realHeaders = [];
+        if (!Utils::isUnset($headers->commonHeaders)) {
+            $realHeaders = $headers->commonHeaders;
+        }
+        if (!Utils::isUnset($headers->xAcsDingtalkAccessToken)) {
+            $realHeaders['x-acs-dingtalk-access-token'] = Utils::toJSONString($headers->xAcsDingtalkAccessToken);
+        }
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'query' => OpenApiUtilClient::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListOrgMessageOpenSceneGroupsArchiveDetails',
+            'version' => 'im_1.0',
+            'protocol' => 'HTTP',
+            'pathname' => '/v1.0/im/chats/sceneGroups/archiveDetails',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'none',
+            'bodyType' => 'json',
+        ]);
+
+        return ListOrgMessageOpenSceneGroupsArchiveDetailsResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * @summary 获取企业下消息开放场景群明细
+     *  *
+     * @param ListOrgMessageOpenSceneGroupsArchiveDetailsRequest $request ListOrgMessageOpenSceneGroupsArchiveDetailsRequest
+     *
+     * @return ListOrgMessageOpenSceneGroupsArchiveDetailsResponse ListOrgMessageOpenSceneGroupsArchiveDetailsResponse
+     */
+    public function listOrgMessageOpenSceneGroupsArchiveDetails($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new ListOrgMessageOpenSceneGroupsArchiveDetailsHeaders([]);
+
+        return $this->listOrgMessageOpenSceneGroupsArchiveDetailsWithOptions($request, $headers, $runtime);
     }
 
     /**

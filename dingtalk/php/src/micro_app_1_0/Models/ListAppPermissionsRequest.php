@@ -8,11 +8,26 @@ use AlibabaCloud\Tea\Model;
 
 class ListAppPermissionsRequest extends Model
 {
+    /**
+     * @description This parameter is required.
+     *
+     * @var string
+     */
+    public $unifiedAppId;
+    protected $_name = [
+        'unifiedAppId' => 'unifiedAppId',
+    ];
+
     public function validate() {}
 
     public function toMap()
     {
-        return [];
+        $res = [];
+        if (null !== $this->unifiedAppId) {
+            $res['unifiedAppId'] = $this->unifiedAppId;
+        }
+
+        return $res;
     }
 
     /**
@@ -22,6 +37,11 @@ class ListAppPermissionsRequest extends Model
      */
     public static function fromMap($map = [])
     {
-        return new self();
+        $model = new self();
+        if (isset($map['unifiedAppId'])) {
+            $model->unifiedAppId = $map['unifiedAppId'];
+        }
+
+        return $model;
     }
 }

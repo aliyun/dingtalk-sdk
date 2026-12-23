@@ -59,6 +59,9 @@ use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\QueryCreateMinutesListResponse
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\QueryDingTalkAoneDeviceStatusHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\QueryDingTalkAoneDeviceStatusRequest;
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\QueryDingTalkAoneDeviceStatusResponse;
+use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\QueryDingTalkAtwoDeviceLocationHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\QueryDingTalkAtwoDeviceLocationRequest;
+use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\QueryDingTalkAtwoDeviceLocationResponse;
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\QueryMinutesBasicInfoHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\QueryMinutesBasicInfoRequest;
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\QueryMinutesBasicInfoResponse;
@@ -1334,6 +1337,63 @@ class Dingtalk extends OpenApiClient
         $headers = new QueryDingTalkAoneDeviceStatusHeaders([]);
 
         return $this->queryDingTalkAoneDeviceStatusWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * @summary 查询A2企业版设备位置
+     *  *
+     * @param QueryDingTalkAtwoDeviceLocationRequest $request QueryDingTalkAtwoDeviceLocationRequest
+     * @param QueryDingTalkAtwoDeviceLocationHeaders $headers QueryDingTalkAtwoDeviceLocationHeaders
+     * @param RuntimeOptions                         $runtime runtime options for this request RuntimeOptions
+     *
+     * @return QueryDingTalkAtwoDeviceLocationResponse QueryDingTalkAtwoDeviceLocationResponse
+     */
+    public function queryDingTalkAtwoDeviceLocationWithOptions($request, $headers, $runtime)
+    {
+        Utils::validateModel($request);
+        $body = [];
+        if (!Utils::isUnset($request->sn)) {
+            $body['sn'] = $request->sn;
+        }
+        $realHeaders = [];
+        if (!Utils::isUnset($headers->commonHeaders)) {
+            $realHeaders = $headers->commonHeaders;
+        }
+        if (!Utils::isUnset($headers->xAcsDingtalkAccessToken)) {
+            $realHeaders['x-acs-dingtalk-access-token'] = Utils::toJSONString($headers->xAcsDingtalkAccessToken);
+        }
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'body' => OpenApiUtilClient::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'QueryDingTalkAtwoDeviceLocation',
+            'version' => 'minutes_1.0',
+            'protocol' => 'HTTP',
+            'pathname' => '/v1.0/minutes/smartdevice/device/location',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'none',
+            'bodyType' => 'json',
+        ]);
+
+        return QueryDingTalkAtwoDeviceLocationResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * @summary 查询A2企业版设备位置
+     *  *
+     * @param QueryDingTalkAtwoDeviceLocationRequest $request QueryDingTalkAtwoDeviceLocationRequest
+     *
+     * @return QueryDingTalkAtwoDeviceLocationResponse QueryDingTalkAtwoDeviceLocationResponse
+     */
+    public function queryDingTalkAtwoDeviceLocation($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new QueryDingTalkAtwoDeviceLocationHeaders([]);
+
+        return $this->queryDingTalkAtwoDeviceLocationWithOptions($request, $headers, $runtime);
     }
 
     /**

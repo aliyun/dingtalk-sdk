@@ -11,7 +11,7 @@ class GetMsgRecordDetailRequest extends Model
     /**
      * @description This parameter is required.
      *
-     * @example pushkxQ2b2DTDAb0qkTjNdKLmwiEiE
+     * @example pushkxQxx2b2xxxxxxdKLmwiEiE
      *
      * @var string
      */

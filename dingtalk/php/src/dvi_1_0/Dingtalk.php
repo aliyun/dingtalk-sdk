@@ -105,6 +105,9 @@ use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\GetTranscriptSummaryResponse;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\ListA1DeviceHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\ListA1DeviceRequest;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\ListA1DeviceResponse;
+use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\ListA1IndustryUserDevicesHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\ListA1IndustryUserDevicesRequest;
+use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\ListA1IndustryUserDevicesResponse;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\ListCustomerHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\ListCustomerRequest;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\ListCustomerResponse;
@@ -2187,6 +2190,69 @@ class Dingtalk extends OpenApiClient
         $headers = new ListA1DeviceHeaders([]);
 
         return $this->listA1DeviceWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * @summary 查询指定绑定人在授权企业中的 A1、A2 企业版设备
+     *  *
+     * @param ListA1IndustryUserDevicesRequest $request ListA1IndustryUserDevicesRequest
+     * @param ListA1IndustryUserDevicesHeaders $headers ListA1IndustryUserDevicesHeaders
+     * @param RuntimeOptions                   $runtime runtime options for this request RuntimeOptions
+     *
+     * @return ListA1IndustryUserDevicesResponse ListA1IndustryUserDevicesResponse
+     */
+    public function listA1IndustryUserDevicesWithOptions($request, $headers, $runtime)
+    {
+        Utils::validateModel($request);
+        $body = [];
+        if (!Utils::isUnset($request->maxResults)) {
+            $body['maxResults'] = $request->maxResults;
+        }
+        if (!Utils::isUnset($request->nextToken)) {
+            $body['nextToken'] = $request->nextToken;
+        }
+        if (!Utils::isUnset($request->unionId)) {
+            $body['unionId'] = $request->unionId;
+        }
+        $realHeaders = [];
+        if (!Utils::isUnset($headers->commonHeaders)) {
+            $realHeaders = $headers->commonHeaders;
+        }
+        if (!Utils::isUnset($headers->xAcsDingtalkAccessToken)) {
+            $realHeaders['x-acs-dingtalk-access-token'] = Utils::toJSONString($headers->xAcsDingtalkAccessToken);
+        }
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'body' => OpenApiUtilClient::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'ListA1IndustryUserDevices',
+            'version' => 'dvi_1.0',
+            'protocol' => 'HTTP',
+            'pathname' => '/v1.0/dvi/a1/industry/users/devices/query',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'none',
+            'bodyType' => 'json',
+        ]);
+
+        return ListA1IndustryUserDevicesResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * @summary 查询指定绑定人在授权企业中的 A1、A2 企业版设备
+     *  *
+     * @param ListA1IndustryUserDevicesRequest $request ListA1IndustryUserDevicesRequest
+     *
+     * @return ListA1IndustryUserDevicesResponse ListA1IndustryUserDevicesResponse
+     */
+    public function listA1IndustryUserDevices($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new ListA1IndustryUserDevicesHeaders([]);
+
+        return $this->listA1IndustryUserDevicesWithOptions($request, $headers, $runtime);
     }
 
     /**

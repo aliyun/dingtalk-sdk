@@ -123,6 +123,9 @@ use AlibabaCloud\SDK\Dingtalk\Vcontact_1_0\Models\GetCardInfoResponse;
 use AlibabaCloud\SDK\Dingtalk\Vcontact_1_0\Models\GetCardInUserHolderHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vcontact_1_0\Models\GetCardInUserHolderRequest;
 use AlibabaCloud\SDK\Dingtalk\Vcontact_1_0\Models\GetCardInUserHolderResponse;
+use AlibabaCloud\SDK\Dingtalk\Vcontact_1_0\Models\GetContactBenefitUsageHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vcontact_1_0\Models\GetContactBenefitUsageRequest;
+use AlibabaCloud\SDK\Dingtalk\Vcontact_1_0\Models\GetContactBenefitUsageResponse;
 use AlibabaCloud\SDK\Dingtalk\Vcontact_1_0\Models\GetContactHideBySceneSettingHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vcontact_1_0\Models\GetContactHideBySceneSettingRequest;
 use AlibabaCloud\SDK\Dingtalk\Vcontact_1_0\Models\GetContactHideBySceneSettingResponse;
@@ -2836,6 +2839,58 @@ class Dingtalk extends OpenApiClient
         $headers = new GetCardInfoHeaders([]);
 
         return $this->getCardInfoWithOptions($cardId, $request, $headers, $runtime);
+    }
+
+    /**
+     * @summary 查询企业账号、通讯录及高管模式的实际用量和额度
+     *  *
+     * @param GetContactBenefitUsageRequest $request GetContactBenefitUsageRequest
+     * @param GetContactBenefitUsageHeaders $headers GetContactBenefitUsageHeaders
+     * @param RuntimeOptions                $runtime runtime options for this request RuntimeOptions
+     *
+     * @return GetContactBenefitUsageResponse GetContactBenefitUsageResponse
+     */
+    public function getContactBenefitUsageWithOptions($request, $headers, $runtime)
+    {
+        Utils::validateModel($request);
+        $realHeaders = [];
+        if (!Utils::isUnset($headers->commonHeaders)) {
+            $realHeaders = $headers->commonHeaders;
+        }
+        if (!Utils::isUnset($headers->xAcsDingtalkAccessToken)) {
+            $realHeaders['x-acs-dingtalk-access-token'] = Utils::toJSONString($headers->xAcsDingtalkAccessToken);
+        }
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+        ]);
+        $params = new Params([
+            'action' => 'GetContactBenefitUsage',
+            'version' => 'contact_1.0',
+            'protocol' => 'HTTP',
+            'pathname' => '/v1.0/contact/exclusiveBenefitUsage',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'none',
+            'bodyType' => 'json',
+        ]);
+
+        return GetContactBenefitUsageResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * @summary 查询企业账号、通讯录及高管模式的实际用量和额度
+     *  *
+     * @param GetContactBenefitUsageRequest $request GetContactBenefitUsageRequest
+     *
+     * @return GetContactBenefitUsageResponse GetContactBenefitUsageResponse
+     */
+    public function getContactBenefitUsage($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new GetContactBenefitUsageHeaders([]);
+
+        return $this->getContactBenefitUsageWithOptions($request, $headers, $runtime);
     }
 
     /**

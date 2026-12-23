@@ -37,9 +37,11 @@ use AlibabaCloud\SDK\Dingtalk\Vstorage_2_0\Models\ListPermissionsResponse;
 use AlibabaCloud\SDK\Dingtalk\Vstorage_2_0\Models\ListRecentsHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vstorage_2_0\Models\ListRecentsRequest;
 use AlibabaCloud\SDK\Dingtalk\Vstorage_2_0\Models\ListRecentsResponse;
+use AlibabaCloud\SDK\Dingtalk\Vstorage_2_0\Models\ListRecentsShrinkRequest;
 use AlibabaCloud\SDK\Dingtalk\Vstorage_2_0\Models\ListStarsHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vstorage_2_0\Models\ListStarsRequest;
 use AlibabaCloud\SDK\Dingtalk\Vstorage_2_0\Models\ListStarsResponse;
+use AlibabaCloud\SDK\Dingtalk\Vstorage_2_0\Models\ListStarsShrinkRequest;
 use AlibabaCloud\SDK\Dingtalk\Vstorage_2_0\Models\ManagerGetDefaultHandOverUserHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vstorage_2_0\Models\ManagerGetDefaultHandOverUserRequest;
 use AlibabaCloud\SDK\Dingtalk\Vstorage_2_0\Models\ManagerGetDefaultHandOverUserResponse;
@@ -728,18 +730,26 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取用户最近访问列表
      *  *
-     * @param ListRecentsRequest $request ListRecentsRequest
+     * @param ListRecentsRequest $tmpReq  ListRecentsRequest
      * @param ListRecentsHeaders $headers ListRecentsHeaders
      * @param RuntimeOptions     $runtime runtime options for this request RuntimeOptions
      *
      * @return ListRecentsResponse ListRecentsResponse
      */
-    public function listRecentsWithOptions($request, $headers, $runtime)
+    public function listRecentsWithOptions($tmpReq, $headers, $runtime)
     {
-        Utils::validateModel($request);
+        Utils::validateModel($tmpReq);
+        $request = new ListRecentsShrinkRequest([]);
+        OpenApiUtilClient::convert($tmpReq, $request);
+        if (!Utils::isUnset($tmpReq->fileTypes)) {
+            $request->fileTypesShrink = OpenApiUtilClient::arrayToStringWithSpecifiedStyle($tmpReq->fileTypes, 'fileTypes', 'json');
+        }
+        if (!Utils::isUnset($tmpReq->operateTypes)) {
+            $request->operateTypesShrink = OpenApiUtilClient::arrayToStringWithSpecifiedStyle($tmpReq->operateTypes, 'operateTypes', 'json');
+        }
         $query = [];
-        if (!Utils::isUnset($request->fileTypes)) {
-            $query['fileTypes'] = $request->fileTypes;
+        if (!Utils::isUnset($request->fileTypesShrink)) {
+            $query['fileTypes'] = $request->fileTypesShrink;
         }
         if (!Utils::isUnset($request->maxResults)) {
             $query['maxResults'] = $request->maxResults;
@@ -747,8 +757,8 @@ class Dingtalk extends OpenApiClient
         if (!Utils::isUnset($request->nextToken)) {
             $query['nextToken'] = $request->nextToken;
         }
-        if (!Utils::isUnset($request->operateTypes)) {
-            $query['operateTypes'] = $request->operateTypes;
+        if (!Utils::isUnset($request->operateTypesShrink)) {
+            $query['operateTypes'] = $request->operateTypesShrink;
         }
         if (!Utils::isUnset($request->operatorId)) {
             $query['operatorId'] = $request->operatorId;
@@ -797,15 +807,20 @@ class Dingtalk extends OpenApiClient
     /**
      * @summary 获取用户收藏列表
      *  *
-     * @param ListStarsRequest $request ListStarsRequest
+     * @param ListStarsRequest $tmpReq  ListStarsRequest
      * @param ListStarsHeaders $headers ListStarsHeaders
      * @param RuntimeOptions   $runtime runtime options for this request RuntimeOptions
      *
      * @return ListStarsResponse ListStarsResponse
      */
-    public function listStarsWithOptions($request, $headers, $runtime)
+    public function listStarsWithOptions($tmpReq, $headers, $runtime)
     {
-        Utils::validateModel($request);
+        Utils::validateModel($tmpReq);
+        $request = new ListStarsShrinkRequest([]);
+        OpenApiUtilClient::convert($tmpReq, $request);
+        if (!Utils::isUnset($tmpReq->supportResourceTypes)) {
+            $request->supportResourceTypesShrink = OpenApiUtilClient::arrayToStringWithSpecifiedStyle($tmpReq->supportResourceTypes, 'supportResourceTypes', 'json');
+        }
         $query = [];
         if (!Utils::isUnset($request->maxResults)) {
             $query['maxResults'] = $request->maxResults;
@@ -822,8 +837,8 @@ class Dingtalk extends OpenApiClient
         if (!Utils::isUnset($request->sortType)) {
             $query['sortType'] = $request->sortType;
         }
-        if (!Utils::isUnset($request->supportResourceTypes)) {
-            $query['supportResourceTypes'] = $request->supportResourceTypes;
+        if (!Utils::isUnset($request->supportResourceTypesShrink)) {
+            $query['supportResourceTypes'] = $request->supportResourceTypesShrink;
         }
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {

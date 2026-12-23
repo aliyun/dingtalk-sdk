@@ -178,6 +178,9 @@ use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetGroupOrgByCidResponse;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetInActiveUserListHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetInActiveUserListRequest;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetInActiveUserListResponse;
+use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetIosCertificateExpiryHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetIosCertificateExpiryRequest;
+use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetIosCertificateExpiryResponse;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetLastOrgAuthDataHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetLastOrgAuthDataRequest;
 use AlibabaCloud\SDK\Dingtalk\Vexclusive_1_0\Models\GetLastOrgAuthDataResponse;
@@ -4051,6 +4054,63 @@ class Dingtalk extends OpenApiClient
         $headers = new GetInActiveUserListHeaders([]);
 
         return $this->getInActiveUserListWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * @summary 查询当前调用企业已保存的 iOS 证书有效期
+     *  *
+     * @param GetIosCertificateExpiryRequest $request GetIosCertificateExpiryRequest
+     * @param GetIosCertificateExpiryHeaders $headers GetIosCertificateExpiryHeaders
+     * @param RuntimeOptions                 $runtime runtime options for this request RuntimeOptions
+     *
+     * @return GetIosCertificateExpiryResponse GetIosCertificateExpiryResponse
+     */
+    public function getIosCertificateExpiryWithOptions($request, $headers, $runtime)
+    {
+        Utils::validateModel($request);
+        $query = [];
+        if (!Utils::isUnset($request->type)) {
+            $query['type'] = $request->type;
+        }
+        $realHeaders = [];
+        if (!Utils::isUnset($headers->commonHeaders)) {
+            $realHeaders = $headers->commonHeaders;
+        }
+        if (!Utils::isUnset($headers->xAcsDingtalkAccessToken)) {
+            $realHeaders['x-acs-dingtalk-access-token'] = Utils::toJSONString($headers->xAcsDingtalkAccessToken);
+        }
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'query' => OpenApiUtilClient::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetIosCertificateExpiry',
+            'version' => 'exclusive_1.0',
+            'protocol' => 'HTTP',
+            'pathname' => '/v1.0/exclusive/app/getIosCertificateExpiry',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'none',
+            'bodyType' => 'json',
+        ]);
+
+        return GetIosCertificateExpiryResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * @summary 查询当前调用企业已保存的 iOS 证书有效期
+     *  *
+     * @param GetIosCertificateExpiryRequest $request GetIosCertificateExpiryRequest
+     *
+     * @return GetIosCertificateExpiryResponse GetIosCertificateExpiryResponse
+     */
+    public function getIosCertificateExpiry($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new GetIosCertificateExpiryHeaders([]);
+
+        return $this->getIosCertificateExpiryWithOptions($request, $headers, $runtime);
     }
 
     /**
