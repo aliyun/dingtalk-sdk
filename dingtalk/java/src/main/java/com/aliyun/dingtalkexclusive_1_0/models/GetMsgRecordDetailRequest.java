@@ -8,7 +8,7 @@ public class GetMsgRecordDetailRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>pushkxQ2b2DTDAb0qkTjNdKLmwiEiE</p>
+     * <p>pushkxQxx2b2xxxxxxdKLmwiEiE</p>
      */
     @NameInMap("task_id")
     public String taskId;

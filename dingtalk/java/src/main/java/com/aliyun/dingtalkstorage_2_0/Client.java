@@ -654,16 +654,26 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>获取用户最近访问列表</p>
      * 
-     * @param request ListRecentsRequest
+     * @param tmpReq ListRecentsRequest
      * @param headers ListRecentsHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return ListRecentsResponse
      */
-    public ListRecentsResponse listRecentsWithOptions(ListRecentsRequest request, ListRecentsHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
+    public ListRecentsResponse listRecentsWithOptions(ListRecentsRequest tmpReq, ListRecentsHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        ListRecentsShrinkRequest request = new ListRecentsShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.fileTypes)) {
+            request.fileTypesShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.fileTypes, "fileTypes", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.operateTypes)) {
+            request.operateTypesShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.operateTypes, "operateTypes", "json");
+        }
+
         java.util.Map<String, Object> query = new java.util.HashMap<>();
-        if (!com.aliyun.teautil.Common.isUnset(request.fileTypes)) {
-            query.put("fileTypes", request.fileTypes);
+        if (!com.aliyun.teautil.Common.isUnset(request.fileTypesShrink)) {
+            query.put("fileTypes", request.fileTypesShrink);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
@@ -674,8 +684,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("nextToken", request.nextToken);
         }
 
-        if (!com.aliyun.teautil.Common.isUnset(request.operateTypes)) {
-            query.put("operateTypes", request.operateTypes);
+        if (!com.aliyun.teautil.Common.isUnset(request.operateTypesShrink)) {
+            query.put("operateTypes", request.operateTypesShrink);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.operatorId)) {
@@ -726,13 +736,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>获取用户收藏列表</p>
      * 
-     * @param request ListStarsRequest
+     * @param tmpReq ListStarsRequest
      * @param headers ListStarsHeaders
      * @param runtime runtime options for this request RuntimeOptions
      * @return ListStarsResponse
      */
-    public ListStarsResponse listStarsWithOptions(ListStarsRequest request, ListStarsHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
+    public ListStarsResponse listStarsWithOptions(ListStarsRequest tmpReq, ListStarsHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        ListStarsShrinkRequest request = new ListStarsShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.supportResourceTypes)) {
+            request.supportResourceTypesShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.supportResourceTypes, "supportResourceTypes", "json");
+        }
+
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
             query.put("maxResults", request.maxResults);
@@ -754,8 +770,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("sortType", request.sortType);
         }
 
-        if (!com.aliyun.teautil.Common.isUnset(request.supportResourceTypes)) {
-            query.put("supportResourceTypes", request.supportResourceTypes);
+        if (!com.aliyun.teautil.Common.isUnset(request.supportResourceTypesShrink)) {
+            query.put("supportResourceTypes", request.supportResourceTypesShrink);
         }
 
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();

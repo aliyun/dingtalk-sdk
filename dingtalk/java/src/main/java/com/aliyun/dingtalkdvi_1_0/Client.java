@@ -1959,6 +1959,70 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>查询指定绑定人在授权企业中的 A1、A2 企业版设备</p>
+     * 
+     * @param request ListA1IndustryUserDevicesRequest
+     * @param headers ListA1IndustryUserDevicesHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListA1IndustryUserDevicesResponse
+     */
+    public ListA1IndustryUserDevicesResponse listA1IndustryUserDevicesWithOptions(ListA1IndustryUserDevicesRequest request, ListA1IndustryUserDevicesHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            body.put("maxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            body.put("nextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.unionId)) {
+            body.put("unionId", request.unionId);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xAcsDingtalkAccessToken)) {
+            realHeaders.put("x-acs-dingtalk-access-token", com.aliyun.teautil.Common.toJSONString(headers.xAcsDingtalkAccessToken));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListA1IndustryUserDevices"),
+            new TeaPair("version", "dvi_1.0"),
+            new TeaPair("protocol", "HTTP"),
+            new TeaPair("pathname", "/v1.0/dvi/a1/industry/users/devices/query"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "none"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new ListA1IndustryUserDevicesResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>查询指定绑定人在授权企业中的 A1、A2 企业版设备</p>
+     * 
+     * @param request ListA1IndustryUserDevicesRequest
+     * @return ListA1IndustryUserDevicesResponse
+     */
+    public ListA1IndustryUserDevicesResponse listA1IndustryUserDevices(ListA1IndustryUserDevicesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        ListA1IndustryUserDevicesHeaders headers = new ListA1IndustryUserDevicesHeaders();
+        return this.listA1IndustryUserDevicesWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>查询客户列表</p>
      * 
      * @param request ListCustomerRequest
