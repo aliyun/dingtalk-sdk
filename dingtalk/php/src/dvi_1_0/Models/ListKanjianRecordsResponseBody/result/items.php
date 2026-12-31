@@ -9,6 +9,11 @@ use AlibabaCloud\Tea\Model;
 class items extends Model
 {
     /**
+     * @var string
+     */
+    public $bizId;
+
+    /**
      * @example zhangsan
      *
      * @var string
@@ -65,6 +70,13 @@ class items extends Model
     public $mediaUrl;
 
     /**
+     * @example clip-001
+     *
+     * @var string
+     */
+    public $reason;
+
+    /**
      * @example record0001
      *
      * @var string
@@ -113,6 +125,7 @@ class items extends Model
      */
     public $uploadProgress;
     protected $_name = [
+        'bizId' => 'bizId',
         'creatorName' => 'creatorName',
         'deviceSn' => 'deviceSn',
         'duration' => 'duration',
@@ -121,6 +134,7 @@ class items extends Model
         'mainTaskId' => 'mainTaskId',
         'mainTaskTitle' => 'mainTaskTitle',
         'mediaUrl' => 'mediaUrl',
+        'reason' => 'reason',
         'recordId' => 'recordId',
         'source' => 'source',
         'startTime' => 'startTime',
@@ -135,6 +149,9 @@ class items extends Model
     public function toMap()
     {
         $res = [];
+        if (null !== $this->bizId) {
+            $res['bizId'] = $this->bizId;
+        }
         if (null !== $this->creatorName) {
             $res['creatorName'] = $this->creatorName;
         }
@@ -158,6 +175,9 @@ class items extends Model
         }
         if (null !== $this->mediaUrl) {
             $res['mediaUrl'] = $this->mediaUrl;
+        }
+        if (null !== $this->reason) {
+            $res['reason'] = $this->reason;
         }
         if (null !== $this->recordId) {
             $res['recordId'] = $this->recordId;
@@ -192,6 +212,9 @@ class items extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['bizId'])) {
+            $model->bizId = $map['bizId'];
+        }
         if (isset($map['creatorName'])) {
             $model->creatorName = $map['creatorName'];
         }
@@ -215,6 +238,9 @@ class items extends Model
         }
         if (isset($map['mediaUrl'])) {
             $model->mediaUrl = $map['mediaUrl'];
+        }
+        if (isset($map['reason'])) {
+            $model->reason = $map['reason'];
         }
         if (isset($map['recordId'])) {
             $model->recordId = $map['recordId'];

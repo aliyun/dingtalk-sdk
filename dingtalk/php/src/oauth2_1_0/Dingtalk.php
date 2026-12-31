@@ -5,6 +5,9 @@
 namespace AlibabaCloud\SDK\Dingtalk\Voauth2_1_0;
 
 use AlibabaCloud\OpenApiUtil\OpenApiUtilClient;
+use AlibabaCloud\SDK\Dingtalk\Voauth2_1_0\Models\BatchQueryAppPermissionStatusesHeaders;
+use AlibabaCloud\SDK\Dingtalk\Voauth2_1_0\Models\BatchQueryAppPermissionStatusesRequest;
+use AlibabaCloud\SDK\Dingtalk\Voauth2_1_0\Models\BatchQueryAppPermissionStatusesResponse;
 use AlibabaCloud\SDK\Dingtalk\Voauth2_1_0\Models\CreateJsapiTicketHeaders;
 use AlibabaCloud\SDK\Dingtalk\Voauth2_1_0\Models\CreateJsapiTicketRequest;
 use AlibabaCloud\SDK\Dingtalk\Voauth2_1_0\Models\CreateJsapiTicketResponse;
@@ -51,6 +54,66 @@ class Dingtalk extends OpenApiClient
         if (Utils::empty_($this->_endpoint)) {
             $this->_endpoint = 'api.dingtalk.com';
         }
+    }
+
+    /**
+     * @summary 批量查询第三方应用在授权企业的接口权限状态
+     *  *
+     * @param BatchQueryAppPermissionStatusesRequest $request BatchQueryAppPermissionStatusesRequest
+     * @param BatchQueryAppPermissionStatusesHeaders $headers BatchQueryAppPermissionStatusesHeaders
+     * @param RuntimeOptions                         $runtime runtime options for this request RuntimeOptions
+     *
+     * @return BatchQueryAppPermissionStatusesResponse BatchQueryAppPermissionStatusesResponse
+     */
+    public function batchQueryAppPermissionStatusesWithOptions($request, $headers, $runtime)
+    {
+        Utils::validateModel($request);
+        $body = [];
+        if (!Utils::isUnset($request->permissionCodes)) {
+            $body['permissionCodes'] = $request->permissionCodes;
+        }
+        $realHeaders = [];
+        if (!Utils::isUnset($headers->commonHeaders)) {
+            $realHeaders = $headers->commonHeaders;
+        }
+        if (!Utils::isUnset($headers->xAcsDingtalkAccessToken)) {
+            $realHeaders['x-acs-dingtalk-access-token'] = Utils::toJSONString($headers->xAcsDingtalkAccessToken);
+        }
+        if (!Utils::isUnset($headers->xAcsDingtalkAccessToken)) {
+            $realHeaders['x-acs-dingtalk-access-token'] = Utils::toJSONString($headers->xAcsDingtalkAccessToken);
+        }
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'body' => OpenApiUtilClient::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'BatchQueryAppPermissionStatuses',
+            'version' => 'oauth2_1.0',
+            'protocol' => 'HTTP',
+            'pathname' => '/v1.0/oauth2/apps/permissions/batchQuery',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'none',
+            'bodyType' => 'json',
+        ]);
+
+        return BatchQueryAppPermissionStatusesResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * @summary 批量查询第三方应用在授权企业的接口权限状态
+     *  *
+     * @param BatchQueryAppPermissionStatusesRequest $request BatchQueryAppPermissionStatusesRequest
+     *
+     * @return BatchQueryAppPermissionStatusesResponse BatchQueryAppPermissionStatusesResponse
+     */
+    public function batchQueryAppPermissionStatuses($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new BatchQueryAppPermissionStatusesHeaders([]);
+
+        return $this->batchQueryAppPermissionStatusesWithOptions($request, $headers, $runtime);
     }
 
     /**

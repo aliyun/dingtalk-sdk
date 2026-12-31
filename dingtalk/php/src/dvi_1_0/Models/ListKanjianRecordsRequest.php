@@ -49,6 +49,13 @@ class ListKanjianRecordsRequest extends Model
     public $pageSize;
 
     /**
+     * @example dingtalk_bv
+     *
+     * @var string
+     */
+    public $source;
+
+    /**
      * @example 1760000000000
      *
      * @var int
@@ -61,6 +68,7 @@ class ListKanjianRecordsRequest extends Model
         'mainTaskId' => 'mainTaskId',
         'operatorUserId' => 'operatorUserId',
         'pageSize' => 'pageSize',
+        'source' => 'source',
         'startTime' => 'startTime',
     ];
 
@@ -86,6 +94,9 @@ class ListKanjianRecordsRequest extends Model
         }
         if (null !== $this->pageSize) {
             $res['pageSize'] = $this->pageSize;
+        }
+        if (null !== $this->source) {
+            $res['source'] = $this->source;
         }
         if (null !== $this->startTime) {
             $res['startTime'] = $this->startTime;
@@ -119,6 +130,9 @@ class ListKanjianRecordsRequest extends Model
         }
         if (isset($map['pageSize'])) {
             $model->pageSize = $map['pageSize'];
+        }
+        if (isset($map['source'])) {
+            $model->source = $map['source'];
         }
         if (isset($map['startTime'])) {
             $model->startTime = $map['startTime'];

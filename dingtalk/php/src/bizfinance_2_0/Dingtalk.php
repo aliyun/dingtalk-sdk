@@ -125,6 +125,9 @@ use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryCategoryByPageResponse
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryCityHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryCityRequest;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryCityResponse;
+use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryCollectionClaimTradesHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryCollectionClaimTradesRequest;
+use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryCollectionClaimTradesResponse;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryCollectionInfoListHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryCollectionInfoListRequest;
 use AlibabaCloud\SDK\Dingtalk\Vbizfinance_2_0\Models\QueryCollectionInfoListResponse;
@@ -2824,6 +2827,63 @@ class Dingtalk extends OpenApiClient
         $headers = new QueryCityHeaders([]);
 
         return $this->queryCityWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * @summary 根据回款审批单号查询认领流水
+     *  *
+     * @param QueryCollectionClaimTradesRequest $request QueryCollectionClaimTradesRequest
+     * @param QueryCollectionClaimTradesHeaders $headers QueryCollectionClaimTradesHeaders
+     * @param RuntimeOptions                    $runtime runtime options for this request RuntimeOptions
+     *
+     * @return QueryCollectionClaimTradesResponse QueryCollectionClaimTradesResponse
+     */
+    public function queryCollectionClaimTradesWithOptions($request, $headers, $runtime)
+    {
+        Utils::validateModel($request);
+        $query = [];
+        if (!Utils::isUnset($request->businessId)) {
+            $query['businessId'] = $request->businessId;
+        }
+        $realHeaders = [];
+        if (!Utils::isUnset($headers->commonHeaders)) {
+            $realHeaders = $headers->commonHeaders;
+        }
+        if (!Utils::isUnset($headers->xAcsDingtalkAccessToken)) {
+            $realHeaders['x-acs-dingtalk-access-token'] = Utils::toJSONString($headers->xAcsDingtalkAccessToken);
+        }
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'query' => OpenApiUtilClient::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'QueryCollectionClaimTrades',
+            'version' => 'bizfinance_2.0',
+            'protocol' => 'HTTP',
+            'pathname' => '/v2.0/bizfinance/me/collections/claimTrades',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'none',
+            'bodyType' => 'json',
+        ]);
+
+        return QueryCollectionClaimTradesResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * @summary 根据回款审批单号查询认领流水
+     *  *
+     * @param QueryCollectionClaimTradesRequest $request QueryCollectionClaimTradesRequest
+     *
+     * @return QueryCollectionClaimTradesResponse QueryCollectionClaimTradesResponse
+     */
+    public function queryCollectionClaimTrades($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new QueryCollectionClaimTradesHeaders([]);
+
+        return $this->queryCollectionClaimTradesWithOptions($request, $headers, $runtime);
     }
 
     /**

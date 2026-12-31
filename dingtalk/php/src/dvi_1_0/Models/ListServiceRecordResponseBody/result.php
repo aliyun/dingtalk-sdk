@@ -34,6 +34,11 @@ class result extends Model
     /**
      * @var string
      */
+    public $orderNo;
+
+    /**
+     * @var string
+     */
     public $outBizData;
 
     /**
@@ -75,6 +80,7 @@ class result extends Model
         'deviceSn' => 'deviceSn',
         'duration' => 'duration',
         'endTimestamp' => 'endTimestamp',
+        'orderNo' => 'orderNo',
         'outBizData' => 'outBizData',
         'qualityInspectionScore' => 'qualityInspectionScore',
         'recordId' => 'recordId',
@@ -101,6 +107,9 @@ class result extends Model
         }
         if (null !== $this->endTimestamp) {
             $res['endTimestamp'] = $this->endTimestamp;
+        }
+        if (null !== $this->orderNo) {
+            $res['orderNo'] = $this->orderNo;
         }
         if (null !== $this->outBizData) {
             $res['outBizData'] = $this->outBizData;
@@ -149,6 +158,9 @@ class result extends Model
         }
         if (isset($map['endTimestamp'])) {
             $model->endTimestamp = $map['endTimestamp'];
+        }
+        if (isset($map['orderNo'])) {
+            $model->orderNo = $map['orderNo'];
         }
         if (isset($map['outBizData'])) {
             $model->outBizData = $map['outBizData'];

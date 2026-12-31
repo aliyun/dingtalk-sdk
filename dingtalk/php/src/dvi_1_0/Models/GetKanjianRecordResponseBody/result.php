@@ -17,6 +17,13 @@ class result extends Model
     public $aiDescription;
 
     /**
+     * @example clip-001
+     *
+     * @var string
+     */
+    public $bizId;
+
+    /**
      * @example BV0000000001
      *
      * @var string
@@ -71,6 +78,13 @@ class result extends Model
     public $mediaUrl;
 
     /**
+     * @example URL_EXPIRED
+     *
+     * @var string
+     */
+    public $reason;
+
+    /**
      * @example record0001
      *
      * @var string
@@ -83,6 +97,13 @@ class result extends Model
      * @var string
      */
     public $reportContent;
+
+    /**
+     * @example dingtalk_bv
+     *
+     * @var string
+     */
+    public $source;
 
     /**
      * @example 1760000000000
@@ -134,6 +155,7 @@ class result extends Model
     public $versionNo;
     protected $_name = [
         'aiDescription' => 'aiDescription',
+        'bizId' => 'bizId',
         'deviceSn' => 'deviceSn',
         'duration' => 'duration',
         'endTime' => 'endTime',
@@ -142,8 +164,10 @@ class result extends Model
         'mainTaskId' => 'mainTaskId',
         'mainTaskTitle' => 'mainTaskTitle',
         'mediaUrl' => 'mediaUrl',
+        'reason' => 'reason',
         'recordId' => 'recordId',
         'reportContent' => 'reportContent',
+        'source' => 'source',
         'startTime' => 'startTime',
         'status' => 'status',
         'summary' => 'summary',
@@ -160,6 +184,9 @@ class result extends Model
         $res = [];
         if (null !== $this->aiDescription) {
             $res['aiDescription'] = $this->aiDescription;
+        }
+        if (null !== $this->bizId) {
+            $res['bizId'] = $this->bizId;
         }
         if (null !== $this->deviceSn) {
             $res['deviceSn'] = $this->deviceSn;
@@ -191,11 +218,17 @@ class result extends Model
         if (null !== $this->mediaUrl) {
             $res['mediaUrl'] = $this->mediaUrl;
         }
+        if (null !== $this->reason) {
+            $res['reason'] = $this->reason;
+        }
         if (null !== $this->recordId) {
             $res['recordId'] = $this->recordId;
         }
         if (null !== $this->reportContent) {
             $res['reportContent'] = $this->reportContent;
+        }
+        if (null !== $this->source) {
+            $res['source'] = $this->source;
         }
         if (null !== $this->startTime) {
             $res['startTime'] = $this->startTime;
@@ -233,6 +266,9 @@ class result extends Model
         if (isset($map['aiDescription'])) {
             $model->aiDescription = $map['aiDescription'];
         }
+        if (isset($map['bizId'])) {
+            $model->bizId = $map['bizId'];
+        }
         if (isset($map['deviceSn'])) {
             $model->deviceSn = $map['deviceSn'];
         }
@@ -263,11 +299,17 @@ class result extends Model
         if (isset($map['mediaUrl'])) {
             $model->mediaUrl = $map['mediaUrl'];
         }
+        if (isset($map['reason'])) {
+            $model->reason = $map['reason'];
+        }
         if (isset($map['recordId'])) {
             $model->recordId = $map['recordId'];
         }
         if (isset($map['reportContent'])) {
             $model->reportContent = $map['reportContent'];
+        }
+        if (isset($map['source'])) {
+            $model->source = $map['source'];
         }
         if (isset($map['startTime'])) {
             $model->startTime = $map['startTime'];

@@ -71,6 +71,9 @@ use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\QueryMinutesChaptersResponse;
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\QueryMinutesKeywordHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\QueryMinutesKeywordRequest;
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\QueryMinutesKeywordResponse;
+use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\QueryMinutesLocationHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\QueryMinutesLocationRequest;
+use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\QueryMinutesLocationResponse;
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\QueryMinutesPlayInfoHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\QueryMinutesPlayInfoRequest;
 use AlibabaCloud\SDK\Dingtalk\Vminutes_1_0\Models\QueryMinutesPlayInfoResponse;
@@ -1572,6 +1575,65 @@ class Dingtalk extends OpenApiClient
         $headers = new QueryMinutesKeywordHeaders([]);
 
         return $this->queryMinutesKeywordWithOptions($taskUuid, $request, $headers, $runtime);
+    }
+
+    /**
+     * @summary 查询单篇听记的位置信息
+     *  *
+     * @param string                      $taskUuid
+     * @param QueryMinutesLocationRequest $request  QueryMinutesLocationRequest
+     * @param QueryMinutesLocationHeaders $headers  QueryMinutesLocationHeaders
+     * @param RuntimeOptions              $runtime  runtime options for this request RuntimeOptions
+     *
+     * @return QueryMinutesLocationResponse QueryMinutesLocationResponse
+     */
+    public function queryMinutesLocationWithOptions($taskUuid, $request, $headers, $runtime)
+    {
+        Utils::validateModel($request);
+        $query = [];
+        if (!Utils::isUnset($request->unionId)) {
+            $query['unionId'] = $request->unionId;
+        }
+        $realHeaders = [];
+        if (!Utils::isUnset($headers->commonHeaders)) {
+            $realHeaders = $headers->commonHeaders;
+        }
+        if (!Utils::isUnset($headers->xAcsDingtalkAccessToken)) {
+            $realHeaders['x-acs-dingtalk-access-token'] = Utils::toJSONString($headers->xAcsDingtalkAccessToken);
+        }
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'query' => OpenApiUtilClient::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'QueryMinutesLocation',
+            'version' => 'minutes_1.0',
+            'protocol' => 'HTTP',
+            'pathname' => '/v1.0/minutes/' . $taskUuid . '/location',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'none',
+            'bodyType' => 'json',
+        ]);
+
+        return QueryMinutesLocationResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * @summary 查询单篇听记的位置信息
+     *  *
+     * @param string                      $taskUuid
+     * @param QueryMinutesLocationRequest $request  QueryMinutesLocationRequest
+     *
+     * @return QueryMinutesLocationResponse QueryMinutesLocationResponse
+     */
+    public function queryMinutesLocation($taskUuid, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new QueryMinutesLocationHeaders([]);
+
+        return $this->queryMinutesLocationWithOptions($taskUuid, $request, $headers, $runtime);
     }
 
     /**

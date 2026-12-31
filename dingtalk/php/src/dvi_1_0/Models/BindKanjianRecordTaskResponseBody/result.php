@@ -9,11 +9,23 @@ use AlibabaCloud\Tea\Model;
 class result extends Model
 {
     /**
+     * @var string
+     */
+    public $executionId;
+
+    /**
      * @var bool
      */
     public $success;
+
+    /**
+     * @var string
+     */
+    public $versionNo;
     protected $_name = [
+        'executionId' => 'executionId',
         'success' => 'success',
+        'versionNo' => 'versionNo',
     ];
 
     public function validate() {}
@@ -21,8 +33,14 @@ class result extends Model
     public function toMap()
     {
         $res = [];
+        if (null !== $this->executionId) {
+            $res['executionId'] = $this->executionId;
+        }
         if (null !== $this->success) {
             $res['success'] = $this->success;
+        }
+        if (null !== $this->versionNo) {
+            $res['versionNo'] = $this->versionNo;
         }
 
         return $res;
@@ -36,8 +54,14 @@ class result extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['executionId'])) {
+            $model->executionId = $map['executionId'];
+        }
         if (isset($map['success'])) {
             $model->success = $map['success'];
+        }
+        if (isset($map['versionNo'])) {
+            $model->versionNo = $map['versionNo'];
         }
 
         return $model;

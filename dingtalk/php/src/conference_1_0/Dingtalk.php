@@ -35,6 +35,24 @@ use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\FocusResponse;
 use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\GenerateFlashMinutesDocumentUrlHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\GenerateFlashMinutesDocumentUrlRequest;
 use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\GenerateFlashMinutesDocumentUrlResponse;
+use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\GetAccountBarDataHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\GetAccountBarDataRequest;
+use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\GetAccountBarDataResponse;
+use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\GetAccountConcurrentDetailHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\GetAccountConcurrentDetailRequest;
+use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\GetAccountConcurrentDetailResponse;
+use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\GetAccountGoodsConcurrentDataHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\GetAccountGoodsConcurrentDataRequest;
+use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\GetAccountGoodsConcurrentDataResponse;
+use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\GetAccountLicenceHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\GetAccountLicenceRequest;
+use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\GetAccountLicenceResponse;
+use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\GetAccountResourceUsageDetailHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\GetAccountResourceUsageDetailRequest;
+use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\GetAccountResourceUsageDetailResponse;
+use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\GetAccountStatDataHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\GetAccountStatDataRequest;
+use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\GetAccountStatDataResponse;
 use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\GetConfDataByConferenceIdHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\GetConfDataByConferenceIdRequest;
 use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\GetConfDataByConferenceIdResponse;
@@ -44,6 +62,16 @@ use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\GetConfDetailDataResponse;
 use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\GetHistoryConfDataListHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\GetHistoryConfDataListRequest;
 use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\GetHistoryConfDataListResponse;
+use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\GetMinuteHistoryListHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\GetMinuteHistoryListRequest;
+use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\GetMinuteHistoryListResponse;
+use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\GetMinuteHistoryListShrinkRequest;
+use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\GetResourceOverviewHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\GetResourceOverviewRequest;
+use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\GetResourceOverviewResponse;
+use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\GetRightBookSumDataHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\GetRightBookSumDataRequest;
+use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\GetRightBookSumDataResponse;
 use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\GetUserLastMetricHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\GetUserLastMetricRequest;
 use AlibabaCloud\SDK\Dingtalk\Vconference_1_0\Models\GetUserLastMetricResponse;
@@ -827,6 +855,411 @@ class Dingtalk extends OpenApiClient
     }
 
     /**
+     * @summary 企业用量大盘汇总每日峰值明细统计
+     *  *
+     * @param GetAccountBarDataRequest $request GetAccountBarDataRequest
+     * @param GetAccountBarDataHeaders $headers GetAccountBarDataHeaders
+     * @param RuntimeOptions           $runtime runtime options for this request RuntimeOptions
+     *
+     * @return GetAccountBarDataResponse GetAccountBarDataResponse
+     */
+    public function getAccountBarDataWithOptions($request, $headers, $runtime)
+    {
+        Utils::validateModel($request);
+        $query = [];
+        if (!Utils::isUnset($request->business)) {
+            $query['business'] = $request->business;
+        }
+        if (!Utils::isUnset($request->endTime)) {
+            $query['endTime'] = $request->endTime;
+        }
+        if (!Utils::isUnset($request->resourceType)) {
+            $query['resourceType'] = $request->resourceType;
+        }
+        if (!Utils::isUnset($request->startTime)) {
+            $query['startTime'] = $request->startTime;
+        }
+        $realHeaders = [];
+        if (!Utils::isUnset($headers->commonHeaders)) {
+            $realHeaders = $headers->commonHeaders;
+        }
+        if (!Utils::isUnset($headers->xAcsDingtalkAccessToken)) {
+            $realHeaders['x-acs-dingtalk-access-token'] = Utils::toJSONString($headers->xAcsDingtalkAccessToken);
+        }
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'query' => OpenApiUtilClient::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetAccountBarData',
+            'version' => 'conference_1.0',
+            'protocol' => 'HTTP',
+            'pathname' => '/v1.0/conference/bmsStatistics/getAccountBarData',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'none',
+            'bodyType' => 'json',
+        ]);
+
+        return GetAccountBarDataResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * @summary 企业用量大盘汇总每日峰值明细统计
+     *  *
+     * @param GetAccountBarDataRequest $request GetAccountBarDataRequest
+     *
+     * @return GetAccountBarDataResponse GetAccountBarDataResponse
+     */
+    public function getAccountBarData($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new GetAccountBarDataHeaders([]);
+
+        return $this->getAccountBarDataWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * @summary 指定权益类型企业会议并发明细查询
+     *  *
+     * @param GetAccountConcurrentDetailRequest $request GetAccountConcurrentDetailRequest
+     * @param GetAccountConcurrentDetailHeaders $headers GetAccountConcurrentDetailHeaders
+     * @param RuntimeOptions                    $runtime runtime options for this request RuntimeOptions
+     *
+     * @return GetAccountConcurrentDetailResponse GetAccountConcurrentDetailResponse
+     */
+    public function getAccountConcurrentDetailWithOptions($request, $headers, $runtime)
+    {
+        Utils::validateModel($request);
+        $query = [];
+        if (!Utils::isUnset($request->business)) {
+            $query['business'] = $request->business;
+        }
+        if (!Utils::isUnset($request->maxResults)) {
+            $query['maxResults'] = $request->maxResults;
+        }
+        if (!Utils::isUnset($request->nextToken)) {
+            $query['nextToken'] = $request->nextToken;
+        }
+        if (!Utils::isUnset($request->statType)) {
+            $query['statType'] = $request->statType;
+        }
+        if (!Utils::isUnset($request->time)) {
+            $query['time'] = $request->time;
+        }
+        $realHeaders = [];
+        if (!Utils::isUnset($headers->commonHeaders)) {
+            $realHeaders = $headers->commonHeaders;
+        }
+        if (!Utils::isUnset($headers->xAcsDingtalkAccessToken)) {
+            $realHeaders['x-acs-dingtalk-access-token'] = Utils::toJSONString($headers->xAcsDingtalkAccessToken);
+        }
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'query' => OpenApiUtilClient::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetAccountConcurrentDetail',
+            'version' => 'conference_1.0',
+            'protocol' => 'HTTP',
+            'pathname' => '/v1.0/conference/bmsStatistics/getAccountConcurrentDetail',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'none',
+            'bodyType' => 'json',
+        ]);
+
+        return GetAccountConcurrentDetailResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * @summary 指定权益类型企业会议并发明细查询
+     *  *
+     * @param GetAccountConcurrentDetailRequest $request GetAccountConcurrentDetailRequest
+     *
+     * @return GetAccountConcurrentDetailResponse GetAccountConcurrentDetailResponse
+     */
+    public function getAccountConcurrentDetail($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new GetAccountConcurrentDetailHeaders([]);
+
+        return $this->getAccountConcurrentDetailWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * @summary 指定权益类型企业会议并发查询
+     *  *
+     * @param GetAccountGoodsConcurrentDataRequest $request GetAccountGoodsConcurrentDataRequest
+     * @param GetAccountGoodsConcurrentDataHeaders $headers GetAccountGoodsConcurrentDataHeaders
+     * @param RuntimeOptions                       $runtime runtime options for this request RuntimeOptions
+     *
+     * @return GetAccountGoodsConcurrentDataResponse GetAccountGoodsConcurrentDataResponse
+     */
+    public function getAccountGoodsConcurrentDataWithOptions($request, $headers, $runtime)
+    {
+        Utils::validateModel($request);
+        $query = [];
+        if (!Utils::isUnset($request->bizSubType)) {
+            $query['bizSubType'] = $request->bizSubType;
+        }
+        if (!Utils::isUnset($request->bizType)) {
+            $query['bizType'] = $request->bizType;
+        }
+        if (!Utils::isUnset($request->business)) {
+            $query['business'] = $request->business;
+        }
+        if (!Utils::isUnset($request->endTime)) {
+            $query['endTime'] = $request->endTime;
+        }
+        if (!Utils::isUnset($request->resourceType)) {
+            $query['resourceType'] = $request->resourceType;
+        }
+        if (!Utils::isUnset($request->startTime)) {
+            $query['startTime'] = $request->startTime;
+        }
+        $realHeaders = [];
+        if (!Utils::isUnset($headers->commonHeaders)) {
+            $realHeaders = $headers->commonHeaders;
+        }
+        if (!Utils::isUnset($headers->xAcsDingtalkAccessToken)) {
+            $realHeaders['x-acs-dingtalk-access-token'] = Utils::toJSONString($headers->xAcsDingtalkAccessToken);
+        }
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'query' => OpenApiUtilClient::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetAccountGoodsConcurrentData',
+            'version' => 'conference_1.0',
+            'protocol' => 'HTTP',
+            'pathname' => '/v1.0/conference/bmsStatistics/getAccountGoodsConcurrentData',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'none',
+            'bodyType' => 'json',
+        ]);
+
+        return GetAccountGoodsConcurrentDataResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * @summary 指定权益类型企业会议并发查询
+     *  *
+     * @param GetAccountGoodsConcurrentDataRequest $request GetAccountGoodsConcurrentDataRequest
+     *
+     * @return GetAccountGoodsConcurrentDataResponse GetAccountGoodsConcurrentDataResponse
+     */
+    public function getAccountGoodsConcurrentData($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new GetAccountGoodsConcurrentDataHeaders([]);
+
+        return $this->getAccountGoodsConcurrentDataWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * @summary 获取企业购买音视频权益列表
+     *  *
+     * @param GetAccountLicenceRequest $request GetAccountLicenceRequest
+     * @param GetAccountLicenceHeaders $headers GetAccountLicenceHeaders
+     * @param RuntimeOptions           $runtime runtime options for this request RuntimeOptions
+     *
+     * @return GetAccountLicenceResponse GetAccountLicenceResponse
+     */
+    public function getAccountLicenceWithOptions($request, $headers, $runtime)
+    {
+        Utils::validateModel($request);
+        $query = [];
+        if (!Utils::isUnset($request->business)) {
+            $query['business'] = $request->business;
+        }
+        $realHeaders = [];
+        if (!Utils::isUnset($headers->commonHeaders)) {
+            $realHeaders = $headers->commonHeaders;
+        }
+        if (!Utils::isUnset($headers->xAcsDingtalkAccessToken)) {
+            $realHeaders['x-acs-dingtalk-access-token'] = Utils::toJSONString($headers->xAcsDingtalkAccessToken);
+        }
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'query' => OpenApiUtilClient::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetAccountLicence',
+            'version' => 'conference_1.0',
+            'protocol' => 'HTTP',
+            'pathname' => '/v1.0/conference/bmsStatistics/getAccountLicence',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'none',
+            'bodyType' => 'json',
+        ]);
+
+        return GetAccountLicenceResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * @summary 获取企业购买音视频权益列表
+     *  *
+     * @param GetAccountLicenceRequest $request GetAccountLicenceRequest
+     *
+     * @return GetAccountLicenceResponse GetAccountLicenceResponse
+     */
+    public function getAccountLicence($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new GetAccountLicenceHeaders([]);
+
+        return $this->getAccountLicenceWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * @summary 查询时长包消耗明细
+     *  *
+     * @param GetAccountResourceUsageDetailRequest $request GetAccountResourceUsageDetailRequest
+     * @param GetAccountResourceUsageDetailHeaders $headers GetAccountResourceUsageDetailHeaders
+     * @param RuntimeOptions                       $runtime runtime options for this request RuntimeOptions
+     *
+     * @return GetAccountResourceUsageDetailResponse GetAccountResourceUsageDetailResponse
+     */
+    public function getAccountResourceUsageDetailWithOptions($request, $headers, $runtime)
+    {
+        Utils::validateModel($request);
+        $query = [];
+        if (!Utils::isUnset($request->business)) {
+            $query['business'] = $request->business;
+        }
+        if (!Utils::isUnset($request->endTime)) {
+            $query['endTime'] = $request->endTime;
+        }
+        if (!Utils::isUnset($request->maxResults)) {
+            $query['maxResults'] = $request->maxResults;
+        }
+        if (!Utils::isUnset($request->nextToken)) {
+            $query['nextToken'] = $request->nextToken;
+        }
+        if (!Utils::isUnset($request->resourceType)) {
+            $query['resourceType'] = $request->resourceType;
+        }
+        if (!Utils::isUnset($request->startTime)) {
+            $query['startTime'] = $request->startTime;
+        }
+        if (!Utils::isUnset($request->unionId)) {
+            $query['unionId'] = $request->unionId;
+        }
+        $realHeaders = [];
+        if (!Utils::isUnset($headers->commonHeaders)) {
+            $realHeaders = $headers->commonHeaders;
+        }
+        if (!Utils::isUnset($headers->xAcsDingtalkAccessToken)) {
+            $realHeaders['x-acs-dingtalk-access-token'] = Utils::toJSONString($headers->xAcsDingtalkAccessToken);
+        }
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'query' => OpenApiUtilClient::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetAccountResourceUsageDetail',
+            'version' => 'conference_1.0',
+            'protocol' => 'HTTP',
+            'pathname' => '/v1.0/conference/bmsStatistics/getAccountResourceUsageDetail',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'none',
+            'bodyType' => 'json',
+        ]);
+
+        return GetAccountResourceUsageDetailResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * @summary 查询时长包消耗明细
+     *  *
+     * @param GetAccountResourceUsageDetailRequest $request GetAccountResourceUsageDetailRequest
+     *
+     * @return GetAccountResourceUsageDetailResponse GetAccountResourceUsageDetailResponse
+     */
+    public function getAccountResourceUsageDetail($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new GetAccountResourceUsageDetailHeaders([]);
+
+        return $this->getAccountResourceUsageDetailWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * @summary  企业用量大盘汇总统计
+     *  *
+     * @param GetAccountStatDataRequest $request GetAccountStatDataRequest
+     * @param GetAccountStatDataHeaders $headers GetAccountStatDataHeaders
+     * @param RuntimeOptions            $runtime runtime options for this request RuntimeOptions
+     *
+     * @return GetAccountStatDataResponse GetAccountStatDataResponse
+     */
+    public function getAccountStatDataWithOptions($request, $headers, $runtime)
+    {
+        Utils::validateModel($request);
+        $query = [];
+        if (!Utils::isUnset($request->business)) {
+            $query['business'] = $request->business;
+        }
+        if (!Utils::isUnset($request->endTime)) {
+            $query['endTime'] = $request->endTime;
+        }
+        if (!Utils::isUnset($request->resourceType)) {
+            $query['resourceType'] = $request->resourceType;
+        }
+        if (!Utils::isUnset($request->startTime)) {
+            $query['startTime'] = $request->startTime;
+        }
+        $realHeaders = [];
+        if (!Utils::isUnset($headers->commonHeaders)) {
+            $realHeaders = $headers->commonHeaders;
+        }
+        if (!Utils::isUnset($headers->xAcsDingtalkAccessToken)) {
+            $realHeaders['x-acs-dingtalk-access-token'] = Utils::toJSONString($headers->xAcsDingtalkAccessToken);
+        }
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'query' => OpenApiUtilClient::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetAccountStatData',
+            'version' => 'conference_1.0',
+            'protocol' => 'HTTP',
+            'pathname' => '/v1.0/conference/bmsStatistics/getAccountStatData',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'none',
+            'bodyType' => 'json',
+        ]);
+
+        return GetAccountStatDataResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * @summary  企业用量大盘汇总统计
+     *  *
+     * @param GetAccountStatDataRequest $request GetAccountStatDataRequest
+     *
+     * @return GetAccountStatDataResponse GetAccountStatDataResponse
+     */
+    public function getAccountStatData($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new GetAccountStatDataHeaders([]);
+
+        return $this->getAccountStatDataWithOptions($request, $headers, $runtime);
+    }
+
+    /**
      * @summary 通过conferenceId获取指定音视频会议信息
      *  *
      * @param string                           $conferenceId
@@ -1029,6 +1462,218 @@ class Dingtalk extends OpenApiClient
         $headers = new GetHistoryConfDataListHeaders([]);
 
         return $this->getHistoryConfDataListWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * @summary 查询听记明细
+     *  *
+     * @param GetMinuteHistoryListRequest $tmpReq  GetMinuteHistoryListRequest
+     * @param GetMinuteHistoryListHeaders $headers GetMinuteHistoryListHeaders
+     * @param RuntimeOptions              $runtime runtime options for this request RuntimeOptions
+     *
+     * @return GetMinuteHistoryListResponse GetMinuteHistoryListResponse
+     */
+    public function getMinuteHistoryListWithOptions($tmpReq, $headers, $runtime)
+    {
+        Utils::validateModel($tmpReq);
+        $request = new GetMinuteHistoryListShrinkRequest([]);
+        OpenApiUtilClient::convert($tmpReq, $request);
+        if (!Utils::isUnset($tmpReq->bizTypes)) {
+            $request->bizTypesShrink = OpenApiUtilClient::arrayToStringWithSpecifiedStyle($tmpReq->bizTypes, 'bizTypes', 'simple');
+        }
+        if (!Utils::isUnset($tmpReq->unionIds)) {
+            $request->unionIdsShrink = OpenApiUtilClient::arrayToStringWithSpecifiedStyle($tmpReq->unionIds, 'unionIds', 'simple');
+        }
+        $query = [];
+        if (!Utils::isUnset($request->bizTypesShrink)) {
+            $query['bizTypes'] = $request->bizTypesShrink;
+        }
+        if (!Utils::isUnset($request->endTime)) {
+            $query['endTime'] = $request->endTime;
+        }
+        if (!Utils::isUnset($request->maxResults)) {
+            $query['maxResults'] = $request->maxResults;
+        }
+        if (!Utils::isUnset($request->nextToken)) {
+            $query['nextToken'] = $request->nextToken;
+        }
+        if (!Utils::isUnset($request->order)) {
+            $query['order'] = $request->order;
+        }
+        if (!Utils::isUnset($request->scene)) {
+            $query['scene'] = $request->scene;
+        }
+        if (!Utils::isUnset($request->startTime)) {
+            $query['startTime'] = $request->startTime;
+        }
+        if (!Utils::isUnset($request->transcribeStatus)) {
+            $query['transcribeStatus'] = $request->transcribeStatus;
+        }
+        if (!Utils::isUnset($request->unionIdsShrink)) {
+            $query['unionIds'] = $request->unionIdsShrink;
+        }
+        $realHeaders = [];
+        if (!Utils::isUnset($headers->commonHeaders)) {
+            $realHeaders = $headers->commonHeaders;
+        }
+        if (!Utils::isUnset($headers->xAcsDingtalkAccessToken)) {
+            $realHeaders['x-acs-dingtalk-access-token'] = Utils::toJSONString($headers->xAcsDingtalkAccessToken);
+        }
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'query' => OpenApiUtilClient::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetMinuteHistoryList',
+            'version' => 'conference_1.0',
+            'protocol' => 'HTTP',
+            'pathname' => '/v1.0/conference/bmsStatistics/getMinuteHistoryList',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'none',
+            'bodyType' => 'json',
+        ]);
+
+        return GetMinuteHistoryListResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * @summary 查询听记明细
+     *  *
+     * @param GetMinuteHistoryListRequest $request GetMinuteHistoryListRequest
+     *
+     * @return GetMinuteHistoryListResponse GetMinuteHistoryListResponse
+     */
+    public function getMinuteHistoryList($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new GetMinuteHistoryListHeaders([]);
+
+        return $this->getMinuteHistoryListWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * @summary 指定业务资源用量---按类型汇总统计
+     *  *
+     * @param GetResourceOverviewRequest $request GetResourceOverviewRequest
+     * @param GetResourceOverviewHeaders $headers GetResourceOverviewHeaders
+     * @param RuntimeOptions             $runtime runtime options for this request RuntimeOptions
+     *
+     * @return GetResourceOverviewResponse GetResourceOverviewResponse
+     */
+    public function getResourceOverviewWithOptions($request, $headers, $runtime)
+    {
+        Utils::validateModel($request);
+        $query = [];
+        if (!Utils::isUnset($request->business)) {
+            $query['business'] = $request->business;
+        }
+        $realHeaders = [];
+        if (!Utils::isUnset($headers->commonHeaders)) {
+            $realHeaders = $headers->commonHeaders;
+        }
+        if (!Utils::isUnset($headers->xAcsDingtalkAccessToken)) {
+            $realHeaders['x-acs-dingtalk-access-token'] = Utils::toJSONString($headers->xAcsDingtalkAccessToken);
+        }
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'query' => OpenApiUtilClient::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetResourceOverview',
+            'version' => 'conference_1.0',
+            'protocol' => 'HTTP',
+            'pathname' => '/v1.0/conference/bmsStatistics/getResourceOverview',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'none',
+            'bodyType' => 'json',
+        ]);
+
+        return GetResourceOverviewResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * @summary 指定业务资源用量---按类型汇总统计
+     *  *
+     * @param GetResourceOverviewRequest $request GetResourceOverviewRequest
+     *
+     * @return GetResourceOverviewResponse GetResourceOverviewResponse
+     */
+    public function getResourceOverview($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new GetResourceOverviewHeaders([]);
+
+        return $this->getResourceOverviewWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * @summary 指定权益类型查看用量统计（区间累计/并发峰值）
+     *  *
+     * @param GetRightBookSumDataRequest $request GetRightBookSumDataRequest
+     * @param GetRightBookSumDataHeaders $headers GetRightBookSumDataHeaders
+     * @param RuntimeOptions             $runtime runtime options for this request RuntimeOptions
+     *
+     * @return GetRightBookSumDataResponse GetRightBookSumDataResponse
+     */
+    public function getRightBookSumDataWithOptions($request, $headers, $runtime)
+    {
+        Utils::validateModel($request);
+        $query = [];
+        if (!Utils::isUnset($request->business)) {
+            $query['business'] = $request->business;
+        }
+        if (!Utils::isUnset($request->endTime)) {
+            $query['endTime'] = $request->endTime;
+        }
+        if (!Utils::isUnset($request->resourceType)) {
+            $query['resourceType'] = $request->resourceType;
+        }
+        if (!Utils::isUnset($request->startTime)) {
+            $query['startTime'] = $request->startTime;
+        }
+        $realHeaders = [];
+        if (!Utils::isUnset($headers->commonHeaders)) {
+            $realHeaders = $headers->commonHeaders;
+        }
+        if (!Utils::isUnset($headers->xAcsDingtalkAccessToken)) {
+            $realHeaders['x-acs-dingtalk-access-token'] = Utils::toJSONString($headers->xAcsDingtalkAccessToken);
+        }
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'query' => OpenApiUtilClient::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetRightBookSumData',
+            'version' => 'conference_1.0',
+            'protocol' => 'HTTP',
+            'pathname' => '/v1.0/conference/bmsStatistics/getRightBookSumData',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'none',
+            'bodyType' => 'json',
+        ]);
+
+        return GetRightBookSumDataResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * @summary 指定权益类型查看用量统计（区间累计/并发峰值）
+     *  *
+     * @param GetRightBookSumDataRequest $request GetRightBookSumDataRequest
+     *
+     * @return GetRightBookSumDataResponse GetRightBookSumDataResponse
+     */
+    public function getRightBookSumData($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new GetRightBookSumDataHeaders([]);
+
+        return $this->getRightBookSumDataWithOptions($request, $headers, $runtime);
     }
 
     /**

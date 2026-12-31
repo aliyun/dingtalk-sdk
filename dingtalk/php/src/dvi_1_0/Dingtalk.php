@@ -196,6 +196,9 @@ use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\SubmitCustomerSplitDataHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\SubmitCustomerSplitDataRequest;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\SubmitCustomerSplitDataResponse;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\SubmitCustomerSplitDataShrinkRequest;
+use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\SubmitKanjianRecordHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\SubmitKanjianRecordRequest;
+use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\SubmitKanjianRecordResponse;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\UpdateDeviceBindingHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\UpdateDeviceBindingRequest;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\UpdateDeviceBindingResponse;
@@ -205,6 +208,9 @@ use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\UpdateKanjianTaskResponse;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\UpdateRecordingScheduleHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\UpdateRecordingScheduleRequest;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\UpdateRecordingScheduleResponse;
+use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\UpdateServiceRecordHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\UpdateServiceRecordRequest;
+use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\UpdateServiceRecordResponse;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\UpdateServiceRecordRestrictHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\UpdateServiceRecordRestrictRequest;
 use AlibabaCloud\SDK\Dingtalk\Vdvi_1_0\Models\UpdateServiceRecordRestrictResponse;
@@ -416,7 +422,7 @@ class Dingtalk extends OpenApiClient
     }
 
     /**
-     * @summary 看鉴记录首次绑定主任务
+     * @summary 看鉴记录绑定主任务进行AI分析
      *  *
      * @param BindKanjianRecordTaskRequest $request BindKanjianRecordTaskRequest
      * @param BindKanjianRecordTaskHeaders $headers BindKanjianRecordTaskHeaders
@@ -464,7 +470,7 @@ class Dingtalk extends OpenApiClient
     }
 
     /**
-     * @summary 看鉴记录首次绑定主任务
+     * @summary 看鉴记录绑定主任务进行AI分析
      *  *
      * @param BindKanjianRecordTaskRequest $request BindKanjianRecordTaskRequest
      *
@@ -1247,6 +1253,10 @@ class Dingtalk extends OpenApiClient
     public function getAudioTranscriptWithOptions($fileId, $request, $headers, $runtime)
     {
         Utils::validateModel($request);
+        $query = [];
+        if (!Utils::isUnset($request->userId)) {
+            $query['userId'] = $request->userId;
+        }
         $realHeaders = [];
         if (!Utils::isUnset($headers->commonHeaders)) {
             $realHeaders = $headers->commonHeaders;
@@ -1256,6 +1266,7 @@ class Dingtalk extends OpenApiClient
         }
         $req = new OpenApiRequest([
             'headers' => $realHeaders,
+            'query' => OpenApiUtilClient::query($query),
         ]);
         $params = new Params([
             'action' => 'GetAudioTranscript',
@@ -2562,6 +2573,9 @@ class Dingtalk extends OpenApiClient
         if (!Utils::isUnset($request->pageSize)) {
             $query['pageSize'] = $request->pageSize;
         }
+        if (!Utils::isUnset($request->source)) {
+            $query['source'] = $request->source;
+        }
         if (!Utils::isUnset($request->startTime)) {
             $query['startTime'] = $request->startTime;
         }
@@ -2690,6 +2704,9 @@ class Dingtalk extends OpenApiClient
         }
         if (!Utils::isUnset($request->nextToken)) {
             $query['nextToken'] = $request->nextToken;
+        }
+        if (!Utils::isUnset($request->orderNo)) {
+            $query['orderNo'] = $request->orderNo;
         }
         if (!Utils::isUnset($request->startTime)) {
             $query['startTime'] = $request->startTime;
@@ -4091,6 +4108,78 @@ class Dingtalk extends OpenApiClient
     }
 
     /**
+     * @summary 提交视频创建看鉴记录并触发AI分析
+     *  *
+     * @param SubmitKanjianRecordRequest $request SubmitKanjianRecordRequest
+     * @param SubmitKanjianRecordHeaders $headers SubmitKanjianRecordHeaders
+     * @param RuntimeOptions             $runtime runtime options for this request RuntimeOptions
+     *
+     * @return SubmitKanjianRecordResponse SubmitKanjianRecordResponse
+     */
+    public function submitKanjianRecordWithOptions($request, $headers, $runtime)
+    {
+        Utils::validateModel($request);
+        $body = [];
+        if (!Utils::isUnset($request->bizId)) {
+            $body['bizId'] = $request->bizId;
+        }
+        if (!Utils::isUnset($request->mainTaskId)) {
+            $body['mainTaskId'] = $request->mainTaskId;
+        }
+        if (!Utils::isUnset($request->operatorUserId)) {
+            $body['operatorUserId'] = $request->operatorUserId;
+        }
+        if (!Utils::isUnset($request->startTime)) {
+            $body['startTime'] = $request->startTime;
+        }
+        if (!Utils::isUnset($request->title)) {
+            $body['title'] = $request->title;
+        }
+        if (!Utils::isUnset($request->videoUrl)) {
+            $body['videoUrl'] = $request->videoUrl;
+        }
+        $realHeaders = [];
+        if (!Utils::isUnset($headers->commonHeaders)) {
+            $realHeaders = $headers->commonHeaders;
+        }
+        if (!Utils::isUnset($headers->xAcsDingtalkAccessToken)) {
+            $realHeaders['x-acs-dingtalk-access-token'] = Utils::toJSONString($headers->xAcsDingtalkAccessToken);
+        }
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'body' => OpenApiUtilClient::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'SubmitKanjianRecord',
+            'version' => 'dvi_1.0',
+            'protocol' => 'HTTP',
+            'pathname' => '/v1.0/dvi/bv/kanjian/records/submit',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'none',
+            'bodyType' => 'json',
+        ]);
+
+        return SubmitKanjianRecordResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * @summary 提交视频创建看鉴记录并触发AI分析
+     *  *
+     * @param SubmitKanjianRecordRequest $request SubmitKanjianRecordRequest
+     *
+     * @return SubmitKanjianRecordResponse SubmitKanjianRecordResponse
+     */
+    public function submitKanjianRecord($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new SubmitKanjianRecordHeaders([]);
+
+        return $this->submitKanjianRecordWithOptions($request, $headers, $runtime);
+    }
+
+    /**
      * @summary 更新设备绑定关系
      *  *
      * @param UpdateDeviceBindingRequest $request UpdateDeviceBindingRequest
@@ -4298,6 +4387,69 @@ class Dingtalk extends OpenApiClient
         $headers = new UpdateRecordingScheduleHeaders([]);
 
         return $this->updateRecordingScheduleWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * @summary 修改服务记录
+     *  *
+     * @param UpdateServiceRecordRequest $request UpdateServiceRecordRequest
+     * @param UpdateServiceRecordHeaders $headers UpdateServiceRecordHeaders
+     * @param RuntimeOptions             $runtime runtime options for this request RuntimeOptions
+     *
+     * @return UpdateServiceRecordResponse UpdateServiceRecordResponse
+     */
+    public function updateServiceRecordWithOptions($request, $headers, $runtime)
+    {
+        Utils::validateModel($request);
+        $body = [];
+        if (!Utils::isUnset($request->recordId)) {
+            $body['recordId'] = $request->recordId;
+        }
+        if (!Utils::isUnset($request->sceneCode)) {
+            $body['sceneCode'] = $request->sceneCode;
+        }
+        if (!Utils::isUnset($request->userId)) {
+            $body['userId'] = $request->userId;
+        }
+        $realHeaders = [];
+        if (!Utils::isUnset($headers->commonHeaders)) {
+            $realHeaders = $headers->commonHeaders;
+        }
+        if (!Utils::isUnset($headers->xAcsDingtalkAccessToken)) {
+            $realHeaders['x-acs-dingtalk-access-token'] = Utils::toJSONString($headers->xAcsDingtalkAccessToken);
+        }
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'body' => OpenApiUtilClient::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateServiceRecord',
+            'version' => 'dvi_1.0',
+            'protocol' => 'HTTP',
+            'pathname' => '/v1.0/dvi/service-records/update',
+            'method' => 'PUT',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'none',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateServiceRecordResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * @summary 修改服务记录
+     *  *
+     * @param UpdateServiceRecordRequest $request UpdateServiceRecordRequest
+     *
+     * @return UpdateServiceRecordResponse UpdateServiceRecordResponse
+     */
+    public function updateServiceRecord($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new UpdateServiceRecordHeaders([]);
+
+        return $this->updateServiceRecordWithOptions($request, $headers, $runtime);
     }
 
     /**

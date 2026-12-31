@@ -15,6 +15,11 @@ class itemList extends Model
     public $citations;
 
     /**
+     * @var float
+     */
+    public $decimalScore;
+
+    /**
      * @var string
      */
     public $flowName;
@@ -50,6 +55,7 @@ class itemList extends Model
     public $script;
     protected $_name = [
         'citations' => 'citations',
+        'decimalScore' => 'decimalScore',
         'flowName' => 'flowName',
         'highlights' => 'highlights',
         'isHit' => 'isHit',
@@ -72,6 +78,9 @@ class itemList extends Model
                     $res['citations'][$n++] = null !== $item ? $item->toMap() : $item;
                 }
             }
+        }
+        if (null !== $this->decimalScore) {
+            $res['decimalScore'] = $this->decimalScore;
         }
         if (null !== $this->flowName) {
             $res['flowName'] = $this->flowName;
@@ -114,6 +123,9 @@ class itemList extends Model
                     $model->citations[$n++] = null !== $item ? citations::fromMap($item) : $item;
                 }
             }
+        }
+        if (isset($map['decimalScore'])) {
+            $model->decimalScore = $map['decimalScore'];
         }
         if (isset($map['flowName'])) {
             $model->flowName = $map['flowName'];

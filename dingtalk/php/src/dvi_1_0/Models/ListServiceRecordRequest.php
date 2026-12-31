@@ -29,6 +29,11 @@ class ListServiceRecordRequest extends Model
     public $nextToken;
 
     /**
+     * @var string
+     */
+    public $orderNo;
+
+    /**
      * @var int
      */
     public $startTime;
@@ -47,6 +52,7 @@ class ListServiceRecordRequest extends Model
         'endTime' => 'endTime',
         'maxResults' => 'maxResults',
         'nextToken' => 'nextToken',
+        'orderNo' => 'orderNo',
         'startTime' => 'startTime',
         'teamCode' => 'teamCode',
         'userId' => 'userId',
@@ -68,6 +74,9 @@ class ListServiceRecordRequest extends Model
         }
         if (null !== $this->nextToken) {
             $res['nextToken'] = $this->nextToken;
+        }
+        if (null !== $this->orderNo) {
+            $res['orderNo'] = $this->orderNo;
         }
         if (null !== $this->startTime) {
             $res['startTime'] = $this->startTime;
@@ -101,6 +110,9 @@ class ListServiceRecordRequest extends Model
         }
         if (isset($map['nextToken'])) {
             $model->nextToken = $map['nextToken'];
+        }
+        if (isset($map['orderNo'])) {
+            $model->orderNo = $map['orderNo'];
         }
         if (isset($map['startTime'])) {
             $model->startTime = $map['startTime'];

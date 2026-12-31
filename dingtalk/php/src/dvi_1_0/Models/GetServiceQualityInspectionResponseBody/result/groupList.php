@@ -10,6 +10,11 @@ use AlibabaCloud\Tea\Model;
 class groupList extends Model
 {
     /**
+     * @var float
+     */
+    public $decimalScore;
+
+    /**
      * @var itemList[]
      */
     public $itemList;
@@ -24,6 +29,7 @@ class groupList extends Model
      */
     public $score;
     protected $_name = [
+        'decimalScore' => 'decimalScore',
         'itemList' => 'itemList',
         'name' => 'name',
         'score' => 'score',
@@ -34,6 +40,9 @@ class groupList extends Model
     public function toMap()
     {
         $res = [];
+        if (null !== $this->decimalScore) {
+            $res['decimalScore'] = $this->decimalScore;
+        }
         if (null !== $this->itemList) {
             $res['itemList'] = [];
             if (null !== $this->itemList && \is_array($this->itemList)) {
@@ -61,6 +70,9 @@ class groupList extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['decimalScore'])) {
+            $model->decimalScore = $map['decimalScore'];
+        }
         if (isset($map['itemList'])) {
             if (!empty($map['itemList'])) {
                 $model->itemList = [];

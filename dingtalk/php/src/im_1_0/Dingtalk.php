@@ -182,6 +182,9 @@ use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\InteractiveCardCreateInstanceRespon
 use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\ListConvNavTabHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\ListConvNavTabRequest;
 use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\ListConvNavTabResponse;
+use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\ListDigitalAvatarBindingsHeaders;
+use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\ListDigitalAvatarBindingsRequest;
+use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\ListDigitalAvatarBindingsResponse;
 use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\ListGroupTemplatesByOrgIdHeaders;
 use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\ListGroupTemplatesByOrgIdRequest;
 use AlibabaCloud\SDK\Dingtalk\Vim_1_0\Models\ListGroupTemplatesByOrgIdResponse;
@@ -4313,6 +4316,66 @@ class Dingtalk extends OpenApiClient
         $headers = new ListConvNavTabHeaders([]);
 
         return $this->listConvNavTabWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * @summary 分页查询企业内已开启数字分身的在职成员与智能体的绑定关系
+     *  *
+     * @param ListDigitalAvatarBindingsRequest $request ListDigitalAvatarBindingsRequest
+     * @param ListDigitalAvatarBindingsHeaders $headers ListDigitalAvatarBindingsHeaders
+     * @param RuntimeOptions                   $runtime runtime options for this request RuntimeOptions
+     *
+     * @return ListDigitalAvatarBindingsResponse ListDigitalAvatarBindingsResponse
+     */
+    public function listDigitalAvatarBindingsWithOptions($request, $headers, $runtime)
+    {
+        Utils::validateModel($request);
+        $query = [];
+        if (!Utils::isUnset($request->cursor)) {
+            $query['cursor'] = $request->cursor;
+        }
+        if (!Utils::isUnset($request->pageSize)) {
+            $query['pageSize'] = $request->pageSize;
+        }
+        $realHeaders = [];
+        if (!Utils::isUnset($headers->commonHeaders)) {
+            $realHeaders = $headers->commonHeaders;
+        }
+        if (!Utils::isUnset($headers->xAcsDingtalkAccessToken)) {
+            $realHeaders['x-acs-dingtalk-access-token'] = Utils::toJSONString($headers->xAcsDingtalkAccessToken);
+        }
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'query' => OpenApiUtilClient::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListDigitalAvatarBindings',
+            'version' => 'im_1.0',
+            'protocol' => 'HTTP',
+            'pathname' => '/v1.0/im/organizations/digitalAvatarBindings',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'none',
+            'bodyType' => 'json',
+        ]);
+
+        return ListDigitalAvatarBindingsResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * @summary 分页查询企业内已开启数字分身的在职成员与智能体的绑定关系
+     *  *
+     * @param ListDigitalAvatarBindingsRequest $request ListDigitalAvatarBindingsRequest
+     *
+     * @return ListDigitalAvatarBindingsResponse ListDigitalAvatarBindingsResponse
+     */
+    public function listDigitalAvatarBindings($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new ListDigitalAvatarBindingsHeaders([]);
+
+        return $this->listDigitalAvatarBindingsWithOptions($request, $headers, $runtime);
     }
 
     /**

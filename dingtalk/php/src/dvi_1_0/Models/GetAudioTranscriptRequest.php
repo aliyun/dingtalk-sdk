@@ -8,11 +8,24 @@ use AlibabaCloud\Tea\Model;
 
 class GetAudioTranscriptRequest extends Model
 {
+    /**
+     * @var string
+     */
+    public $userId;
+    protected $_name = [
+        'userId' => 'userId',
+    ];
+
     public function validate() {}
 
     public function toMap()
     {
-        return [];
+        $res = [];
+        if (null !== $this->userId) {
+            $res['userId'] = $this->userId;
+        }
+
+        return $res;
     }
 
     /**
@@ -22,6 +35,11 @@ class GetAudioTranscriptRequest extends Model
      */
     public static function fromMap($map = [])
     {
-        return new self();
+        $model = new self();
+        if (isset($map['userId'])) {
+            $model->userId = $map['userId'];
+        }
+
+        return $model;
     }
 }
