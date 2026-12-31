@@ -54,6 +54,9 @@ public class GetServiceQualityInspectionResponseBody extends TeaModel {
         @NameInMap("citations")
         public java.util.List<GetServiceQualityInspectionResponseBodyResultGroupListItemListCitations> citations;
 
+        @NameInMap("decimalScore")
+        public Double decimalScore;
+
         @NameInMap("flowName")
         public String flowName;
 
@@ -86,6 +89,14 @@ public class GetServiceQualityInspectionResponseBody extends TeaModel {
         }
         public java.util.List<GetServiceQualityInspectionResponseBodyResultGroupListItemListCitations> getCitations() {
             return this.citations;
+        }
+
+        public GetServiceQualityInspectionResponseBodyResultGroupListItemList setDecimalScore(Double decimalScore) {
+            this.decimalScore = decimalScore;
+            return this;
+        }
+        public Double getDecimalScore() {
+            return this.decimalScore;
         }
 
         public GetServiceQualityInspectionResponseBodyResultGroupListItemList setFlowName(String flowName) {
@@ -147,6 +158,9 @@ public class GetServiceQualityInspectionResponseBody extends TeaModel {
     }
 
     public static class GetServiceQualityInspectionResponseBodyResultGroupList extends TeaModel {
+        @NameInMap("decimalScore")
+        public Double decimalScore;
+
         @NameInMap("itemList")
         public java.util.List<GetServiceQualityInspectionResponseBodyResultGroupListItemList> itemList;
 
@@ -159,6 +173,14 @@ public class GetServiceQualityInspectionResponseBody extends TeaModel {
         public static GetServiceQualityInspectionResponseBodyResultGroupList build(java.util.Map<String, ?> map) throws Exception {
             GetServiceQualityInspectionResponseBodyResultGroupList self = new GetServiceQualityInspectionResponseBodyResultGroupList();
             return TeaModel.build(map, self);
+        }
+
+        public GetServiceQualityInspectionResponseBodyResultGroupList setDecimalScore(Double decimalScore) {
+            this.decimalScore = decimalScore;
+            return this;
+        }
+        public Double getDecimalScore() {
+            return this.decimalScore;
         }
 
         public GetServiceQualityInspectionResponseBodyResultGroupList setItemList(java.util.List<GetServiceQualityInspectionResponseBodyResultGroupListItemList> itemList) {

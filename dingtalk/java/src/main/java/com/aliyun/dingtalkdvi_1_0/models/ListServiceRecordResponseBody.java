@@ -145,6 +145,9 @@ public class ListServiceRecordResponseBody extends TeaModel {
         @NameInMap("endTimestamp")
         public Long endTimestamp;
 
+        @NameInMap("orderNo")
+        public String orderNo;
+
         @NameInMap("outBizData")
         public String outBizData;
 
@@ -204,6 +207,14 @@ public class ListServiceRecordResponseBody extends TeaModel {
         }
         public Long getEndTimestamp() {
             return this.endTimestamp;
+        }
+
+        public ListServiceRecordResponseBodyResult setOrderNo(String orderNo) {
+            this.orderNo = orderNo;
+            return this;
+        }
+        public String getOrderNo() {
+            return this.orderNo;
         }
 
         public ListServiceRecordResponseBodyResult setOutBizData(String outBizData) {

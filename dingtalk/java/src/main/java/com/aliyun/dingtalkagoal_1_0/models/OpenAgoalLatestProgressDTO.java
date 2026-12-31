@@ -23,7 +23,7 @@ public class OpenAgoalLatestProgressDTO extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <article class=\"4ever-article\"><p style=\"text-align:left;text-indent:0;margin-left:0;margin-top:0;margin-bottom:0\"><span>xxx</span></p></article>
+     * <article class=\\"4ever-article\\"><p style=\\"text-align:left;text-indent:0;margin-left:0;margin-top:0;margin-bottom:0\\"><span>xxx</span></p></article>
      */
     @NameInMap("htmldescription")
     public String htmldescription;

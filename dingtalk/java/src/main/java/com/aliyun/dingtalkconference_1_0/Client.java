@@ -8,14 +8,51 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        final String __userAgentInitialEndpoint = super._endpoint;
         this._productId = "dingtalk";
         com.aliyun.gateway.dingtalk.Client gatewayClient = new com.aliyun.gateway.dingtalk.Client();
         this._spi = gatewayClient;
         this._endpointRule = "";
         if (com.aliyun.teautil.Common.empty(_endpoint)) {
             this._endpoint = "api.dingtalk.com";
+            super._endpoint = this._endpoint;
         }
 
+        try {
+            java.lang.Object __uaAttributes = com.aliyun.teaopenapi.Client.class.getField("_attributeMap").get(this);
+            if (__uaAttributes != null) {
+                @SuppressWarnings("unchecked")
+                java.util.Map<String, String> __uaMetadata = (java.util.Map<String, String>) __uaAttributes.getClass().getField("key").get(__uaAttributes);
+                if (__uaMetadata != null) {
+                    __uaMetadata.put("productVersion", __getProductVersion());
+                    if (super._endpoint == null || super._endpoint.isEmpty()) {
+                        __uaMetadata.put("endpointSource", "u");
+                    } else if (!java.util.Objects.equals(super._endpoint, __userAgentInitialEndpoint)) {
+                        __uaMetadata.put("endpointSource", "l");
+                    } else {
+                        __uaMetadata.put("endpointSource", "p");
+                    }
+                }
+            }
+        } catch (java.lang.ReflectiveOperationException | java.lang.RuntimeException | java.lang.LinkageError __uaUnavailable) {
+            // Optional UA metadata must not prevent construction with an older core.
+        }
+    }
+
+    private static String __getProductVersion() {
+        try (java.io.InputStream input = Client.class.getResourceAsStream("sdk-ua/Client.properties")) {
+            if (input != null) {
+                java.util.Properties properties = new java.util.Properties();
+                properties.load(input);
+                String version = properties.getProperty("sdk.project.version");
+                if (version != null && version.matches("[0-9][A-Za-z0-9._+-]{0,127}")) {
+                    return version;
+                }
+            }
+        } catch (java.io.IOException | java.lang.RuntimeException ignored) {
+            // Missing or malformed optional metadata must not break the request.
+        }
+        return "u";
     }
 
 
@@ -665,6 +702,426 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>企业用量大盘汇总每日峰值明细统计</p>
+     * 
+     * @param request GetAccountBarDataRequest
+     * @param headers GetAccountBarDataHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetAccountBarDataResponse
+     */
+    public GetAccountBarDataResponse getAccountBarDataWithOptions(GetAccountBarDataRequest request, GetAccountBarDataHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.business)) {
+            query.put("business", request.business);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.endTime)) {
+            query.put("endTime", request.endTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceType)) {
+            query.put("resourceType", request.resourceType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.startTime)) {
+            query.put("startTime", request.startTime);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xAcsDingtalkAccessToken)) {
+            realHeaders.put("x-acs-dingtalk-access-token", com.aliyun.teautil.Common.toJSONString(headers.xAcsDingtalkAccessToken));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetAccountBarData"),
+            new TeaPair("version", "conference_1.0"),
+            new TeaPair("protocol", "HTTP"),
+            new TeaPair("pathname", "/v1.0/conference/bmsStatistics/getAccountBarData"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "none"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new GetAccountBarDataResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>企业用量大盘汇总每日峰值明细统计</p>
+     * 
+     * @param request GetAccountBarDataRequest
+     * @return GetAccountBarDataResponse
+     */
+    public GetAccountBarDataResponse getAccountBarData(GetAccountBarDataRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        GetAccountBarDataHeaders headers = new GetAccountBarDataHeaders();
+        return this.getAccountBarDataWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>指定权益类型企业会议并发明细查询</p>
+     * 
+     * @param request GetAccountConcurrentDetailRequest
+     * @param headers GetAccountConcurrentDetailHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetAccountConcurrentDetailResponse
+     */
+    public GetAccountConcurrentDetailResponse getAccountConcurrentDetailWithOptions(GetAccountConcurrentDetailRequest request, GetAccountConcurrentDetailHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.business)) {
+            query.put("business", request.business);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("maxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("nextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.statType)) {
+            query.put("statType", request.statType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.time)) {
+            query.put("time", request.time);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xAcsDingtalkAccessToken)) {
+            realHeaders.put("x-acs-dingtalk-access-token", com.aliyun.teautil.Common.toJSONString(headers.xAcsDingtalkAccessToken));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetAccountConcurrentDetail"),
+            new TeaPair("version", "conference_1.0"),
+            new TeaPair("protocol", "HTTP"),
+            new TeaPair("pathname", "/v1.0/conference/bmsStatistics/getAccountConcurrentDetail"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "none"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new GetAccountConcurrentDetailResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>指定权益类型企业会议并发明细查询</p>
+     * 
+     * @param request GetAccountConcurrentDetailRequest
+     * @return GetAccountConcurrentDetailResponse
+     */
+    public GetAccountConcurrentDetailResponse getAccountConcurrentDetail(GetAccountConcurrentDetailRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        GetAccountConcurrentDetailHeaders headers = new GetAccountConcurrentDetailHeaders();
+        return this.getAccountConcurrentDetailWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>指定权益类型企业会议并发查询</p>
+     * 
+     * @param request GetAccountGoodsConcurrentDataRequest
+     * @param headers GetAccountGoodsConcurrentDataHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetAccountGoodsConcurrentDataResponse
+     */
+    public GetAccountGoodsConcurrentDataResponse getAccountGoodsConcurrentDataWithOptions(GetAccountGoodsConcurrentDataRequest request, GetAccountGoodsConcurrentDataHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.bizSubType)) {
+            query.put("bizSubType", request.bizSubType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.bizType)) {
+            query.put("bizType", request.bizType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.business)) {
+            query.put("business", request.business);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.endTime)) {
+            query.put("endTime", request.endTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceType)) {
+            query.put("resourceType", request.resourceType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.startTime)) {
+            query.put("startTime", request.startTime);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xAcsDingtalkAccessToken)) {
+            realHeaders.put("x-acs-dingtalk-access-token", com.aliyun.teautil.Common.toJSONString(headers.xAcsDingtalkAccessToken));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetAccountGoodsConcurrentData"),
+            new TeaPair("version", "conference_1.0"),
+            new TeaPair("protocol", "HTTP"),
+            new TeaPair("pathname", "/v1.0/conference/bmsStatistics/getAccountGoodsConcurrentData"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "none"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new GetAccountGoodsConcurrentDataResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>指定权益类型企业会议并发查询</p>
+     * 
+     * @param request GetAccountGoodsConcurrentDataRequest
+     * @return GetAccountGoodsConcurrentDataResponse
+     */
+    public GetAccountGoodsConcurrentDataResponse getAccountGoodsConcurrentData(GetAccountGoodsConcurrentDataRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        GetAccountGoodsConcurrentDataHeaders headers = new GetAccountGoodsConcurrentDataHeaders();
+        return this.getAccountGoodsConcurrentDataWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>获取企业购买音视频权益列表</p>
+     * 
+     * @param request GetAccountLicenceRequest
+     * @param headers GetAccountLicenceHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetAccountLicenceResponse
+     */
+    public GetAccountLicenceResponse getAccountLicenceWithOptions(GetAccountLicenceRequest request, GetAccountLicenceHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.business)) {
+            query.put("business", request.business);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xAcsDingtalkAccessToken)) {
+            realHeaders.put("x-acs-dingtalk-access-token", com.aliyun.teautil.Common.toJSONString(headers.xAcsDingtalkAccessToken));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetAccountLicence"),
+            new TeaPair("version", "conference_1.0"),
+            new TeaPair("protocol", "HTTP"),
+            new TeaPair("pathname", "/v1.0/conference/bmsStatistics/getAccountLicence"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "none"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new GetAccountLicenceResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>获取企业购买音视频权益列表</p>
+     * 
+     * @param request GetAccountLicenceRequest
+     * @return GetAccountLicenceResponse
+     */
+    public GetAccountLicenceResponse getAccountLicence(GetAccountLicenceRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        GetAccountLicenceHeaders headers = new GetAccountLicenceHeaders();
+        return this.getAccountLicenceWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>查询时长包消耗明细</p>
+     * 
+     * @param request GetAccountResourceUsageDetailRequest
+     * @param headers GetAccountResourceUsageDetailHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetAccountResourceUsageDetailResponse
+     */
+    public GetAccountResourceUsageDetailResponse getAccountResourceUsageDetailWithOptions(GetAccountResourceUsageDetailRequest request, GetAccountResourceUsageDetailHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.business)) {
+            query.put("business", request.business);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.endTime)) {
+            query.put("endTime", request.endTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("maxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("nextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceType)) {
+            query.put("resourceType", request.resourceType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.startTime)) {
+            query.put("startTime", request.startTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.unionId)) {
+            query.put("unionId", request.unionId);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xAcsDingtalkAccessToken)) {
+            realHeaders.put("x-acs-dingtalk-access-token", com.aliyun.teautil.Common.toJSONString(headers.xAcsDingtalkAccessToken));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetAccountResourceUsageDetail"),
+            new TeaPair("version", "conference_1.0"),
+            new TeaPair("protocol", "HTTP"),
+            new TeaPair("pathname", "/v1.0/conference/bmsStatistics/getAccountResourceUsageDetail"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "none"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new GetAccountResourceUsageDetailResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>查询时长包消耗明细</p>
+     * 
+     * @param request GetAccountResourceUsageDetailRequest
+     * @return GetAccountResourceUsageDetailResponse
+     */
+    public GetAccountResourceUsageDetailResponse getAccountResourceUsageDetail(GetAccountResourceUsageDetailRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        GetAccountResourceUsageDetailHeaders headers = new GetAccountResourceUsageDetailHeaders();
+        return this.getAccountResourceUsageDetailWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>企业用量大盘汇总统计</p>
+     * 
+     * @param request GetAccountStatDataRequest
+     * @param headers GetAccountStatDataHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetAccountStatDataResponse
+     */
+    public GetAccountStatDataResponse getAccountStatDataWithOptions(GetAccountStatDataRequest request, GetAccountStatDataHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.business)) {
+            query.put("business", request.business);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.endTime)) {
+            query.put("endTime", request.endTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceType)) {
+            query.put("resourceType", request.resourceType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.startTime)) {
+            query.put("startTime", request.startTime);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xAcsDingtalkAccessToken)) {
+            realHeaders.put("x-acs-dingtalk-access-token", com.aliyun.teautil.Common.toJSONString(headers.xAcsDingtalkAccessToken));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetAccountStatData"),
+            new TeaPair("version", "conference_1.0"),
+            new TeaPair("protocol", "HTTP"),
+            new TeaPair("pathname", "/v1.0/conference/bmsStatistics/getAccountStatData"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "none"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new GetAccountStatDataResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>企业用量大盘汇总统计</p>
+     * 
+     * @param request GetAccountStatDataRequest
+     * @return GetAccountStatDataResponse
+     */
+    public GetAccountStatDataResponse getAccountStatData(GetAccountStatDataRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        GetAccountStatDataHeaders headers = new GetAccountStatDataHeaders();
+        return this.getAccountStatDataWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>通过conferenceId获取指定音视频会议信息</p>
      * 
      * @param request GetConfDataByConferenceIdRequest
@@ -869,6 +1326,228 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetHistoryConfDataListHeaders headers = new GetHistoryConfDataListHeaders();
         return this.getHistoryConfDataListWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>查询听记明细</p>
+     * 
+     * @param tmpReq GetMinuteHistoryListRequest
+     * @param headers GetMinuteHistoryListHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetMinuteHistoryListResponse
+     */
+    public GetMinuteHistoryListResponse getMinuteHistoryListWithOptions(GetMinuteHistoryListRequest tmpReq, GetMinuteHistoryListHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        GetMinuteHistoryListShrinkRequest request = new GetMinuteHistoryListShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.bizTypes)) {
+            request.bizTypesShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.bizTypes, "bizTypes", "simple");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.unionIds)) {
+            request.unionIdsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.unionIds, "unionIds", "simple");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.bizTypesShrink)) {
+            query.put("bizTypes", request.bizTypesShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.endTime)) {
+            query.put("endTime", request.endTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("maxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("nextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.order)) {
+            query.put("order", request.order);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.scene)) {
+            query.put("scene", request.scene);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.startTime)) {
+            query.put("startTime", request.startTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.transcribeStatus)) {
+            query.put("transcribeStatus", request.transcribeStatus);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.unionIdsShrink)) {
+            query.put("unionIds", request.unionIdsShrink);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xAcsDingtalkAccessToken)) {
+            realHeaders.put("x-acs-dingtalk-access-token", com.aliyun.teautil.Common.toJSONString(headers.xAcsDingtalkAccessToken));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetMinuteHistoryList"),
+            new TeaPair("version", "conference_1.0"),
+            new TeaPair("protocol", "HTTP"),
+            new TeaPair("pathname", "/v1.0/conference/bmsStatistics/getMinuteHistoryList"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "none"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new GetMinuteHistoryListResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>查询听记明细</p>
+     * 
+     * @param request GetMinuteHistoryListRequest
+     * @return GetMinuteHistoryListResponse
+     */
+    public GetMinuteHistoryListResponse getMinuteHistoryList(GetMinuteHistoryListRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        GetMinuteHistoryListHeaders headers = new GetMinuteHistoryListHeaders();
+        return this.getMinuteHistoryListWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>指定业务资源用量---按类型汇总统计</p>
+     * 
+     * @param request GetResourceOverviewRequest
+     * @param headers GetResourceOverviewHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetResourceOverviewResponse
+     */
+    public GetResourceOverviewResponse getResourceOverviewWithOptions(GetResourceOverviewRequest request, GetResourceOverviewHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.business)) {
+            query.put("business", request.business);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xAcsDingtalkAccessToken)) {
+            realHeaders.put("x-acs-dingtalk-access-token", com.aliyun.teautil.Common.toJSONString(headers.xAcsDingtalkAccessToken));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetResourceOverview"),
+            new TeaPair("version", "conference_1.0"),
+            new TeaPair("protocol", "HTTP"),
+            new TeaPair("pathname", "/v1.0/conference/bmsStatistics/getResourceOverview"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "none"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new GetResourceOverviewResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>指定业务资源用量---按类型汇总统计</p>
+     * 
+     * @param request GetResourceOverviewRequest
+     * @return GetResourceOverviewResponse
+     */
+    public GetResourceOverviewResponse getResourceOverview(GetResourceOverviewRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        GetResourceOverviewHeaders headers = new GetResourceOverviewHeaders();
+        return this.getResourceOverviewWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>指定权益类型查看用量统计（区间累计/并发峰值）</p>
+     * 
+     * @param request GetRightBookSumDataRequest
+     * @param headers GetRightBookSumDataHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetRightBookSumDataResponse
+     */
+    public GetRightBookSumDataResponse getRightBookSumDataWithOptions(GetRightBookSumDataRequest request, GetRightBookSumDataHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.business)) {
+            query.put("business", request.business);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.endTime)) {
+            query.put("endTime", request.endTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceType)) {
+            query.put("resourceType", request.resourceType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.startTime)) {
+            query.put("startTime", request.startTime);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xAcsDingtalkAccessToken)) {
+            realHeaders.put("x-acs-dingtalk-access-token", com.aliyun.teautil.Common.toJSONString(headers.xAcsDingtalkAccessToken));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetRightBookSumData"),
+            new TeaPair("version", "conference_1.0"),
+            new TeaPair("protocol", "HTTP"),
+            new TeaPair("pathname", "/v1.0/conference/bmsStatistics/getRightBookSumData"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "none"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new GetRightBookSumDataResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>指定权益类型查看用量统计（区间累计/并发峰值）</p>
+     * 
+     * @param request GetRightBookSumDataRequest
+     * @return GetRightBookSumDataResponse
+     */
+    public GetRightBookSumDataResponse getRightBookSumData(GetRightBookSumDataRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        GetRightBookSumDataHeaders headers = new GetRightBookSumDataHeaders();
+        return this.getRightBookSumDataWithOptions(request, headers, runtime);
     }
 
     /**

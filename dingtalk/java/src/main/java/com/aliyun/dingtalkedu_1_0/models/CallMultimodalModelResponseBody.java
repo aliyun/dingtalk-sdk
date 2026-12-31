@@ -72,7 +72,7 @@ public class CallMultimodalModelResponseBody extends TeaModel {
     public static class CallMultimodalModelResponseBodyResult extends TeaModel {
         /**
          * <strong>example:</strong>
-         * <p><code>json\n{\n  \&quot;题目1\&quot;: {\n    \&quot;左侧括号内学生答案\&quot;: \&quot;√\&quot;,\n    \&quot;右侧括号内学生答案\&quot;: \&quot;\&quot;\n  },\n  \&quot;题目2\&quot;: {\n    \&quot;左侧括号内学生答案\&quot;: \&quot;√\&quot;,\n    \&quot;右侧括号内学生答案\&quot;: \&quot;\&quot;\n  }\n}\n</code></p>
+         * <p><code>json\\n{\\n  \\&quot;题目1\\&quot;: {\\n    \\&quot;左侧括号内学生答案\\&quot;: \\&quot;√\\&quot;,\\n    \\&quot;右侧括号内学生答案\\&quot;: \\&quot;\\&quot;\\n  },\\n  \\&quot;题目2\\&quot;: {\\n    \\&quot;左侧括号内学生答案\\&quot;: \\&quot;√\\&quot;,\\n    \\&quot;右侧括号内学生答案\\&quot;: \\&quot;\\&quot;\\n  }\\n}\\n</code></p>
          */
         @NameInMap("content")
         public String content;

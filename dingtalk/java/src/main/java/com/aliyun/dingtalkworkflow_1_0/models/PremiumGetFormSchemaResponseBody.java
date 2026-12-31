@@ -489,7 +489,7 @@ public class PremiumGetFormSchemaResponseBody extends TeaModel {
 
         /**
          * <strong>example:</strong>
-         * <p>&quot;[{&quot;name&quot;:&quot;\open&quot;}]&quot;</p>
+         * <p>&quot;[{&quot;name&quot;:&quot;\\open&quot;}]&quot;</p>
          */
         @NameInMap("holidayOptions")
         public java.util.List<java.util.Map<String, String>> holidayOptions;

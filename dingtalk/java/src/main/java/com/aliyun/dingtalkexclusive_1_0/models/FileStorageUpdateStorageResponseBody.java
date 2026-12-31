@@ -13,7 +13,7 @@ public class FileStorageUpdateStorageResponseBody extends TeaModel {
 
     /**
      * <strong>example:</strong>
-     * <p><a href="https://oss-cn-test.aliyuncs.com%5C">https://oss-cn-test.aliyuncs.com\</a></p>
+     * <p><a href="https://oss-cn-test.aliyuncs.com%5C">https://oss-cn-test.aliyuncs.com\\</a></p>
      */
     @NameInMap("oss")
     public String oss;

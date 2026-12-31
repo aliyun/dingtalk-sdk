@@ -51,7 +51,7 @@ public class ListAuditLogResponseBody extends TeaModel {
 
         /**
          * <strong>example:</strong>
-         * <p>阅读者（可查看\下载）</p>
+         * <p>阅读者（可查看\\下载）</p>
          */
         @NameInMap("permissionRoleView")
         public String permissionRoleView;

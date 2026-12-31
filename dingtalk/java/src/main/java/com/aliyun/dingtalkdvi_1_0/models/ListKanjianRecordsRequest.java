@@ -44,6 +44,13 @@ public class ListKanjianRecordsRequest extends TeaModel {
 
     /**
      * <strong>example:</strong>
+     * <p>dingtalk_bv</p>
+     */
+    @NameInMap("source")
+    public String source;
+
+    /**
+     * <strong>example:</strong>
      * <p>1760000000000</p>
      */
     @NameInMap("startTime")
@@ -100,6 +107,14 @@ public class ListKanjianRecordsRequest extends TeaModel {
     }
     public Long getPageSize() {
         return this.pageSize;
+    }
+
+    public ListKanjianRecordsRequest setSource(String source) {
+        this.source = source;
+        return this;
+    }
+    public String getSource() {
+        return this.source;
     }
 
     public ListKanjianRecordsRequest setStartTime(Long startTime) {

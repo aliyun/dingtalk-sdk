@@ -326,7 +326,7 @@ public class CreateUniversityCourseGroupRequest extends TeaModel {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>1;音视频直播\2:线下课程\4:音视频及线下</p>
+         * <p>1;音视频直播\\2:线下课程\\4:音视频及线下</p>
          */
         @NameInMap("courseType")
         public Integer courseType;

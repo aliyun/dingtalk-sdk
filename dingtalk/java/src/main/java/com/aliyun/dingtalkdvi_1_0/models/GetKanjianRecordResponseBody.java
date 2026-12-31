@@ -120,6 +120,13 @@ public class GetKanjianRecordResponseBody extends TeaModel {
 
         /**
          * <strong>example:</strong>
+         * <p>clip-001</p>
+         */
+        @NameInMap("bizId")
+        public String bizId;
+
+        /**
+         * <strong>example:</strong>
          * <p>BV0000000001</p>
          */
         @NameInMap("deviceSn")
@@ -172,6 +179,13 @@ public class GetKanjianRecordResponseBody extends TeaModel {
 
         /**
          * <strong>example:</strong>
+         * <p>URL_EXPIRED</p>
+         */
+        @NameInMap("reason")
+        public String reason;
+
+        /**
+         * <strong>example:</strong>
          * <p>record0001</p>
          */
         @NameInMap("recordId")
@@ -183,6 +197,13 @@ public class GetKanjianRecordResponseBody extends TeaModel {
          */
         @NameInMap("reportContent")
         public String reportContent;
+
+        /**
+         * <strong>example:</strong>
+         * <p>dingtalk_bv</p>
+         */
+        @NameInMap("source")
+        public String source;
 
         /**
          * <strong>example:</strong>
@@ -244,6 +265,14 @@ public class GetKanjianRecordResponseBody extends TeaModel {
         }
         public String getAiDescription() {
             return this.aiDescription;
+        }
+
+        public GetKanjianRecordResponseBodyResult setBizId(String bizId) {
+            this.bizId = bizId;
+            return this;
+        }
+        public String getBizId() {
+            return this.bizId;
         }
 
         public GetKanjianRecordResponseBodyResult setDeviceSn(String deviceSn) {
@@ -310,6 +339,14 @@ public class GetKanjianRecordResponseBody extends TeaModel {
             return this.mediaUrl;
         }
 
+        public GetKanjianRecordResponseBodyResult setReason(String reason) {
+            this.reason = reason;
+            return this;
+        }
+        public String getReason() {
+            return this.reason;
+        }
+
         public GetKanjianRecordResponseBodyResult setRecordId(String recordId) {
             this.recordId = recordId;
             return this;
@@ -324,6 +361,14 @@ public class GetKanjianRecordResponseBody extends TeaModel {
         }
         public String getReportContent() {
             return this.reportContent;
+        }
+
+        public GetKanjianRecordResponseBodyResult setSource(String source) {
+            this.source = source;
+            return this;
+        }
+        public String getSource() {
+            return this.source;
         }
 
         public GetKanjianRecordResponseBodyResult setStartTime(Long startTime) {

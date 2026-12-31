@@ -16,6 +16,9 @@ public class ListServiceRecordRequest extends TeaModel {
     @NameInMap("nextToken")
     public String nextToken;
 
+    @NameInMap("orderNo")
+    public String orderNo;
+
     @NameInMap("startTime")
     public Long startTime;
 
@@ -60,6 +63,14 @@ public class ListServiceRecordRequest extends TeaModel {
     }
     public String getNextToken() {
         return this.nextToken;
+    }
+
+    public ListServiceRecordRequest setOrderNo(String orderNo) {
+        this.orderNo = orderNo;
+        return this;
+    }
+    public String getOrderNo() {
+        return this.orderNo;
     }
 
     public ListServiceRecordRequest setStartTime(Long startTime) {

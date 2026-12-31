@@ -21,6 +21,9 @@ public class ListKanjianRecordsResponseBody extends TeaModel {
     }
 
     public static class ListKanjianRecordsResponseBodyResultItems extends TeaModel {
+        @NameInMap("bizId")
+        public String bizId;
+
         /**
          * <strong>example:</strong>
          * <p>zhangsan</p>
@@ -79,6 +82,13 @@ public class ListKanjianRecordsResponseBody extends TeaModel {
 
         /**
          * <strong>example:</strong>
+         * <p>clip-001</p>
+         */
+        @NameInMap("reason")
+        public String reason;
+
+        /**
+         * <strong>example:</strong>
          * <p>record0001</p>
          */
         @NameInMap("recordId")
@@ -129,6 +139,14 @@ public class ListKanjianRecordsResponseBody extends TeaModel {
         public static ListKanjianRecordsResponseBodyResultItems build(java.util.Map<String, ?> map) throws Exception {
             ListKanjianRecordsResponseBodyResultItems self = new ListKanjianRecordsResponseBodyResultItems();
             return TeaModel.build(map, self);
+        }
+
+        public ListKanjianRecordsResponseBodyResultItems setBizId(String bizId) {
+            this.bizId = bizId;
+            return this;
+        }
+        public String getBizId() {
+            return this.bizId;
         }
 
         public ListKanjianRecordsResponseBodyResultItems setCreatorName(String creatorName) {
@@ -193,6 +211,14 @@ public class ListKanjianRecordsResponseBody extends TeaModel {
         }
         public String getMediaUrl() {
             return this.mediaUrl;
+        }
+
+        public ListKanjianRecordsResponseBodyResultItems setReason(String reason) {
+            this.reason = reason;
+            return this;
+        }
+        public String getReason() {
+            return this.reason;
         }
 
         public ListKanjianRecordsResponseBodyResultItems setRecordId(String recordId) {
