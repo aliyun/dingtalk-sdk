@@ -33,6 +33,10 @@ namespace AlibabaCloud.SDK.Dingtalkdvi_1_0.Models
             [Validation(Required=false)]
             public long? EndTimestamp { get; set; }
 
+            [NameInMap("orderNo")]
+            [Validation(Required=false)]
+            public string OrderNo { get; set; }
+
             [NameInMap("outBizData")]
             [Validation(Required=false)]
             public string OutBizData { get; set; }

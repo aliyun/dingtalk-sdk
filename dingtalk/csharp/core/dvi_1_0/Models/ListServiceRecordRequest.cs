@@ -25,6 +25,10 @@ namespace AlibabaCloud.SDK.Dingtalkdvi_1_0.Models
         [Validation(Required=false)]
         public string NextToken { get; set; }
 
+        [NameInMap("orderNo")]
+        [Validation(Required=false)]
+        public string OrderNo { get; set; }
+
         [NameInMap("startTime")]
         [Validation(Required=false)]
         public long? StartTime { get; set; }

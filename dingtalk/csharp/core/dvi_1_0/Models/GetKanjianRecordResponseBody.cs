@@ -23,6 +23,14 @@ namespace AlibabaCloud.SDK.Dingtalkdvi_1_0.Models
 
             /// <summary>
             /// <b>Example:</b>
+            /// <para>clip-001</para>
+            /// </summary>
+            [NameInMap("bizId")]
+            [Validation(Required=false)]
+            public string BizId { get; set; }
+
+            /// <summary>
+            /// <b>Example:</b>
             /// <para>BV0000000001</para>
             /// </summary>
             [NameInMap("deviceSn")]
@@ -125,6 +133,14 @@ namespace AlibabaCloud.SDK.Dingtalkdvi_1_0.Models
 
             /// <summary>
             /// <b>Example:</b>
+            /// <para>URL_EXPIRED</para>
+            /// </summary>
+            [NameInMap("reason")]
+            [Validation(Required=false)]
+            public string Reason { get; set; }
+
+            /// <summary>
+            /// <b>Example:</b>
             /// <para>record0001</para>
             /// </summary>
             [NameInMap("recordId")]
@@ -138,6 +154,14 @@ namespace AlibabaCloud.SDK.Dingtalkdvi_1_0.Models
             [NameInMap("reportContent")]
             [Validation(Required=false)]
             public string ReportContent { get; set; }
+
+            /// <summary>
+            /// <b>Example:</b>
+            /// <para>dingtalk_bv</para>
+            /// </summary>
+            [NameInMap("source")]
+            [Validation(Required=false)]
+            public string Source { get; set; }
 
             /// <summary>
             /// <b>Example:</b>

@@ -9,6 +9,13 @@ using Tea;
 namespace AlibabaCloud.SDK.Dingtalkmicro_app_1_0.Models
 {
     public class ListAppPermissionsRequest : TeaModel {
+        /// <summary>
+        /// <para>This parameter is required.</para>
+        /// </summary>
+        [NameInMap("unifiedAppId")]
+        [Validation(Required=false)]
+        public string UnifiedAppId { get; set; }
+
     }
 
 }

@@ -55,6 +55,14 @@ namespace AlibabaCloud.SDK.Dingtalkdvi_1_0.Models
 
         /// <summary>
         /// <b>Example:</b>
+        /// <para>dingtalk_bv</para>
+        /// </summary>
+        [NameInMap("source")]
+        [Validation(Required=false)]
+        public string Source { get; set; }
+
+        /// <summary>
+        /// <b>Example:</b>
         /// <para>1760000000000</para>
         /// </summary>
         [NameInMap("startTime")]

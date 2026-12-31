@@ -17,6 +17,10 @@ namespace AlibabaCloud.SDK.Dingtalkdvi_1_0.Models
             [Validation(Required=false)]
             public List<GetServiceQualityInspectionResponseBodyResultGroupList> GroupList { get; set; }
             public class GetServiceQualityInspectionResponseBodyResultGroupList : TeaModel {
+                [NameInMap("decimalScore")]
+                [Validation(Required=false)]
+                public double? DecimalScore { get; set; }
+
                 [NameInMap("itemList")]
                 [Validation(Required=false)]
                 public List<GetServiceQualityInspectionResponseBodyResultGroupListItemList> ItemList { get; set; }
@@ -34,6 +38,10 @@ namespace AlibabaCloud.SDK.Dingtalkdvi_1_0.Models
                         public long? Time { get; set; }
 
                     }
+
+                    [NameInMap("decimalScore")]
+                    [Validation(Required=false)]
+                    public double? DecimalScore { get; set; }
 
                     [NameInMap("flowName")]
                     [Validation(Required=false)]

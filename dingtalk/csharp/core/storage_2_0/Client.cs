@@ -18,6 +18,7 @@ namespace AlibabaCloud.SDK.Dingtalkstorage_2_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            string uaInitialEndpoint_ = this._endpoint;
             this._productId = "dingtalk";
             AlibabaCloud.GatewayDingTalk.Client gatewayClient = new AlibabaCloud.GatewayDingTalk.Client();
             this._spi = gatewayClient;
@@ -26,6 +27,30 @@ namespace AlibabaCloud.SDK.Dingtalkstorage_2_0
             {
                 this._endpoint = "api.dingtalk.com";
             }
+            try {
+                var uaField_ = typeof(global::AlibabaCloud.OpenApiClient.Client).GetField("_attributeMap",
+                    global::System.Reflection.BindingFlags.Instance | global::System.Reflection.BindingFlags.NonPublic | global::System.Reflection.BindingFlags.Public);
+                var uaAttributes_ = uaField_ == null ? null : uaField_.GetValue(this);
+                var uaKey_ = uaAttributes_ == null ? null : uaAttributes_.GetType().GetProperty("Key");
+                var uaMetadata_ = uaKey_ == null ? null : uaKey_.GetValue(uaAttributes_, null) as global::System.Collections.Generic.IDictionary<string, string>;
+                if (uaMetadata_ != null && !uaMetadata_.IsReadOnly)
+                {
+                    var uaVersion_ = global::System.Attribute.GetCustomAttribute(typeof(Client).Assembly,
+                        typeof(global::System.Reflection.AssemblyInformationalVersionAttribute)) as global::System.Reflection.AssemblyInformationalVersionAttribute;
+                    uaMetadata_["productVersion"] = uaVersion_ == null || string.IsNullOrEmpty(uaVersion_.InformationalVersion) ? "u" : uaVersion_.InformationalVersion;
+                    if (string.IsNullOrEmpty(this._endpoint))
+                    {
+                        uaMetadata_["endpointSource"] = "u";
+                    }
+                    else
+                    {
+                        uaMetadata_["endpointSource"] = this._endpoint != uaInitialEndpoint_ ? "l" : "p";
+                    }
+                }
+            }
+            catch (global::System.MemberAccessException) { }
+            catch (global::System.Security.SecurityException) { }
+            catch (global::System.Reflection.TargetInvocationException) { }
         }
 
 
@@ -1656,7 +1681,7 @@ namespace AlibabaCloud.SDK.Dingtalkstorage_2_0
         /// <para>获取用户最近访问列表</para>
         /// </summary>
         /// 
-        /// <param name="request">
+        /// <param name="tmpReq">
         /// ListRecentsRequest
         /// </param>
         /// <param name="headers">
@@ -1669,13 +1694,23 @@ namespace AlibabaCloud.SDK.Dingtalkstorage_2_0
         /// <returns>
         /// ListRecentsResponse
         /// </returns>
-        public ListRecentsResponse ListRecentsWithOptions(ListRecentsRequest request, ListRecentsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public ListRecentsResponse ListRecentsWithOptions(ListRecentsRequest tmpReq, ListRecentsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileTypes))
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            ListRecentsShrinkRequest request = new ListRecentsShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.FileTypes))
             {
-                query["fileTypes"] = request.FileTypes;
+                request.FileTypesShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.FileTypes, "fileTypes", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.OperateTypes))
+            {
+                request.OperateTypesShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.OperateTypes, "operateTypes", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileTypesShrink))
+            {
+                query["fileTypes"] = request.FileTypesShrink;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
             {
@@ -1685,9 +1720,9 @@ namespace AlibabaCloud.SDK.Dingtalkstorage_2_0
             {
                 query["nextToken"] = request.NextToken;
             }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OperateTypes))
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OperateTypesShrink))
             {
-                query["operateTypes"] = request.OperateTypes;
+                query["operateTypes"] = request.OperateTypesShrink;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OperatorId))
             {
@@ -1727,7 +1762,7 @@ namespace AlibabaCloud.SDK.Dingtalkstorage_2_0
         /// <para>获取用户最近访问列表</para>
         /// </summary>
         /// 
-        /// <param name="request">
+        /// <param name="tmpReq">
         /// ListRecentsRequest
         /// </param>
         /// <param name="headers">
@@ -1740,13 +1775,23 @@ namespace AlibabaCloud.SDK.Dingtalkstorage_2_0
         /// <returns>
         /// ListRecentsResponse
         /// </returns>
-        public async Task<ListRecentsResponse> ListRecentsWithOptionsAsync(ListRecentsRequest request, ListRecentsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<ListRecentsResponse> ListRecentsWithOptionsAsync(ListRecentsRequest tmpReq, ListRecentsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileTypes))
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            ListRecentsShrinkRequest request = new ListRecentsShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.FileTypes))
             {
-                query["fileTypes"] = request.FileTypes;
+                request.FileTypesShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.FileTypes, "fileTypes", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.OperateTypes))
+            {
+                request.OperateTypesShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.OperateTypes, "operateTypes", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileTypesShrink))
+            {
+                query["fileTypes"] = request.FileTypesShrink;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
             {
@@ -1756,9 +1801,9 @@ namespace AlibabaCloud.SDK.Dingtalkstorage_2_0
             {
                 query["nextToken"] = request.NextToken;
             }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OperateTypes))
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OperateTypesShrink))
             {
-                query["operateTypes"] = request.OperateTypes;
+                query["operateTypes"] = request.OperateTypesShrink;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OperatorId))
             {
@@ -1836,7 +1881,7 @@ namespace AlibabaCloud.SDK.Dingtalkstorage_2_0
         /// <para>获取用户收藏列表</para>
         /// </summary>
         /// 
-        /// <param name="request">
+        /// <param name="tmpReq">
         /// ListStarsRequest
         /// </param>
         /// <param name="headers">
@@ -1849,9 +1894,15 @@ namespace AlibabaCloud.SDK.Dingtalkstorage_2_0
         /// <returns>
         /// ListStarsResponse
         /// </returns>
-        public ListStarsResponse ListStarsWithOptions(ListStarsRequest request, ListStarsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public ListStarsResponse ListStarsWithOptions(ListStarsRequest tmpReq, ListStarsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            ListStarsShrinkRequest request = new ListStarsShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.SupportResourceTypes))
+            {
+                request.SupportResourceTypesShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.SupportResourceTypes, "supportResourceTypes", "json");
+            }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
             {
@@ -1873,9 +1924,9 @@ namespace AlibabaCloud.SDK.Dingtalkstorage_2_0
             {
                 query["sortType"] = request.SortType;
             }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SupportResourceTypes))
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SupportResourceTypesShrink))
             {
-                query["supportResourceTypes"] = request.SupportResourceTypes;
+                query["supportResourceTypes"] = request.SupportResourceTypesShrink;
             }
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
@@ -1911,7 +1962,7 @@ namespace AlibabaCloud.SDK.Dingtalkstorage_2_0
         /// <para>获取用户收藏列表</para>
         /// </summary>
         /// 
-        /// <param name="request">
+        /// <param name="tmpReq">
         /// ListStarsRequest
         /// </param>
         /// <param name="headers">
@@ -1924,9 +1975,15 @@ namespace AlibabaCloud.SDK.Dingtalkstorage_2_0
         /// <returns>
         /// ListStarsResponse
         /// </returns>
-        public async Task<ListStarsResponse> ListStarsWithOptionsAsync(ListStarsRequest request, ListStarsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<ListStarsResponse> ListStarsWithOptionsAsync(ListStarsRequest tmpReq, ListStarsHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            ListStarsShrinkRequest request = new ListStarsShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.SupportResourceTypes))
+            {
+                request.SupportResourceTypesShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.SupportResourceTypes, "supportResourceTypes", "json");
+            }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
             {
@@ -1948,9 +2005,9 @@ namespace AlibabaCloud.SDK.Dingtalkstorage_2_0
             {
                 query["sortType"] = request.SortType;
             }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SupportResourceTypes))
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SupportResourceTypesShrink))
             {
-                query["supportResourceTypes"] = request.SupportResourceTypes;
+                query["supportResourceTypes"] = request.SupportResourceTypesShrink;
             }
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))

@@ -21,6 +21,10 @@ namespace AlibabaCloud.SDK.Dingtalkdvi_1_0.Models
             [Validation(Required=false)]
             public List<ListKanjianRecordsResponseBodyResultItems> Items { get; set; }
             public class ListKanjianRecordsResponseBodyResultItems : TeaModel {
+                [NameInMap("bizId")]
+                [Validation(Required=false)]
+                public string BizId { get; set; }
+
                 /// <summary>
                 /// <b>Example:</b>
                 /// <para>zhangsan</para>
@@ -84,6 +88,14 @@ namespace AlibabaCloud.SDK.Dingtalkdvi_1_0.Models
                 [NameInMap("mediaUrl")]
                 [Validation(Required=false)]
                 public string MediaUrl { get; set; }
+
+                /// <summary>
+                /// <b>Example:</b>
+                /// <para>clip-001</para>
+                /// </summary>
+                [NameInMap("reason")]
+                [Validation(Required=false)]
+                public string Reason { get; set; }
 
                 /// <summary>
                 /// <b>Example:</b>

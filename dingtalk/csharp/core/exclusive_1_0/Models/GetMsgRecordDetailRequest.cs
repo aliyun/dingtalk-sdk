@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Dingtalkexclusive_1_0.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>pushkxQ2b2DTDAb0qkTjNdKLmwiEiE</para>
+        /// <para>pushkxQxx2b2xxxxxxdKLmwiEiE</para>
         /// </summary>
         [NameInMap("task_id")]
         [Validation(Required=false)]
