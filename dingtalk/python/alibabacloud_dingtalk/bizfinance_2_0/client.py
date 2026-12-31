@@ -4981,6 +4981,120 @@ class Client(OpenApiClient):
         headers = dingtalkbizfinance__2__0_models.QueryCityHeaders()
         return await self.query_city_with_options_async(request, headers, runtime)
 
+    def query_collection_claim_trades_with_options(
+        self,
+        request: dingtalkbizfinance__2__0_models.QueryCollectionClaimTradesRequest,
+        headers: dingtalkbizfinance__2__0_models.QueryCollectionClaimTradesHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkbizfinance__2__0_models.QueryCollectionClaimTradesResponse:
+        """
+        @summary 根据回款审批单号查询认领流水
+        
+        @param request: QueryCollectionClaimTradesRequest
+        @param headers: QueryCollectionClaimTradesHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: QueryCollectionClaimTradesResponse
+        """
+        UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.business_id):
+            query['businessId'] = request.business_id
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query)
+        )
+        params = open_api_models.Params(
+            action='QueryCollectionClaimTrades',
+            version='bizfinance_2.0',
+            protocol='HTTP',
+            pathname=f'/v2.0/bizfinance/me/collections/claimTrades',
+            method='GET',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkbizfinance__2__0_models.QueryCollectionClaimTradesResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def query_collection_claim_trades_with_options_async(
+        self,
+        request: dingtalkbizfinance__2__0_models.QueryCollectionClaimTradesRequest,
+        headers: dingtalkbizfinance__2__0_models.QueryCollectionClaimTradesHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkbizfinance__2__0_models.QueryCollectionClaimTradesResponse:
+        """
+        @summary 根据回款审批单号查询认领流水
+        
+        @param request: QueryCollectionClaimTradesRequest
+        @param headers: QueryCollectionClaimTradesHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: QueryCollectionClaimTradesResponse
+        """
+        UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.business_id):
+            query['businessId'] = request.business_id
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query)
+        )
+        params = open_api_models.Params(
+            action='QueryCollectionClaimTrades',
+            version='bizfinance_2.0',
+            protocol='HTTP',
+            pathname=f'/v2.0/bizfinance/me/collections/claimTrades',
+            method='GET',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkbizfinance__2__0_models.QueryCollectionClaimTradesResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def query_collection_claim_trades(
+        self,
+        request: dingtalkbizfinance__2__0_models.QueryCollectionClaimTradesRequest,
+    ) -> dingtalkbizfinance__2__0_models.QueryCollectionClaimTradesResponse:
+        """
+        @summary 根据回款审批单号查询认领流水
+        
+        @param request: QueryCollectionClaimTradesRequest
+        @return: QueryCollectionClaimTradesResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkbizfinance__2__0_models.QueryCollectionClaimTradesHeaders()
+        return self.query_collection_claim_trades_with_options(request, headers, runtime)
+
+    async def query_collection_claim_trades_async(
+        self,
+        request: dingtalkbizfinance__2__0_models.QueryCollectionClaimTradesRequest,
+    ) -> dingtalkbizfinance__2__0_models.QueryCollectionClaimTradesResponse:
+        """
+        @summary 根据回款审批单号查询认领流水
+        
+        @param request: QueryCollectionClaimTradesRequest
+        @return: QueryCollectionClaimTradesResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkbizfinance__2__0_models.QueryCollectionClaimTradesHeaders()
+        return await self.query_collection_claim_trades_with_options_async(request, headers, runtime)
+
     def query_collection_info_list_with_options(
         self,
         request: dingtalkbizfinance__2__0_models.QueryCollectionInfoListRequest,

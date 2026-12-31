@@ -719,9 +719,13 @@ class BindKanjianRecordTaskRequest(TeaModel):
 class BindKanjianRecordTaskResponseBodyResult(TeaModel):
     def __init__(
         self,
+        execution_id: str = None,
         success: bool = None,
+        version_no: str = None,
     ):
+        self.execution_id = execution_id
         self.success = success
+        self.version_no = version_no
 
     def validate(self):
         pass
@@ -732,14 +736,22 @@ class BindKanjianRecordTaskResponseBodyResult(TeaModel):
             return _map
 
         result = dict()
+        if self.execution_id is not None:
+            result['executionId'] = self.execution_id
         if self.success is not None:
             result['success'] = self.success
+        if self.version_no is not None:
+            result['versionNo'] = self.version_no
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('executionId') is not None:
+            self.execution_id = m.get('executionId')
         if m.get('success') is not None:
             self.success = m.get('success')
+        if m.get('versionNo') is not None:
+            self.version_no = m.get('versionNo')
         return self
 
 
@@ -3327,8 +3339,11 @@ class GetAudioTranscriptHeaders(TeaModel):
 
 
 class GetAudioTranscriptRequest(TeaModel):
-    def __init__(self):
-        pass
+    def __init__(
+        self,
+        user_id: str = None,
+    ):
+        self.user_id = user_id
 
     def validate(self):
         pass
@@ -3339,10 +3354,14 @@ class GetAudioTranscriptRequest(TeaModel):
             return _map
 
         result = dict()
+        if self.user_id is not None:
+            result['userId'] = self.user_id
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('userId') is not None:
+            self.user_id = m.get('userId')
         return self
 
 
@@ -4366,6 +4385,7 @@ class GetKanjianRecordResponseBodyResult(TeaModel):
     def __init__(
         self,
         ai_description: str = None,
+        biz_id: str = None,
         device_sn: str = None,
         duration: int = None,
         end_time: int = None,
@@ -4374,8 +4394,10 @@ class GetKanjianRecordResponseBodyResult(TeaModel):
         main_task_id: str = None,
         main_task_title: str = None,
         media_url: str = None,
+        reason: str = None,
         record_id: str = None,
         report_content: str = None,
+        source: str = None,
         start_time: int = None,
         status: str = None,
         summary: str = None,
@@ -4385,6 +4407,7 @@ class GetKanjianRecordResponseBodyResult(TeaModel):
         version_no: int = None,
     ):
         self.ai_description = ai_description
+        self.biz_id = biz_id
         self.device_sn = device_sn
         self.duration = duration
         self.end_time = end_time
@@ -4393,8 +4416,10 @@ class GetKanjianRecordResponseBodyResult(TeaModel):
         self.main_task_id = main_task_id
         self.main_task_title = main_task_title
         self.media_url = media_url
+        self.reason = reason
         self.record_id = record_id
         self.report_content = report_content
+        self.source = source
         self.start_time = start_time
         self.status = status
         self.summary = summary
@@ -4417,6 +4442,8 @@ class GetKanjianRecordResponseBodyResult(TeaModel):
         result = dict()
         if self.ai_description is not None:
             result['aiDescription'] = self.ai_description
+        if self.biz_id is not None:
+            result['bizId'] = self.biz_id
         if self.device_sn is not None:
             result['deviceSn'] = self.device_sn
         if self.duration is not None:
@@ -4435,10 +4462,14 @@ class GetKanjianRecordResponseBodyResult(TeaModel):
             result['mainTaskTitle'] = self.main_task_title
         if self.media_url is not None:
             result['mediaUrl'] = self.media_url
+        if self.reason is not None:
+            result['reason'] = self.reason
         if self.record_id is not None:
             result['recordId'] = self.record_id
         if self.report_content is not None:
             result['reportContent'] = self.report_content
+        if self.source is not None:
+            result['source'] = self.source
         if self.start_time is not None:
             result['startTime'] = self.start_time
         if self.status is not None:
@@ -4459,6 +4490,8 @@ class GetKanjianRecordResponseBodyResult(TeaModel):
         m = m or dict()
         if m.get('aiDescription') is not None:
             self.ai_description = m.get('aiDescription')
+        if m.get('bizId') is not None:
+            self.biz_id = m.get('bizId')
         if m.get('deviceSn') is not None:
             self.device_sn = m.get('deviceSn')
         if m.get('duration') is not None:
@@ -4478,10 +4511,14 @@ class GetKanjianRecordResponseBodyResult(TeaModel):
             self.main_task_title = m.get('mainTaskTitle')
         if m.get('mediaUrl') is not None:
             self.media_url = m.get('mediaUrl')
+        if m.get('reason') is not None:
+            self.reason = m.get('reason')
         if m.get('recordId') is not None:
             self.record_id = m.get('recordId')
         if m.get('reportContent') is not None:
             self.report_content = m.get('reportContent')
+        if m.get('source') is not None:
+            self.source = m.get('source')
         if m.get('startTime') is not None:
             self.start_time = m.get('startTime')
         if m.get('status') is not None:
@@ -5707,6 +5744,7 @@ class GetServiceQualityInspectionResponseBodyResultGroupListItemList(TeaModel):
     def __init__(
         self,
         citations: List[GetServiceQualityInspectionResponseBodyResultGroupListItemListCitations] = None,
+        decimal_score: float = None,
         flow_name: str = None,
         highlights: str = None,
         is_hit: str = None,
@@ -5716,6 +5754,7 @@ class GetServiceQualityInspectionResponseBodyResultGroupListItemList(TeaModel):
         script: str = None,
     ):
         self.citations = citations
+        self.decimal_score = decimal_score
         self.flow_name = flow_name
         self.highlights = highlights
         self.is_hit = is_hit
@@ -5740,6 +5779,8 @@ class GetServiceQualityInspectionResponseBodyResultGroupListItemList(TeaModel):
         if self.citations is not None:
             for k in self.citations:
                 result['citations'].append(k.to_map() if k else None)
+        if self.decimal_score is not None:
+            result['decimalScore'] = self.decimal_score
         if self.flow_name is not None:
             result['flowName'] = self.flow_name
         if self.highlights is not None:
@@ -5763,6 +5804,8 @@ class GetServiceQualityInspectionResponseBodyResultGroupListItemList(TeaModel):
             for k in m.get('citations'):
                 temp_model = GetServiceQualityInspectionResponseBodyResultGroupListItemListCitations()
                 self.citations.append(temp_model.from_map(k))
+        if m.get('decimalScore') is not None:
+            self.decimal_score = m.get('decimalScore')
         if m.get('flowName') is not None:
             self.flow_name = m.get('flowName')
         if m.get('highlights') is not None:
@@ -5783,10 +5826,12 @@ class GetServiceQualityInspectionResponseBodyResultGroupListItemList(TeaModel):
 class GetServiceQualityInspectionResponseBodyResultGroupList(TeaModel):
     def __init__(
         self,
+        decimal_score: float = None,
         item_list: List[GetServiceQualityInspectionResponseBodyResultGroupListItemList] = None,
         name: str = None,
         score: int = None,
     ):
+        self.decimal_score = decimal_score
         self.item_list = item_list
         self.name = name
         self.score = score
@@ -5803,6 +5848,8 @@ class GetServiceQualityInspectionResponseBodyResultGroupList(TeaModel):
             return _map
 
         result = dict()
+        if self.decimal_score is not None:
+            result['decimalScore'] = self.decimal_score
         result['itemList'] = []
         if self.item_list is not None:
             for k in self.item_list:
@@ -5815,6 +5862,8 @@ class GetServiceQualityInspectionResponseBodyResultGroupList(TeaModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('decimalScore') is not None:
+            self.decimal_score = m.get('decimalScore')
         self.item_list = []
         if m.get('itemList') is not None:
             for k in m.get('itemList'):
@@ -9122,6 +9171,7 @@ class ListKanjianRecordsRequest(TeaModel):
         main_task_id: str = None,
         operator_user_id: str = None,
         page_size: int = None,
+        source: str = None,
         start_time: int = None,
     ):
         self.cursor = cursor
@@ -9130,6 +9180,7 @@ class ListKanjianRecordsRequest(TeaModel):
         self.main_task_id = main_task_id
         self.operator_user_id = operator_user_id
         self.page_size = page_size
+        self.source = source
         self.start_time = start_time
 
     def validate(self):
@@ -9153,6 +9204,8 @@ class ListKanjianRecordsRequest(TeaModel):
             result['operatorUserId'] = self.operator_user_id
         if self.page_size is not None:
             result['pageSize'] = self.page_size
+        if self.source is not None:
+            result['source'] = self.source
         if self.start_time is not None:
             result['startTime'] = self.start_time
         return result
@@ -9171,6 +9224,8 @@ class ListKanjianRecordsRequest(TeaModel):
             self.operator_user_id = m.get('operatorUserId')
         if m.get('pageSize') is not None:
             self.page_size = m.get('pageSize')
+        if m.get('source') is not None:
+            self.source = m.get('source')
         if m.get('startTime') is not None:
             self.start_time = m.get('startTime')
         return self
@@ -9179,6 +9234,7 @@ class ListKanjianRecordsRequest(TeaModel):
 class ListKanjianRecordsResponseBodyResultItems(TeaModel):
     def __init__(
         self,
+        biz_id: str = None,
         creator_name: str = None,
         device_sn: str = None,
         duration: int = None,
@@ -9187,6 +9243,7 @@ class ListKanjianRecordsResponseBodyResultItems(TeaModel):
         main_task_id: str = None,
         main_task_title: str = None,
         media_url: str = None,
+        reason: str = None,
         record_id: str = None,
         source: str = None,
         start_time: int = None,
@@ -9195,6 +9252,7 @@ class ListKanjianRecordsResponseBodyResultItems(TeaModel):
         title: str = None,
         upload_progress: int = None,
     ):
+        self.biz_id = biz_id
         self.creator_name = creator_name
         self.device_sn = device_sn
         self.duration = duration
@@ -9203,6 +9261,7 @@ class ListKanjianRecordsResponseBodyResultItems(TeaModel):
         self.main_task_id = main_task_id
         self.main_task_title = main_task_title
         self.media_url = media_url
+        self.reason = reason
         self.record_id = record_id
         self.source = source
         self.start_time = start_time
@@ -9220,6 +9279,8 @@ class ListKanjianRecordsResponseBodyResultItems(TeaModel):
             return _map
 
         result = dict()
+        if self.biz_id is not None:
+            result['bizId'] = self.biz_id
         if self.creator_name is not None:
             result['creatorName'] = self.creator_name
         if self.device_sn is not None:
@@ -9236,6 +9297,8 @@ class ListKanjianRecordsResponseBodyResultItems(TeaModel):
             result['mainTaskTitle'] = self.main_task_title
         if self.media_url is not None:
             result['mediaUrl'] = self.media_url
+        if self.reason is not None:
+            result['reason'] = self.reason
         if self.record_id is not None:
             result['recordId'] = self.record_id
         if self.source is not None:
@@ -9254,6 +9317,8 @@ class ListKanjianRecordsResponseBodyResultItems(TeaModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('bizId') is not None:
+            self.biz_id = m.get('bizId')
         if m.get('creatorName') is not None:
             self.creator_name = m.get('creatorName')
         if m.get('deviceSn') is not None:
@@ -9270,6 +9335,8 @@ class ListKanjianRecordsResponseBodyResultItems(TeaModel):
             self.main_task_title = m.get('mainTaskTitle')
         if m.get('mediaUrl') is not None:
             self.media_url = m.get('mediaUrl')
+        if m.get('reason') is not None:
+            self.reason = m.get('reason')
         if m.get('recordId') is not None:
             self.record_id = m.get('recordId')
         if m.get('source') is not None:
@@ -9886,6 +9953,7 @@ class ListServiceRecordRequest(TeaModel):
         end_time: int = None,
         max_results: int = None,
         next_token: str = None,
+        order_no: str = None,
         start_time: int = None,
         team_code: str = None,
         user_id: str = None,
@@ -9894,6 +9962,7 @@ class ListServiceRecordRequest(TeaModel):
         self.end_time = end_time
         self.max_results = max_results
         self.next_token = next_token
+        self.order_no = order_no
         self.start_time = start_time
         self.team_code = team_code
         self.user_id = user_id
@@ -9915,6 +9984,8 @@ class ListServiceRecordRequest(TeaModel):
             result['maxResults'] = self.max_results
         if self.next_token is not None:
             result['nextToken'] = self.next_token
+        if self.order_no is not None:
+            result['orderNo'] = self.order_no
         if self.start_time is not None:
             result['startTime'] = self.start_time
         if self.team_code is not None:
@@ -9933,6 +10004,8 @@ class ListServiceRecordRequest(TeaModel):
             self.max_results = m.get('maxResults')
         if m.get('nextToken') is not None:
             self.next_token = m.get('nextToken')
+        if m.get('orderNo') is not None:
+            self.order_no = m.get('orderNo')
         if m.get('startTime') is not None:
             self.start_time = m.get('startTime')
         if m.get('teamCode') is not None:
@@ -10048,6 +10121,7 @@ class ListServiceRecordResponseBodyResult(TeaModel):
         device_sn: str = None,
         duration: str = None,
         end_timestamp: int = None,
+        order_no: str = None,
         out_biz_data: str = None,
         quality_inspection_score: int = None,
         record_id: str = None,
@@ -10061,6 +10135,7 @@ class ListServiceRecordResponseBodyResult(TeaModel):
         self.device_sn = device_sn
         self.duration = duration
         self.end_timestamp = end_timestamp
+        self.order_no = order_no
         self.out_biz_data = out_biz_data
         self.quality_inspection_score = quality_inspection_score
         self.record_id = record_id
@@ -10092,6 +10167,8 @@ class ListServiceRecordResponseBodyResult(TeaModel):
             result['duration'] = self.duration
         if self.end_timestamp is not None:
             result['endTimestamp'] = self.end_timestamp
+        if self.order_no is not None:
+            result['orderNo'] = self.order_no
         if self.out_biz_data is not None:
             result['outBizData'] = self.out_biz_data
         if self.quality_inspection_score is not None:
@@ -10120,6 +10197,8 @@ class ListServiceRecordResponseBodyResult(TeaModel):
             self.duration = m.get('duration')
         if m.get('endTimestamp') is not None:
             self.end_timestamp = m.get('endTimestamp')
+        if m.get('orderNo') is not None:
+            self.order_no = m.get('orderNo')
         if m.get('outBizData') is not None:
             self.out_biz_data = m.get('outBizData')
         if m.get('qualityInspectionScore') is not None:
@@ -15882,6 +15961,227 @@ class SubmitCustomerSplitDataResponse(TeaModel):
         return self
 
 
+class SubmitKanjianRecordHeaders(TeaModel):
+    def __init__(
+        self,
+        common_headers: Dict[str, str] = None,
+        x_acs_dingtalk_access_token: str = None,
+    ):
+        self.common_headers = common_headers
+        self.x_acs_dingtalk_access_token = x_acs_dingtalk_access_token
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.common_headers is not None:
+            result['commonHeaders'] = self.common_headers
+        if self.x_acs_dingtalk_access_token is not None:
+            result['x-acs-dingtalk-access-token'] = self.x_acs_dingtalk_access_token
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('commonHeaders') is not None:
+            self.common_headers = m.get('commonHeaders')
+        if m.get('x-acs-dingtalk-access-token') is not None:
+            self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class SubmitKanjianRecordRequest(TeaModel):
+    def __init__(
+        self,
+        biz_id: str = None,
+        main_task_id: str = None,
+        operator_user_id: str = None,
+        start_time: int = None,
+        title: str = None,
+        video_url: str = None,
+    ):
+        # This parameter is required.
+        self.biz_id = biz_id
+        # This parameter is required.
+        self.main_task_id = main_task_id
+        # This parameter is required.
+        self.operator_user_id = operator_user_id
+        self.start_time = start_time
+        self.title = title
+        # This parameter is required.
+        self.video_url = video_url
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.biz_id is not None:
+            result['bizId'] = self.biz_id
+        if self.main_task_id is not None:
+            result['mainTaskId'] = self.main_task_id
+        if self.operator_user_id is not None:
+            result['operatorUserId'] = self.operator_user_id
+        if self.start_time is not None:
+            result['startTime'] = self.start_time
+        if self.title is not None:
+            result['title'] = self.title
+        if self.video_url is not None:
+            result['videoUrl'] = self.video_url
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('bizId') is not None:
+            self.biz_id = m.get('bizId')
+        if m.get('mainTaskId') is not None:
+            self.main_task_id = m.get('mainTaskId')
+        if m.get('operatorUserId') is not None:
+            self.operator_user_id = m.get('operatorUserId')
+        if m.get('startTime') is not None:
+            self.start_time = m.get('startTime')
+        if m.get('title') is not None:
+            self.title = m.get('title')
+        if m.get('videoUrl') is not None:
+            self.video_url = m.get('videoUrl')
+        return self
+
+
+class SubmitKanjianRecordResponseBodyResult(TeaModel):
+    def __init__(
+        self,
+        biz_id: str = None,
+        execution_id: str = None,
+        reason: str = None,
+        record_id: str = None,
+        status: str = None,
+        version_no: str = None,
+    ):
+        self.biz_id = biz_id
+        self.execution_id = execution_id
+        self.reason = reason
+        self.record_id = record_id
+        self.status = status
+        self.version_no = version_no
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.biz_id is not None:
+            result['bizId'] = self.biz_id
+        if self.execution_id is not None:
+            result['executionId'] = self.execution_id
+        if self.reason is not None:
+            result['reason'] = self.reason
+        if self.record_id is not None:
+            result['recordId'] = self.record_id
+        if self.status is not None:
+            result['status'] = self.status
+        if self.version_no is not None:
+            result['versionNo'] = self.version_no
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('bizId') is not None:
+            self.biz_id = m.get('bizId')
+        if m.get('executionId') is not None:
+            self.execution_id = m.get('executionId')
+        if m.get('reason') is not None:
+            self.reason = m.get('reason')
+        if m.get('recordId') is not None:
+            self.record_id = m.get('recordId')
+        if m.get('status') is not None:
+            self.status = m.get('status')
+        if m.get('versionNo') is not None:
+            self.version_no = m.get('versionNo')
+        return self
+
+
+class SubmitKanjianRecordResponseBody(TeaModel):
+    def __init__(
+        self,
+        result: SubmitKanjianRecordResponseBodyResult = None,
+    ):
+        self.result = result
+
+    def validate(self):
+        if self.result:
+            self.result.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.result is not None:
+            result['result'] = self.result.to_map()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('result') is not None:
+            temp_model = SubmitKanjianRecordResponseBodyResult()
+            self.result = temp_model.from_map(m['result'])
+        return self
+
+
+class SubmitKanjianRecordResponse(TeaModel):
+    def __init__(
+        self,
+        headers: Dict[str, str] = None,
+        status_code: int = None,
+        body: SubmitKanjianRecordResponseBody = None,
+    ):
+        self.headers = headers
+        self.status_code = status_code
+        self.body = body
+
+    def validate(self):
+        if self.body:
+            self.body.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.headers is not None:
+            result['headers'] = self.headers
+        if self.status_code is not None:
+            result['statusCode'] = self.status_code
+        if self.body is not None:
+            result['body'] = self.body.to_map()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('headers') is not None:
+            self.headers = m.get('headers')
+        if m.get('statusCode') is not None:
+            self.status_code = m.get('statusCode')
+        if m.get('body') is not None:
+            temp_model = SubmitKanjianRecordResponseBody()
+            self.body = temp_model.from_map(m['body'])
+        return self
+
+
 class UpdateDeviceBindingHeaders(TeaModel):
     def __init__(
         self,
@@ -16528,6 +16828,177 @@ class UpdateRecordingScheduleResponse(TeaModel):
             self.status_code = m.get('statusCode')
         if m.get('body') is not None:
             temp_model = UpdateRecordingScheduleResponseBody()
+            self.body = temp_model.from_map(m['body'])
+        return self
+
+
+class UpdateServiceRecordHeaders(TeaModel):
+    def __init__(
+        self,
+        common_headers: Dict[str, str] = None,
+        x_acs_dingtalk_access_token: str = None,
+    ):
+        self.common_headers = common_headers
+        self.x_acs_dingtalk_access_token = x_acs_dingtalk_access_token
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.common_headers is not None:
+            result['commonHeaders'] = self.common_headers
+        if self.x_acs_dingtalk_access_token is not None:
+            result['x-acs-dingtalk-access-token'] = self.x_acs_dingtalk_access_token
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('commonHeaders') is not None:
+            self.common_headers = m.get('commonHeaders')
+        if m.get('x-acs-dingtalk-access-token') is not None:
+            self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class UpdateServiceRecordRequest(TeaModel):
+    def __init__(
+        self,
+        record_id: str = None,
+        scene_code: str = None,
+        user_id: str = None,
+    ):
+        # This parameter is required.
+        self.record_id = record_id
+        self.scene_code = scene_code
+        # This parameter is required.
+        self.user_id = user_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.record_id is not None:
+            result['recordId'] = self.record_id
+        if self.scene_code is not None:
+            result['sceneCode'] = self.scene_code
+        if self.user_id is not None:
+            result['userId'] = self.user_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('recordId') is not None:
+            self.record_id = m.get('recordId')
+        if m.get('sceneCode') is not None:
+            self.scene_code = m.get('sceneCode')
+        if m.get('userId') is not None:
+            self.user_id = m.get('userId')
+        return self
+
+
+class UpdateServiceRecordResponseBodyResult(TeaModel):
+    def __init__(
+        self,
+        record_id: str = None,
+    ):
+        self.record_id = record_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.record_id is not None:
+            result['recordId'] = self.record_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('recordId') is not None:
+            self.record_id = m.get('recordId')
+        return self
+
+
+class UpdateServiceRecordResponseBody(TeaModel):
+    def __init__(
+        self,
+        result: UpdateServiceRecordResponseBodyResult = None,
+    ):
+        self.result = result
+
+    def validate(self):
+        if self.result:
+            self.result.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.result is not None:
+            result['result'] = self.result.to_map()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('result') is not None:
+            temp_model = UpdateServiceRecordResponseBodyResult()
+            self.result = temp_model.from_map(m['result'])
+        return self
+
+
+class UpdateServiceRecordResponse(TeaModel):
+    def __init__(
+        self,
+        headers: Dict[str, str] = None,
+        status_code: int = None,
+        body: UpdateServiceRecordResponseBody = None,
+    ):
+        self.headers = headers
+        self.status_code = status_code
+        self.body = body
+
+    def validate(self):
+        if self.body:
+            self.body.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.headers is not None:
+            result['headers'] = self.headers
+        if self.status_code is not None:
+            result['statusCode'] = self.status_code
+        if self.body is not None:
+            result['body'] = self.body.to_map()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('headers') is not None:
+            self.headers = m.get('headers')
+        if m.get('statusCode') is not None:
+            self.status_code = m.get('statusCode')
+        if m.get('body') is not None:
+            temp_model = UpdateServiceRecordResponseBody()
             self.body = temp_model.from_map(m['body'])
         return self
 

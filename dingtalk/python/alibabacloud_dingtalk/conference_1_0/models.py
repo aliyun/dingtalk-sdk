@@ -2210,6 +2210,1636 @@ class GenerateFlashMinutesDocumentUrlResponse(TeaModel):
         return self
 
 
+class GetAccountBarDataHeaders(TeaModel):
+    def __init__(
+        self,
+        common_headers: Dict[str, str] = None,
+        x_acs_dingtalk_access_token: str = None,
+    ):
+        self.common_headers = common_headers
+        self.x_acs_dingtalk_access_token = x_acs_dingtalk_access_token
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.common_headers is not None:
+            result['commonHeaders'] = self.common_headers
+        if self.x_acs_dingtalk_access_token is not None:
+            result['x-acs-dingtalk-access-token'] = self.x_acs_dingtalk_access_token
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('commonHeaders') is not None:
+            self.common_headers = m.get('commonHeaders')
+        if m.get('x-acs-dingtalk-access-token') is not None:
+            self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class GetAccountBarDataRequest(TeaModel):
+    def __init__(
+        self,
+        business: str = None,
+        end_time: str = None,
+        resource_type: str = None,
+        start_time: str = None,
+    ):
+        # This parameter is required.
+        self.business = business
+        # This parameter is required.
+        self.end_time = end_time
+        self.resource_type = resource_type
+        # This parameter is required.
+        self.start_time = start_time
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.business is not None:
+            result['business'] = self.business
+        if self.end_time is not None:
+            result['endTime'] = self.end_time
+        if self.resource_type is not None:
+            result['resourceType'] = self.resource_type
+        if self.start_time is not None:
+            result['startTime'] = self.start_time
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('business') is not None:
+            self.business = m.get('business')
+        if m.get('endTime') is not None:
+            self.end_time = m.get('endTime')
+        if m.get('resourceType') is not None:
+            self.resource_type = m.get('resourceType')
+        if m.get('startTime') is not None:
+            self.start_time = m.get('startTime')
+        return self
+
+
+class GetAccountBarDataResponseBodyConcurrentDataList(TeaModel):
+    def __init__(
+        self,
+        key: str = None,
+        value: str = None,
+    ):
+        self.key = key
+        self.value = value
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.key is not None:
+            result['key'] = self.key
+        if self.value is not None:
+            result['value'] = self.value
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('key') is not None:
+            self.key = m.get('key')
+        if m.get('value') is not None:
+            self.value = m.get('value')
+        return self
+
+
+class GetAccountBarDataResponseBodyCountDataList(TeaModel):
+    def __init__(
+        self,
+        key: str = None,
+        value: str = None,
+    ):
+        self.key = key
+        self.value = value
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.key is not None:
+            result['key'] = self.key
+        if self.value is not None:
+            result['value'] = self.value
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('key') is not None:
+            self.key = m.get('key')
+        if m.get('value') is not None:
+            self.value = m.get('value')
+        return self
+
+
+class GetAccountBarDataResponseBodyDurationDataList(TeaModel):
+    def __init__(
+        self,
+        key: str = None,
+        value: str = None,
+    ):
+        self.key = key
+        self.value = value
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.key is not None:
+            result['key'] = self.key
+        if self.value is not None:
+            result['value'] = self.value
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('key') is not None:
+            self.key = m.get('key')
+        if m.get('value') is not None:
+            self.value = m.get('value')
+        return self
+
+
+class GetAccountBarDataResponseBodyMemberConcurrentDataList(TeaModel):
+    def __init__(
+        self,
+        key: str = None,
+        value: str = None,
+    ):
+        self.key = key
+        self.value = value
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.key is not None:
+            result['key'] = self.key
+        if self.value is not None:
+            result['value'] = self.value
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('key') is not None:
+            self.key = m.get('key')
+        if m.get('value') is not None:
+            self.value = m.get('value')
+        return self
+
+
+class GetAccountBarDataResponseBodyMemberDurationDataList(TeaModel):
+    def __init__(
+        self,
+        key: str = None,
+        value: str = None,
+    ):
+        self.key = key
+        self.value = value
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.key is not None:
+            result['key'] = self.key
+        if self.value is not None:
+            result['value'] = self.value
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('key') is not None:
+            self.key = m.get('key')
+        if m.get('value') is not None:
+            self.value = m.get('value')
+        return self
+
+
+class GetAccountBarDataResponseBodyPersonDataList(TeaModel):
+    def __init__(
+        self,
+        key: str = None,
+        value: str = None,
+    ):
+        self.key = key
+        self.value = value
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.key is not None:
+            result['key'] = self.key
+        if self.value is not None:
+            result['value'] = self.value
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('key') is not None:
+            self.key = m.get('key')
+        if m.get('value') is not None:
+            self.value = m.get('value')
+        return self
+
+
+class GetAccountBarDataResponseBody(TeaModel):
+    def __init__(
+        self,
+        concurrent_data_list: List[GetAccountBarDataResponseBodyConcurrentDataList] = None,
+        count_data_list: List[GetAccountBarDataResponseBodyCountDataList] = None,
+        duration_data_list: List[GetAccountBarDataResponseBodyDurationDataList] = None,
+        member_concurrent_data_list: List[GetAccountBarDataResponseBodyMemberConcurrentDataList] = None,
+        member_duration_data_list: List[GetAccountBarDataResponseBodyMemberDurationDataList] = None,
+        person_data_list: List[GetAccountBarDataResponseBodyPersonDataList] = None,
+    ):
+        self.concurrent_data_list = concurrent_data_list
+        self.count_data_list = count_data_list
+        self.duration_data_list = duration_data_list
+        self.member_concurrent_data_list = member_concurrent_data_list
+        self.member_duration_data_list = member_duration_data_list
+        self.person_data_list = person_data_list
+
+    def validate(self):
+        if self.concurrent_data_list:
+            for k in self.concurrent_data_list:
+                if k:
+                    k.validate()
+        if self.count_data_list:
+            for k in self.count_data_list:
+                if k:
+                    k.validate()
+        if self.duration_data_list:
+            for k in self.duration_data_list:
+                if k:
+                    k.validate()
+        if self.member_concurrent_data_list:
+            for k in self.member_concurrent_data_list:
+                if k:
+                    k.validate()
+        if self.member_duration_data_list:
+            for k in self.member_duration_data_list:
+                if k:
+                    k.validate()
+        if self.person_data_list:
+            for k in self.person_data_list:
+                if k:
+                    k.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        result['concurrentDataList'] = []
+        if self.concurrent_data_list is not None:
+            for k in self.concurrent_data_list:
+                result['concurrentDataList'].append(k.to_map() if k else None)
+        result['countDataList'] = []
+        if self.count_data_list is not None:
+            for k in self.count_data_list:
+                result['countDataList'].append(k.to_map() if k else None)
+        result['durationDataList'] = []
+        if self.duration_data_list is not None:
+            for k in self.duration_data_list:
+                result['durationDataList'].append(k.to_map() if k else None)
+        result['memberConcurrentDataList'] = []
+        if self.member_concurrent_data_list is not None:
+            for k in self.member_concurrent_data_list:
+                result['memberConcurrentDataList'].append(k.to_map() if k else None)
+        result['memberDurationDataList'] = []
+        if self.member_duration_data_list is not None:
+            for k in self.member_duration_data_list:
+                result['memberDurationDataList'].append(k.to_map() if k else None)
+        result['personDataList'] = []
+        if self.person_data_list is not None:
+            for k in self.person_data_list:
+                result['personDataList'].append(k.to_map() if k else None)
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        self.concurrent_data_list = []
+        if m.get('concurrentDataList') is not None:
+            for k in m.get('concurrentDataList'):
+                temp_model = GetAccountBarDataResponseBodyConcurrentDataList()
+                self.concurrent_data_list.append(temp_model.from_map(k))
+        self.count_data_list = []
+        if m.get('countDataList') is not None:
+            for k in m.get('countDataList'):
+                temp_model = GetAccountBarDataResponseBodyCountDataList()
+                self.count_data_list.append(temp_model.from_map(k))
+        self.duration_data_list = []
+        if m.get('durationDataList') is not None:
+            for k in m.get('durationDataList'):
+                temp_model = GetAccountBarDataResponseBodyDurationDataList()
+                self.duration_data_list.append(temp_model.from_map(k))
+        self.member_concurrent_data_list = []
+        if m.get('memberConcurrentDataList') is not None:
+            for k in m.get('memberConcurrentDataList'):
+                temp_model = GetAccountBarDataResponseBodyMemberConcurrentDataList()
+                self.member_concurrent_data_list.append(temp_model.from_map(k))
+        self.member_duration_data_list = []
+        if m.get('memberDurationDataList') is not None:
+            for k in m.get('memberDurationDataList'):
+                temp_model = GetAccountBarDataResponseBodyMemberDurationDataList()
+                self.member_duration_data_list.append(temp_model.from_map(k))
+        self.person_data_list = []
+        if m.get('personDataList') is not None:
+            for k in m.get('personDataList'):
+                temp_model = GetAccountBarDataResponseBodyPersonDataList()
+                self.person_data_list.append(temp_model.from_map(k))
+        return self
+
+
+class GetAccountBarDataResponse(TeaModel):
+    def __init__(
+        self,
+        headers: Dict[str, str] = None,
+        status_code: int = None,
+        body: GetAccountBarDataResponseBody = None,
+    ):
+        self.headers = headers
+        self.status_code = status_code
+        self.body = body
+
+    def validate(self):
+        if self.body:
+            self.body.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.headers is not None:
+            result['headers'] = self.headers
+        if self.status_code is not None:
+            result['statusCode'] = self.status_code
+        if self.body is not None:
+            result['body'] = self.body.to_map()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('headers') is not None:
+            self.headers = m.get('headers')
+        if m.get('statusCode') is not None:
+            self.status_code = m.get('statusCode')
+        if m.get('body') is not None:
+            temp_model = GetAccountBarDataResponseBody()
+            self.body = temp_model.from_map(m['body'])
+        return self
+
+
+class GetAccountConcurrentDetailHeaders(TeaModel):
+    def __init__(
+        self,
+        common_headers: Dict[str, str] = None,
+        x_acs_dingtalk_access_token: str = None,
+    ):
+        self.common_headers = common_headers
+        self.x_acs_dingtalk_access_token = x_acs_dingtalk_access_token
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.common_headers is not None:
+            result['commonHeaders'] = self.common_headers
+        if self.x_acs_dingtalk_access_token is not None:
+            result['x-acs-dingtalk-access-token'] = self.x_acs_dingtalk_access_token
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('commonHeaders') is not None:
+            self.common_headers = m.get('commonHeaders')
+        if m.get('x-acs-dingtalk-access-token') is not None:
+            self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class GetAccountConcurrentDetailRequest(TeaModel):
+    def __init__(
+        self,
+        business: str = None,
+        max_results: int = None,
+        next_token: str = None,
+        stat_type: str = None,
+        time: str = None,
+    ):
+        # This parameter is required.
+        self.business = business
+        self.max_results = max_results
+        self.next_token = next_token
+        # This parameter is required.
+        self.stat_type = stat_type
+        # This parameter is required.
+        self.time = time
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.business is not None:
+            result['business'] = self.business
+        if self.max_results is not None:
+            result['maxResults'] = self.max_results
+        if self.next_token is not None:
+            result['nextToken'] = self.next_token
+        if self.stat_type is not None:
+            result['statType'] = self.stat_type
+        if self.time is not None:
+            result['time'] = self.time
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('business') is not None:
+            self.business = m.get('business')
+        if m.get('maxResults') is not None:
+            self.max_results = m.get('maxResults')
+        if m.get('nextToken') is not None:
+            self.next_token = m.get('nextToken')
+        if m.get('statType') is not None:
+            self.stat_type = m.get('statType')
+        if m.get('time') is not None:
+            self.time = m.get('time')
+        return self
+
+
+class GetAccountConcurrentDetailResponseBodyList(TeaModel):
+    def __init__(
+        self,
+        capacity: str = None,
+        conference_id: str = None,
+        creator: str = None,
+        creator_name: str = None,
+        dept_name: str = None,
+        end_time: str = None,
+        free_type: str = None,
+        peak_member_count: str = None,
+        room_code: str = None,
+        start_time: str = None,
+        time_length: str = None,
+        title: str = None,
+        total_member_count: str = None,
+        user_count: str = None,
+    ):
+        self.capacity = capacity
+        self.conference_id = conference_id
+        self.creator = creator
+        self.creator_name = creator_name
+        self.dept_name = dept_name
+        self.end_time = end_time
+        self.free_type = free_type
+        self.peak_member_count = peak_member_count
+        self.room_code = room_code
+        self.start_time = start_time
+        self.time_length = time_length
+        self.title = title
+        self.total_member_count = total_member_count
+        self.user_count = user_count
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.capacity is not None:
+            result['capacity'] = self.capacity
+        if self.conference_id is not None:
+            result['conferenceId'] = self.conference_id
+        if self.creator is not None:
+            result['creator'] = self.creator
+        if self.creator_name is not None:
+            result['creatorName'] = self.creator_name
+        if self.dept_name is not None:
+            result['deptName'] = self.dept_name
+        if self.end_time is not None:
+            result['endTime'] = self.end_time
+        if self.free_type is not None:
+            result['freeType'] = self.free_type
+        if self.peak_member_count is not None:
+            result['peakMemberCount'] = self.peak_member_count
+        if self.room_code is not None:
+            result['roomCode'] = self.room_code
+        if self.start_time is not None:
+            result['startTime'] = self.start_time
+        if self.time_length is not None:
+            result['timeLength'] = self.time_length
+        if self.title is not None:
+            result['title'] = self.title
+        if self.total_member_count is not None:
+            result['totalMemberCount'] = self.total_member_count
+        if self.user_count is not None:
+            result['userCount'] = self.user_count
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('capacity') is not None:
+            self.capacity = m.get('capacity')
+        if m.get('conferenceId') is not None:
+            self.conference_id = m.get('conferenceId')
+        if m.get('creator') is not None:
+            self.creator = m.get('creator')
+        if m.get('creatorName') is not None:
+            self.creator_name = m.get('creatorName')
+        if m.get('deptName') is not None:
+            self.dept_name = m.get('deptName')
+        if m.get('endTime') is not None:
+            self.end_time = m.get('endTime')
+        if m.get('freeType') is not None:
+            self.free_type = m.get('freeType')
+        if m.get('peakMemberCount') is not None:
+            self.peak_member_count = m.get('peakMemberCount')
+        if m.get('roomCode') is not None:
+            self.room_code = m.get('roomCode')
+        if m.get('startTime') is not None:
+            self.start_time = m.get('startTime')
+        if m.get('timeLength') is not None:
+            self.time_length = m.get('timeLength')
+        if m.get('title') is not None:
+            self.title = m.get('title')
+        if m.get('totalMemberCount') is not None:
+            self.total_member_count = m.get('totalMemberCount')
+        if m.get('userCount') is not None:
+            self.user_count = m.get('userCount')
+        return self
+
+
+class GetAccountConcurrentDetailResponseBody(TeaModel):
+    def __init__(
+        self,
+        list: List[GetAccountConcurrentDetailResponseBodyList] = None,
+        max_results: int = None,
+        next_token: str = None,
+    ):
+        self.list = list
+        self.max_results = max_results
+        self.next_token = next_token
+
+    def validate(self):
+        if self.list:
+            for k in self.list:
+                if k:
+                    k.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        result['list'] = []
+        if self.list is not None:
+            for k in self.list:
+                result['list'].append(k.to_map() if k else None)
+        if self.max_results is not None:
+            result['maxResults'] = self.max_results
+        if self.next_token is not None:
+            result['nextToken'] = self.next_token
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        self.list = []
+        if m.get('list') is not None:
+            for k in m.get('list'):
+                temp_model = GetAccountConcurrentDetailResponseBodyList()
+                self.list.append(temp_model.from_map(k))
+        if m.get('maxResults') is not None:
+            self.max_results = m.get('maxResults')
+        if m.get('nextToken') is not None:
+            self.next_token = m.get('nextToken')
+        return self
+
+
+class GetAccountConcurrentDetailResponse(TeaModel):
+    def __init__(
+        self,
+        headers: Dict[str, str] = None,
+        status_code: int = None,
+        body: GetAccountConcurrentDetailResponseBody = None,
+    ):
+        self.headers = headers
+        self.status_code = status_code
+        self.body = body
+
+    def validate(self):
+        if self.body:
+            self.body.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.headers is not None:
+            result['headers'] = self.headers
+        if self.status_code is not None:
+            result['statusCode'] = self.status_code
+        if self.body is not None:
+            result['body'] = self.body.to_map()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('headers') is not None:
+            self.headers = m.get('headers')
+        if m.get('statusCode') is not None:
+            self.status_code = m.get('statusCode')
+        if m.get('body') is not None:
+            temp_model = GetAccountConcurrentDetailResponseBody()
+            self.body = temp_model.from_map(m['body'])
+        return self
+
+
+class GetAccountGoodsConcurrentDataHeaders(TeaModel):
+    def __init__(
+        self,
+        common_headers: Dict[str, str] = None,
+        x_acs_dingtalk_access_token: str = None,
+    ):
+        self.common_headers = common_headers
+        self.x_acs_dingtalk_access_token = x_acs_dingtalk_access_token
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.common_headers is not None:
+            result['commonHeaders'] = self.common_headers
+        if self.x_acs_dingtalk_access_token is not None:
+            result['x-acs-dingtalk-access-token'] = self.x_acs_dingtalk_access_token
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('commonHeaders') is not None:
+            self.common_headers = m.get('commonHeaders')
+        if m.get('x-acs-dingtalk-access-token') is not None:
+            self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class GetAccountGoodsConcurrentDataRequest(TeaModel):
+    def __init__(
+        self,
+        biz_sub_type: str = None,
+        biz_type: str = None,
+        business: str = None,
+        end_time: str = None,
+        resource_type: str = None,
+        start_time: str = None,
+    ):
+        self.biz_sub_type = biz_sub_type
+        self.biz_type = biz_type
+        # This parameter is required.
+        self.business = business
+        # This parameter is required.
+        self.end_time = end_time
+        self.resource_type = resource_type
+        # This parameter is required.
+        self.start_time = start_time
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.biz_sub_type is not None:
+            result['bizSubType'] = self.biz_sub_type
+        if self.biz_type is not None:
+            result['bizType'] = self.biz_type
+        if self.business is not None:
+            result['business'] = self.business
+        if self.end_time is not None:
+            result['endTime'] = self.end_time
+        if self.resource_type is not None:
+            result['resourceType'] = self.resource_type
+        if self.start_time is not None:
+            result['startTime'] = self.start_time
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('bizSubType') is not None:
+            self.biz_sub_type = m.get('bizSubType')
+        if m.get('bizType') is not None:
+            self.biz_type = m.get('bizType')
+        if m.get('business') is not None:
+            self.business = m.get('business')
+        if m.get('endTime') is not None:
+            self.end_time = m.get('endTime')
+        if m.get('resourceType') is not None:
+            self.resource_type = m.get('resourceType')
+        if m.get('startTime') is not None:
+            self.start_time = m.get('startTime')
+        return self
+
+
+class GetAccountGoodsConcurrentDataResponseBodyResult(TeaModel):
+    def __init__(
+        self,
+        conf_time: str = None,
+        max_count: str = None,
+        stat_date: str = None,
+        stat_tag: str = None,
+        stat_type: str = None,
+    ):
+        self.conf_time = conf_time
+        self.max_count = max_count
+        self.stat_date = stat_date
+        self.stat_tag = stat_tag
+        self.stat_type = stat_type
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.conf_time is not None:
+            result['confTime'] = self.conf_time
+        if self.max_count is not None:
+            result['maxCount'] = self.max_count
+        if self.stat_date is not None:
+            result['statDate'] = self.stat_date
+        if self.stat_tag is not None:
+            result['statTag'] = self.stat_tag
+        if self.stat_type is not None:
+            result['statType'] = self.stat_type
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('confTime') is not None:
+            self.conf_time = m.get('confTime')
+        if m.get('maxCount') is not None:
+            self.max_count = m.get('maxCount')
+        if m.get('statDate') is not None:
+            self.stat_date = m.get('statDate')
+        if m.get('statTag') is not None:
+            self.stat_tag = m.get('statTag')
+        if m.get('statType') is not None:
+            self.stat_type = m.get('statType')
+        return self
+
+
+class GetAccountGoodsConcurrentDataResponseBody(TeaModel):
+    def __init__(
+        self,
+        result: List[GetAccountGoodsConcurrentDataResponseBodyResult] = None,
+    ):
+        self.result = result
+
+    def validate(self):
+        if self.result:
+            for k in self.result:
+                if k:
+                    k.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        result['result'] = []
+        if self.result is not None:
+            for k in self.result:
+                result['result'].append(k.to_map() if k else None)
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        self.result = []
+        if m.get('result') is not None:
+            for k in m.get('result'):
+                temp_model = GetAccountGoodsConcurrentDataResponseBodyResult()
+                self.result.append(temp_model.from_map(k))
+        return self
+
+
+class GetAccountGoodsConcurrentDataResponse(TeaModel):
+    def __init__(
+        self,
+        headers: Dict[str, str] = None,
+        status_code: int = None,
+        body: GetAccountGoodsConcurrentDataResponseBody = None,
+    ):
+        self.headers = headers
+        self.status_code = status_code
+        self.body = body
+
+    def validate(self):
+        if self.body:
+            self.body.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.headers is not None:
+            result['headers'] = self.headers
+        if self.status_code is not None:
+            result['statusCode'] = self.status_code
+        if self.body is not None:
+            result['body'] = self.body.to_map()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('headers') is not None:
+            self.headers = m.get('headers')
+        if m.get('statusCode') is not None:
+            self.status_code = m.get('statusCode')
+        if m.get('body') is not None:
+            temp_model = GetAccountGoodsConcurrentDataResponseBody()
+            self.body = temp_model.from_map(m['body'])
+        return self
+
+
+class GetAccountLicenceHeaders(TeaModel):
+    def __init__(
+        self,
+        common_headers: Dict[str, str] = None,
+        x_acs_dingtalk_access_token: str = None,
+    ):
+        self.common_headers = common_headers
+        self.x_acs_dingtalk_access_token = x_acs_dingtalk_access_token
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.common_headers is not None:
+            result['commonHeaders'] = self.common_headers
+        if self.x_acs_dingtalk_access_token is not None:
+            result['x-acs-dingtalk-access-token'] = self.x_acs_dingtalk_access_token
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('commonHeaders') is not None:
+            self.common_headers = m.get('commonHeaders')
+        if m.get('x-acs-dingtalk-access-token') is not None:
+            self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class GetAccountLicenceRequest(TeaModel):
+    def __init__(
+        self,
+        business: str = None,
+    ):
+        # This parameter is required.
+        self.business = business
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.business is not None:
+            result['business'] = self.business
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('business') is not None:
+            self.business = m.get('business')
+        return self
+
+
+class GetAccountLicenceResponseBodyResult(TeaModel):
+    def __init__(
+        self,
+        biz_sub_type: str = None,
+        biz_type: str = None,
+        business: str = None,
+        end_time: str = None,
+        instance_id: int = None,
+        licence_name: str = None,
+        licence_type: int = None,
+        order_count: int = None,
+        start_time: str = None,
+    ):
+        self.biz_sub_type = biz_sub_type
+        self.biz_type = biz_type
+        self.business = business
+        self.end_time = end_time
+        self.instance_id = instance_id
+        self.licence_name = licence_name
+        self.licence_type = licence_type
+        self.order_count = order_count
+        self.start_time = start_time
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.biz_sub_type is not None:
+            result['bizSubType'] = self.biz_sub_type
+        if self.biz_type is not None:
+            result['bizType'] = self.biz_type
+        if self.business is not None:
+            result['business'] = self.business
+        if self.end_time is not None:
+            result['endTime'] = self.end_time
+        if self.instance_id is not None:
+            result['instanceId'] = self.instance_id
+        if self.licence_name is not None:
+            result['licenceName'] = self.licence_name
+        if self.licence_type is not None:
+            result['licenceType'] = self.licence_type
+        if self.order_count is not None:
+            result['orderCount'] = self.order_count
+        if self.start_time is not None:
+            result['startTime'] = self.start_time
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('bizSubType') is not None:
+            self.biz_sub_type = m.get('bizSubType')
+        if m.get('bizType') is not None:
+            self.biz_type = m.get('bizType')
+        if m.get('business') is not None:
+            self.business = m.get('business')
+        if m.get('endTime') is not None:
+            self.end_time = m.get('endTime')
+        if m.get('instanceId') is not None:
+            self.instance_id = m.get('instanceId')
+        if m.get('licenceName') is not None:
+            self.licence_name = m.get('licenceName')
+        if m.get('licenceType') is not None:
+            self.licence_type = m.get('licenceType')
+        if m.get('orderCount') is not None:
+            self.order_count = m.get('orderCount')
+        if m.get('startTime') is not None:
+            self.start_time = m.get('startTime')
+        return self
+
+
+class GetAccountLicenceResponseBody(TeaModel):
+    def __init__(
+        self,
+        result: List[GetAccountLicenceResponseBodyResult] = None,
+    ):
+        self.result = result
+
+    def validate(self):
+        if self.result:
+            for k in self.result:
+                if k:
+                    k.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        result['result'] = []
+        if self.result is not None:
+            for k in self.result:
+                result['result'].append(k.to_map() if k else None)
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        self.result = []
+        if m.get('result') is not None:
+            for k in m.get('result'):
+                temp_model = GetAccountLicenceResponseBodyResult()
+                self.result.append(temp_model.from_map(k))
+        return self
+
+
+class GetAccountLicenceResponse(TeaModel):
+    def __init__(
+        self,
+        headers: Dict[str, str] = None,
+        status_code: int = None,
+        body: GetAccountLicenceResponseBody = None,
+    ):
+        self.headers = headers
+        self.status_code = status_code
+        self.body = body
+
+    def validate(self):
+        if self.body:
+            self.body.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.headers is not None:
+            result['headers'] = self.headers
+        if self.status_code is not None:
+            result['statusCode'] = self.status_code
+        if self.body is not None:
+            result['body'] = self.body.to_map()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('headers') is not None:
+            self.headers = m.get('headers')
+        if m.get('statusCode') is not None:
+            self.status_code = m.get('statusCode')
+        if m.get('body') is not None:
+            temp_model = GetAccountLicenceResponseBody()
+            self.body = temp_model.from_map(m['body'])
+        return self
+
+
+class GetAccountResourceUsageDetailHeaders(TeaModel):
+    def __init__(
+        self,
+        common_headers: Dict[str, str] = None,
+        x_acs_dingtalk_access_token: str = None,
+    ):
+        self.common_headers = common_headers
+        self.x_acs_dingtalk_access_token = x_acs_dingtalk_access_token
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.common_headers is not None:
+            result['commonHeaders'] = self.common_headers
+        if self.x_acs_dingtalk_access_token is not None:
+            result['x-acs-dingtalk-access-token'] = self.x_acs_dingtalk_access_token
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('commonHeaders') is not None:
+            self.common_headers = m.get('commonHeaders')
+        if m.get('x-acs-dingtalk-access-token') is not None:
+            self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class GetAccountResourceUsageDetailRequest(TeaModel):
+    def __init__(
+        self,
+        business: str = None,
+        end_time: str = None,
+        max_results: int = None,
+        next_token: str = None,
+        resource_type: int = None,
+        start_time: str = None,
+        union_id: str = None,
+    ):
+        # This parameter is required.
+        self.business = business
+        # This parameter is required.
+        self.end_time = end_time
+        # This parameter is required.
+        self.max_results = max_results
+        self.next_token = next_token
+        self.resource_type = resource_type
+        # This parameter is required.
+        self.start_time = start_time
+        self.union_id = union_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.business is not None:
+            result['business'] = self.business
+        if self.end_time is not None:
+            result['endTime'] = self.end_time
+        if self.max_results is not None:
+            result['maxResults'] = self.max_results
+        if self.next_token is not None:
+            result['nextToken'] = self.next_token
+        if self.resource_type is not None:
+            result['resourceType'] = self.resource_type
+        if self.start_time is not None:
+            result['startTime'] = self.start_time
+        if self.union_id is not None:
+            result['unionId'] = self.union_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('business') is not None:
+            self.business = m.get('business')
+        if m.get('endTime') is not None:
+            self.end_time = m.get('endTime')
+        if m.get('maxResults') is not None:
+            self.max_results = m.get('maxResults')
+        if m.get('nextToken') is not None:
+            self.next_token = m.get('nextToken')
+        if m.get('resourceType') is not None:
+            self.resource_type = m.get('resourceType')
+        if m.get('startTime') is not None:
+            self.start_time = m.get('startTime')
+        if m.get('unionId') is not None:
+            self.union_id = m.get('unionId')
+        return self
+
+
+class GetAccountResourceUsageDetailResponseBodyList(TeaModel):
+    def __init__(
+        self,
+        biz_type: str = None,
+        job_number: str = None,
+        scene: str = None,
+        scene_code: str = None,
+        start_time: bytes = None,
+        task_uuid: str = None,
+        title: str = None,
+        union_id: str = None,
+        used: int = None,
+        user_dept: str = None,
+        user_name: str = None,
+    ):
+        self.biz_type = biz_type
+        self.job_number = job_number
+        self.scene = scene
+        self.scene_code = scene_code
+        self.start_time = start_time
+        self.task_uuid = task_uuid
+        self.title = title
+        self.union_id = union_id
+        self.used = used
+        self.user_dept = user_dept
+        self.user_name = user_name
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.biz_type is not None:
+            result['bizType'] = self.biz_type
+        if self.job_number is not None:
+            result['jobNumber'] = self.job_number
+        if self.scene is not None:
+            result['scene'] = self.scene
+        if self.scene_code is not None:
+            result['sceneCode'] = self.scene_code
+        if self.start_time is not None:
+            result['startTime'] = self.start_time
+        if self.task_uuid is not None:
+            result['taskUuid'] = self.task_uuid
+        if self.title is not None:
+            result['title'] = self.title
+        if self.union_id is not None:
+            result['unionId'] = self.union_id
+        if self.used is not None:
+            result['used'] = self.used
+        if self.user_dept is not None:
+            result['userDept'] = self.user_dept
+        if self.user_name is not None:
+            result['userName'] = self.user_name
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('bizType') is not None:
+            self.biz_type = m.get('bizType')
+        if m.get('jobNumber') is not None:
+            self.job_number = m.get('jobNumber')
+        if m.get('scene') is not None:
+            self.scene = m.get('scene')
+        if m.get('sceneCode') is not None:
+            self.scene_code = m.get('sceneCode')
+        if m.get('startTime') is not None:
+            self.start_time = m.get('startTime')
+        if m.get('taskUuid') is not None:
+            self.task_uuid = m.get('taskUuid')
+        if m.get('title') is not None:
+            self.title = m.get('title')
+        if m.get('unionId') is not None:
+            self.union_id = m.get('unionId')
+        if m.get('used') is not None:
+            self.used = m.get('used')
+        if m.get('userDept') is not None:
+            self.user_dept = m.get('userDept')
+        if m.get('userName') is not None:
+            self.user_name = m.get('userName')
+        return self
+
+
+class GetAccountResourceUsageDetailResponseBody(TeaModel):
+    def __init__(
+        self,
+        list: List[GetAccountResourceUsageDetailResponseBodyList] = None,
+        max_results: int = None,
+        next_token: str = None,
+        total_used: int = None,
+    ):
+        self.list = list
+        self.max_results = max_results
+        self.next_token = next_token
+        self.total_used = total_used
+
+    def validate(self):
+        if self.list:
+            for k in self.list:
+                if k:
+                    k.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        result['list'] = []
+        if self.list is not None:
+            for k in self.list:
+                result['list'].append(k.to_map() if k else None)
+        if self.max_results is not None:
+            result['maxResults'] = self.max_results
+        if self.next_token is not None:
+            result['nextToken'] = self.next_token
+        if self.total_used is not None:
+            result['totalUsed'] = self.total_used
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        self.list = []
+        if m.get('list') is not None:
+            for k in m.get('list'):
+                temp_model = GetAccountResourceUsageDetailResponseBodyList()
+                self.list.append(temp_model.from_map(k))
+        if m.get('maxResults') is not None:
+            self.max_results = m.get('maxResults')
+        if m.get('nextToken') is not None:
+            self.next_token = m.get('nextToken')
+        if m.get('totalUsed') is not None:
+            self.total_used = m.get('totalUsed')
+        return self
+
+
+class GetAccountResourceUsageDetailResponse(TeaModel):
+    def __init__(
+        self,
+        headers: Dict[str, str] = None,
+        status_code: int = None,
+        body: GetAccountResourceUsageDetailResponseBody = None,
+    ):
+        self.headers = headers
+        self.status_code = status_code
+        self.body = body
+
+    def validate(self):
+        if self.body:
+            self.body.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.headers is not None:
+            result['headers'] = self.headers
+        if self.status_code is not None:
+            result['statusCode'] = self.status_code
+        if self.body is not None:
+            result['body'] = self.body.to_map()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('headers') is not None:
+            self.headers = m.get('headers')
+        if m.get('statusCode') is not None:
+            self.status_code = m.get('statusCode')
+        if m.get('body') is not None:
+            temp_model = GetAccountResourceUsageDetailResponseBody()
+            self.body = temp_model.from_map(m['body'])
+        return self
+
+
+class GetAccountStatDataHeaders(TeaModel):
+    def __init__(
+        self,
+        common_headers: Dict[str, str] = None,
+        x_acs_dingtalk_access_token: str = None,
+    ):
+        self.common_headers = common_headers
+        self.x_acs_dingtalk_access_token = x_acs_dingtalk_access_token
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.common_headers is not None:
+            result['commonHeaders'] = self.common_headers
+        if self.x_acs_dingtalk_access_token is not None:
+            result['x-acs-dingtalk-access-token'] = self.x_acs_dingtalk_access_token
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('commonHeaders') is not None:
+            self.common_headers = m.get('commonHeaders')
+        if m.get('x-acs-dingtalk-access-token') is not None:
+            self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class GetAccountStatDataRequest(TeaModel):
+    def __init__(
+        self,
+        business: str = None,
+        end_time: str = None,
+        resource_type: str = None,
+        start_time: str = None,
+    ):
+        self.business = business
+        # This parameter is required.
+        self.end_time = end_time
+        self.resource_type = resource_type
+        # This parameter is required.
+        self.start_time = start_time
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.business is not None:
+            result['business'] = self.business
+        if self.end_time is not None:
+            result['endTime'] = self.end_time
+        if self.resource_type is not None:
+            result['resourceType'] = self.resource_type
+        if self.start_time is not None:
+            result['startTime'] = self.start_time
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('business') is not None:
+            self.business = m.get('business')
+        if m.get('endTime') is not None:
+            self.end_time = m.get('endTime')
+        if m.get('resourceType') is not None:
+            self.resource_type = m.get('resourceType')
+        if m.get('startTime') is not None:
+            self.start_time = m.get('startTime')
+        return self
+
+
+class GetAccountStatDataResponseBodyResult(TeaModel):
+    def __init__(
+        self,
+        content: str = None,
+        desc: str = None,
+        hover_text: str = None,
+        item_type: str = None,
+        title: str = None,
+    ):
+        self.content = content
+        self.desc = desc
+        self.hover_text = hover_text
+        self.item_type = item_type
+        self.title = title
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.content is not None:
+            result['content'] = self.content
+        if self.desc is not None:
+            result['desc'] = self.desc
+        if self.hover_text is not None:
+            result['hoverText'] = self.hover_text
+        if self.item_type is not None:
+            result['itemType'] = self.item_type
+        if self.title is not None:
+            result['title'] = self.title
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('content') is not None:
+            self.content = m.get('content')
+        if m.get('desc') is not None:
+            self.desc = m.get('desc')
+        if m.get('hoverText') is not None:
+            self.hover_text = m.get('hoverText')
+        if m.get('itemType') is not None:
+            self.item_type = m.get('itemType')
+        if m.get('title') is not None:
+            self.title = m.get('title')
+        return self
+
+
+class GetAccountStatDataResponseBody(TeaModel):
+    def __init__(
+        self,
+        result: List[GetAccountStatDataResponseBodyResult] = None,
+    ):
+        self.result = result
+
+    def validate(self):
+        if self.result:
+            for k in self.result:
+                if k:
+                    k.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        result['result'] = []
+        if self.result is not None:
+            for k in self.result:
+                result['result'].append(k.to_map() if k else None)
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        self.result = []
+        if m.get('result') is not None:
+            for k in m.get('result'):
+                temp_model = GetAccountStatDataResponseBodyResult()
+                self.result.append(temp_model.from_map(k))
+        return self
+
+
+class GetAccountStatDataResponse(TeaModel):
+    def __init__(
+        self,
+        headers: Dict[str, str] = None,
+        status_code: int = None,
+        body: GetAccountStatDataResponseBody = None,
+    ):
+        self.headers = headers
+        self.status_code = status_code
+        self.body = body
+
+    def validate(self):
+        if self.body:
+            self.body.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.headers is not None:
+            result['headers'] = self.headers
+        if self.status_code is not None:
+            result['statusCode'] = self.status_code
+        if self.body is not None:
+            result['body'] = self.body.to_map()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('headers') is not None:
+            self.headers = m.get('headers')
+        if m.get('statusCode') is not None:
+            self.status_code = m.get('statusCode')
+        if m.get('body') is not None:
+            temp_model = GetAccountStatDataResponseBody()
+            self.body = temp_model.from_map(m['body'])
+        return self
+
+
 class GetConfDataByConferenceIdHeaders(TeaModel):
     def __init__(
         self,
@@ -2928,6 +4558,815 @@ class GetHistoryConfDataListResponse(TeaModel):
             self.status_code = m.get('statusCode')
         if m.get('body') is not None:
             temp_model = GetHistoryConfDataListResponseBody()
+            self.body = temp_model.from_map(m['body'])
+        return self
+
+
+class GetMinuteHistoryListHeaders(TeaModel):
+    def __init__(
+        self,
+        common_headers: Dict[str, str] = None,
+        x_acs_dingtalk_access_token: str = None,
+    ):
+        self.common_headers = common_headers
+        self.x_acs_dingtalk_access_token = x_acs_dingtalk_access_token
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.common_headers is not None:
+            result['commonHeaders'] = self.common_headers
+        if self.x_acs_dingtalk_access_token is not None:
+            result['x-acs-dingtalk-access-token'] = self.x_acs_dingtalk_access_token
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('commonHeaders') is not None:
+            self.common_headers = m.get('commonHeaders')
+        if m.get('x-acs-dingtalk-access-token') is not None:
+            self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class GetMinuteHistoryListRequest(TeaModel):
+    def __init__(
+        self,
+        biz_types: List[int] = None,
+        end_time: int = None,
+        max_results: int = None,
+        next_token: str = None,
+        order: int = None,
+        scene: str = None,
+        start_time: int = None,
+        transcribe_status: int = None,
+        union_ids: List[int] = None,
+    ):
+        self.biz_types = biz_types
+        self.end_time = end_time
+        self.max_results = max_results
+        self.next_token = next_token
+        self.order = order
+        self.scene = scene
+        self.start_time = start_time
+        self.transcribe_status = transcribe_status
+        self.union_ids = union_ids
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.biz_types is not None:
+            result['bizTypes'] = self.biz_types
+        if self.end_time is not None:
+            result['endTime'] = self.end_time
+        if self.max_results is not None:
+            result['maxResults'] = self.max_results
+        if self.next_token is not None:
+            result['nextToken'] = self.next_token
+        if self.order is not None:
+            result['order'] = self.order
+        if self.scene is not None:
+            result['scene'] = self.scene
+        if self.start_time is not None:
+            result['startTime'] = self.start_time
+        if self.transcribe_status is not None:
+            result['transcribeStatus'] = self.transcribe_status
+        if self.union_ids is not None:
+            result['unionIds'] = self.union_ids
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('bizTypes') is not None:
+            self.biz_types = m.get('bizTypes')
+        if m.get('endTime') is not None:
+            self.end_time = m.get('endTime')
+        if m.get('maxResults') is not None:
+            self.max_results = m.get('maxResults')
+        if m.get('nextToken') is not None:
+            self.next_token = m.get('nextToken')
+        if m.get('order') is not None:
+            self.order = m.get('order')
+        if m.get('scene') is not None:
+            self.scene = m.get('scene')
+        if m.get('startTime') is not None:
+            self.start_time = m.get('startTime')
+        if m.get('transcribeStatus') is not None:
+            self.transcribe_status = m.get('transcribeStatus')
+        if m.get('unionIds') is not None:
+            self.union_ids = m.get('unionIds')
+        return self
+
+
+class GetMinuteHistoryListShrinkRequest(TeaModel):
+    def __init__(
+        self,
+        biz_types_shrink: str = None,
+        end_time: int = None,
+        max_results: int = None,
+        next_token: str = None,
+        order: int = None,
+        scene: str = None,
+        start_time: int = None,
+        transcribe_status: int = None,
+        union_ids_shrink: str = None,
+    ):
+        self.biz_types_shrink = biz_types_shrink
+        self.end_time = end_time
+        self.max_results = max_results
+        self.next_token = next_token
+        self.order = order
+        self.scene = scene
+        self.start_time = start_time
+        self.transcribe_status = transcribe_status
+        self.union_ids_shrink = union_ids_shrink
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.biz_types_shrink is not None:
+            result['bizTypes'] = self.biz_types_shrink
+        if self.end_time is not None:
+            result['endTime'] = self.end_time
+        if self.max_results is not None:
+            result['maxResults'] = self.max_results
+        if self.next_token is not None:
+            result['nextToken'] = self.next_token
+        if self.order is not None:
+            result['order'] = self.order
+        if self.scene is not None:
+            result['scene'] = self.scene
+        if self.start_time is not None:
+            result['startTime'] = self.start_time
+        if self.transcribe_status is not None:
+            result['transcribeStatus'] = self.transcribe_status
+        if self.union_ids_shrink is not None:
+            result['unionIds'] = self.union_ids_shrink
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('bizTypes') is not None:
+            self.biz_types_shrink = m.get('bizTypes')
+        if m.get('endTime') is not None:
+            self.end_time = m.get('endTime')
+        if m.get('maxResults') is not None:
+            self.max_results = m.get('maxResults')
+        if m.get('nextToken') is not None:
+            self.next_token = m.get('nextToken')
+        if m.get('order') is not None:
+            self.order = m.get('order')
+        if m.get('scene') is not None:
+            self.scene = m.get('scene')
+        if m.get('startTime') is not None:
+            self.start_time = m.get('startTime')
+        if m.get('transcribeStatus') is not None:
+            self.transcribe_status = m.get('transcribeStatus')
+        if m.get('unionIds') is not None:
+            self.union_ids_shrink = m.get('unionIds')
+        return self
+
+
+class GetMinuteHistoryListResponseBodyList(TeaModel):
+    def __init__(
+        self,
+        biz_type: int = None,
+        clear_reason: str = None,
+        duration: int = None,
+        is_cleared: int = None,
+        is_redirected: bool = None,
+        latest_begin_time: int = None,
+        scene: str = None,
+        space_size: int = None,
+        title: str = None,
+        union_id: str = None,
+        user_name: str = None,
+        user_role: str = None,
+        uuid: str = None,
+    ):
+        self.biz_type = biz_type
+        self.clear_reason = clear_reason
+        self.duration = duration
+        self.is_cleared = is_cleared
+        self.is_redirected = is_redirected
+        self.latest_begin_time = latest_begin_time
+        self.scene = scene
+        self.space_size = space_size
+        self.title = title
+        self.union_id = union_id
+        self.user_name = user_name
+        self.user_role = user_role
+        self.uuid = uuid
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.biz_type is not None:
+            result['bizType'] = self.biz_type
+        if self.clear_reason is not None:
+            result['clearReason'] = self.clear_reason
+        if self.duration is not None:
+            result['duration'] = self.duration
+        if self.is_cleared is not None:
+            result['isCleared'] = self.is_cleared
+        if self.is_redirected is not None:
+            result['isRedirected'] = self.is_redirected
+        if self.latest_begin_time is not None:
+            result['latestBeginTime'] = self.latest_begin_time
+        if self.scene is not None:
+            result['scene'] = self.scene
+        if self.space_size is not None:
+            result['spaceSize'] = self.space_size
+        if self.title is not None:
+            result['title'] = self.title
+        if self.union_id is not None:
+            result['unionId'] = self.union_id
+        if self.user_name is not None:
+            result['userName'] = self.user_name
+        if self.user_role is not None:
+            result['userRole'] = self.user_role
+        if self.uuid is not None:
+            result['uuid'] = self.uuid
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('bizType') is not None:
+            self.biz_type = m.get('bizType')
+        if m.get('clearReason') is not None:
+            self.clear_reason = m.get('clearReason')
+        if m.get('duration') is not None:
+            self.duration = m.get('duration')
+        if m.get('isCleared') is not None:
+            self.is_cleared = m.get('isCleared')
+        if m.get('isRedirected') is not None:
+            self.is_redirected = m.get('isRedirected')
+        if m.get('latestBeginTime') is not None:
+            self.latest_begin_time = m.get('latestBeginTime')
+        if m.get('scene') is not None:
+            self.scene = m.get('scene')
+        if m.get('spaceSize') is not None:
+            self.space_size = m.get('spaceSize')
+        if m.get('title') is not None:
+            self.title = m.get('title')
+        if m.get('unionId') is not None:
+            self.union_id = m.get('unionId')
+        if m.get('userName') is not None:
+            self.user_name = m.get('userName')
+        if m.get('userRole') is not None:
+            self.user_role = m.get('userRole')
+        if m.get('uuid') is not None:
+            self.uuid = m.get('uuid')
+        return self
+
+
+class GetMinuteHistoryListResponseBody(TeaModel):
+    def __init__(
+        self,
+        list: List[GetMinuteHistoryListResponseBodyList] = None,
+        max_results: int = None,
+        next_token: str = None,
+    ):
+        self.list = list
+        self.max_results = max_results
+        self.next_token = next_token
+
+    def validate(self):
+        if self.list:
+            for k in self.list:
+                if k:
+                    k.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        result['list'] = []
+        if self.list is not None:
+            for k in self.list:
+                result['list'].append(k.to_map() if k else None)
+        if self.max_results is not None:
+            result['maxResults'] = self.max_results
+        if self.next_token is not None:
+            result['nextToken'] = self.next_token
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        self.list = []
+        if m.get('list') is not None:
+            for k in m.get('list'):
+                temp_model = GetMinuteHistoryListResponseBodyList()
+                self.list.append(temp_model.from_map(k))
+        if m.get('maxResults') is not None:
+            self.max_results = m.get('maxResults')
+        if m.get('nextToken') is not None:
+            self.next_token = m.get('nextToken')
+        return self
+
+
+class GetMinuteHistoryListResponse(TeaModel):
+    def __init__(
+        self,
+        headers: Dict[str, str] = None,
+        status_code: int = None,
+        body: GetMinuteHistoryListResponseBody = None,
+    ):
+        self.headers = headers
+        self.status_code = status_code
+        self.body = body
+
+    def validate(self):
+        if self.body:
+            self.body.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.headers is not None:
+            result['headers'] = self.headers
+        if self.status_code is not None:
+            result['statusCode'] = self.status_code
+        if self.body is not None:
+            result['body'] = self.body.to_map()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('headers') is not None:
+            self.headers = m.get('headers')
+        if m.get('statusCode') is not None:
+            self.status_code = m.get('statusCode')
+        if m.get('body') is not None:
+            temp_model = GetMinuteHistoryListResponseBody()
+            self.body = temp_model.from_map(m['body'])
+        return self
+
+
+class GetResourceOverviewHeaders(TeaModel):
+    def __init__(
+        self,
+        common_headers: Dict[str, str] = None,
+        x_acs_dingtalk_access_token: str = None,
+    ):
+        self.common_headers = common_headers
+        self.x_acs_dingtalk_access_token = x_acs_dingtalk_access_token
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.common_headers is not None:
+            result['commonHeaders'] = self.common_headers
+        if self.x_acs_dingtalk_access_token is not None:
+            result['x-acs-dingtalk-access-token'] = self.x_acs_dingtalk_access_token
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('commonHeaders') is not None:
+            self.common_headers = m.get('commonHeaders')
+        if m.get('x-acs-dingtalk-access-token') is not None:
+            self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class GetResourceOverviewRequest(TeaModel):
+    def __init__(
+        self,
+        business: str = None,
+    ):
+        # This parameter is required.
+        self.business = business
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.business is not None:
+            result['business'] = self.business
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('business') is not None:
+            self.business = m.get('business')
+        return self
+
+
+class GetResourceOverviewResponseBodyResult(TeaModel):
+    def __init__(
+        self,
+        available_count: str = None,
+        biz_type: str = None,
+        biz_type_name: str = None,
+        business: str = None,
+        free_type: str = None,
+        name: str = None,
+        resource_type: str = None,
+        total_count: str = None,
+        total_fragment: str = None,
+        update_type: str = None,
+        valid_count: str = None,
+        valid_fragment: str = None,
+    ):
+        self.available_count = available_count
+        self.biz_type = biz_type
+        self.biz_type_name = biz_type_name
+        self.business = business
+        self.free_type = free_type
+        self.name = name
+        self.resource_type = resource_type
+        self.total_count = total_count
+        self.total_fragment = total_fragment
+        self.update_type = update_type
+        self.valid_count = valid_count
+        self.valid_fragment = valid_fragment
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.available_count is not None:
+            result['availableCount'] = self.available_count
+        if self.biz_type is not None:
+            result['bizType'] = self.biz_type
+        if self.biz_type_name is not None:
+            result['bizTypeName'] = self.biz_type_name
+        if self.business is not None:
+            result['business'] = self.business
+        if self.free_type is not None:
+            result['freeType'] = self.free_type
+        if self.name is not None:
+            result['name'] = self.name
+        if self.resource_type is not None:
+            result['resourceType'] = self.resource_type
+        if self.total_count is not None:
+            result['totalCount'] = self.total_count
+        if self.total_fragment is not None:
+            result['totalFragment'] = self.total_fragment
+        if self.update_type is not None:
+            result['updateType'] = self.update_type
+        if self.valid_count is not None:
+            result['validCount'] = self.valid_count
+        if self.valid_fragment is not None:
+            result['validFragment'] = self.valid_fragment
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('availableCount') is not None:
+            self.available_count = m.get('availableCount')
+        if m.get('bizType') is not None:
+            self.biz_type = m.get('bizType')
+        if m.get('bizTypeName') is not None:
+            self.biz_type_name = m.get('bizTypeName')
+        if m.get('business') is not None:
+            self.business = m.get('business')
+        if m.get('freeType') is not None:
+            self.free_type = m.get('freeType')
+        if m.get('name') is not None:
+            self.name = m.get('name')
+        if m.get('resourceType') is not None:
+            self.resource_type = m.get('resourceType')
+        if m.get('totalCount') is not None:
+            self.total_count = m.get('totalCount')
+        if m.get('totalFragment') is not None:
+            self.total_fragment = m.get('totalFragment')
+        if m.get('updateType') is not None:
+            self.update_type = m.get('updateType')
+        if m.get('validCount') is not None:
+            self.valid_count = m.get('validCount')
+        if m.get('validFragment') is not None:
+            self.valid_fragment = m.get('validFragment')
+        return self
+
+
+class GetResourceOverviewResponseBody(TeaModel):
+    def __init__(
+        self,
+        result: List[GetResourceOverviewResponseBodyResult] = None,
+    ):
+        self.result = result
+
+    def validate(self):
+        if self.result:
+            for k in self.result:
+                if k:
+                    k.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        result['result'] = []
+        if self.result is not None:
+            for k in self.result:
+                result['result'].append(k.to_map() if k else None)
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        self.result = []
+        if m.get('result') is not None:
+            for k in m.get('result'):
+                temp_model = GetResourceOverviewResponseBodyResult()
+                self.result.append(temp_model.from_map(k))
+        return self
+
+
+class GetResourceOverviewResponse(TeaModel):
+    def __init__(
+        self,
+        headers: Dict[str, str] = None,
+        status_code: int = None,
+        body: GetResourceOverviewResponseBody = None,
+    ):
+        self.headers = headers
+        self.status_code = status_code
+        self.body = body
+
+    def validate(self):
+        if self.body:
+            self.body.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.headers is not None:
+            result['headers'] = self.headers
+        if self.status_code is not None:
+            result['statusCode'] = self.status_code
+        if self.body is not None:
+            result['body'] = self.body.to_map()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('headers') is not None:
+            self.headers = m.get('headers')
+        if m.get('statusCode') is not None:
+            self.status_code = m.get('statusCode')
+        if m.get('body') is not None:
+            temp_model = GetResourceOverviewResponseBody()
+            self.body = temp_model.from_map(m['body'])
+        return self
+
+
+class GetRightBookSumDataHeaders(TeaModel):
+    def __init__(
+        self,
+        common_headers: Dict[str, str] = None,
+        x_acs_dingtalk_access_token: str = None,
+    ):
+        self.common_headers = common_headers
+        self.x_acs_dingtalk_access_token = x_acs_dingtalk_access_token
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.common_headers is not None:
+            result['commonHeaders'] = self.common_headers
+        if self.x_acs_dingtalk_access_token is not None:
+            result['x-acs-dingtalk-access-token'] = self.x_acs_dingtalk_access_token
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('commonHeaders') is not None:
+            self.common_headers = m.get('commonHeaders')
+        if m.get('x-acs-dingtalk-access-token') is not None:
+            self.x_acs_dingtalk_access_token = m.get('x-acs-dingtalk-access-token')
+        return self
+
+
+class GetRightBookSumDataRequest(TeaModel):
+    def __init__(
+        self,
+        business: str = None,
+        end_time: str = None,
+        resource_type: int = None,
+        start_time: str = None,
+    ):
+        # This parameter is required.
+        self.business = business
+        # This parameter is required.
+        self.end_time = end_time
+        self.resource_type = resource_type
+        # This parameter is required.
+        self.start_time = start_time
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.business is not None:
+            result['business'] = self.business
+        if self.end_time is not None:
+            result['endTime'] = self.end_time
+        if self.resource_type is not None:
+            result['resourceType'] = self.resource_type
+        if self.start_time is not None:
+            result['startTime'] = self.start_time
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('business') is not None:
+            self.business = m.get('business')
+        if m.get('endTime') is not None:
+            self.end_time = m.get('endTime')
+        if m.get('resourceType') is not None:
+            self.resource_type = m.get('resourceType')
+        if m.get('startTime') is not None:
+            self.start_time = m.get('startTime')
+        return self
+
+
+class GetRightBookSumDataResponseBody(TeaModel):
+    def __init__(
+        self,
+        average_concurrent_used: int = None,
+        average_count: str = None,
+        average_duration: str = None,
+        average_meeting_duration: int = None,
+        average_person: str = None,
+        max_concurrent_used: int = None,
+        sum_concurrent_used: int = None,
+        total_count: int = None,
+        total_duration: int = None,
+        total_meeting_duration: int = None,
+        total_person: int = None,
+    ):
+        self.average_concurrent_used = average_concurrent_used
+        self.average_count = average_count
+        self.average_duration = average_duration
+        self.average_meeting_duration = average_meeting_duration
+        self.average_person = average_person
+        self.max_concurrent_used = max_concurrent_used
+        self.sum_concurrent_used = sum_concurrent_used
+        self.total_count = total_count
+        self.total_duration = total_duration
+        self.total_meeting_duration = total_meeting_duration
+        self.total_person = total_person
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.average_concurrent_used is not None:
+            result['averageConcurrentUsed'] = self.average_concurrent_used
+        if self.average_count is not None:
+            result['averageCount'] = self.average_count
+        if self.average_duration is not None:
+            result['averageDuration'] = self.average_duration
+        if self.average_meeting_duration is not None:
+            result['averageMeetingDuration'] = self.average_meeting_duration
+        if self.average_person is not None:
+            result['averagePerson'] = self.average_person
+        if self.max_concurrent_used is not None:
+            result['maxConcurrentUsed'] = self.max_concurrent_used
+        if self.sum_concurrent_used is not None:
+            result['sumConcurrentUsed'] = self.sum_concurrent_used
+        if self.total_count is not None:
+            result['totalCount'] = self.total_count
+        if self.total_duration is not None:
+            result['totalDuration'] = self.total_duration
+        if self.total_meeting_duration is not None:
+            result['totalMeetingDuration'] = self.total_meeting_duration
+        if self.total_person is not None:
+            result['totalPerson'] = self.total_person
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('averageConcurrentUsed') is not None:
+            self.average_concurrent_used = m.get('averageConcurrentUsed')
+        if m.get('averageCount') is not None:
+            self.average_count = m.get('averageCount')
+        if m.get('averageDuration') is not None:
+            self.average_duration = m.get('averageDuration')
+        if m.get('averageMeetingDuration') is not None:
+            self.average_meeting_duration = m.get('averageMeetingDuration')
+        if m.get('averagePerson') is not None:
+            self.average_person = m.get('averagePerson')
+        if m.get('maxConcurrentUsed') is not None:
+            self.max_concurrent_used = m.get('maxConcurrentUsed')
+        if m.get('sumConcurrentUsed') is not None:
+            self.sum_concurrent_used = m.get('sumConcurrentUsed')
+        if m.get('totalCount') is not None:
+            self.total_count = m.get('totalCount')
+        if m.get('totalDuration') is not None:
+            self.total_duration = m.get('totalDuration')
+        if m.get('totalMeetingDuration') is not None:
+            self.total_meeting_duration = m.get('totalMeetingDuration')
+        if m.get('totalPerson') is not None:
+            self.total_person = m.get('totalPerson')
+        return self
+
+
+class GetRightBookSumDataResponse(TeaModel):
+    def __init__(
+        self,
+        headers: Dict[str, str] = None,
+        status_code: int = None,
+        body: GetRightBookSumDataResponseBody = None,
+    ):
+        self.headers = headers
+        self.status_code = status_code
+        self.body = body
+
+    def validate(self):
+        if self.body:
+            self.body.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.headers is not None:
+            result['headers'] = self.headers
+        if self.status_code is not None:
+            result['statusCode'] = self.status_code
+        if self.body is not None:
+            result['body'] = self.body.to_map()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('headers') is not None:
+            self.headers = m.get('headers')
+        if m.get('statusCode') is not None:
+            self.status_code = m.get('statusCode')
+        if m.get('body') is not None:
+            temp_model = GetRightBookSumDataResponseBody()
             self.body = temp_model.from_map(m['body'])
         return self
 

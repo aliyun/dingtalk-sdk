@@ -28,6 +28,124 @@ class Client(OpenApiClient):
         if UtilClient.empty(self._endpoint):
             self._endpoint = 'api.dingtalk.com'
 
+    def batch_query_app_permission_statuses_with_options(
+        self,
+        request: dingtalkoauth_2__1__0_models.BatchQueryAppPermissionStatusesRequest,
+        headers: dingtalkoauth_2__1__0_models.BatchQueryAppPermissionStatusesHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkoauth_2__1__0_models.BatchQueryAppPermissionStatusesResponse:
+        """
+        @summary 批量查询第三方应用在授权企业的接口权限状态
+        
+        @param request: BatchQueryAppPermissionStatusesRequest
+        @param headers: BatchQueryAppPermissionStatusesHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: BatchQueryAppPermissionStatusesResponse
+        """
+        UtilClient.validate_model(request)
+        body = {}
+        if not UtilClient.is_unset(request.permission_codes):
+            body['permissionCodes'] = request.permission_codes
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            body=OpenApiUtilClient.parse_to_map(body)
+        )
+        params = open_api_models.Params(
+            action='BatchQueryAppPermissionStatuses',
+            version='oauth2_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/oauth2/apps/permissions/batchQuery',
+            method='POST',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkoauth_2__1__0_models.BatchQueryAppPermissionStatusesResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def batch_query_app_permission_statuses_with_options_async(
+        self,
+        request: dingtalkoauth_2__1__0_models.BatchQueryAppPermissionStatusesRequest,
+        headers: dingtalkoauth_2__1__0_models.BatchQueryAppPermissionStatusesHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkoauth_2__1__0_models.BatchQueryAppPermissionStatusesResponse:
+        """
+        @summary 批量查询第三方应用在授权企业的接口权限状态
+        
+        @param request: BatchQueryAppPermissionStatusesRequest
+        @param headers: BatchQueryAppPermissionStatusesHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: BatchQueryAppPermissionStatusesResponse
+        """
+        UtilClient.validate_model(request)
+        body = {}
+        if not UtilClient.is_unset(request.permission_codes):
+            body['permissionCodes'] = request.permission_codes
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            body=OpenApiUtilClient.parse_to_map(body)
+        )
+        params = open_api_models.Params(
+            action='BatchQueryAppPermissionStatuses',
+            version='oauth2_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/oauth2/apps/permissions/batchQuery',
+            method='POST',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkoauth_2__1__0_models.BatchQueryAppPermissionStatusesResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def batch_query_app_permission_statuses(
+        self,
+        request: dingtalkoauth_2__1__0_models.BatchQueryAppPermissionStatusesRequest,
+    ) -> dingtalkoauth_2__1__0_models.BatchQueryAppPermissionStatusesResponse:
+        """
+        @summary 批量查询第三方应用在授权企业的接口权限状态
+        
+        @param request: BatchQueryAppPermissionStatusesRequest
+        @return: BatchQueryAppPermissionStatusesResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkoauth_2__1__0_models.BatchQueryAppPermissionStatusesHeaders()
+        return self.batch_query_app_permission_statuses_with_options(request, headers, runtime)
+
+    async def batch_query_app_permission_statuses_async(
+        self,
+        request: dingtalkoauth_2__1__0_models.BatchQueryAppPermissionStatusesRequest,
+    ) -> dingtalkoauth_2__1__0_models.BatchQueryAppPermissionStatusesResponse:
+        """
+        @summary 批量查询第三方应用在授权企业的接口权限状态
+        
+        @param request: BatchQueryAppPermissionStatusesRequest
+        @return: BatchQueryAppPermissionStatusesResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkoauth_2__1__0_models.BatchQueryAppPermissionStatusesHeaders()
+        return await self.batch_query_app_permission_statuses_with_options_async(request, headers, runtime)
+
     def create_jsapi_ticket_with_options(
         self,
         request: dingtalkoauth_2__1__0_models.CreateJsapiTicketRequest,

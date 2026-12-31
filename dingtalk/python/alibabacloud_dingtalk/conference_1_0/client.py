@@ -1271,6 +1271,774 @@ class Client(OpenApiClient):
         headers = dingtalkconference__1__0_models.GenerateFlashMinutesDocumentUrlHeaders()
         return await self.generate_flash_minutes_document_url_with_options_async(conference_id, request, headers, runtime)
 
+    def get_account_bar_data_with_options(
+        self,
+        request: dingtalkconference__1__0_models.GetAccountBarDataRequest,
+        headers: dingtalkconference__1__0_models.GetAccountBarDataHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkconference__1__0_models.GetAccountBarDataResponse:
+        """
+        @summary 企业用量大盘汇总每日峰值明细统计
+        
+        @param request: GetAccountBarDataRequest
+        @param headers: GetAccountBarDataHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: GetAccountBarDataResponse
+        """
+        UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.business):
+            query['business'] = request.business
+        if not UtilClient.is_unset(request.end_time):
+            query['endTime'] = request.end_time
+        if not UtilClient.is_unset(request.resource_type):
+            query['resourceType'] = request.resource_type
+        if not UtilClient.is_unset(request.start_time):
+            query['startTime'] = request.start_time
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query)
+        )
+        params = open_api_models.Params(
+            action='GetAccountBarData',
+            version='conference_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/conference/bmsStatistics/getAccountBarData',
+            method='GET',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkconference__1__0_models.GetAccountBarDataResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def get_account_bar_data_with_options_async(
+        self,
+        request: dingtalkconference__1__0_models.GetAccountBarDataRequest,
+        headers: dingtalkconference__1__0_models.GetAccountBarDataHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkconference__1__0_models.GetAccountBarDataResponse:
+        """
+        @summary 企业用量大盘汇总每日峰值明细统计
+        
+        @param request: GetAccountBarDataRequest
+        @param headers: GetAccountBarDataHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: GetAccountBarDataResponse
+        """
+        UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.business):
+            query['business'] = request.business
+        if not UtilClient.is_unset(request.end_time):
+            query['endTime'] = request.end_time
+        if not UtilClient.is_unset(request.resource_type):
+            query['resourceType'] = request.resource_type
+        if not UtilClient.is_unset(request.start_time):
+            query['startTime'] = request.start_time
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query)
+        )
+        params = open_api_models.Params(
+            action='GetAccountBarData',
+            version='conference_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/conference/bmsStatistics/getAccountBarData',
+            method='GET',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkconference__1__0_models.GetAccountBarDataResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def get_account_bar_data(
+        self,
+        request: dingtalkconference__1__0_models.GetAccountBarDataRequest,
+    ) -> dingtalkconference__1__0_models.GetAccountBarDataResponse:
+        """
+        @summary 企业用量大盘汇总每日峰值明细统计
+        
+        @param request: GetAccountBarDataRequest
+        @return: GetAccountBarDataResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkconference__1__0_models.GetAccountBarDataHeaders()
+        return self.get_account_bar_data_with_options(request, headers, runtime)
+
+    async def get_account_bar_data_async(
+        self,
+        request: dingtalkconference__1__0_models.GetAccountBarDataRequest,
+    ) -> dingtalkconference__1__0_models.GetAccountBarDataResponse:
+        """
+        @summary 企业用量大盘汇总每日峰值明细统计
+        
+        @param request: GetAccountBarDataRequest
+        @return: GetAccountBarDataResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkconference__1__0_models.GetAccountBarDataHeaders()
+        return await self.get_account_bar_data_with_options_async(request, headers, runtime)
+
+    def get_account_concurrent_detail_with_options(
+        self,
+        request: dingtalkconference__1__0_models.GetAccountConcurrentDetailRequest,
+        headers: dingtalkconference__1__0_models.GetAccountConcurrentDetailHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkconference__1__0_models.GetAccountConcurrentDetailResponse:
+        """
+        @summary 指定权益类型企业会议并发明细查询
+        
+        @param request: GetAccountConcurrentDetailRequest
+        @param headers: GetAccountConcurrentDetailHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: GetAccountConcurrentDetailResponse
+        """
+        UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.business):
+            query['business'] = request.business
+        if not UtilClient.is_unset(request.max_results):
+            query['maxResults'] = request.max_results
+        if not UtilClient.is_unset(request.next_token):
+            query['nextToken'] = request.next_token
+        if not UtilClient.is_unset(request.stat_type):
+            query['statType'] = request.stat_type
+        if not UtilClient.is_unset(request.time):
+            query['time'] = request.time
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query)
+        )
+        params = open_api_models.Params(
+            action='GetAccountConcurrentDetail',
+            version='conference_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/conference/bmsStatistics/getAccountConcurrentDetail',
+            method='GET',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkconference__1__0_models.GetAccountConcurrentDetailResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def get_account_concurrent_detail_with_options_async(
+        self,
+        request: dingtalkconference__1__0_models.GetAccountConcurrentDetailRequest,
+        headers: dingtalkconference__1__0_models.GetAccountConcurrentDetailHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkconference__1__0_models.GetAccountConcurrentDetailResponse:
+        """
+        @summary 指定权益类型企业会议并发明细查询
+        
+        @param request: GetAccountConcurrentDetailRequest
+        @param headers: GetAccountConcurrentDetailHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: GetAccountConcurrentDetailResponse
+        """
+        UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.business):
+            query['business'] = request.business
+        if not UtilClient.is_unset(request.max_results):
+            query['maxResults'] = request.max_results
+        if not UtilClient.is_unset(request.next_token):
+            query['nextToken'] = request.next_token
+        if not UtilClient.is_unset(request.stat_type):
+            query['statType'] = request.stat_type
+        if not UtilClient.is_unset(request.time):
+            query['time'] = request.time
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query)
+        )
+        params = open_api_models.Params(
+            action='GetAccountConcurrentDetail',
+            version='conference_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/conference/bmsStatistics/getAccountConcurrentDetail',
+            method='GET',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkconference__1__0_models.GetAccountConcurrentDetailResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def get_account_concurrent_detail(
+        self,
+        request: dingtalkconference__1__0_models.GetAccountConcurrentDetailRequest,
+    ) -> dingtalkconference__1__0_models.GetAccountConcurrentDetailResponse:
+        """
+        @summary 指定权益类型企业会议并发明细查询
+        
+        @param request: GetAccountConcurrentDetailRequest
+        @return: GetAccountConcurrentDetailResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkconference__1__0_models.GetAccountConcurrentDetailHeaders()
+        return self.get_account_concurrent_detail_with_options(request, headers, runtime)
+
+    async def get_account_concurrent_detail_async(
+        self,
+        request: dingtalkconference__1__0_models.GetAccountConcurrentDetailRequest,
+    ) -> dingtalkconference__1__0_models.GetAccountConcurrentDetailResponse:
+        """
+        @summary 指定权益类型企业会议并发明细查询
+        
+        @param request: GetAccountConcurrentDetailRequest
+        @return: GetAccountConcurrentDetailResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkconference__1__0_models.GetAccountConcurrentDetailHeaders()
+        return await self.get_account_concurrent_detail_with_options_async(request, headers, runtime)
+
+    def get_account_goods_concurrent_data_with_options(
+        self,
+        request: dingtalkconference__1__0_models.GetAccountGoodsConcurrentDataRequest,
+        headers: dingtalkconference__1__0_models.GetAccountGoodsConcurrentDataHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkconference__1__0_models.GetAccountGoodsConcurrentDataResponse:
+        """
+        @summary 指定权益类型企业会议并发查询
+        
+        @param request: GetAccountGoodsConcurrentDataRequest
+        @param headers: GetAccountGoodsConcurrentDataHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: GetAccountGoodsConcurrentDataResponse
+        """
+        UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.biz_sub_type):
+            query['bizSubType'] = request.biz_sub_type
+        if not UtilClient.is_unset(request.biz_type):
+            query['bizType'] = request.biz_type
+        if not UtilClient.is_unset(request.business):
+            query['business'] = request.business
+        if not UtilClient.is_unset(request.end_time):
+            query['endTime'] = request.end_time
+        if not UtilClient.is_unset(request.resource_type):
+            query['resourceType'] = request.resource_type
+        if not UtilClient.is_unset(request.start_time):
+            query['startTime'] = request.start_time
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query)
+        )
+        params = open_api_models.Params(
+            action='GetAccountGoodsConcurrentData',
+            version='conference_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/conference/bmsStatistics/getAccountGoodsConcurrentData',
+            method='GET',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkconference__1__0_models.GetAccountGoodsConcurrentDataResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def get_account_goods_concurrent_data_with_options_async(
+        self,
+        request: dingtalkconference__1__0_models.GetAccountGoodsConcurrentDataRequest,
+        headers: dingtalkconference__1__0_models.GetAccountGoodsConcurrentDataHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkconference__1__0_models.GetAccountGoodsConcurrentDataResponse:
+        """
+        @summary 指定权益类型企业会议并发查询
+        
+        @param request: GetAccountGoodsConcurrentDataRequest
+        @param headers: GetAccountGoodsConcurrentDataHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: GetAccountGoodsConcurrentDataResponse
+        """
+        UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.biz_sub_type):
+            query['bizSubType'] = request.biz_sub_type
+        if not UtilClient.is_unset(request.biz_type):
+            query['bizType'] = request.biz_type
+        if not UtilClient.is_unset(request.business):
+            query['business'] = request.business
+        if not UtilClient.is_unset(request.end_time):
+            query['endTime'] = request.end_time
+        if not UtilClient.is_unset(request.resource_type):
+            query['resourceType'] = request.resource_type
+        if not UtilClient.is_unset(request.start_time):
+            query['startTime'] = request.start_time
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query)
+        )
+        params = open_api_models.Params(
+            action='GetAccountGoodsConcurrentData',
+            version='conference_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/conference/bmsStatistics/getAccountGoodsConcurrentData',
+            method='GET',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkconference__1__0_models.GetAccountGoodsConcurrentDataResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def get_account_goods_concurrent_data(
+        self,
+        request: dingtalkconference__1__0_models.GetAccountGoodsConcurrentDataRequest,
+    ) -> dingtalkconference__1__0_models.GetAccountGoodsConcurrentDataResponse:
+        """
+        @summary 指定权益类型企业会议并发查询
+        
+        @param request: GetAccountGoodsConcurrentDataRequest
+        @return: GetAccountGoodsConcurrentDataResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkconference__1__0_models.GetAccountGoodsConcurrentDataHeaders()
+        return self.get_account_goods_concurrent_data_with_options(request, headers, runtime)
+
+    async def get_account_goods_concurrent_data_async(
+        self,
+        request: dingtalkconference__1__0_models.GetAccountGoodsConcurrentDataRequest,
+    ) -> dingtalkconference__1__0_models.GetAccountGoodsConcurrentDataResponse:
+        """
+        @summary 指定权益类型企业会议并发查询
+        
+        @param request: GetAccountGoodsConcurrentDataRequest
+        @return: GetAccountGoodsConcurrentDataResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkconference__1__0_models.GetAccountGoodsConcurrentDataHeaders()
+        return await self.get_account_goods_concurrent_data_with_options_async(request, headers, runtime)
+
+    def get_account_licence_with_options(
+        self,
+        request: dingtalkconference__1__0_models.GetAccountLicenceRequest,
+        headers: dingtalkconference__1__0_models.GetAccountLicenceHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkconference__1__0_models.GetAccountLicenceResponse:
+        """
+        @summary 获取企业购买音视频权益列表
+        
+        @param request: GetAccountLicenceRequest
+        @param headers: GetAccountLicenceHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: GetAccountLicenceResponse
+        """
+        UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.business):
+            query['business'] = request.business
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query)
+        )
+        params = open_api_models.Params(
+            action='GetAccountLicence',
+            version='conference_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/conference/bmsStatistics/getAccountLicence',
+            method='GET',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkconference__1__0_models.GetAccountLicenceResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def get_account_licence_with_options_async(
+        self,
+        request: dingtalkconference__1__0_models.GetAccountLicenceRequest,
+        headers: dingtalkconference__1__0_models.GetAccountLicenceHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkconference__1__0_models.GetAccountLicenceResponse:
+        """
+        @summary 获取企业购买音视频权益列表
+        
+        @param request: GetAccountLicenceRequest
+        @param headers: GetAccountLicenceHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: GetAccountLicenceResponse
+        """
+        UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.business):
+            query['business'] = request.business
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query)
+        )
+        params = open_api_models.Params(
+            action='GetAccountLicence',
+            version='conference_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/conference/bmsStatistics/getAccountLicence',
+            method='GET',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkconference__1__0_models.GetAccountLicenceResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def get_account_licence(
+        self,
+        request: dingtalkconference__1__0_models.GetAccountLicenceRequest,
+    ) -> dingtalkconference__1__0_models.GetAccountLicenceResponse:
+        """
+        @summary 获取企业购买音视频权益列表
+        
+        @param request: GetAccountLicenceRequest
+        @return: GetAccountLicenceResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkconference__1__0_models.GetAccountLicenceHeaders()
+        return self.get_account_licence_with_options(request, headers, runtime)
+
+    async def get_account_licence_async(
+        self,
+        request: dingtalkconference__1__0_models.GetAccountLicenceRequest,
+    ) -> dingtalkconference__1__0_models.GetAccountLicenceResponse:
+        """
+        @summary 获取企业购买音视频权益列表
+        
+        @param request: GetAccountLicenceRequest
+        @return: GetAccountLicenceResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkconference__1__0_models.GetAccountLicenceHeaders()
+        return await self.get_account_licence_with_options_async(request, headers, runtime)
+
+    def get_account_resource_usage_detail_with_options(
+        self,
+        request: dingtalkconference__1__0_models.GetAccountResourceUsageDetailRequest,
+        headers: dingtalkconference__1__0_models.GetAccountResourceUsageDetailHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkconference__1__0_models.GetAccountResourceUsageDetailResponse:
+        """
+        @summary 查询时长包消耗明细
+        
+        @param request: GetAccountResourceUsageDetailRequest
+        @param headers: GetAccountResourceUsageDetailHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: GetAccountResourceUsageDetailResponse
+        """
+        UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.business):
+            query['business'] = request.business
+        if not UtilClient.is_unset(request.end_time):
+            query['endTime'] = request.end_time
+        if not UtilClient.is_unset(request.max_results):
+            query['maxResults'] = request.max_results
+        if not UtilClient.is_unset(request.next_token):
+            query['nextToken'] = request.next_token
+        if not UtilClient.is_unset(request.resource_type):
+            query['resourceType'] = request.resource_type
+        if not UtilClient.is_unset(request.start_time):
+            query['startTime'] = request.start_time
+        if not UtilClient.is_unset(request.union_id):
+            query['unionId'] = request.union_id
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query)
+        )
+        params = open_api_models.Params(
+            action='GetAccountResourceUsageDetail',
+            version='conference_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/conference/bmsStatistics/getAccountResourceUsageDetail',
+            method='GET',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkconference__1__0_models.GetAccountResourceUsageDetailResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def get_account_resource_usage_detail_with_options_async(
+        self,
+        request: dingtalkconference__1__0_models.GetAccountResourceUsageDetailRequest,
+        headers: dingtalkconference__1__0_models.GetAccountResourceUsageDetailHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkconference__1__0_models.GetAccountResourceUsageDetailResponse:
+        """
+        @summary 查询时长包消耗明细
+        
+        @param request: GetAccountResourceUsageDetailRequest
+        @param headers: GetAccountResourceUsageDetailHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: GetAccountResourceUsageDetailResponse
+        """
+        UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.business):
+            query['business'] = request.business
+        if not UtilClient.is_unset(request.end_time):
+            query['endTime'] = request.end_time
+        if not UtilClient.is_unset(request.max_results):
+            query['maxResults'] = request.max_results
+        if not UtilClient.is_unset(request.next_token):
+            query['nextToken'] = request.next_token
+        if not UtilClient.is_unset(request.resource_type):
+            query['resourceType'] = request.resource_type
+        if not UtilClient.is_unset(request.start_time):
+            query['startTime'] = request.start_time
+        if not UtilClient.is_unset(request.union_id):
+            query['unionId'] = request.union_id
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query)
+        )
+        params = open_api_models.Params(
+            action='GetAccountResourceUsageDetail',
+            version='conference_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/conference/bmsStatistics/getAccountResourceUsageDetail',
+            method='GET',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkconference__1__0_models.GetAccountResourceUsageDetailResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def get_account_resource_usage_detail(
+        self,
+        request: dingtalkconference__1__0_models.GetAccountResourceUsageDetailRequest,
+    ) -> dingtalkconference__1__0_models.GetAccountResourceUsageDetailResponse:
+        """
+        @summary 查询时长包消耗明细
+        
+        @param request: GetAccountResourceUsageDetailRequest
+        @return: GetAccountResourceUsageDetailResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkconference__1__0_models.GetAccountResourceUsageDetailHeaders()
+        return self.get_account_resource_usage_detail_with_options(request, headers, runtime)
+
+    async def get_account_resource_usage_detail_async(
+        self,
+        request: dingtalkconference__1__0_models.GetAccountResourceUsageDetailRequest,
+    ) -> dingtalkconference__1__0_models.GetAccountResourceUsageDetailResponse:
+        """
+        @summary 查询时长包消耗明细
+        
+        @param request: GetAccountResourceUsageDetailRequest
+        @return: GetAccountResourceUsageDetailResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkconference__1__0_models.GetAccountResourceUsageDetailHeaders()
+        return await self.get_account_resource_usage_detail_with_options_async(request, headers, runtime)
+
+    def get_account_stat_data_with_options(
+        self,
+        request: dingtalkconference__1__0_models.GetAccountStatDataRequest,
+        headers: dingtalkconference__1__0_models.GetAccountStatDataHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkconference__1__0_models.GetAccountStatDataResponse:
+        """
+        @summary  企业用量大盘汇总统计
+        
+        @param request: GetAccountStatDataRequest
+        @param headers: GetAccountStatDataHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: GetAccountStatDataResponse
+        """
+        UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.business):
+            query['business'] = request.business
+        if not UtilClient.is_unset(request.end_time):
+            query['endTime'] = request.end_time
+        if not UtilClient.is_unset(request.resource_type):
+            query['resourceType'] = request.resource_type
+        if not UtilClient.is_unset(request.start_time):
+            query['startTime'] = request.start_time
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query)
+        )
+        params = open_api_models.Params(
+            action='GetAccountStatData',
+            version='conference_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/conference/bmsStatistics/getAccountStatData',
+            method='GET',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkconference__1__0_models.GetAccountStatDataResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def get_account_stat_data_with_options_async(
+        self,
+        request: dingtalkconference__1__0_models.GetAccountStatDataRequest,
+        headers: dingtalkconference__1__0_models.GetAccountStatDataHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkconference__1__0_models.GetAccountStatDataResponse:
+        """
+        @summary  企业用量大盘汇总统计
+        
+        @param request: GetAccountStatDataRequest
+        @param headers: GetAccountStatDataHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: GetAccountStatDataResponse
+        """
+        UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.business):
+            query['business'] = request.business
+        if not UtilClient.is_unset(request.end_time):
+            query['endTime'] = request.end_time
+        if not UtilClient.is_unset(request.resource_type):
+            query['resourceType'] = request.resource_type
+        if not UtilClient.is_unset(request.start_time):
+            query['startTime'] = request.start_time
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query)
+        )
+        params = open_api_models.Params(
+            action='GetAccountStatData',
+            version='conference_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/conference/bmsStatistics/getAccountStatData',
+            method='GET',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkconference__1__0_models.GetAccountStatDataResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def get_account_stat_data(
+        self,
+        request: dingtalkconference__1__0_models.GetAccountStatDataRequest,
+    ) -> dingtalkconference__1__0_models.GetAccountStatDataResponse:
+        """
+        @summary  企业用量大盘汇总统计
+        
+        @param request: GetAccountStatDataRequest
+        @return: GetAccountStatDataResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkconference__1__0_models.GetAccountStatDataHeaders()
+        return self.get_account_stat_data_with_options(request, headers, runtime)
+
+    async def get_account_stat_data_async(
+        self,
+        request: dingtalkconference__1__0_models.GetAccountStatDataRequest,
+    ) -> dingtalkconference__1__0_models.GetAccountStatDataResponse:
+        """
+        @summary  企业用量大盘汇总统计
+        
+        @param request: GetAccountStatDataRequest
+        @return: GetAccountStatDataResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkconference__1__0_models.GetAccountStatDataHeaders()
+        return await self.get_account_stat_data_with_options_async(request, headers, runtime)
+
     def get_conf_data_by_conference_id_with_options(
         self,
         conference_id: str,
@@ -1660,6 +2428,404 @@ class Client(OpenApiClient):
         runtime = util_models.RuntimeOptions()
         headers = dingtalkconference__1__0_models.GetHistoryConfDataListHeaders()
         return await self.get_history_conf_data_list_with_options_async(request, headers, runtime)
+
+    def get_minute_history_list_with_options(
+        self,
+        tmp_req: dingtalkconference__1__0_models.GetMinuteHistoryListRequest,
+        headers: dingtalkconference__1__0_models.GetMinuteHistoryListHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkconference__1__0_models.GetMinuteHistoryListResponse:
+        """
+        @summary 查询听记明细
+        
+        @param tmp_req: GetMinuteHistoryListRequest
+        @param headers: GetMinuteHistoryListHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: GetMinuteHistoryListResponse
+        """
+        UtilClient.validate_model(tmp_req)
+        request = dingtalkconference__1__0_models.GetMinuteHistoryListShrinkRequest()
+        OpenApiUtilClient.convert(tmp_req, request)
+        if not UtilClient.is_unset(tmp_req.biz_types):
+            request.biz_types_shrink = OpenApiUtilClient.array_to_string_with_specified_style(tmp_req.biz_types, 'bizTypes', 'simple')
+        if not UtilClient.is_unset(tmp_req.union_ids):
+            request.union_ids_shrink = OpenApiUtilClient.array_to_string_with_specified_style(tmp_req.union_ids, 'unionIds', 'simple')
+        query = {}
+        if not UtilClient.is_unset(request.biz_types_shrink):
+            query['bizTypes'] = request.biz_types_shrink
+        if not UtilClient.is_unset(request.end_time):
+            query['endTime'] = request.end_time
+        if not UtilClient.is_unset(request.max_results):
+            query['maxResults'] = request.max_results
+        if not UtilClient.is_unset(request.next_token):
+            query['nextToken'] = request.next_token
+        if not UtilClient.is_unset(request.order):
+            query['order'] = request.order
+        if not UtilClient.is_unset(request.scene):
+            query['scene'] = request.scene
+        if not UtilClient.is_unset(request.start_time):
+            query['startTime'] = request.start_time
+        if not UtilClient.is_unset(request.transcribe_status):
+            query['transcribeStatus'] = request.transcribe_status
+        if not UtilClient.is_unset(request.union_ids_shrink):
+            query['unionIds'] = request.union_ids_shrink
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query)
+        )
+        params = open_api_models.Params(
+            action='GetMinuteHistoryList',
+            version='conference_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/conference/bmsStatistics/getMinuteHistoryList',
+            method='GET',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkconference__1__0_models.GetMinuteHistoryListResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def get_minute_history_list_with_options_async(
+        self,
+        tmp_req: dingtalkconference__1__0_models.GetMinuteHistoryListRequest,
+        headers: dingtalkconference__1__0_models.GetMinuteHistoryListHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkconference__1__0_models.GetMinuteHistoryListResponse:
+        """
+        @summary 查询听记明细
+        
+        @param tmp_req: GetMinuteHistoryListRequest
+        @param headers: GetMinuteHistoryListHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: GetMinuteHistoryListResponse
+        """
+        UtilClient.validate_model(tmp_req)
+        request = dingtalkconference__1__0_models.GetMinuteHistoryListShrinkRequest()
+        OpenApiUtilClient.convert(tmp_req, request)
+        if not UtilClient.is_unset(tmp_req.biz_types):
+            request.biz_types_shrink = OpenApiUtilClient.array_to_string_with_specified_style(tmp_req.biz_types, 'bizTypes', 'simple')
+        if not UtilClient.is_unset(tmp_req.union_ids):
+            request.union_ids_shrink = OpenApiUtilClient.array_to_string_with_specified_style(tmp_req.union_ids, 'unionIds', 'simple')
+        query = {}
+        if not UtilClient.is_unset(request.biz_types_shrink):
+            query['bizTypes'] = request.biz_types_shrink
+        if not UtilClient.is_unset(request.end_time):
+            query['endTime'] = request.end_time
+        if not UtilClient.is_unset(request.max_results):
+            query['maxResults'] = request.max_results
+        if not UtilClient.is_unset(request.next_token):
+            query['nextToken'] = request.next_token
+        if not UtilClient.is_unset(request.order):
+            query['order'] = request.order
+        if not UtilClient.is_unset(request.scene):
+            query['scene'] = request.scene
+        if not UtilClient.is_unset(request.start_time):
+            query['startTime'] = request.start_time
+        if not UtilClient.is_unset(request.transcribe_status):
+            query['transcribeStatus'] = request.transcribe_status
+        if not UtilClient.is_unset(request.union_ids_shrink):
+            query['unionIds'] = request.union_ids_shrink
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query)
+        )
+        params = open_api_models.Params(
+            action='GetMinuteHistoryList',
+            version='conference_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/conference/bmsStatistics/getMinuteHistoryList',
+            method='GET',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkconference__1__0_models.GetMinuteHistoryListResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def get_minute_history_list(
+        self,
+        request: dingtalkconference__1__0_models.GetMinuteHistoryListRequest,
+    ) -> dingtalkconference__1__0_models.GetMinuteHistoryListResponse:
+        """
+        @summary 查询听记明细
+        
+        @param request: GetMinuteHistoryListRequest
+        @return: GetMinuteHistoryListResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkconference__1__0_models.GetMinuteHistoryListHeaders()
+        return self.get_minute_history_list_with_options(request, headers, runtime)
+
+    async def get_minute_history_list_async(
+        self,
+        request: dingtalkconference__1__0_models.GetMinuteHistoryListRequest,
+    ) -> dingtalkconference__1__0_models.GetMinuteHistoryListResponse:
+        """
+        @summary 查询听记明细
+        
+        @param request: GetMinuteHistoryListRequest
+        @return: GetMinuteHistoryListResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkconference__1__0_models.GetMinuteHistoryListHeaders()
+        return await self.get_minute_history_list_with_options_async(request, headers, runtime)
+
+    def get_resource_overview_with_options(
+        self,
+        request: dingtalkconference__1__0_models.GetResourceOverviewRequest,
+        headers: dingtalkconference__1__0_models.GetResourceOverviewHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkconference__1__0_models.GetResourceOverviewResponse:
+        """
+        @summary 指定业务资源用量---按类型汇总统计
+        
+        @param request: GetResourceOverviewRequest
+        @param headers: GetResourceOverviewHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: GetResourceOverviewResponse
+        """
+        UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.business):
+            query['business'] = request.business
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query)
+        )
+        params = open_api_models.Params(
+            action='GetResourceOverview',
+            version='conference_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/conference/bmsStatistics/getResourceOverview',
+            method='GET',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkconference__1__0_models.GetResourceOverviewResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def get_resource_overview_with_options_async(
+        self,
+        request: dingtalkconference__1__0_models.GetResourceOverviewRequest,
+        headers: dingtalkconference__1__0_models.GetResourceOverviewHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkconference__1__0_models.GetResourceOverviewResponse:
+        """
+        @summary 指定业务资源用量---按类型汇总统计
+        
+        @param request: GetResourceOverviewRequest
+        @param headers: GetResourceOverviewHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: GetResourceOverviewResponse
+        """
+        UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.business):
+            query['business'] = request.business
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query)
+        )
+        params = open_api_models.Params(
+            action='GetResourceOverview',
+            version='conference_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/conference/bmsStatistics/getResourceOverview',
+            method='GET',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkconference__1__0_models.GetResourceOverviewResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def get_resource_overview(
+        self,
+        request: dingtalkconference__1__0_models.GetResourceOverviewRequest,
+    ) -> dingtalkconference__1__0_models.GetResourceOverviewResponse:
+        """
+        @summary 指定业务资源用量---按类型汇总统计
+        
+        @param request: GetResourceOverviewRequest
+        @return: GetResourceOverviewResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkconference__1__0_models.GetResourceOverviewHeaders()
+        return self.get_resource_overview_with_options(request, headers, runtime)
+
+    async def get_resource_overview_async(
+        self,
+        request: dingtalkconference__1__0_models.GetResourceOverviewRequest,
+    ) -> dingtalkconference__1__0_models.GetResourceOverviewResponse:
+        """
+        @summary 指定业务资源用量---按类型汇总统计
+        
+        @param request: GetResourceOverviewRequest
+        @return: GetResourceOverviewResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkconference__1__0_models.GetResourceOverviewHeaders()
+        return await self.get_resource_overview_with_options_async(request, headers, runtime)
+
+    def get_right_book_sum_data_with_options(
+        self,
+        request: dingtalkconference__1__0_models.GetRightBookSumDataRequest,
+        headers: dingtalkconference__1__0_models.GetRightBookSumDataHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkconference__1__0_models.GetRightBookSumDataResponse:
+        """
+        @summary 指定权益类型查看用量统计（区间累计/并发峰值）
+        
+        @param request: GetRightBookSumDataRequest
+        @param headers: GetRightBookSumDataHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: GetRightBookSumDataResponse
+        """
+        UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.business):
+            query['business'] = request.business
+        if not UtilClient.is_unset(request.end_time):
+            query['endTime'] = request.end_time
+        if not UtilClient.is_unset(request.resource_type):
+            query['resourceType'] = request.resource_type
+        if not UtilClient.is_unset(request.start_time):
+            query['startTime'] = request.start_time
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query)
+        )
+        params = open_api_models.Params(
+            action='GetRightBookSumData',
+            version='conference_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/conference/bmsStatistics/getRightBookSumData',
+            method='GET',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkconference__1__0_models.GetRightBookSumDataResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def get_right_book_sum_data_with_options_async(
+        self,
+        request: dingtalkconference__1__0_models.GetRightBookSumDataRequest,
+        headers: dingtalkconference__1__0_models.GetRightBookSumDataHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkconference__1__0_models.GetRightBookSumDataResponse:
+        """
+        @summary 指定权益类型查看用量统计（区间累计/并发峰值）
+        
+        @param request: GetRightBookSumDataRequest
+        @param headers: GetRightBookSumDataHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: GetRightBookSumDataResponse
+        """
+        UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.business):
+            query['business'] = request.business
+        if not UtilClient.is_unset(request.end_time):
+            query['endTime'] = request.end_time
+        if not UtilClient.is_unset(request.resource_type):
+            query['resourceType'] = request.resource_type
+        if not UtilClient.is_unset(request.start_time):
+            query['startTime'] = request.start_time
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query)
+        )
+        params = open_api_models.Params(
+            action='GetRightBookSumData',
+            version='conference_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/conference/bmsStatistics/getRightBookSumData',
+            method='GET',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkconference__1__0_models.GetRightBookSumDataResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def get_right_book_sum_data(
+        self,
+        request: dingtalkconference__1__0_models.GetRightBookSumDataRequest,
+    ) -> dingtalkconference__1__0_models.GetRightBookSumDataResponse:
+        """
+        @summary 指定权益类型查看用量统计（区间累计/并发峰值）
+        
+        @param request: GetRightBookSumDataRequest
+        @return: GetRightBookSumDataResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkconference__1__0_models.GetRightBookSumDataHeaders()
+        return self.get_right_book_sum_data_with_options(request, headers, runtime)
+
+    async def get_right_book_sum_data_async(
+        self,
+        request: dingtalkconference__1__0_models.GetRightBookSumDataRequest,
+    ) -> dingtalkconference__1__0_models.GetRightBookSumDataResponse:
+        """
+        @summary 指定权益类型查看用量统计（区间累计/并发峰值）
+        
+        @param request: GetRightBookSumDataRequest
+        @return: GetRightBookSumDataResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkconference__1__0_models.GetRightBookSumDataHeaders()
+        return await self.get_right_book_sum_data_with_options_async(request, headers, runtime)
 
     def get_user_last_metric_with_options(
         self,

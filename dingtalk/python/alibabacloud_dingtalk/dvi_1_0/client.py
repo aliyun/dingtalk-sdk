@@ -388,7 +388,7 @@ class Client(OpenApiClient):
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkdvi__1__0_models.BindKanjianRecordTaskResponse:
         """
-        @summary 看鉴记录首次绑定主任务
+        @summary 看鉴记录绑定主任务进行AI分析
         
         @param request: BindKanjianRecordTaskRequest
         @param headers: BindKanjianRecordTaskHeaders
@@ -435,7 +435,7 @@ class Client(OpenApiClient):
         runtime: util_models.RuntimeOptions,
     ) -> dingtalkdvi__1__0_models.BindKanjianRecordTaskResponse:
         """
-        @summary 看鉴记录首次绑定主任务
+        @summary 看鉴记录绑定主任务进行AI分析
         
         @param request: BindKanjianRecordTaskRequest
         @param headers: BindKanjianRecordTaskHeaders
@@ -480,7 +480,7 @@ class Client(OpenApiClient):
         request: dingtalkdvi__1__0_models.BindKanjianRecordTaskRequest,
     ) -> dingtalkdvi__1__0_models.BindKanjianRecordTaskResponse:
         """
-        @summary 看鉴记录首次绑定主任务
+        @summary 看鉴记录绑定主任务进行AI分析
         
         @param request: BindKanjianRecordTaskRequest
         @return: BindKanjianRecordTaskResponse
@@ -494,7 +494,7 @@ class Client(OpenApiClient):
         request: dingtalkdvi__1__0_models.BindKanjianRecordTaskRequest,
     ) -> dingtalkdvi__1__0_models.BindKanjianRecordTaskResponse:
         """
-        @summary 看鉴记录首次绑定主任务
+        @summary 看鉴记录绑定主任务进行AI分析
         
         @param request: BindKanjianRecordTaskRequest
         @return: BindKanjianRecordTaskResponse
@@ -1983,13 +1983,17 @@ class Client(OpenApiClient):
         @return: GetAudioTranscriptResponse
         """
         UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.user_id):
+            query['userId'] = request.user_id
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
         if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
             real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
         req = open_api_models.OpenApiRequest(
-            headers=real_headers
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query)
         )
         params = open_api_models.Params(
             action='GetAudioTranscript',
@@ -2023,13 +2027,17 @@ class Client(OpenApiClient):
         @return: GetAudioTranscriptResponse
         """
         UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.user_id):
+            query['userId'] = request.user_id
         real_headers = {}
         if not UtilClient.is_unset(headers.common_headers):
             real_headers = headers.common_headers
         if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
             real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
         req = open_api_models.OpenApiRequest(
-            headers=real_headers
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query)
         )
         params = open_api_models.Params(
             action='GetAudioTranscript',
@@ -4559,6 +4567,8 @@ class Client(OpenApiClient):
             query['operatorUserId'] = request.operator_user_id
         if not UtilClient.is_unset(request.page_size):
             query['pageSize'] = request.page_size
+        if not UtilClient.is_unset(request.source):
+            query['source'] = request.source
         if not UtilClient.is_unset(request.start_time):
             query['startTime'] = request.start_time
         real_headers = {}
@@ -4614,6 +4624,8 @@ class Client(OpenApiClient):
             query['operatorUserId'] = request.operator_user_id
         if not UtilClient.is_unset(request.page_size):
             query['pageSize'] = request.page_size
+        if not UtilClient.is_unset(request.source):
+            query['source'] = request.source
         if not UtilClient.is_unset(request.start_time):
             query['startTime'] = request.start_time
         real_headers = {}
@@ -4811,6 +4823,8 @@ class Client(OpenApiClient):
             query['maxResults'] = request.max_results
         if not UtilClient.is_unset(request.next_token):
             query['nextToken'] = request.next_token
+        if not UtilClient.is_unset(request.order_no):
+            query['orderNo'] = request.order_no
         if not UtilClient.is_unset(request.start_time):
             query['startTime'] = request.start_time
         if not UtilClient.is_unset(request.team_code):
@@ -4866,6 +4880,8 @@ class Client(OpenApiClient):
             query['maxResults'] = request.max_results
         if not UtilClient.is_unset(request.next_token):
             query['nextToken'] = request.next_token
+        if not UtilClient.is_unset(request.order_no):
+            query['orderNo'] = request.order_no
         if not UtilClient.is_unset(request.start_time):
             query['startTime'] = request.start_time
         if not UtilClient.is_unset(request.team_code):
@@ -7527,6 +7543,140 @@ class Client(OpenApiClient):
         headers = dingtalkdvi__1__0_models.SubmitCustomerSplitDataHeaders()
         return await self.submit_customer_split_data_with_options_async(request, headers, runtime)
 
+    def submit_kanjian_record_with_options(
+        self,
+        request: dingtalkdvi__1__0_models.SubmitKanjianRecordRequest,
+        headers: dingtalkdvi__1__0_models.SubmitKanjianRecordHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkdvi__1__0_models.SubmitKanjianRecordResponse:
+        """
+        @summary 提交视频创建看鉴记录并触发AI分析
+        
+        @param request: SubmitKanjianRecordRequest
+        @param headers: SubmitKanjianRecordHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: SubmitKanjianRecordResponse
+        """
+        UtilClient.validate_model(request)
+        body = {}
+        if not UtilClient.is_unset(request.biz_id):
+            body['bizId'] = request.biz_id
+        if not UtilClient.is_unset(request.main_task_id):
+            body['mainTaskId'] = request.main_task_id
+        if not UtilClient.is_unset(request.operator_user_id):
+            body['operatorUserId'] = request.operator_user_id
+        if not UtilClient.is_unset(request.start_time):
+            body['startTime'] = request.start_time
+        if not UtilClient.is_unset(request.title):
+            body['title'] = request.title
+        if not UtilClient.is_unset(request.video_url):
+            body['videoUrl'] = request.video_url
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            body=OpenApiUtilClient.parse_to_map(body)
+        )
+        params = open_api_models.Params(
+            action='SubmitKanjianRecord',
+            version='dvi_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/dvi/bv/kanjian/records/submit',
+            method='POST',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkdvi__1__0_models.SubmitKanjianRecordResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def submit_kanjian_record_with_options_async(
+        self,
+        request: dingtalkdvi__1__0_models.SubmitKanjianRecordRequest,
+        headers: dingtalkdvi__1__0_models.SubmitKanjianRecordHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkdvi__1__0_models.SubmitKanjianRecordResponse:
+        """
+        @summary 提交视频创建看鉴记录并触发AI分析
+        
+        @param request: SubmitKanjianRecordRequest
+        @param headers: SubmitKanjianRecordHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: SubmitKanjianRecordResponse
+        """
+        UtilClient.validate_model(request)
+        body = {}
+        if not UtilClient.is_unset(request.biz_id):
+            body['bizId'] = request.biz_id
+        if not UtilClient.is_unset(request.main_task_id):
+            body['mainTaskId'] = request.main_task_id
+        if not UtilClient.is_unset(request.operator_user_id):
+            body['operatorUserId'] = request.operator_user_id
+        if not UtilClient.is_unset(request.start_time):
+            body['startTime'] = request.start_time
+        if not UtilClient.is_unset(request.title):
+            body['title'] = request.title
+        if not UtilClient.is_unset(request.video_url):
+            body['videoUrl'] = request.video_url
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            body=OpenApiUtilClient.parse_to_map(body)
+        )
+        params = open_api_models.Params(
+            action='SubmitKanjianRecord',
+            version='dvi_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/dvi/bv/kanjian/records/submit',
+            method='POST',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkdvi__1__0_models.SubmitKanjianRecordResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def submit_kanjian_record(
+        self,
+        request: dingtalkdvi__1__0_models.SubmitKanjianRecordRequest,
+    ) -> dingtalkdvi__1__0_models.SubmitKanjianRecordResponse:
+        """
+        @summary 提交视频创建看鉴记录并触发AI分析
+        
+        @param request: SubmitKanjianRecordRequest
+        @return: SubmitKanjianRecordResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkdvi__1__0_models.SubmitKanjianRecordHeaders()
+        return self.submit_kanjian_record_with_options(request, headers, runtime)
+
+    async def submit_kanjian_record_async(
+        self,
+        request: dingtalkdvi__1__0_models.SubmitKanjianRecordRequest,
+    ) -> dingtalkdvi__1__0_models.SubmitKanjianRecordResponse:
+        """
+        @summary 提交视频创建看鉴记录并触发AI分析
+        
+        @param request: SubmitKanjianRecordRequest
+        @return: SubmitKanjianRecordResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkdvi__1__0_models.SubmitKanjianRecordHeaders()
+        return await self.submit_kanjian_record_with_options_async(request, headers, runtime)
+
     def update_device_binding_with_options(
         self,
         request: dingtalkdvi__1__0_models.UpdateDeviceBindingRequest,
@@ -7920,6 +8070,128 @@ class Client(OpenApiClient):
         runtime = util_models.RuntimeOptions()
         headers = dingtalkdvi__1__0_models.UpdateRecordingScheduleHeaders()
         return await self.update_recording_schedule_with_options_async(request, headers, runtime)
+
+    def update_service_record_with_options(
+        self,
+        request: dingtalkdvi__1__0_models.UpdateServiceRecordRequest,
+        headers: dingtalkdvi__1__0_models.UpdateServiceRecordHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkdvi__1__0_models.UpdateServiceRecordResponse:
+        """
+        @summary 修改服务记录
+        
+        @param request: UpdateServiceRecordRequest
+        @param headers: UpdateServiceRecordHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: UpdateServiceRecordResponse
+        """
+        UtilClient.validate_model(request)
+        body = {}
+        if not UtilClient.is_unset(request.record_id):
+            body['recordId'] = request.record_id
+        if not UtilClient.is_unset(request.scene_code):
+            body['sceneCode'] = request.scene_code
+        if not UtilClient.is_unset(request.user_id):
+            body['userId'] = request.user_id
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            body=OpenApiUtilClient.parse_to_map(body)
+        )
+        params = open_api_models.Params(
+            action='UpdateServiceRecord',
+            version='dvi_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/dvi/service-records/update',
+            method='PUT',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkdvi__1__0_models.UpdateServiceRecordResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def update_service_record_with_options_async(
+        self,
+        request: dingtalkdvi__1__0_models.UpdateServiceRecordRequest,
+        headers: dingtalkdvi__1__0_models.UpdateServiceRecordHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkdvi__1__0_models.UpdateServiceRecordResponse:
+        """
+        @summary 修改服务记录
+        
+        @param request: UpdateServiceRecordRequest
+        @param headers: UpdateServiceRecordHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: UpdateServiceRecordResponse
+        """
+        UtilClient.validate_model(request)
+        body = {}
+        if not UtilClient.is_unset(request.record_id):
+            body['recordId'] = request.record_id
+        if not UtilClient.is_unset(request.scene_code):
+            body['sceneCode'] = request.scene_code
+        if not UtilClient.is_unset(request.user_id):
+            body['userId'] = request.user_id
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            body=OpenApiUtilClient.parse_to_map(body)
+        )
+        params = open_api_models.Params(
+            action='UpdateServiceRecord',
+            version='dvi_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/dvi/service-records/update',
+            method='PUT',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkdvi__1__0_models.UpdateServiceRecordResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def update_service_record(
+        self,
+        request: dingtalkdvi__1__0_models.UpdateServiceRecordRequest,
+    ) -> dingtalkdvi__1__0_models.UpdateServiceRecordResponse:
+        """
+        @summary 修改服务记录
+        
+        @param request: UpdateServiceRecordRequest
+        @return: UpdateServiceRecordResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkdvi__1__0_models.UpdateServiceRecordHeaders()
+        return self.update_service_record_with_options(request, headers, runtime)
+
+    async def update_service_record_async(
+        self,
+        request: dingtalkdvi__1__0_models.UpdateServiceRecordRequest,
+    ) -> dingtalkdvi__1__0_models.UpdateServiceRecordResponse:
+        """
+        @summary 修改服务记录
+        
+        @param request: UpdateServiceRecordRequest
+        @return: UpdateServiceRecordResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkdvi__1__0_models.UpdateServiceRecordHeaders()
+        return await self.update_service_record_with_options_async(request, headers, runtime)
 
     def update_service_record_restrict_with_options(
         self,

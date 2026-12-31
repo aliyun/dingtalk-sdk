@@ -7363,6 +7363,124 @@ class Client(OpenApiClient):
         headers = dingtalkim__1__0_models.ListConvNavTabHeaders()
         return await self.list_conv_nav_tab_with_options_async(request, headers, runtime)
 
+    def list_digital_avatar_bindings_with_options(
+        self,
+        request: dingtalkim__1__0_models.ListDigitalAvatarBindingsRequest,
+        headers: dingtalkim__1__0_models.ListDigitalAvatarBindingsHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkim__1__0_models.ListDigitalAvatarBindingsResponse:
+        """
+        @summary 分页查询企业内已开启数字分身的在职成员与智能体的绑定关系
+        
+        @param request: ListDigitalAvatarBindingsRequest
+        @param headers: ListDigitalAvatarBindingsHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: ListDigitalAvatarBindingsResponse
+        """
+        UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.cursor):
+            query['cursor'] = request.cursor
+        if not UtilClient.is_unset(request.page_size):
+            query['pageSize'] = request.page_size
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query)
+        )
+        params = open_api_models.Params(
+            action='ListDigitalAvatarBindings',
+            version='im_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/im/organizations/digitalAvatarBindings',
+            method='GET',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkim__1__0_models.ListDigitalAvatarBindingsResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def list_digital_avatar_bindings_with_options_async(
+        self,
+        request: dingtalkim__1__0_models.ListDigitalAvatarBindingsRequest,
+        headers: dingtalkim__1__0_models.ListDigitalAvatarBindingsHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkim__1__0_models.ListDigitalAvatarBindingsResponse:
+        """
+        @summary 分页查询企业内已开启数字分身的在职成员与智能体的绑定关系
+        
+        @param request: ListDigitalAvatarBindingsRequest
+        @param headers: ListDigitalAvatarBindingsHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: ListDigitalAvatarBindingsResponse
+        """
+        UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.cursor):
+            query['cursor'] = request.cursor
+        if not UtilClient.is_unset(request.page_size):
+            query['pageSize'] = request.page_size
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query)
+        )
+        params = open_api_models.Params(
+            action='ListDigitalAvatarBindings',
+            version='im_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/im/organizations/digitalAvatarBindings',
+            method='GET',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkim__1__0_models.ListDigitalAvatarBindingsResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def list_digital_avatar_bindings(
+        self,
+        request: dingtalkim__1__0_models.ListDigitalAvatarBindingsRequest,
+    ) -> dingtalkim__1__0_models.ListDigitalAvatarBindingsResponse:
+        """
+        @summary 分页查询企业内已开启数字分身的在职成员与智能体的绑定关系
+        
+        @param request: ListDigitalAvatarBindingsRequest
+        @return: ListDigitalAvatarBindingsResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkim__1__0_models.ListDigitalAvatarBindingsHeaders()
+        return self.list_digital_avatar_bindings_with_options(request, headers, runtime)
+
+    async def list_digital_avatar_bindings_async(
+        self,
+        request: dingtalkim__1__0_models.ListDigitalAvatarBindingsRequest,
+    ) -> dingtalkim__1__0_models.ListDigitalAvatarBindingsResponse:
+        """
+        @summary 分页查询企业内已开启数字分身的在职成员与智能体的绑定关系
+        
+        @param request: ListDigitalAvatarBindingsRequest
+        @return: ListDigitalAvatarBindingsResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkim__1__0_models.ListDigitalAvatarBindingsHeaders()
+        return await self.list_digital_avatar_bindings_with_options_async(request, headers, runtime)
+
     def list_group_templates_by_org_id_with_options(
         self,
         request: dingtalkim__1__0_models.ListGroupTemplatesByOrgIdRequest,

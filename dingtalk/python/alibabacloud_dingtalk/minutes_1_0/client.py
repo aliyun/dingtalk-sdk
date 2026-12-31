@@ -2763,6 +2763,124 @@ class Client(OpenApiClient):
         headers = dingtalkminutes__1__0_models.QueryMinutesKeywordHeaders()
         return await self.query_minutes_keyword_with_options_async(task_uuid, request, headers, runtime)
 
+    def query_minutes_location_with_options(
+        self,
+        task_uuid: str,
+        request: dingtalkminutes__1__0_models.QueryMinutesLocationRequest,
+        headers: dingtalkminutes__1__0_models.QueryMinutesLocationHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkminutes__1__0_models.QueryMinutesLocationResponse:
+        """
+        @summary 查询单篇听记的位置信息
+        
+        @param request: QueryMinutesLocationRequest
+        @param headers: QueryMinutesLocationHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: QueryMinutesLocationResponse
+        """
+        UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.union_id):
+            query['unionId'] = request.union_id
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query)
+        )
+        params = open_api_models.Params(
+            action='QueryMinutesLocation',
+            version='minutes_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/minutes/{task_uuid}/location',
+            method='GET',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkminutes__1__0_models.QueryMinutesLocationResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def query_minutes_location_with_options_async(
+        self,
+        task_uuid: str,
+        request: dingtalkminutes__1__0_models.QueryMinutesLocationRequest,
+        headers: dingtalkminutes__1__0_models.QueryMinutesLocationHeaders,
+        runtime: util_models.RuntimeOptions,
+    ) -> dingtalkminutes__1__0_models.QueryMinutesLocationResponse:
+        """
+        @summary 查询单篇听记的位置信息
+        
+        @param request: QueryMinutesLocationRequest
+        @param headers: QueryMinutesLocationHeaders
+        @param runtime: runtime options for this request RuntimeOptions
+        @return: QueryMinutesLocationResponse
+        """
+        UtilClient.validate_model(request)
+        query = {}
+        if not UtilClient.is_unset(request.union_id):
+            query['unionId'] = request.union_id
+        real_headers = {}
+        if not UtilClient.is_unset(headers.common_headers):
+            real_headers = headers.common_headers
+        if not UtilClient.is_unset(headers.x_acs_dingtalk_access_token):
+            real_headers['x-acs-dingtalk-access-token'] = UtilClient.to_jsonstring(headers.x_acs_dingtalk_access_token)
+        req = open_api_models.OpenApiRequest(
+            headers=real_headers,
+            query=OpenApiUtilClient.query(query)
+        )
+        params = open_api_models.Params(
+            action='QueryMinutesLocation',
+            version='minutes_1.0',
+            protocol='HTTP',
+            pathname=f'/v1.0/minutes/{task_uuid}/location',
+            method='GET',
+            auth_type='AK',
+            style='ROA',
+            req_body_type='none',
+            body_type='json'
+        )
+        return TeaCore.from_map(
+            dingtalkminutes__1__0_models.QueryMinutesLocationResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def query_minutes_location(
+        self,
+        task_uuid: str,
+        request: dingtalkminutes__1__0_models.QueryMinutesLocationRequest,
+    ) -> dingtalkminutes__1__0_models.QueryMinutesLocationResponse:
+        """
+        @summary 查询单篇听记的位置信息
+        
+        @param request: QueryMinutesLocationRequest
+        @return: QueryMinutesLocationResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkminutes__1__0_models.QueryMinutesLocationHeaders()
+        return self.query_minutes_location_with_options(task_uuid, request, headers, runtime)
+
+    async def query_minutes_location_async(
+        self,
+        task_uuid: str,
+        request: dingtalkminutes__1__0_models.QueryMinutesLocationRequest,
+    ) -> dingtalkminutes__1__0_models.QueryMinutesLocationResponse:
+        """
+        @summary 查询单篇听记的位置信息
+        
+        @param request: QueryMinutesLocationRequest
+        @return: QueryMinutesLocationResponse
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = dingtalkminutes__1__0_models.QueryMinutesLocationHeaders()
+        return await self.query_minutes_location_with_options_async(task_uuid, request, headers, runtime)
+
     def query_minutes_play_info_with_options(
         self,
         task_uuid: str,
